@@ -214,6 +214,12 @@ def normalize_source(name, source):
         end = source.index("\tpublic GameObject[] GetGameObjectsByPos(int pos)", begin)
         grid = (HERE / "combiner_grid.cs.txt").read_text(encoding="utf-8")
         source = source[:begin] + grid + "\n" + public_methods + source[end:]
+    if name == "RandomColor":
+        # Some planet_deep grouping nodes in the authored rooms have no renderer.
+        original = "if (originalMaterial != null)\n\t\t{\n\t\t\tbase.GetComponent<Renderer>().material = originalMaterial;"
+        if source.count(original) != 1:
+            raise ValueError("Unexpected RandomColor initialization")
+        source = source.replace(original, "var target = GetComponent<Renderer>();\n\t\tif (originalMaterial != null && target != null)\n\t\t{\n\t\t\ttarget.material = originalMaterial;")
     if name == "WigDisabler":
         # Unity calls OnEnable before Start on the newly activated hair object.
         lookup = "\t\t_mr = base.gameObject.GetComponent(typeof(MeshRenderer)) as MeshRenderer;\n"

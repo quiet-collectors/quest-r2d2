@@ -31,9 +31,10 @@ public class RandomColor : MonoBehaviour
 
 	private void Start()
 	{
-		if (originalMaterial != null)
+		var target = GetComponent<Renderer>();
+		if (originalMaterial != null && target != null)
 		{
-			base.GetComponent<Renderer>().material = originalMaterial;
+			target.material = originalMaterial;
 		}
 	}
 
