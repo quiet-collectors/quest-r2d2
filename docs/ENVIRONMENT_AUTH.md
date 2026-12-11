@@ -35,4 +35,6 @@ If the sandbox blocks access to GCM again, repeat the authorized command with th
 
 Git LFS 3.7.0 is installed. `git lfs install --local` installed hooks for this checkout, and `.gitattributes` selects all `legacy/originals/*.zip` before their first `git add`. `UnityWebPlayer.zip` is 126,216,435 bytes, above GitHub's ordinary Git limit.
 
-The publication record will state whether all LFS objects were uploaded and verified in a fresh clone. A local LFS object or pointer alone does not prove remote availability.
+All three LFS objects (149 MB total) were uploaded successfully. A fresh HTTPS clone into a separate directory retrieved commit `d028d9a11d16c8883bd41363151fdb1742f5f056` and all three full archives. Their sizes and SHA-256 values matched `manifests/original-inputs.json`; all 26 original evidence files also matched the supplied package manifest. This confirms remote availability of the supplied binaries, not gameplay correctness.
+
+The sandbox also blocked the Git LFS filter's MSYS child process with `NtCreateDirectoryObject ... 0xC0000022` during the first `git add`. Repeating the authorized Git operation outside that restricted sandbox succeeded. The failed add produced no commit and no remote changes. No ordinary Git blob containing the 126 MB archive was committed: its staged content was explicitly checked as an LFS pointer before the first commit.

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-11",
+  "repository": "quiet-collectors/quest-r2d2",
+  "branch": "main",
+  "access_login": "quiet-collectors",
+  "access_user_id": 263242762,
+  "git_transport": "HTTPS with existing Windows Git Credential Manager credentials",
+  "verified_initial_remote_commit": "d028d9a11d16c8883bd41363151fdb1742f5f056",
+  "lfs_upload": {
+    "objects": 3,
+    "reported_total_mb": 149,
+    "successful": true
+  },
+  "fresh_clone_verification": {
+    "commit": "d028d9a11d16c8883bd41363151fdb1742f5f056",
+    "archive_size_and_sha256_matches": 3,
+    "original_evidence_size_and_sha256_matches": 26,
+    "archive_manifest": "manifests/original-inputs.json",
+    "evidence_manifest": "evidence/original-handoff/package_manifest.json",
+    "successful": true
+  },
+  "scope": "Repository preservation and transfer only; no gameplay or fix assertion"
+}
