@@ -1,0 +1,613 @@
+
+METHOD LegoBackEndGetState::.ctor RVA 0x1fac0 signature 200001
+0001 ldarg.0         
+0002 call            LegoBackEndCommand::.ctor
+0007 ldarg.0         
+0008 ldstr           'getState'
+000d stfld           LegoBackEndCommand::_cmdNiceName
+0012 ret             
+
+METHOD LegoBackEndGetState::GetState RVA 0x1fad4 signature 2003010e0e12878c
+000c ldarg.0         
+000d dup             
+000e ldfld           LegoBackEndCommand::_onCommandDone
+0013 ldarg.3         
+0014 call            System.Delegate::Combine
+0019 castclass       .LegoBackEndCallbackStr
+001e stfld           LegoBackEndCommand::_onCommandDone
+0023 ldarg.0         
+0024 ldc.i4.4        
+0025 stfld           LegoBackEndCommand::_status
+002a ldarg.0         
+002b ldarg.1         
+002c ldarg.2         
+002d call            LegoBackEndGetState::GetStateStart
+0032 ret             
+
+METHOD LegoBackEndGetState::GetStateStart RVA 0x1fb08 signature 2002010e0e
+000c ldstr           '<root method="getstate"><token>{0}</token><username>{1}</username></root>'
+0011 ldarg.1         
+0012 ldarg.2         
+0013 call            System.String::Format
+0018 stloc.0         
+0019 ldloc.0         
+001a call            LegoEncryptionSystem::Encrypt
+001f stloc.1         
+0020 ldarg.0         
+0021 call            UnityEngine.Time::get_realtimeSinceStartup
+0026 stfld           LegoBackEndCommand::_sendStartTime
+002b ldstr           '<getstate send>'
+0030 ldc.i4.0        
+0031 newarr          System.Object
+0036 call            System.String::Format
+003b call            UnityEngine.Debug::Log
+0040 ldloc.1         
+0041 ldc.i4.s        39
+0043 call            LegoBackEndHttpUtil::PostMethod
+0048 ret             
+
+METHOD LegoBackEndGetState::CommandEnd RVA 0x1fb54 signature 200102100e
+000c call            LegoBackEndHttpUtil::GetData
+0011 stloc.0         
+0012 ldloc.0         
+0013 ldsfld          System.String::Empty
+0018 call            System.String::op_Equality
+001d brfalse         43
+0022 ldarg.1         
+0023 ldstr           ''
+0028 stind.ref       
+0029 ldc.i4.0        
+002a ret             
+002b ldloc.0         
+002c call            LegoBackEndResponseParser::ParseFirstResponse
+0031 stloc.1         
+0032 ldloc.1         
+0033 call            LegoEncryptionSystem::Decrypt
+0038 stloc.2         
+0039 ldarg.1         
+003a ldloc.2         
+003b stind.ref       
+003c ldloc.2         
+003d ldstr           'method="getstate"'
+0042 callvirt        System.String::IndexOf
+0047 ldc.i4.m1       
+0048 beq             88
+004d ldarg.1         
+004e ldarg.0         
+004f ldloc.2         
+0050 call            LegoBackEndGetState::parseGetState
+0055 stind.ref       
+0056 ldc.i4.1        
+0057 ret             
+0058 ldarg.1         
+0059 ldloc.2         
+005a stind.ref       
+005b ldc.i4.0        
+005c ret             
+
+METHOD LegoBackEndGetState::parseGetState RVA 0x1fbb4 signature 20010e0e
+000c ldstr           '<data>'
+0011 stloc.0         
+0012 ldstr           '</data>'
+0017 stloc.1         
+0018 ldarg.1         
+0019 ldc.i4.2        
+001a newarr          System.String
+001f dup             
+0020 ldc.i4.0        
+0021 ldloc.0         
+0022 stelem.ref      
+0023 dup             
+0024 ldc.i4.1        
+0025 ldloc.1         
+0026 stelem.ref      
+0027 ldc.i4.0        
+0028 callvirt        System.String::Split
+002d stloc.2         
+002e ldloc.2         
+002f ldlen           
+0030 conv.i4         
+0031 ldc.i4.1        
+0032 ble             59
+0037 ldloc.2         
+0038 ldc.i4.1        
+0039 ldelem.ref      
+003a ret             
+003b ldnull          
+003c ret             
+
+METHOD LegoBackEndSaveState::.ctor RVA 0x2009c signature 200001
+0001 ldarg.0         
+0002 call            LegoBackEndCommand::.ctor
+0007 ldarg.0         
+0008 ldstr           'saveState'
+000d stfld           LegoBackEndCommand::_cmdNiceName
+0012 ret             
+
+METHOD LegoBackEndSaveState::SaveState RVA 0x200b0 signature 2004010e0e0e12878c
+000c ldarg.0         
+000d dup             
+000e ldfld           LegoBackEndCommand::_onCommandDone
+0013 ldarg.s         argument(0x0004)
+0015 call            System.Delegate::Combine
+001a castclass       .LegoBackEndCallbackStr
+001f stfld           LegoBackEndCommand::_onCommandDone
+0024 ldarg.0         
+0025 ldc.i4.4        
+0026 stfld           LegoBackEndCommand::_status
+002b ldarg.0         
+002c ldarg.1         
+002d ldarg.2         
+002e ldarg.3         
+002f call            LegoBackEndSaveState::SaveStateStart
+0034 ret             
+
+METHOD LegoBackEndSaveState::SaveStateStart RVA 0x200e8 signature 2003010e0e0e
+000c ldstr           '<root method="savestate"><token>{0}</token><username>{1}</username><data>{2}</data></root>'
+0011 ldarg.1         
+0012 ldarg.2         
+0013 ldarg.3         
+0014 call            System.String::Format
+0019 stloc.0         
+001a ldloc.0         
+001b call            LegoEncryptionSystem::Encrypt
+0020 stloc.1         
+0021 ldarg.0         
+0022 call            UnityEngine.Time::get_realtimeSinceStartup
+0027 stfld           LegoBackEndCommand::_sendStartTime
+002c ldstr           '<savestate send>'
+0031 ldc.i4.0        
+0032 newarr          System.Object
+0037 call            System.String::Format
+003c call            UnityEngine.Debug::Log
+0041 ldloc.1         
+0042 ldc.i4.s        39
+0044 call            LegoBackEndHttpUtil::PostMethod
+0049 ret             
+
+METHOD LegoBackEndSaveState::CommandEnd RVA 0x20134 signature 200102100e
+000c ldarg.1         
+000d ldsfld          System.String::Empty
+0012 stind.ref       
+0013 call            LegoBackEndHttpUtil::GetData
+0018 stloc.0         
+0019 ldloc.0         
+001a ldsfld          System.String::Empty
+001f call            System.String::op_Equality
+0024 brfalse         50
+0029 ldarg.1         
+002a ldstr           ''
+002f stind.ref       
+0030 ldc.i4.0        
+0031 ret             
+0032 ldstr           '<savestate response> time: {0}'
+0037 call            UnityEngine.Time::get_realtimeSinceStartup
+003c ldarg.0         
+003d ldfld           LegoBackEndCommand::_sendStartTime
+0042 sub             
+0043 box             System.Single
+0048 call            System.String::Format
+004d call            UnityEngine.Debug::Log
+0052 ldloc.0         
+0053 call            LegoBackEndResponseParser::ParseFirstResponse
+0058 stloc.1         
+0059 ldloc.1         
+005a call            LegoEncryptionSystem::Decrypt
+005f stloc.2         
+0060 ldloc.2         
+0061 call            UnityEngine.Debug::Log
+0066 ldloc.2         
+0067 ldstr           'method="savestate"'
+006c callvirt        System.String::IndexOf
+0071 ldc.i4.m1       
+0072 beq             124
+0077 ldarg.1         
+0078 ldloc.2         
+0079 stind.ref       
+007a ldc.i4.1        
+007b ret             
+007c ldarg.1         
+007d ldloc.2         
+007e stind.ref       
+007f ldc.i4.0        
+0080 ret             
+
+METHOD LegoBackEnd::.cctor RVA 0x202e8 signature 000001
+000c ldstr           'http://services.3rd.corp.lego.com/hiscore/StarwarsQuest.asmx/Info'
+0011 stsfld          LegoBackEnd::URI
+0016 ldstr           ''
+001b stsfld          LegoBackEnd::username
+0020 ldc.i4.0        
+0021 stsfld          LegoBackEnd::status
+0026 ldc.i4.0        
+0027 stsfld          LegoBackEnd::cancel
+002c newobj          LegoBackEndGetToken::.ctor
+0031 stsfld          LegoBackEnd::_cmdGetToken
+0036 newobj          LegoBackEndGetState::.ctor
+003b stsfld          LegoBackEnd::_cmdGetState
+0040 newobj          LegoBackEndSaveState::.ctor
+0045 stsfld          LegoBackEnd::_cmdSaveState
+004a newobj          LegoBackEndGetGridStatus::.ctor
+004f stsfld          LegoBackEnd::_cmdGetGridStatus
+0054 newobj          LegoBackEndSetGridStatus::.ctor
+0059 stsfld          LegoBackEnd::_cmdSetGridStatus
+005e newobj          LegoBackEndGetURLs::.ctor
+0063 stsfld          LegoBackEnd::_cmdGetURLs
+0068 newobj          LegoBackEndSaveHighScore::.ctor
+006d stsfld          LegoBackEnd::_cmdSaveScore
+0072 newobj          LegoBackEndGetHighScore::.ctor
+0077 stsfld          LegoBackEnd::_cmdLoadScore
+007c newobj          LegoBackEndResetGrid::.ctor
+0081 stsfld          LegoBackEnd::_cmdResetGrid
+0086 ret             
+
+METHOD BackEnd::Load RVA 0x2a2f8 signature 20010112878c
+0001 ldarg.0         
+0002 ldarg.1         
+0003 ldc.i4.5        
+0004 call            BackEnd::Load
+0009 ret             
+
+METHOD BackEnd::Load RVA 0x2a304 signature 20020112878c08
+0001 ldarg.0         
+0002 dup             
+0003 ldfld           BackEnd::_onGetStateDone
+0008 ldarg.1         
+0009 call            System.Delegate::Combine
+000e castclass       .LegoBackEndCallbackStr
+0013 stfld           BackEnd::_onGetStateDone
+0018 ldarg.0         
+0019 ldarg.2         
+001a call            BackEnd::Load
+001f ret             
+
+METHOD BackEnd::Load RVA 0x2a324 signature 20010108
+000c ldarg.0         
+000d ldarg.1         
+000e stfld           BackEnd::_retries
+0013 ldarg.0         
+0014 ldfld           BackEnd::_useBackEnd
+0019 brfalse         70
+001e ldarg.0         
+001f ldstr           'Waiting for BackEnd response...'
+0024 stfld           BackEnd::_msg
+0029 ldarg.0         
+002a ldc.i4.4        
+002b stfld           BackEnd::commResult
+0030 ldarg.0         
+0031 ldftn           BackEnd::OnLoadDone
+0037 newobj          LegoBackEndCallbackStr::.ctor
+003c call            LegoBackEnd::GetTokenAndGetState
+0041 br              135
+0046 ldarg.0         
+0047 ldstr           'Using PlayerPrefs as progresion storage.'
+004c stfld           BackEnd::_msg
+0051 ldstr           'PlayerSession'
+0056 ldstr           ''
+005b call            UnityEngine.PlayerPrefs::GetString
+0060 stloc.0         
+0061 ldstr           'Reading: {0}'
+0066 ldloc.0         
+0067 call            System.String::Format
+006c call            UnityEngine.Debug::Log
+0071 ldloc.0         
+0072 ldstr           ''
+0077 call            System.String::op_Inequality
+007c brfalse         135
+0081 ldloc.0         
+0082 call            PlayerSession::ParseXMLData
+0087 ret             
+
+METHOD BackEnd::Save RVA 0x2a4e8 signature 2002010e12878c
+0001 ldarg.0         
+0002 ldarg.1         
+0003 ldarg.2         
+0004 ldc.i4.5        
+0005 call            BackEnd::Save
+000a ret             
+
+METHOD BackEnd::Save RVA 0x2a4f4 signature 2003010e12878c08
+0001 ldarg.0         
+0002 dup             
+0003 ldfld           BackEnd::_onSaveStateDone
+0008 ldarg.2         
+0009 call            System.Delegate::Combine
+000e castclass       .LegoBackEndCallbackStr
+0013 stfld           BackEnd::_onSaveStateDone
+0018 ldarg.0         
+0019 ldarg.1         
+001a stfld           BackEnd::_xmlData
+001f ldarg.0         
+0020 ldarg.3         
+0021 call            BackEnd::Save
+0026 ret             
+
+METHOD BackEnd::Save RVA 0x2a51c signature 20010108
+000c ldarg.0         
+000d ldfld           BackEnd::_useBackEnd
+0012 brfalse         141
+0017 ldarg.0         
+0018 call            BackEnd::get_IsLoggedIn
+001d brfalse         79
+0022 ldarg.0         
+0023 ldc.i4.4        
+0024 stfld           BackEnd::commResult
+0029 ldstr           'Saving data to the backend'
+002e call            UnityEngine.Debug::Log
+0033 ldarg.0         
+0034 ldfld           BackEnd::_xmlData
+0039 ldarg.0         
+003a ldftn           BackEnd::OnSaveDone
+0040 newobj          LegoBackEndCallbackStr::.ctor
+0045 call            LegoBackEnd::GetTokenAndSaveState
+004a br              136
+004f ldstr           'Not saving. Not logged in.'
+0054 call            UnityEngine.Debug::Log
+0059 ldarg.0         
+005a ldc.i4.3        
+005b stfld           BackEnd::commResult
+0060 ldarg.0         
+0061 ldfld           BackEnd::_onSaveStateDone
+0066 brfalse         136
+006b ldarg.0         
+006c ldfld           BackEnd::_onSaveStateDone
+0071 ldarg.0         
+0072 ldfld           BackEnd::commResult
+0077 ldstr           ''
+007c callvirt        LegoBackEndCallbackStr::Invoke
+0081 ldarg.0         
+0082 ldnull          
+0083 stfld           BackEnd::_onSaveStateDone
+0088 br              178
+008d ldstr           'Saving: {0}'
+0092 ldarg.0         
+0093 ldfld           BackEnd::_xmlData
+0098 call            System.String::Format
+009d call            UnityEngine.Debug::Log
+00a2 ldstr           'PlayerSession'
+00a7 ldarg.0         
+00a8 ldfld           BackEnd::_xmlData
+00ad call            UnityEngine.PlayerPrefs::SetString
+00b2 ret             
+
+METHOD CharacterProgress::GetXMLState RVA 0x2b560 signature 20000e
+000c ldstr           '<charPrg id="{0}" br="{1}" lu="{2}" ju="{3}" du="{4}" lrhu="{5}" fdu="{6}" fhru="{7}" fcsu="{8}">'
+0011 ldc.i4.s        9
+0013 newarr          System.Object
+0018 dup             
+0019 ldc.i4.0        
+001a ldarg.0         
+001b ldfld           CharacterProgress::characterId
+0020 box             System.Int32
+0025 stelem.ref      
+0026 dup             
+0027 ldc.i4.1        
+0028 ldarg.0         
+0029 ldfld           CharacterProgress::bricksToAssign
+002e box             System.Int32
+0033 stelem.ref      
+0034 dup             
+0035 ldc.i4.2        
+0036 ldarg.0         
+0037 call            CharacterProgress::get_lifeEnergyUpgrades
+003c box             System.Int32
+0041 stelem.ref      
+0042 dup             
+0043 ldc.i4.3        
+0044 ldarg.0         
+0045 call            CharacterProgress::get_jumpUpgrades
+004a box             System.Int32
+004f stelem.ref      
+0050 dup             
+0051 ldc.i4.4        
+0052 ldarg.0         
+0053 call            CharacterProgress::get_damageUpgrades
+0058 box             System.Int32
+005d stelem.ref      
+005e dup             
+005f ldc.i4.5        
+0060 ldarg.0         
+0061 call            CharacterProgress::get_laserRefHitUpgrades
+0066 box             System.Int32
+006b stelem.ref      
+006c dup             
+006d ldc.i4.6        
+006e ldarg.0         
+006f call            CharacterProgress::get_forceDamageUpgrades
+0074 box             System.Int32
+0079 stelem.ref      
+007a dup             
+007b ldc.i4.7        
+007c ldarg.0         
+007d call            CharacterProgress::get_forceHitRadiusUpgrades
+0082 box             System.Int32
+0087 stelem.ref      
+0088 dup             
+0089 ldc.i4.8        
+008a ldarg.0         
+008b call            CharacterProgress::get_forceChargeSpeedUpgrades
+0090 box             System.Int32
+0095 stelem.ref      
+0096 call            System.String::Format
+009b stloc.0         
+009c ldc.i4.0        
+009d stloc.1         
+009e br              187
+00a3 ldloc.0         
+00a4 ldarg.0         
+00a5 ldfld           CharacterProgress::levelProgress
+00aa ldloc.1         
+00ab ldelem.ref      
+00ac callvirt        LevelProgress::GetXMLState
+00b1 call            System.String::Concat
+00b6 stloc.0         
+00b7 ldloc.1         
+00b8 ldc.i4.1        
+00b9 add             
+00ba stloc.1         
+00bb ldloc.1         
+00bc ldarg.0         
+00bd ldfld           CharacterProgress::levelProgress
+00c2 ldlen           
+00c3 conv.i4         
+00c4 blt             163
+00c9 ldloc.0         
+00ca ldstr           '</charPrg>'
+00cf call            System.String::Concat
+00d4 stloc.0         
+00d5 ldloc.0         
+00d6 ret             
+
+METHOD PlayerSession::GetXMLState RVA 0x2ca44 signature 00000e
+000c ldstr           '<playerPrg>'
+0011 stloc.0         
+0012 ldc.i4.0        
+0013 stloc.1         
+0014 br              48
+0019 ldloc.0         
+001a ldsfld          PlayerSession::characterPrg
+001f ldloc.1         
+0020 ldelem.ref      
+0021 callvirt        CharacterProgress::GetXMLState
+0026 call            System.String::Concat
+002b stloc.0         
+002c ldloc.1         
+002d ldc.i4.1        
+002e add             
+002f stloc.1         
+0030 ldloc.1         
+0031 ldsfld          PlayerSession::characterPrg
+0036 ldlen           
+0037 conv.i4         
+0038 blt             25
+003d ldloc.0         
+003e ldstr           '</playerPrg>'
+0043 call            System.String::Concat
+0048 stloc.0         
+0049 ldloc.0         
+004a ret             
+
+METHOD PlayerSession::ParseXMLData RVA 0x2ca90 signature 0001010e
+000c ldc.i4.m1       
+000d stsfld          PlayerSession::_curCharId
+0012 ldarg.0         
+0013 brtrue          35
+0018 ldstr           'No info in the player session'
+001d call            UnityEngine.Debug::Log
+0022 ret             
+0023 ldarg.0         
+0024 newobj          System.IO.StringReader::.ctor
+0029 stloc.0         
+002a ldloc.0         
+002b newobj          System.Xml.XmlTextReader::.ctor
+0030 stloc.1         
+0031 newobj          System.Collections.Hashtable::.ctor
+0036 stloc.2         
+0037 br              391
+003c ldloc.1         
+003d callvirt        System.Xml.XmlTextReader::get_Name
+0042 stloc.3         
+0043 ldloc.1         
+0044 callvirt        System.Xml.XmlTextReader::get_NodeType
+0049 stloc.s         local(0x0005)
+004b ldloc.s         local(0x0005)
+004d ldc.i4.1        
+004e beq             97
+0053 ldloc.s         local(0x0005)
+0055 ldc.i4.s        15
+0057 beq             386
+005c br              391
+0061 ldloc.1         
+0062 callvirt        System.Xml.XmlReader::get_HasAttributes
+0067 brfalse         167
+006c ldloc.2         
+006d callvirt        System.Collections.Hashtable::Clear
+0072 ldc.i4.0        
+0073 stloc.s         local(0x0004)
+0075 br              154
+007a ldloc.1         
+007b ldloc.s         local(0x0004)
+007d callvirt        System.Xml.XmlTextReader::MoveToAttribute
+0082 ldloc.2         
+0083 ldloc.1         
+0084 callvirt        System.Xml.XmlTextReader::get_Name
+0089 ldloc.1         
+008a callvirt        System.Xml.XmlTextReader::get_Value
+008f callvirt        System.Collections.Hashtable::Add
+0094 ldloc.s         local(0x0004)
+0096 ldc.i4.1        
+0097 add             
+0098 stloc.s         local(0x0004)
+009a ldloc.s         local(0x0004)
+009c ldloc.1         
+009d callvirt        System.Xml.XmlTextReader::get_AttributeCount
+00a2 blt             122
+00a7 ldloc.3         
+00a8 stloc.s         local(0x0006)
+00aa ldloc.s         local(0x0006)
+00ac brfalse         381
+00b1 ldloc.s         local(0x0006)
+00b3 call            System.String::IsInterned
+00b8 stloc.s         local(0x0006)
+00ba nop             
+00bb ldloc.s         local(0x0006)
+00bd ldstr           'playerPrg'
+00c2 bne.un          205
+00c7 br              381
+00cc nop             
+00cd ldloc.s         local(0x0006)
+00cf ldstr           'charPrg'
+00d4 bne.un          319
+00d9 ldloc.2         
+00da ldstr           'id'
+00df callvirt        System.Collections.Hashtable::get_Item
+00e4 call            System.Convert::ToInt32
+00e9 stsfld          PlayerSession::_curCharId
+00ee ldsfld          PlayerSession::_curCharId
+00f3 ldc.i4.0        
+00f4 blt             288
+00f9 ldsfld          PlayerSession::_curCharId
+00fe ldsfld          PlayerSession::characterPrg
+0103 ldlen           
+0104 conv.i4         
+0105 bge             288
+010a ldsfld          PlayerSession::characterPrg
+010f ldsfld          PlayerSession::_curCharId
+0114 ldelem.ref      
+0115 ldloc.2         
+0116 callvirt        CharacterProgress::SetAtts
+011b br              313
+0120 ldstr           'Error Parsing the PlayerSession XML Data: CharId is not valid ({0})'
+0125 ldsfld          PlayerSession::_curCharId
+012a box             System.Int32
+012f call            System.String::Format
+0134 call            UnityEngine.Debug::Log
+0139 br              381
+013e nop             
+013f ldloc.s         local(0x0006)
+0141 ldstr           'lvl'
+0146 bne.un          381
+014b ldsfld          PlayerSession::_curCharId
+0150 ldc.i4.0        
+0151 blt             376
+0156 ldsfld          PlayerSession::_curCharId
+015b ldsfld          PlayerSession::characterPrg
+0160 ldlen           
+0161 conv.i4         
+0162 bge             376
+0167 ldsfld          PlayerSession::characterPrg
+016c ldsfld          PlayerSession::_curCharId
+0171 ldelem.ref      
+0172 ldloc.2         
+0173 callvirt        CharacterProgress::SetLevelAtts
+0178 br              381
+017d br              391
+0182 br              391
+0187 ldloc.1         
+0188 callvirt        System.Xml.XmlTextReader::Read
+018d brtrue          60
+0192 ldloc.1         
+0193 callvirt        System.Xml.XmlTextReader::Close
+0198 ldloc.0         
+0199 callvirt        System.IO.TextReader::Close
+019e ret             

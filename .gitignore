@@ -1,0 +1,24 @@
+# Local generated work and caches
+/work/
+**/Library/
+**/Temp/
+**/Obj/
+**/Logs/
+**/UserSettings/
+**/__pycache__/
+*.pyc
+.venv/
+node_modules/
+.vs/
+.idea/
+*.tmp
+*.dmp
+
+# Secrets and browser state must never enter the recovery repository.
+.env
+.env.*
+*.key
+*.pfx
+*.p12
+**/browser-profile/
+**/profiles/

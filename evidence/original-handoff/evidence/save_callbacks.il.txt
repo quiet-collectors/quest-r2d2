@@ -1,0 +1,418 @@
+
+METHOD GuiResultsLooseManager::OnSaveDone RVA 0xb450 signature 2002011182b40e
+000c ldarg.1         
+000d brtrue          59
+0012 ldsfld          PlayerSession::currentPlayingLevel
+0017 stloc.0         
+0018 call            ScoreManager::GetLevelTotalScore
+001d stloc.1         
+001e ldsfld          PlayerSession::selectedCharacter
+0023 ldloc.0         
+0024 ldloc.1         
+0025 ldarg.0         
+0026 ldftn           GuiResultsLooseManager::onSaveScoreDone
+002c newobj          LegoBackEndCallbackStr::.ctor
+0031 call            LegoBackEnd::GetTokenAndSaveScore
+0036 br              171
+003b ldarg.1         
+003c ldc.i4.2        
+003d beq             73
+0042 ldarg.1         
+0043 ldc.i4.1        
+0044 bne.un          132
+0049 ldsfld          GuiConnectionPopup::instance
+004e ldarg.0         
+004f ldftn           GuiResultsLooseManager::continueFn
+0055 newobj          GuiConnectionPopupCallBack::.ctor
+005a callvirt        GuiConnectionPopup::SetContinueCB
+005f ldsfld          GuiConnectionPopup::instance
+0064 ldarg.0         
+0065 ldftn           GuiResultsLooseManager::retrySave
+006b newobj          GuiConnectionPopupCallBack::.ctor
+0070 callvirt        GuiConnectionPopup::SetRetryCB
+0075 ldsfld          GuiConnectionPopup::instance
+007a callvirt        GuiConnectionPopup::showErrorPopup
+007f br              171
+0084 ldarg.1         
+0085 ldc.i4.3        
+0086 bne.un          171
+008b ldsfld          GuiConnectionPopup::instance
+0090 ldarg.0         
+0091 ldftn           GuiResultsLooseManager::continueFn
+0097 newobj          GuiConnectionPopupCallBack::.ctor
+009c callvirt        GuiConnectionPopup::SetContinueCB
+00a1 ldsfld          GuiConnectionPopup::instance
+00a6 callvirt        GuiConnectionPopup::showLoginPopup
+00ab ret             
+
+METHOD GuiResultsWinManager::OnSaveDone RVA 0xc728 signature 2002011182b40e
+000c ldarg.1         
+000d brtrue          73
+0012 ldsfld          PlayerSession::currentPlayingLevel
+0017 stloc.0         
+0018 ldsfld          PlayerSession::characterPrg
+001d ldsfld          PlayerSession::selectedCharacter
+0022 ldelem.ref      
+0023 callvirt        CharacterProgress::GetTeam
+0028 stloc.1         
+0029 call            ScoreManager::GetLevelTotalScore
+002e stloc.2         
+002f ldloc.0         
+0030 ldloc.1         
+0031 ldloc.2         
+0032 ldarg.0         
+0033 ldftn           GuiResultsWinManager::OnGridSaveDone
+0039 newobj          LegoBackEndCallbackStr::.ctor
+003e call            Grid::Save
+0043 pop             
+0044 br              185
+0049 ldarg.1         
+004a ldc.i4.2        
+004b beq             87
+0050 ldarg.1         
+0051 ldc.i4.1        
+0052 bne.un          146
+0057 ldsfld          GuiConnectionPopup::instance
+005c ldarg.0         
+005d ldftn           GuiResultsWinManager::continueFn
+0063 newobj          GuiConnectionPopupCallBack::.ctor
+0068 callvirt        GuiConnectionPopup::SetContinueCB
+006d ldsfld          GuiConnectionPopup::instance
+0072 ldarg.0         
+0073 ldftn           GuiResultsWinManager::retrySave
+0079 newobj          GuiConnectionPopupCallBack::.ctor
+007e callvirt        GuiConnectionPopup::SetRetryCB
+0083 ldsfld          GuiConnectionPopup::instance
+0088 callvirt        GuiConnectionPopup::showErrorPopup
+008d br              185
+0092 ldarg.1         
+0093 ldc.i4.3        
+0094 bne.un          185
+0099 ldsfld          GuiConnectionPopup::instance
+009e ldarg.0         
+009f ldftn           GuiResultsWinManager::continueFn
+00a5 newobj          GuiConnectionPopupCallBack::.ctor
+00aa callvirt        GuiConnectionPopup::SetContinueCB
+00af ldsfld          GuiConnectionPopup::instance
+00b4 callvirt        GuiConnectionPopup::showLoginPopup
+00b9 ret             
+
+METHOD GuiTextScrollManager::OnLoadDone RVA 0xd530 signature 2002011182b40e
+000c ldarg.1         
+000d brtrue          56
+0012 ldarg.0         
+0013 ldfld           GuiTextScrollManager::continueClicked
+0018 brfalse         51
+001d ldc.r4          3.0
+0022 ldarg.0         
+0023 ldftn           GuiTextScrollManager::OnSplashMusicFadeOut
+0029 newobj          SoundManagerCallback::.ctor
+002e call            SoundManager::FadeOutMusic
+0033 br              185
+0038 ldarg.1         
+0039 ldc.i4.3        
+003a bne.un          101
+003f ldarg.0         
+0040 ldfld           GuiTextScrollManager::continueClicked
+0045 brfalse         96
+004a ldsfld          GuiConnectionPopup::instance
+004f callvirt        GuiConnectionPopup::showLoginPopup
+0054 ldarg.0         
+0055 ldfld           GuiTextScrollManager::continueButton
+005a ldc.i4.0        
+005b stfld           GuiObject::MouseEnabled
+0060 br              185
+0065 ldarg.1         
+0066 ldc.i4.1        
+0067 beq             115
+006c ldarg.1         
+006d ldc.i4.2        
+006e bne.un          185
+0073 ldarg.0         
+0074 ldfld           GuiTextScrollManager::continueClicked
+0079 brfalse         185
+007e ldsfld          GuiConnectionPopup::instance
+0083 callvirt        GuiConnectionPopup::IsErrorPopupVisible
+0088 brtrue          185
+008d ldsfld          GuiConnectionPopup::instance
+0092 ldarg.0         
+0093 ldftn           GuiTextScrollManager::retryLoad
+0099 newobj          GuiConnectionPopupCallBack::.ctor
+009e callvirt        GuiConnectionPopup::SetRetryCB
+00a3 ldsfld          GuiConnectionPopup::instance
+00a8 callvirt        GuiConnectionPopup::showErrorPopup
+00ad ldarg.0         
+00ae ldfld           GuiTextScrollManager::continueButton
+00b3 ldc.i4.0        
+00b4 stfld           GuiObject::MouseEnabled
+00b9 ret             
+
+METHOD GuiTextScrollManager::OnGetURLDone RVA 0xd5ec signature 2002011182b40e
+000c ldarg.1         
+000d brtrue          125
+0012 ldarg.0         
+0013 ldc.i4.0        
+0014 stfld           GuiTextScrollManager::errorOnGetURL
+0019 ldstr           'The Login URL is: {0}'
+001e ldarg.2         
+001f call            System.String::Format
+0024 call            UnityEngine.Debug::Log
+0029 ldarg.2         
+002a stsfld          ConfigParams::LegoWebSite
+002f ldstr           'BackEnd'
+0034 call            UnityEngine.GameObject::Find
+0039 stloc.0         
+003a ldloc.0         
+003b ldnull          
+003c call            UnityEngine.Object::op_Inequality
+0041 brfalse         120
+0046 ldarg.0         
+0047 ldloc.0         
+0048 ldtoken         .BackEnd
+004d call            System.Type::GetTypeFromHandle
+0052 callvirt        UnityEngine.GameObject::GetComponent
+0057 isinst          .BackEnd
+005c stfld           GuiTextScrollManager::_be
+0061 ldarg.0         
+0062 ldfld           GuiTextScrollManager::_be
+0067 ldarg.0         
+0068 ldftn           GuiTextScrollManager::OnLoadDone
+006e newobj          LegoBackEndCallbackStr::.ctor
+0073 callvirt        BackEnd::Load
+0078 br              216
+007d ldarg.1         
+007e ldc.i4.1        
+007f beq             139
+0084 ldarg.1         
+0085 ldc.i4.2        
+0086 bne.un          216
+008b ldarg.0         
+008c ldc.i4.1        
+008d stfld           GuiTextScrollManager::errorOnGetURL
+0092 ldarg.0         
+0093 ldfld           GuiTextScrollManager::continueClicked
+0098 brfalse         216
+009d ldsfld          GuiConnectionPopup::instance
+00a2 callvirt        GuiConnectionPopup::IsErrorPopupVisible
+00a7 brtrue          216
+00ac ldsfld          GuiConnectionPopup::instance
+00b1 ldarg.0         
+00b2 ldftn           GuiTextScrollManager::retryGetURL
+00b8 newobj          GuiConnectionPopupCallBack::.ctor
+00bd callvirt        GuiConnectionPopup::SetRetryCB
+00c2 ldsfld          GuiConnectionPopup::instance
+00c7 callvirt        GuiConnectionPopup::showErrorPopup
+00cc ldarg.0         
+00cd ldfld           GuiTextScrollManager::continueButton
+00d2 ldc.i4.0        
+00d3 stfld           GuiObject::MouseEnabled
+00d8 ret             
+
+METHOD GuiCharProfile::OnSaveDone RVA 0x10d7c signature 2002011182b40e
+000c ldarg.1         
+000d brtrue          41
+0012 ldarg.0         
+0013 ldfld           GuiCharProfile::connPopup
+0018 callvirt        GuiConnectionPopup::hideSendingPopup
+001d ldarg.0         
+001e ldc.i4.1        
+001f call            GuiCharProfile::enableHotspots
+0024 br              158
+0029 ldarg.1         
+002a ldc.i4.2        
+002b beq             55
+0030 ldarg.1         
+0031 ldc.i4.1        
+0032 bne.un          117
+0037 ldarg.0         
+0038 ldfld           GuiCharProfile::connPopup
+003d ldarg.0         
+003e ldftn           GuiCharProfile::continueFn
+0044 newobj          GuiConnectionPopupCallBack::.ctor
+0049 callvirt        GuiConnectionPopup::SetContinueCB
+004e ldarg.0         
+004f ldfld           GuiCharProfile::connPopup
+0054 ldarg.0         
+0055 ldftn           GuiCharProfile::retryLoad
+005b newobj          GuiConnectionPopupCallBack::.ctor
+0060 callvirt        GuiConnectionPopup::SetRetryCB
+0065 ldarg.0         
+0066 ldfld           GuiCharProfile::connPopup
+006b callvirt        GuiConnectionPopup::showErrorPopup
+0070 br              158
+0075 ldarg.1         
+0076 ldc.i4.3        
+0077 bne.un          158
+007c ldarg.0         
+007d ldfld           GuiCharProfile::connPopup
+0082 ldarg.0         
+0083 ldftn           GuiCharProfile::continueFn
+0089 newobj          GuiConnectionPopupCallBack::.ctor
+008e callvirt        GuiConnectionPopup::SetContinueCB
+0093 ldarg.0         
+0094 ldfld           GuiCharProfile::connPopup
+0099 callvirt        GuiConnectionPopup::showLoginPopup
+009e ret             
+
+METHOD GuiLevelSelected::Start RVA 0x1437c signature 200001
+000c ldarg.0         
+000d ldarg.0         
+000e call            UnityEngine.Component::get_gameObject
+0013 ldtoken         .GuiObject
+0018 call            System.Type::GetTypeFromHandle
+001d callvirt        UnityEngine.GameObject::GetComponent
+0022 castclass       .GuiObject
+0027 stfld           GuiLevelSelected::obj
+002c ldarg.0         
+002d ldfld           GuiLevelSelected::obj
+0032 ldc.i4.0        
+0033 stfld           GuiObject::visible
+0038 ldarg.0         
+0039 ldfld           GuiLevelSelected::BackButton
+003e ldarg.0         
+003f ldftn           GuiLevelSelected::BackButtonHandle
+0045 newobj          MouseEventHandler::.ctor
+004a callvirt        GuiObject::add_MouseEvent
+004f ldarg.0         
+0050 ldfld           GuiLevelSelected::StartButton
+0055 ldarg.0         
+0056 ldftn           GuiLevelSelected::StartButtonHandle
+005c newobj          MouseEventHandler::.ctor
+0061 callvirt        GuiObject::add_MouseEvent
+0066 ldstr           'BackEnd'
+006b call            UnityEngine.GameObject::Find
+0070 stloc.0         
+0071 ldloc.0         
+0072 ldnull          
+0073 call            UnityEngine.Object::op_Inequality
+0078 brfalse         182
+007d ldloc.0         
+007e ldtoken         .BackEnd
+0083 call            System.Type::GetTypeFromHandle
+0088 callvirt        UnityEngine.GameObject::GetComponent
+008d isinst          .BackEnd
+0092 stloc.1         
+0093 ldloc.1         
+0094 callvirt        BackEnd::get_IsLoggedIn
+0099 brtrue          182
+009e ldarg.0         
+009f ldfld           GuiLevelSelected::darkSideScore
+00a4 ldc.i4.0        
+00a5 stfld           GuiObject::visible
+00aa ldarg.0         
+00ab ldfld           GuiLevelSelected::lightSideScore
+00b0 ldc.i4.0        
+00b1 stfld           GuiObject::visible
+00b6 ret             
+
+METHOD GuiLevelSelected::StartButtonHandle RVA 0x144b0 signature 2002011c12812c
+000c ldarg.2         
+000d callvirt        MouseEventArgs::get_Type
+0012 stloc.0         
+0013 ldloc.0         
+0014 ldc.i4.2        
+0015 sub             
+0016 switch          [84, 52, 68, 68, 52]
+002f br              131
+0034 ldarg.0         
+0035 ldfld           GuiLevelSelected::StartButton
+003a callvirt        GuiSpecialButton::playOverAnim
+003f br              131
+0044 ldarg.0         
+0045 ldfld           GuiLevelSelected::StartButton
+004a callvirt        GuiSpecialButton::playOutAnim
+004f br              131
+0054 call            UnityEngine.Vector3::get_up
+0059 ldc.i4.s        98
+005b call            SoundManager::PlaySound
+0060 pop             
+0061 ldarg.0         
+0062 call            UnityEngine.MonoBehaviour::CancelInvoke
+0067 ldarg.0         
+0068 ldfld           GuiLevelSelected::StartButton
+006d ldc.i4.0        
+006e stfld           GuiObject::MouseEnabled
+0073 ldsfld          GuiMainMenuManager::instance
+0078 ldc.i4.0        
+0079 callvirt        GuiMainMenuManager::goToSection
+007e br              131
+0083 ret             
+
+METHOD LegoBackEnd::Update RVA 0x204f8 signature 000001
+0001 ldsfld          LegoBackEnd::_cmdCurCommand
+0006 ldnull          
+0007 beq             22
+000c ldsfld          LegoBackEnd::_cmdCurCommand
+0011 callvirt        LegoBackEndCommand::Update
+0016 ret             
+
+METHOD BackEnd::Update RVA 0x2a280 signature 200001
+000c ldarg.0         
+000d ldfld           BackEnd::_useBackEnd
+0012 brfalse         28
+0017 call            LegoBackEnd::Update
+001c ldarg.0         
+001d ldfld           BackEnd::_tryLogInOnceAgain
+0022 brfalse         117
+0027 call            UnityEngine.Time::get_realtimeSinceStartup
+002c ldarg.0         
+002d ldfld           BackEnd::_tryLogInOnceAgainStartTime
+0032 sub             
+0033 ldc.r4          5.0
+0038 ble.un          117
+003d ldarg.0         
+003e ldc.i4.0        
+003f stfld           BackEnd::_tryLogInOnceAgain
+0044 ldstr           'Call Load from update. retries: {0}'
+0049 ldarg.0         
+004a ldfld           BackEnd::_retries
+004f box             System.Int32
+0054 call            System.String::Format
+0059 call            UnityEngine.Debug::Log
+005e ldarg.0         
+005f ldarg.0         
+0060 dup             
+0061 ldfld           BackEnd::_retries
+0066 ldc.i4.1        
+0067 sub             
+0068 dup             
+0069 stloc.0         
+006a stfld           BackEnd::_retries
+006f ldloc.0         
+0070 call            BackEnd::Load
+0075 ret             
+
+METHOD BackEnd::GetCommandResult RVA 0x2a5f4 signature 20001182b4
+0001 ldarg.0         
+0002 ldfld           BackEnd::_useBackEnd
+0007 brfalse         19
+000c ldarg.0         
+000d ldfld           BackEnd::commResult
+0012 ret             
+0013 ldc.i4.0        
+0014 ret             
+
+METHOD Grid::Load RVA 0x2b744 signature 00010212878c
+000c ldsfld          Grid::_onGridLoaded
+0011 ldarg.0         
+0012 call            System.Delegate::Combine
+0017 castclass       .LegoBackEndCallbackStr
+001c stsfld          Grid::_onGridLoaded
+0021 ldc.i4          604800
+0026 stsfld          Grid::leftTimeInSecs
+002b ldc.r8          0.0
+0034 stsfld          Grid::totalLightSide
+0039 ldc.r8          0.0
+0042 stsfld          Grid::totalDarkSide
+0047 ldc.i4.s        50
+0049 stsfld          Grid::percLightSide
+004e ldc.i4.s        50
+0050 stsfld          Grid::percDarkSide
+0055 ldc.r4          0.0
+005a stsfld          Grid::timeOfLastRefresh
+005f ldnull          
+0060 ldftn           Grid::OnGetGridStatusDone
+0066 newobj          LegoBackEndCallbackStr::.ctor
+006b call            LegoBackEnd::GetGridStatus
+0070 ldc.i4.1        
+0071 ret             

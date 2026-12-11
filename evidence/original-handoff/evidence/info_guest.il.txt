@@ -1,0 +1,95 @@
+
+METHOD GuiConnectionPopup::showLoginPopup RVA 0x5c8c signature 200001
+000c ldarg.0         
+000d ldfld           GuiConnectionPopup::waitingPopup
+0012 ldc.i4.0        
+0013 stfld           GuiObject::visible
+0018 ldarg.0         
+0019 ldfld           GuiConnectionPopup::sendingPopup
+001e ldc.i4.0        
+001f stfld           GuiObject::visible
+0024 ldarg.0         
+0025 ldfld           GuiConnectionPopup::bt1
+002a ldc.i4.1        
+002b stfld           GuiObject::MouseEnabled
+0030 ldarg.0         
+0031 ldfld           GuiConnectionPopup::bt2
+0036 ldc.i4.1        
+0037 stfld           GuiObject::MouseEnabled
+003c ldarg.0         
+003d call            GuiConnectionPopup::colorizeGUI
+0042 ldarg.0         
+0043 ldfld           GuiConnectionPopup::popupText
+0048 ldc.i4          187
+004d call            Strings::Get
+0052 stfld           GuiLabel::text
+0057 ldarg.0         
+0058 ldfld           GuiConnectionPopup::bt1Text
+005d ldc.i4          191
+0062 call            Strings::Get
+0067 stfld           GuiLabel::text
+006c ldarg.0         
+006d ldfld           GuiConnectionPopup::bt2Text
+0072 ldc.i4          189
+0077 call            Strings::Get
+007c stfld           GuiLabel::text
+0081 ldarg.0         
+0082 ldc.i4.0        
+0083 stfld           GuiConnectionPopup::activePopup
+0088 ldarg.0         
+0089 ldfld           GuiConnectionPopup::obj
+008e ldc.i4.1        
+008f stfld           GuiObject::visible
+0094 ldarg.0         
+0095 ldfld           GuiConnectionPopup::animSize
+009a ldarg.0         
+009b ldfld           GuiConnectionPopup::animSize
+00a0 callvirt        UnityEngine.Object::get_name
+00a5 callvirt        AnimSizeFromTo::goToSize
+00aa ldarg.0         
+00ab ldfld           GuiConnectionPopup::animBlackColor
+00b0 ldarg.0         
+00b1 ldfld           GuiConnectionPopup::animBlackColor
+00b6 callvirt        UnityEngine.Object::get_name
+00bb callvirt        AnimColorFromTo::goToColor
+00c0 ldarg.0         
+00c1 ldstr           'showShadow'
+00c6 ldc.r4          0.15000000596046448
+00cb call            UnityEngine.MonoBehaviour::Invoke
+00d0 ldarg.0         
+00d1 ldstr           'showContent'
+00d6 ldc.r4          0.5
+00db call            UnityEngine.MonoBehaviour::Invoke
+00e0 ret             
+
+METHOD GuiConnectionPopup::continueWithoutSaving RVA 0x62b4 signature 200001
+000c ldsfld          GuiConnectionPopup::_onContinue
+0011 brfalse         43
+0016 ldsfld          GuiConnectionPopup::_onContinue
+001b callvirt        GuiConnectionPopupCallBack::Invoke
+0020 ldnull          
+0021 stsfld          GuiConnectionPopup::_onContinue
+0026 br              122
+002b ldstr           'BackEnd'
+0030 call            UnityEngine.GameObject::Find
+0035 stloc.0         
+0036 ldloc.0         
+0037 ldnull          
+0038 call            UnityEngine.Object::op_Inequality
+003d brfalse         94
+0042 ldloc.0         
+0043 ldtoken         .BackEnd
+0048 call            System.Type::GetTypeFromHandle
+004d callvirt        UnityEngine.GameObject::GetComponent
+0052 isinst          .BackEnd
+0057 stloc.1         
+0058 ldloc.1         
+0059 callvirt        BackEnd::ContinueWithoutSaving
+005e ldarg.0         
+005f call            GuiConnectionPopup::hidePopup
+0064 ldc.r4          2.0
+0069 ldarg.0         
+006a ldftn           GuiConnectionPopup::OnSplashMusicFadeOut
+0070 newobj          SoundManagerCallback::.ctor
+0075 call            SoundManager::FadeOutMusic
+007a ret             

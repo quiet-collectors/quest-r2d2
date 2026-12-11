@@ -1,0 +1,33 @@
+{
+  "scope": "Static codec/model inspection only; no HTTP server, browser, Unity runtime or patch was run.",
+  "examples": [
+    {
+      "purpose": "getloginurl_request",
+      "plaintext": "<root method=\"getloginurl\"></root>",
+      "ciphertext": "DUUpWzIQWV1ZWysnfw9TVEBaQl8sXjZfXhIJCmpBWC5FBg==",
+      "outer_xml": "<string>DUUpWzIQWV1ZWysnfw9TVEBaQl8sXjZfXhIJCmpBWC5FBg==</string>",
+      "roundtrip": true
+    },
+    {
+      "purpose": "getloginurl_response_empty_url",
+      "plaintext": "<root method=\"getloginurl\"><loginurl></loginurl></root>",
+      "ciphertext": "DUUpWzIQWV1ZWysnfw9TVEBaQl8sXjZfXhIJCilcUChfTTdcDwtpWClXXVZYQSh9fgJGXltCEw==",
+      "outer_xml": "<string>DUUpWzIQWV1ZWysnfw9TVEBaQl8sXjZfXhIJCilcUChfTTdcDwtpWClXXVZYQSh9fgJGXltCEw==</string>",
+      "roundtrip": true
+    },
+    {
+      "purpose": "getloginurl_response_blank_url",
+      "plaintext": "<root method=\"getloginurl\"><loginurl>about:blank</loginurl></root>",
+      "ciphertext": "DUUpWzIQWV1ZWysnfw9TVEBaQl8sXjZfXhIJCilcUChfTTdcD1YkWzNEDlpBUioofgJYXlNfQ003XH0RHUJYWTEN",
+      "outer_xml": "<string>DUUpWzIQWV1ZWysnfw9TVEBaQl8sXjZfXhIJCilcUChfTTdcD1YkWzNEDlpBUioofgJYXlNfQ003XH0RHUJYWTEN</string>",
+      "roundtrip": true
+    },
+    {
+      "purpose": "gettoken_response_guest",
+      "plaintext": "<root method=\"gettoken\"><token></token><username></username></root>",
+      "ciphertext": "DUUpWzIQWV1ZWysnfw9TVEBCQlMgXmETDkRYXSBdCX0eTCpbVFl4CDNDUUpDUikmfBEbREdTX1YkXSYTDh9FWSpHCQ==",
+      "outer_xml": "<string>DUUpWzIQWV1ZWysnfw9TVEBCQlMgXmETDkRYXSBdCX0eTCpbVFl4CDNDUUpDUikmfBEbREdTX1YkXSYTDh9FWSpHCQ==</string>",
+      "roundtrip": true
+    }
+  ]
+}

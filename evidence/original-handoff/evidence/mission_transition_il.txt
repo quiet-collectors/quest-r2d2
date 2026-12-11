@@ -1,0 +1,732 @@
+
+METHOD GuiSplashManager::onSplashGone RVA 0xd1ac signature 200001
+000c ldarg.0         
+000d ldfld           GuiSplashManager::scrollText
+0012 ldc.i4.1        
+0013 callvirt        UnityEngine.GameObject::SetActiveRecursively
+0018 ldarg.0         
+0019 ldfld           GuiSplashManager::scrollText
+001e ldtoken         .GuiTextScrollManager
+0023 call            System.Type::GetTypeFromHandle
+0028 callvirt        UnityEngine.GameObject::GetComponent
+002d isinst          .GuiTextScrollManager
+0032 stloc.0         
+0033 ldloc.0         
+0034 ldftn           GuiTextScrollManager::OnGetURLDone
+003a newobj          LegoBackEndCallbackStr::.ctor
+003f call            LegoBackEnd::GetURLs
+0044 ret             
+
+METHOD GuiTextScrollManager::OnGetURLDone RVA 0xd5ec signature 2002011182b40e
+000c ldarg.1         
+000d brtrue          125
+0012 ldarg.0         
+0013 ldc.i4.0        
+0014 stfld           GuiTextScrollManager::errorOnGetURL
+0019 ldstr           'The Login URL is: {0}'
+001e ldarg.2         
+001f call            System.String::Format
+0024 call            UnityEngine.Debug::Log
+0029 ldarg.2         
+002a stsfld          ConfigParams::LegoWebSite
+002f ldstr           'BackEnd'
+0034 call            UnityEngine.GameObject::Find
+0039 stloc.0         
+003a ldloc.0         
+003b ldnull          
+003c call            UnityEngine.Object::op_Inequality
+0041 brfalse         120
+0046 ldarg.0         
+0047 ldloc.0         
+0048 ldtoken         .BackEnd
+004d call            System.Type::GetTypeFromHandle
+0052 callvirt        UnityEngine.GameObject::GetComponent
+0057 isinst          .BackEnd
+005c stfld           GuiTextScrollManager::_be
+0061 ldarg.0         
+0062 ldfld           GuiTextScrollManager::_be
+0067 ldarg.0         
+0068 ldftn           GuiTextScrollManager::OnLoadDone
+006e newobj          LegoBackEndCallbackStr::.ctor
+0073 callvirt        BackEnd::Load
+0078 br              216
+007d ldarg.1         
+007e ldc.i4.1        
+007f beq             139
+0084 ldarg.1         
+0085 ldc.i4.2        
+0086 bne.un          216
+008b ldarg.0         
+008c ldc.i4.1        
+008d stfld           GuiTextScrollManager::errorOnGetURL
+0092 ldarg.0         
+0093 ldfld           GuiTextScrollManager::continueClicked
+0098 brfalse         216
+009d ldsfld          GuiConnectionPopup::instance
+00a2 callvirt        GuiConnectionPopup::IsErrorPopupVisible
+00a7 brtrue          216
+00ac ldsfld          GuiConnectionPopup::instance
+00b1 ldarg.0         
+00b2 ldftn           GuiTextScrollManager::retryGetURL
+00b8 newobj          GuiConnectionPopupCallBack::.ctor
+00bd callvirt        GuiConnectionPopup::SetRetryCB
+00c2 ldsfld          GuiConnectionPopup::instance
+00c7 callvirt        GuiConnectionPopup::showErrorPopup
+00cc ldarg.0         
+00cd ldfld           GuiTextScrollManager::continueButton
+00d2 ldc.i4.0        
+00d3 stfld           GuiObject::MouseEnabled
+00d8 ret             
+
+METHOD GridLevel::goToSelected RVA 0x10220 signature 200001
+000c ldarg.0         
+000d ldc.i4.1        
+000e stfld           GridLevel::animatingToSelected
+0013 ldarg.0         
+0014 ldfld           Tweenable::t
+0019 ldnull          
+001a bne.un          42
+001f ldstr           'Warning t is null. Prevent a browser crash.'
+0024 call            UnityEngine.Debug::Log
+0029 ret             
+002a ldarg.0         
+002b ldfld           Tweenable::t
+0030 ldc.r4          0.0
+0035 stfld           Tween::begin
+003a ldarg.0         
+003b ldfld           Tweenable::t
+0040 ldc.r4          1.0
+0045 callvirt        Tween::set_finish
+004a ldarg.0         
+004b ldfld           Tweenable::t
+0050 ldarg.0         
+0051 ldfld           GridLevel::positionToDuration
+0056 callvirt        Tween::set_duration
+005b ldarg.0         
+005c ldfld           Tweenable::t
+0061 ldarg.0         
+0062 ldarg.0         
+0063 ldfld           GridLevel::easingTo
+0068 call            Tweenable::getEasingFunction
+006d stfld           Tween::func
+0072 ldarg.0         
+0073 ldarg.0         
+0074 ldfld           GridLevel::positionFrom
+0079 stfld           GridLevel::positionStart
+007e ldarg.0         
+007f ldarg.0         
+0080 ldfld           GridLevel::positionSelected
+0085 stfld           GridLevel::positionEnd
+008a ldarg.0         
+008b ldarg.0         
+008c ldfld           GridLevel::rotationOriginal
+0091 stfld           GridLevel::rotationStart
+0096 ldarg.0         
+0097 ldarg.0         
+0098 ldfld           GridLevel::rotationSelected
+009d stfld           GridLevel::rotationEnd
+00a2 ldarg.0         
+00a3 ldarg.0         
+00a4 ldfld           GridLevel::sizeOriginal
+00a9 stfld           GridLevel::sizeStart
+00ae ldarg.0         
+00af ldarg.0         
+00b0 ldfld           GridLevel::sizeSelected
+00b5 stfld           GridLevel::sizeEnd
+00ba ldarg.0         
+00bb call            Tweenable::start
+00c0 ret             
+
+METHOD GuiLevelGridManager::Update RVA 0x13de8 signature 200001
+000c call            GuiMainMenuManager::GetCurrentSection
+0011 ldc.i4.5        
+0012 bne.un          360
+0017 ldarg.0         
+0018 dup             
+0019 ldfld           GuiLevelGridManager::_accumTime
+001e call            UnityEngine.Time::get_deltaTime
+0023 add             
+0024 stfld           GuiLevelGridManager::_accumTime
+0029 ldarg.0         
+002a ldfld           GuiLevelGridManager::_accumTime
+002f ldc.r4          1.0
+0034 blt.un          121
+0039 call            Grid::UpdateTimer
+003e ldarg.0         
+003f ldfld           GuiLevelGridManager::RoundDays
+0044 call            Grid::GetLeftTimeInDays
+0049 stfld           GuiLabel::text
+004e ldarg.0         
+004f ldfld           GuiLevelGridManager::RoundHours
+0054 call            Grid::GetLeftTimeHours
+0059 stfld           GuiLabel::text
+005e ldarg.0         
+005f ldfld           GuiLevelGridManager::RoundMins
+0064 call            Grid::GetLeftTimeMins
+0069 stfld           GuiLabel::text
+006e ldarg.0         
+006f ldc.r4          0.0
+0074 stfld           GuiLevelGridManager::_accumTime
+0079 ldarg.0         
+007a ldfld           GuiLevelGridManager::hotspotsEnabled
+007f brfalse         360
+0084 ldc.i4.s        27
+0086 call            Picker3D::GetLastEvent
+008b stloc.0         
+008c ldloc.0         
+008d ldnull          
+008e beq             360
+0093 ldloc.0         
+0094 ldfld           GuiEvent::go
+0099 callvirt        UnityEngine.GameObject::get_transform
+009e callvirt        UnityEngine.Transform::get_parent
+00a3 ldtoken         .GridLevel
+00a8 call            System.Type::GetTypeFromHandle
+00ad callvirt        UnityEngine.Component::GetComponent
+00b2 isinst          .GridLevel
+00b7 stloc.1         
+00b8 ldloc.1         
+00b9 ldnull          
+00ba call            UnityEngine.Object::op_Equality
+00bf brfalse         197
+00c4 ret             
+00c5 ldloc.0         
+00c6 ldfld           GuiEvent::go
+00cb callvirt        UnityEngine.GameObject::get_transform
+00d0 callvirt        UnityEngine.Transform::get_parent
+00d5 ldtoken         .GuiObjectContainer
+00da call            System.Type::GetTypeFromHandle
+00df callvirt        UnityEngine.Component::GetComponent
+00e4 isinst          .GuiObjectContainer
+00e9 stloc.2         
+00ea ldloc.0         
+00eb ldfld           GuiEvent::type
+00f0 stloc.3         
+00f1 ldloc.3         
+00f2 ldc.i4.2        
+00f3 sub             
+00f4 switch          [311, 274, 292, 292, 274]
+010d br              360
+0112 ldloc.1         
+0113 callvirt        GridLevel::playOver
+0118 ldloc.2         
+0119 ldc.i4.0        
+011a stfld           GuiObject::depth
+011f br              360
+0124 ldloc.1         
+0125 callvirt        GridLevel::playOut
+012a ldloc.2         
+012b ldc.i4.s        10
+012d stfld           GuiObject::depth
+0132 br              360
+0137 ldloc.1         
+0138 ldfld           GridLevel::levelStatus
+013d brtrue          355
+0142 ldc.i4.s        95
+0144 call            SoundManager::PlaySound
+0149 pop             
+014a ldloc.1         
+014b callvirt        GridLevel::playOut
+0150 ldarg.0         
+0151 ldc.i4.0        
+0152 stfld           GuiLevelGridManager::hotspotsEnabled
+0157 ldarg.0         
+0158 ldloc.1         
+0159 ldfld           GridLevel::levelID
+015e call            GuiLevelGridManager::selectLevel
+0163 br              360
+0168 ret             
+
+METHOD GuiLevelGridManager::selectLevel RVA 0x14350 signature 20010108
+0001 ldarg.1         
+0002 stsfld          GuiLevelSelected::selectedMission
+0007 ldsfld          GuiMainMenuManager::instance
+000c ldc.i4.8        
+000d callvirt        GuiMainMenuManager::goToSection
+0012 ret             
+
+METHOD GuiLevelSelected::StartButtonHandle RVA 0x144b0 signature 2002011c12812c
+000c ldarg.2         
+000d callvirt        MouseEventArgs::get_Type
+0012 stloc.0         
+0013 ldloc.0         
+0014 ldc.i4.2        
+0015 sub             
+0016 switch          [84, 52, 68, 68, 52]
+002f br              131
+0034 ldarg.0         
+0035 ldfld           GuiLevelSelected::StartButton
+003a callvirt        GuiSpecialButton::playOverAnim
+003f br              131
+0044 ldarg.0         
+0045 ldfld           GuiLevelSelected::StartButton
+004a callvirt        GuiSpecialButton::playOutAnim
+004f br              131
+0054 call            UnityEngine.Vector3::get_up
+0059 ldc.i4.s        98
+005b call            SoundManager::PlaySound
+0060 pop             
+0061 ldarg.0         
+0062 call            UnityEngine.MonoBehaviour::CancelInvoke
+0067 ldarg.0         
+0068 ldfld           GuiLevelSelected::StartButton
+006d ldc.i4.0        
+006e stfld           GuiObject::MouseEnabled
+0073 ldsfld          GuiMainMenuManager::instance
+0078 ldc.i4.0        
+0079 callvirt        GuiMainMenuManager::goToSection
+007e br              131
+0083 ret             
+
+METHOD GuiLevelSelected::Show RVA 0x14dc4 signature 2002011c08
+0001 ldarg.0         
+0002 call            GuiLevelSelected::Show
+0007 ret             
+
+METHOD GuiLevelSelected::Show RVA 0x14dcc signature 200001
+000c ldarg.0         
+000d ldfld           GuiLevelSelected::obj
+0012 ldc.i4.1        
+0013 stfld           GuiObject::visible
+0018 ldarg.0         
+0019 call            GuiLevelSelected::reset
+001e ldarg.0         
+001f call            GuiLevelSelected::showContents
+0024 ldarg.0         
+0025 ldstr           'OnShown'
+002a ldc.r4          0.5
+002f call            UnityEngine.MonoBehaviour::Invoke
+0034 ret             
+
+METHOD GuiLevelSelected::showLevel RVA 0x14e84 signature 200001
+000c ldsfld          GuiLevelGridManager::instance
+0011 ldfld           GuiLevelGridManager::GridLevels
+0016 ldsfld          GuiLevelSelected::selectedMission
+001b ldc.i4.1        
+001c sub             
+001d ldelem.ref      
+001e stsfld          GuiLevelSelected::selectedGridLevel
+0023 ldsfld          GuiLevelSelected::selectedGridLevel
+0028 ldc.i4.1        
+0029 callvirt        GridLevel::setVisible
+002e ldsfld          GuiLevelSelected::selectedGridLevel
+0033 callvirt        GridLevel::goToSelected
+0038 ret             
+
+METHOD GuiMainMenuManager::showSection RVA 0x15e94 signature 2002011c08
+0001 ldarg.0         
+0002 ldarg.2         
+0003 call            GuiMainMenuManager::showSection
+0008 ret             
+
+METHOD GuiMainMenuManager::showSection RVA 0x15ea0 signature 20010108
+000c ldsfld          GuiTooltip::instance
+0011 callvirt        GuiTooltip::hideTooltip
+0016 ldarg.1         
+0017 stloc.0         
+0018 ldloc.0         
+0019 switch          [99, 212, 358, 654, 524, 409, 575, 728, 459, 270, 155, 830, 876, 922, 968, 1014]
+005e br              1029
+0063 ldarg.0         
+0064 call            GuiMainMenuManager::hideArrowButtons
+0069 ldsfld          GuiCharacterName::instance
+006e callvirt        GuiCharacterName::hide
+0073 ldarg.0         
+0074 ldfld           GuiMainMenuManager::cameraAnim
+0079 ldc.i4.0        
+007a callvirt        AnimCameraPosition::goToSection
+007f ldc.r4          4.0
+0084 ldarg.0         
+0085 ldftn           GuiMainMenuManager::onLevelLoadingShown
+008b newobj          TimerElapsedEx::.ctor
+0090 call            IntervalEx::SetInterval
+0095 pop             
+0096 br              1029
+009b ldarg.0         
+009c call            GuiMainMenuManager::hideArrowButtons
+00a1 ldarg.0         
+00a2 ldc.i4.1        
+00a3 stfld           GuiMainMenuManager::currentSection
+00a8 ldarg.0         
+00a9 ldfld           GuiMainMenuManager::cameraAnim
+00ae ldfld           AnimCameraPosition::introAnimDuration
+00b3 ldc.r4          1.0
+00b8 sub             
+00b9 ldsfld          GuiCharSelManager::instance
+00be ldftn           GuiCharSelManager::Show
+00c4 newobj          TimerElapsedEx::.ctor
+00c9 call            IntervalEx::SetInterval
+00ce pop             
+00cf br              1029
+00d4 ldarg.0         
+00d5 call            GuiMainMenuManager::hideArrowButtons
+00da ldsfld          GuiCharSelManager::instance
+00df callvirt        GuiCharSelManager::showLights
+00e4 ldsfld          GuiCharSelManager::instance
+00e9 callvirt        GuiCharSelManager::deselectCharacter
+00ee ldc.r4          0.5
+00f3 ldsfld          GuiCharSelManager::instance
+00f8 ldftn           GuiCharSelManager::Show
+00fe newobj          TimerElapsedEx::.ctor
+0103 call            IntervalEx::SetInterval
+0108 pop             
+0109 br              1029
+010e ldsfld          GuiCharacterName::instance
+0113 callvirt        GuiCharacterName::hide
+0118 ldarg.0         
+0119 ldarg.0         
+011a ldfld           GuiMainMenuManager::LevelGridHotspot
+011f call            GuiMainMenuManager::disableHotspot
+0124 ldarg.0         
+0125 ldc.i4.0        
+0126 stfld           GuiMainMenuManager::currentCycleSection
+012b ldarg.0         
+012c ldfld           GuiMainMenuManager::selectedCaharcterOnce
+0131 brfalse         316
+0136 ldarg.0         
+0137 call            GuiMainMenuManager::showArrowButtons
+013c ldsfld          GuiCharProfile::instance
+0141 callvirt        GuiCharProfile::showLights
+0146 ldc.r4          0.25
+014b ldsfld          GuiCharProfile::instance
+0150 ldftn           GuiCharProfile::Show
+0156 newobj          TimerElapsedEx::.ctor
+015b call            IntervalEx::SetInterval
+0160 pop             
+0161 br              1029
+0166 ldsfld          GuiCharacterName::instance
+016b callvirt        GuiCharacterName::show
+0170 ldarg.0         
+0171 ldc.i4.1        
+0172 stfld           GuiMainMenuManager::currentCycleSection
+0177 ldarg.0         
+0178 ldarg.0         
+0179 ldfld           GuiMainMenuManager::LevelGridHotspot
+017e call            GuiMainMenuManager::enableHotspot
+0183 ldarg.0         
+0184 call            GuiMainMenuManager::showArrowButtons
+0189 ldarg.0         
+018a ldfld           GuiMainMenuManager::MenuLevelSelection
+018f callvirt        GuiMenuSelection::Show
+0194 br              1029
+0199 ldsfld          GuiCharacterName::instance
+019e callvirt        GuiCharacterName::show
+01a3 ldarg.0         
+01a4 ldc.i4.1        
+01a5 stfld           GuiMainMenuManager::currentCycleSection
+01aa ldarg.0         
+01ab ldarg.0         
+01ac ldfld           GuiMainMenuManager::LevelGridHotspot
+01b1 call            GuiMainMenuManager::disableHotspot
+01b6 ldarg.0         
+01b7 call            GuiMainMenuManager::hideArrowButtons
+01bc ldsfld          GuiLevelGridManager::instance
+01c1 callvirt        GuiLevelGridManager::Show
+01c6 br              1029
+01cb ldsfld          GuiCharacterName::instance
+01d0 callvirt        GuiCharacterName::show
+01d5 ldarg.0         
+01d6 ldc.i4.1        
+01d7 stfld           GuiMainMenuManager::currentCycleSection
+01dc ldarg.0         
+01dd call            GuiMainMenuManager::hideArrowButtons
+01e2 ldsfld          GuiLevelGridManager::instance
+01e7 callvirt        GuiLevelGridManager::hideContents
+01ec ldc.r4          0.5
+01f1 ldsfld          GuiLevelSelected::instance
+01f6 ldftn           GuiLevelSelected::Show
+01fc newobj          TimerElapsedEx::.ctor
+0201 call            IntervalEx::SetInterval
+0206 pop             
+0207 br              1029
+020c ldsfld          GuiCharacterName::instance
+0211 callvirt        GuiCharacterName::show
+0216 ldarg.0         
+0217 ldc.i4.2        
+0218 stfld           GuiMainMenuManager::currentCycleSection
+021d ldarg.0         
+021e ldarg.0         
+021f ldfld           GuiMainMenuManager::ProfileHotspot
+0224 call            GuiMainMenuManager::enableHotspot
+0229 ldarg.0         
+022a call            GuiMainMenuManager::showArrowButtons
+022f ldarg.0         
+0230 ldfld           GuiMainMenuManager::MenuProfile
+0235 callvirt        GuiMenuSelection::Show
+023a br              1029
+023f ldsfld          GuiCharacterName::instance
+0244 callvirt        GuiCharacterName::hide
+0249 ldarg.0         
+024a ldc.i4.2        
+024b stfld           GuiMainMenuManager::currentCycleSection
+0250 ldarg.0         
+0251 ldarg.0         
+0252 ldfld           GuiMainMenuManager::ProfileHotspot
+0257 call            GuiMainMenuManager::disableHotspot
+025c ldarg.0         
+025d call            GuiMainMenuManager::hideArrowButtons
+0262 ldarg.0         
+0263 ldfld           GuiMainMenuManager::cameraAnim
+0268 ldfld           AnimCameraPosition::animDuration
+026d ldc.r4          1.0
+0272 sub             
+0273 ldsfld          GuiProfileManager::instance
+0278 ldftn           GuiProfileManager::Show
+027e newobj          TimerElapsedEx::.ctor
+0283 call            IntervalEx::SetInterval
+0288 pop             
+0289 br              1029
+028e ldarg.0         
+028f ldfld           GuiMainMenuManager::loggedIn
+0294 brfalse         677
+0299 ldarg.0         
+029a ldc.i4.3        
+029b stfld           GuiMainMenuManager::currentCycleSection
+02a0 br              684
+02a5 ldarg.0         
+02a6 ldc.i4.2        
+02a7 stfld           GuiMainMenuManager::currentCycleSection
+02ac ldsfld          GuiCharacterName::instance
+02b1 callvirt        GuiCharacterName::show
+02b6 ldarg.0         
+02b7 ldarg.0         
+02b8 ldfld           GuiMainMenuManager::OptionsHotspot
+02bd call            GuiMainMenuManager::enableHotspot
+02c2 ldarg.0         
+02c3 call            GuiMainMenuManager::showArrowButtons
+02c8 ldarg.0         
+02c9 ldfld           GuiMainMenuManager::MenuOptions
+02ce callvirt        GuiMenuSelection::Show
+02d3 br              1029
+02d8 ldsfld          GuiCharacterName::instance
+02dd callvirt        GuiCharacterName::hide
+02e2 ldarg.0         
+02e3 ldfld           GuiMainMenuManager::loggedIn
+02e8 brfalse         761
+02ed ldarg.0         
+02ee ldc.i4.3        
+02ef stfld           GuiMainMenuManager::currentCycleSection
+02f4 br              768
+02f9 ldarg.0         
+02fa ldc.i4.2        
+02fb stfld           GuiMainMenuManager::currentCycleSection
+0300 ldarg.0         
+0301 ldarg.0         
+0302 ldfld           GuiMainMenuManager::OptionsHotspot
+0307 call            GuiMainMenuManager::disableHotspot
+030c ldarg.0         
+030d call            GuiMainMenuManager::hideArrowButtons
+0312 ldarg.0         
+0313 ldfld           GuiMainMenuManager::cameraAnim
+0318 ldfld           AnimCameraPosition::animDuration
+031d ldc.r4          1.0
+0322 sub             
+0323 ldsfld          GuiOptionsManager::instance
+0328 ldftn           GuiOptionsManager::Show
+032e newobj          TimerElapsedEx::.ctor
+0333 call            IntervalEx::SetInterval
+0338 pop             
+0339 br              1029
+033e ldsfld          GuiCharacterName::instance
+0343 callvirt        GuiCharacterName::hide
+0348 ldarg.0         
+0349 call            GuiMainMenuManager::hideArrowButtons
+034e ldsfld          GuiCharSelManager::instance
+0353 ldfld           GuiCharSelManager::slotObiwan
+0358 callvirt        CharacterSlot::goToColor
+035d ldsfld          GuiCharacterWin::instance
+0362 callvirt        GuiCharacterWin::Show
+0367 br              1029
+036c ldsfld          GuiCharacterName::instance
+0371 callvirt        GuiCharacterName::hide
+0376 ldarg.0         
+0377 call            GuiMainMenuManager::hideArrowButtons
+037c ldsfld          GuiCharSelManager::instance
+0381 ldfld           GuiCharSelManager::slotAnakin
+0386 callvirt        CharacterSlot::goToColor
+038b ldsfld          GuiCharacterWin::instance
+0390 callvirt        GuiCharacterWin::Show
+0395 br              1029
+039a ldsfld          GuiCharacterName::instance
+039f callvirt        GuiCharacterName::hide
+03a4 ldarg.0         
+03a5 call            GuiMainMenuManager::hideArrowButtons
+03aa ldsfld          GuiCharSelManager::instance
+03af ldfld           GuiCharSelManager::slotAsajj
+03b4 callvirt        CharacterSlot::goToColor
+03b9 ldsfld          GuiCharacterWin::instance
+03be callvirt        GuiCharacterWin::Show
+03c3 br              1029
+03c8 ldsfld          GuiCharacterName::instance
+03cd callvirt        GuiCharacterName::hide
+03d2 ldarg.0         
+03d3 call            GuiMainMenuManager::hideArrowButtons
+03d8 ldsfld          GuiCharSelManager::instance
+03dd ldfld           GuiCharSelManager::slotDooku
+03e2 callvirt        CharacterSlot::goToColor
+03e7 ldsfld          GuiCharacterWin::instance
+03ec callvirt        GuiCharacterWin::Show
+03f1 br              1029
+03f6 ldsfld          GuiGameWin::instance
+03fb callvirt        GuiGameWin::Show
+0400 br              1029
+0405 ret             
+
+METHOD GuiMainMenuManager::onLevelLoadingShown RVA 0x1636c signature 2002011c08
+0001 ldsfld          GuiLevelSelected::selectedMission
+0006 ldc.i4.1        
+0007 sub             
+0008 call            SceneMasterFG::ShowLoadLevelPreloader
+000d ret             
+
+METHOD SceneMasterFG::ShowLoadLevelPreloader RVA 0x31bf4 signature 00010108
+000c ldsfld          SceneMasterFG::_instance
+0011 call            PlayerSession::GetSelectedCharacterTeam
+0016 stfld           SceneMasterFG::playOnSide
+001b ldsfld          SceneMasterFG::_instance
+0020 ldarg.0         
+0021 stfld           SceneMasterFG::_currentLevel
+0026 ldsfld          SceneMasterFG::_instance
+002b ldstr           'MainGUI'
+0030 call            UnityEngine.GameObject::Find
+0035 stfld           SceneMasterFG::_mainGUIInstance
+003a ldsfld          SceneMasterFG::_instance
+003f ldfld           SceneMasterFG::_mainGUIInstance
+0044 ldnull          
+0045 call            UnityEngine.Object::op_Equality
+004a brfalse         170
+004f ldstr           'Create the object mainGUI because I cannot find it'
+0054 call            UnityEngine.Debug::Log
+0059 ldsfld          SceneMasterFG::_instance
+005e ldsfld          SceneMasterFG::_instance
+0063 ldfld           SceneMasterFG::mainGUI
+0068 call            UnityEngine.Vector3::get_zero
+006d call            UnityEngine.Vector3::get_zero
+0072 call            UnityEngine.Quaternion::Euler
+0077 call            UnityEngine.Object::Instantiate
+007c castclass       UnityEngine.GameObject
+0081 stfld           SceneMasterFG::_mainGUIInstance
+0086 ldsfld          SceneMasterFG::_instance
+008b ldfld           SceneMasterFG::_mainGUIInstance
+0090 ldstr           'MainGUI'
+0095 callvirt        UnityEngine.Object::set_name
+009a ldsfld          SceneMasterFG::_instance
+009f ldfld           SceneMasterFG::_mainGUIInstance
+00a4 ldc.i4.0        
+00a5 callvirt        UnityEngine.GameObject::set_active
+00aa ldc.r4          2.0
+00af ldnull          
+00b0 ldftn           SceneMasterFG::OnLobbyMusicDisabled
+00b6 newobj          SoundManagerCallback::.ctor
+00bb call            SoundManager::FadeOutMusic
+00c0 ret             
+
+METHOD SceneMasterFG::OnLobbyMusicDisabled RVA 0x31cb8 signature 000001
+000c ldstr           'LobbySceneManager'
+0011 call            UnityEngine.GameObject::Find
+0016 stloc.0         
+0017 ldloc.0         
+0018 ldnull          
+0019 call            UnityEngine.Object::op_Inequality
+001e brfalse         73
+0023 ldloc.0         
+0024 ldtoken         .LobbySceneManager
+0029 call            System.Type::GetTypeFromHandle
+002e callvirt        UnityEngine.GameObject::GetComponent
+0033 isinst          .LobbySceneManager
+0038 stloc.1         
+0039 ldstr           'Disable Lobby'
+003e call            UnityEngine.Debug::Log
+0043 ldloc.1         
+0044 callvirt        LobbySceneManager::DisableLobby
+0049 ldsfld          SceneMasterFG::_instance
+004e ldsfld          SceneMasterFG::_instance
+0053 callvirt        SceneMasterFG::getFirstRoomIdx
+0058 stfld           SceneMasterFG::_currentRoomIdx
+005d ldsfld          SceneMasterFG::_instance
+0062 ldfld           SceneMasterFG::playOnSide
+0067 brtrue          159
+006c ldsfld          SceneMasterFG::_instance
+0071 ldsfld          Levels::RoomsRep
+0076 ldsfld          SceneMasterFG::_instance
+007b ldfld           SceneMasterFG::_currentLevel
+0080 ldelem.ref      
+0081 ldsfld          SceneMasterFG::_instance
+0086 ldfld           SceneMasterFG::_currentRoomIdx
+008b ldelema         .LevelNameAndLayer
+0090 ldfld           LevelNameAndLayer::name
+0095 stfld           SceneMasterFG::_loadingScene
+009a br              205
+009f ldsfld          SceneMasterFG::_instance
+00a4 ldsfld          Levels::RoomsSep
+00a9 ldsfld          SceneMasterFG::_instance
+00ae ldfld           SceneMasterFG::_currentLevel
+00b3 ldelem.ref      
+00b4 ldsfld          SceneMasterFG::_instance
+00b9 ldfld           SceneMasterFG::_currentRoomIdx
+00be ldelema         .LevelNameAndLayer
+00c3 ldfld           LevelNameAndLayer::name
+00c8 stfld           SceneMasterFG::_loadingScene
+00cd ldstr           'level progress: '
+00d2 call            SceneMasterFG::GetSceneLoadProgress
+00d7 box             System.Single
+00dc call            System.String::Concat
+00e1 call            UnityEngine.Debug::Log
+00e6 call            SceneMasterFG::GetSceneLoadProgress
+00eb ldc.r4          1.0
+00f0 bne.un          255
+00f5 call            SceneMasterFG::StartNextLevel
+00fa br              286
+00ff ldsfld          SceneMasterFG::_instance
+0104 ldfld           SceneMasterFG::preloaderObj
+0109 ldc.i4.1        
+010a callvirt        UnityEngine.GameObject::SetActiveRecursively
+010f ldsfld          SceneMasterFG::_instance
+0114 ldfld           SceneMasterFG::_preloaderManager
+0119 callvirt        GuiPreloaderManager::StartAnimations
+011e ldc.r4          0.0
+0123 stsfld          SceneMasterFG::_accumTime
+0128 ldsfld          SceneMasterFG::_instance
+012d ldc.i4.1        
+012e stfld           SceneMasterFG::_loadingFirstRoom
+0133 ret             
+
+METHOD SceneMasterFG::SwitchToFirstRoom RVA 0x32380 signature 000001
+000c ldstr           'SwitchToFirstRoom on level: {0}'
+0011 ldsfld          SceneMasterFG::_instance
+0016 ldfld           SceneMasterFG::_currentLevel
+001b box             System.Int32
+0020 call            System.String::Format
+0025 call            UnityEngine.Debug::Log
+002a ldsfld          SceneMasterFG::_instance
+002f ldsfld          SceneMasterFG::_instance
+0034 callvirt        SceneMasterFG::getFirstRoomIdx
+0039 stfld           SceneMasterFG::_currentRoomIdx
+003e ldsfld          SceneMasterFG::_instance
+0043 ldfld           SceneMasterFG::playOnSide
+0048 brtrue          128
+004d ldsfld          SceneMasterFG::_instance
+0052 ldsfld          Levels::RoomsRep
+0057 ldsfld          SceneMasterFG::_instance
+005c ldfld           SceneMasterFG::_currentLevel
+0061 ldelem.ref      
+0062 ldsfld          SceneMasterFG::_instance
+0067 ldfld           SceneMasterFG::_currentRoomIdx
+006c ldelema         .LevelNameAndLayer
+0071 ldfld           LevelNameAndLayer::name
+0076 stfld           SceneMasterFG::_loadingScene
+007b br              174
+0080 ldsfld          SceneMasterFG::_instance
+0085 ldsfld          Levels::RoomsSep
+008a ldsfld          SceneMasterFG::_instance
+008f ldfld           SceneMasterFG::_currentLevel
+0094 ldelem.ref      
+0095 ldsfld          SceneMasterFG::_instance
+009a ldfld           SceneMasterFG::_currentRoomIdx
+009f ldelema         .LevelNameAndLayer
+00a4 ldfld           LevelNameAndLayer::name
+00a9 stfld           SceneMasterFG::_loadingScene
+00ae ldc.r4          0.0
+00b3 stsfld          SceneMasterFG::_accumTime
+00b8 call            SceneMasterFG::showLoadedRoom
+00bd ret             

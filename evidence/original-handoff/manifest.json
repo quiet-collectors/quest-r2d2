@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-11",
+  "scope": "Static inspection only; no gameplay, runtime test, patch, or reconstructed Unity Editor project.",
+  "inputs": [
+    {
+      "name": "d66ca361-8381-2257-70e7-1157e1ef6bd2-1711285296243(1).zip",
+      "size_bytes": 12184792,
+      "sha256": "a1e36ee241918a9fd69095d0dedfc250e2d06377ef00cb21973372e79146e0d6"
+    },
+    {
+      "name": "htdocs.zip",
+      "size_bytes": 10890800,
+      "sha256": "90b31820daa196030e6dbaa1cf54facaedec2796b5bbddebbf647fdbf91623f6"
+    },
+    {
+      "name": "UnityWebPlayer.zip",
+      "size_bytes": 126216435,
+      "sha256": "e049740583e448b78e1075fef4b5d963de418060afd6b6e491dbbdb0d239ea09"
+    },
+    {
+      "name": "log_323642fac6c0714da6a8fdf63da50256.txt",
+      "size_bytes": 4183,
+      "sha256": "276cf0167b8393db9b873dd388ba055c85690098c9ac48a6418f02ed9de2a9d8"
+    }
+  ],
+  "game_files": [
+    {
+      "path": "content.json",
+      "size_bytes": 79,
+      "sha256": "9b7f78af5071de776735fdba4ad3251438c7ff72870b19c21e6160fe56fb4fe8"
+    },
+    {
+      "path": "content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/config.xml",
+      "size_bytes": 25202,
+      "sha256": "747c66e2f6033ffbd995428148a63fd64197d02bfe8bc39fa231bbc1312ae418"
+    },
+    {
+      "path": "content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html",
+      "size_bytes": 1036,
+      "sha256": "424f0926eafecc2e22b68ceccaa0e8a477c4102d028cdf9bb7f9b47220f8b81c"
+    },
+    {
+      "path": "content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/LegoStarWars-QuestForR2D2-1.7.3c-en.unity3d",
+      "size_bytes": 12107567,
+      "sha256": "cb4157615a08588bb553348d3ab644fcd1df848fd10f965c2e650d99c1a50271"
+    },
+    {
+      "path": "content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/preloader_logo_red.png",
+      "size_bytes": 8594,
+      "sha256": "d2dae7c05d5993df2c948bc0306ebe64ce42f18c0a973a1ce0f916c6ce91b0a6"
+    },
+    {
+      "path": "content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/ReadMe.txt",
+      "size_bytes": 1559,
+      "sha256": "6e6178b83c075e287edfd50efb0fe073ef343c231aa178cab3b490480914823a"
+    },
+    {
+      "path": "content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/text.png",
+      "size_bytes": 51728,
+      "sha256": "06796c7715216646c51455ca69a28257493bed9449dbe28ca49dc1f2b834ea28"
+    },
+    {
+      "path": "content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/trivia.xml",
+      "size_bytes": 10482,
+      "sha256": "628ba2bbfbc75150b41b8db58d016e255f7fe31826f39465a3ed4967ae74620a"
+    }
+  ],
+  "managed_game_assemblies": [
+    {
+      "name": "Assembly - CSharp.dll",
+      "size_bytes": 562176,
+      "sha256": "65dd546e2f7b6c50818484b9e285c184a7223824dc5023949402a142c8ea196d"
+    },
+    {
+      "name": "Assembly - UnityScript.dll",
+      "size_bytes": 8704,
+      "sha256": "35925e2679d95728d5de3f4835195963ddcbd8e5a067a1c166bddb4236feee58"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/info_followup.il.txt",
+      "size_bytes": 10616,
+      "sha256": "a17cefcb270759f3d33a92e9e12951a7b628e84ca828a9e9e19dd5f996f29105"
+    },
+    {
+      "path": "evidence/info_guest.il.txt",
+      "size_bytes": 3400,
+      "sha256": "9e7778b9ecb2d325df3f899722321601246e81f5a51f115f8f88c01fdf3ea53f"
+    },
+    {
+      "path": "evidence/info_more_commands.il.txt",
+      "size_bytes": 6802,
+      "sha256": "ab72bd5277438946a93ee8a1469402be8feacf38438f02df583899e596bac9f3"
+    },
+    {
+      "path": "evidence/info_protocol.il.txt",
+      "size_bytes": 36401,
+      "sha256": "545902d3ecfa77b2c09a4124aa054eff378bd2cde40927793f425047471569f7"
+    },
+    {
+      "path": "evidence/info_protocol_notes.md",
+      "size_bytes": 6206,
+      "sha256": "083d11281fba2f0de75317eb46fbfacac3c6e53e050f224918e17be0899002ca"
+    },
+    {
+      "path": "evidence/info_protocol_response_examples.json",
+      "size_bytes": 1649,
+      "sha256": "93c1c1cdf72fdf2e79a929899bfcd70958384d08e637fd1c37810d3096eefb07"
+    },
+    {
+      "path": "evidence/mission_transition_il.txt",
+      "size_bytes": 27582,
+      "sha256": "e4b3d1aff9322553a8d306afd6d95d9b588e8d0c619fcb57dad96125fe4722c1"
+    },
+    {
+      "path": "evidence/save_callbacks.il.txt",
+      "size_bytes": 14800,
+      "sha256": "b1175d6d8b9df86b981a10d1c4c9b8b01856b2b0d6ae2b42a7fce83bbc81cec4"
+    },
+    {
+      "path": "evidence/save_control.il.txt",
+      "size_bytes": 6922,
+      "sha256": "125e2c70911b9818b23b10dfcfe957f40e603861b066d34477ee80b9054cf13d"
+    },
+    {
+      "path": "evidence/save_methods.il.txt",
+      "size_bytes": 19960,
+      "sha256": "4df27855e5c20eaffc3e1ba4e563b57ca990bb897bb06332118a4ebd9d703698"
+    }
+  ],
+  "handoff_version": 2,
+  "repository_snapshot": {
+    "date": "2026-12-11",
+    "full_name": "quiet-collectors/quest-r2d2",
+    "private": true,
+    "default_branch": "main",
+    "branches": [],
+    "size": 0,
+    "observed_permissions": [
+      "read",
+      "push"
+    ],
+    "writes_performed": false,
+    "note": "Read-only API observation during research. Recheck before work; local CLI identity was not inspected."
+  },
+  "runtime_family_sha256": {
+    "Unity3d2.x/loader/npUnity3D32.dll": "e09fc6910b65ae10d18e90c38853a6dabb761ed93a8b26e1370a13e56b72df6a",
+    "Unity3d2.x/player/2.x.x/webplayer_win.dll": "ea8927be3a9f6f616c06f9ac896117fb5ffb4eedfabe48a82dae300a89499e7d",
+    "Unity3d2.x/mono/2.x.x/mono-1-vc.dll": "eb7e470c7753ae301b75a4bf238f9951638893fc5965fce46de95d4db82c24a7"
+  },
+  "public_archive": {
+    "url": "https://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip",
+    "size_bytes": 12181884,
+    "sha256": "6b3111aef2ffeab14dbc6934465e0fd062663815863544e44357d0dcd6fbc8d7",
+    "comparison": "All seven game payload files match the supplied GameZIP byte for byte."
+  },
+  "logs": [
+    {
+      "path": "logs/OLD_HTTP_LOG_2026-04-19.txt",
+      "size_bytes": 5642,
+      "sha256": "257befb075c4f9d414a2a1f390012769240483a0c362f58670c7705fbc7dc0b7"
+    },
+    {
+      "path": "logs/log_323642fac6c0714da6a8fdf63da50256.txt",
+      "size_bytes": 4183,
+      "sha256": "276cf0167b8393db9b873dd388ba055c85690098c9ac48a6418f02ed9de2a9d8"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "screenshots/Screenshot 2026-12-11 131118.png",
+      "size_bytes": 89652,
+      "sha256": "bf4ebbce8efe92e6e33ac2104b06745f12a47cffcec7d324fc98126c3c85834e"
+    },
+    {
+      "path": "screenshots/Screenshot 2026-12-11 131231.png",
+      "size_bytes": 884790,
+      "sha256": "23d070d485b3c6e7300e04e6bbfbb13873c57611e19f1324522dfaa6c8385e48"
+    },
+    {
+      "path": "screenshots/Screenshot 2026-12-11 131240.png",
+      "size_bytes": 1608635,
+      "sha256": "48e4f8a033dfc2d71d67349fe30213cc074255f15835a2b9eb004296e925301f"
+    },
+    {
+      "path": "screenshots/Screenshot 2026-12-11 131247.png",
+      "size_bytes": 1514403,
+      "sha256": "9beebc9e9ea75b1672acc4ce457297407bea39d3adbad6fa1b7d6ad8c67e4a5e"
+    },
+    {
+      "path": "screenshots/Screenshot 2026-12-11 131254.png",
+      "size_bytes": 8324,
+      "sha256": "8d02ef9feda33555391738d6aa0185cd8cd615f99ab265882a8e93adaad43b87"
+    },
+    {
+      "path": "screenshots/image(20261211-101124).png",
+      "size_bytes": 77399,
+      "sha256": "f39a4ae2ee5d74adbdb0e3dce0d9fe3fffdd9174ba09dafb87d88b6819a502da"
+    },
+    {
+      "path": "screenshots/image(20261211-104053).png",
+      "size_bytes": 53231,
+      "sha256": "3c2c5d38d8f2cbb7d9cc820b1a10209c4ebe51e0c7f0c68edc160c0d5a65bd78"
+    }
+  ]
+}

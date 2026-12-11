@@ -1,0 +1,225 @@
+
+METHOD GuiCharProfile::confirmChangesToBackEnd RVA 0x10d14 signature 200001
+000c ldstr           'BackEnd'
+0011 call            UnityEngine.GameObject::Find
+0016 stloc.0         
+0017 ldloc.0         
+0018 ldnull          
+0019 call            UnityEngine.Object::op_Inequality
+001e brfalse         102
+0023 ldloc.0         
+0024 ldtoken         .BackEnd
+0029 call            System.Type::GetTypeFromHandle
+002e callvirt        UnityEngine.GameObject::GetComponent
+0033 isinst          .BackEnd
+0038 stloc.1         
+0039 ldloc.1         
+003a callvirt        BackEnd::get_IsLoggedIn
+003f brfalse         102
+0044 ldarg.0         
+0045 ldfld           GuiCharProfile::connPopup
+004a callvirt        GuiConnectionPopup::showSendingPopup
+004f ldloc.1         
+0050 call            PlayerSession::GetXMLState
+0055 ldarg.0         
+0056 ldftn           GuiCharProfile::OnSaveDone
+005c newobj          LegoBackEndCallbackStr::.ctor
+0061 callvirt        BackEnd::Save
+0066 ret             
+
+METHOD LegoBackEnd::.ctor RVA 0x202e0 signature 200001
+0001 ldarg.0         
+0002 call            System.Object::.ctor
+0007 ret             
+
+METHOD BackEnd::.ctor RVA 0x2a1b0 signature 200001
+0001 ldarg.0         
+0002 ldc.i4.1        
+0003 stfld           BackEnd::_useBackEnd
+0008 ldarg.0         
+0009 ldstr           ''
+000e stfld           BackEnd::_msg
+0013 ldarg.0         
+0014 ldstr           ''
+0019 stfld           BackEnd::_lastShowsMsg
+001e ldarg.0         
+001f call            UnityEngine.MonoBehaviour::.ctor
+0024 ret             
+
+METHOD BackEnd::get_IsLoggedIn RVA 0x2a248 signature 200002
+0001 ldarg.0         
+0002 ldfld           BackEnd::isLoggedIn
+0007 ret             
+
+METHOD BackEnd::Awake RVA 0x2a250 signature 200001
+0001 ldarg.0         
+0002 ldarg.0         
+0003 ldfld           BackEnd::_useBackEnd
+0008 ldc.i4.0        
+0009 ceq             
+000b stfld           BackEnd::isLoggedIn
+0010 ret             
+
+METHOD BackEnd::Start RVA 0x2a264 signature 200001
+0001 call            PlayerSession::Clear
+0006 ldarg.0         
+0007 ldc.i4.1        
+0008 stfld           BackEnd::persistInformation
+000d ldarg.0         
+000e ldc.i4.0        
+000f stfld           BackEnd::commResult
+0014 ret             
+
+METHOD BackEnd::OnLoadDone RVA 0x2a3ac signature 2002011182b40e
+000c ldc.i4.1        
+000d stloc.0         
+000e ldarg.0         
+000f ldarg.1         
+0010 stfld           BackEnd::commResult
+0015 ldarg.1         
+0016 brtrue          80
+001b ldarg.0         
+001c ldc.i4.1        
+001d stfld           BackEnd::isLoggedIn
+0022 ldarg.2         
+0023 call            PlayerSession::ParseXMLData
+0028 ldarg.0         
+0029 ldstr           'BackEnd player progress was read ok. Get Grid Status'
+002e stfld           BackEnd::_msg
+0033 ldstr           'Get Grid Status'
+0038 call            UnityEngine.Debug::Log
+003d ldarg.0         
+003e ldftn           BackEnd::OnGridLoadedFromLoad
+0044 newobj          LegoBackEndCallbackStr::.ctor
+0049 call            Grid::Load
+004e pop             
+004f ret             
+0050 ldarg.1         
+0051 ldc.i4.3        
+0052 bne.un          110
+0057 ldarg.0         
+0058 ldc.i4.0        
+0059 stfld           BackEnd::isLoggedIn
+005e ldarg.0         
+005f ldstr           'BackEnd player is not logged in.'
+0064 stfld           BackEnd::_msg
+0069 br              261
+006e ldarg.1         
+006f ldc.i4.2        
+0070 bne.un          188
+0075 ldarg.0         
+0076 ldfld           BackEnd::_retries
+007b ldc.i4.0        
+007c ble             172
+0081 ldarg.0         
+0082 ldstr           'BackEnd load operation error. Retrying.'
+0087 stfld           BackEnd::_msg
+008c ldc.i4.0        
+008d stloc.0         
+008e ldarg.0         
+008f call            UnityEngine.Time::get_realtimeSinceStartup
+0094 stfld           BackEnd::_tryLogInOnceAgainStartTime
+0099 ldarg.0         
+009a ldc.i4.1        
+009b stfld           BackEnd::_tryLogInOnceAgain
+00a0 ldarg.0         
+00a1 ldc.i4.4        
+00a2 stfld           BackEnd::commResult
+00a7 br              183
+00ac ldarg.0         
+00ad ldstr           'BackEnd load operation error.'
+00b2 stfld           BackEnd::_msg
+00b7 br              261
+00bc ldarg.1         
+00bd ldc.i4.1        
+00be bne.un          261
+00c3 ldarg.0         
+00c4 ldfld           BackEnd::_retries
+00c9 ldc.i4.0        
+00ca ble             250
+00cf ldarg.0         
+00d0 ldstr           'BackEnd load operation timeout. Retrying.'
+00d5 stfld           BackEnd::_msg
+00da ldc.i4.0        
+00db stloc.0         
+00dc ldarg.0         
+00dd call            UnityEngine.Time::get_realtimeSinceStartup
+00e2 stfld           BackEnd::_tryLogInOnceAgainStartTime
+00e7 ldarg.0         
+00e8 ldc.i4.1        
+00e9 stfld           BackEnd::_tryLogInOnceAgain
+00ee ldarg.0         
+00ef ldc.i4.4        
+00f0 stfld           BackEnd::commResult
+00f5 br              261
+00fa ldarg.0         
+00fb ldstr           'BackEnd load operation timeout.'
+0100 stfld           BackEnd::_msg
+0105 ldloc.0         
+0106 brfalse         287
+010b ldarg.0         
+010c ldfld           BackEnd::_onGetStateDone
+0111 ldarg.1         
+0112 ldarg.2         
+0113 callvirt        LegoBackEndCallbackStr::Invoke
+0118 ldarg.0         
+0119 ldnull          
+011a stfld           BackEnd::_onGetStateDone
+011f ret             
+
+METHOD BackEnd::ContinueWithoutSaving RVA 0x2a5e0 signature 200001
+0001 ldarg.0         
+0002 ldc.i4.0        
+0003 stfld           BackEnd::persistInformation
+0008 ret             
+
+METHOD LevelProgress::GetXMLState RVA 0x2c4dc signature 20000e
+000c ldstr           '<lvl id="{0}" won="{1}" scr="{2}" bt="{3}" ic="{4}" ek="{5}"/>'
+0011 ldc.i4.6        
+0012 newarr          System.Object
+0017 dup             
+0018 ldc.i4.0        
+0019 ldarg.0         
+001a ldfld           LevelProgress::levelIdx
+001f box             System.Int32
+0024 stelem.ref      
+0025 dup             
+0026 ldc.i4.1        
+0027 ldarg.0         
+0028 ldfld           LevelProgress::won
+002d brfalse         56
+0032 ldc.i4.1        
+0033 br              57
+0038 ldc.i4.0        
+0039 box             System.Int32
+003e stelem.ref      
+003f dup             
+0040 ldc.i4.2        
+0041 ldarg.0         
+0042 ldfld           LevelProgress::levelScore
+0047 box             System.Int32
+004c stelem.ref      
+004d dup             
+004e ldc.i4.3        
+004f ldarg.0         
+0050 ldfld           LevelProgress::brickTaken
+0055 brfalse         96
+005a ldc.i4.1        
+005b br              97
+0060 ldc.i4.0        
+0061 box             System.Int32
+0066 stelem.ref      
+0067 dup             
+0068 ldc.i4.4        
+0069 ldarg.0         
+006a ldfld           LevelProgress::itemsCollected
+006f box             System.Int32
+0074 stelem.ref      
+0075 dup             
+0076 ldc.i4.5        
+0077 ldarg.0         
+0078 ldfld           LevelProgress::enemiesKilled
+007d box             System.Int32
+0082 stelem.ref      
+0083 call            System.String::Format
+0088 ret             

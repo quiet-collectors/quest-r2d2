@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-11",
+  "scope": "All package files except package_manifest.json itself. Checksums prove file identity, not gameplay correctness.",
+  "files": [
+    {
+      "path": "ASTRA_QUEST_R2D2_TASK.txt",
+      "size_bytes": 68822,
+      "sha256": "081a6b599b84600ae6cc152d2c577db5d7bd06a6ed94a9c1ca3d6827a4f899db"
+    },
+    {
+      "path": "ASTRA_START_PROMPT.txt",
+      "size_bytes": 5805,
+      "sha256": "872cce4d969d82036076ba1592c9edc136bcb4288f0544cfd9a0b83303b0d974"
+    },
+    {
+      "path": "README_RU.txt",
+      "size_bytes": 3210,
+      "sha256": "478d4f7b751b45c8feb348ac8557c2567af26cafc6bd092ad01dee83aab0275b"
+    },
+    {
+      "path": "evidence/info_followup.il.txt",
+      "size_bytes": 10616,
+      "sha256": "a17cefcb270759f3d33a92e9e12951a7b628e84ca828a9e9e19dd5f996f29105"
+    },
+    {
+      "path": "evidence/info_guest.il.txt",
+      "size_bytes": 3400,
+      "sha256": "9e7778b9ecb2d325df3f899722321601246e81f5a51f115f8f88c01fdf3ea53f"
+    },
+    {
+      "path": "evidence/info_more_commands.il.txt",
+      "size_bytes": 6802,
+      "sha256": "ab72bd5277438946a93ee8a1469402be8feacf38438f02df583899e596bac9f3"
+    },
+    {
+      "path": "evidence/info_protocol.il.txt",
+      "size_bytes": 36401,
+      "sha256": "545902d3ecfa77b2c09a4124aa054eff378bd2cde40927793f425047471569f7"
+    },
+    {
+      "path": "evidence/info_protocol_notes.md",
+      "size_bytes": 6206,
+      "sha256": "083d11281fba2f0de75317eb46fbfacac3c6e53e050f224918e17be0899002ca"
+    },
+    {
+      "path": "evidence/info_protocol_response_examples.json",
+      "size_bytes": 1649,
+      "sha256": "93c1c1cdf72fdf2e79a929899bfcd70958384d08e637fd1c37810d3096eefb07"
+    },
+    {
+      "path": "evidence/mission_transition_il.txt",
+      "size_bytes": 27582,
+      "sha256": "e4b3d1aff9322553a8d306afd6d95d9b588e8d0c619fcb57dad96125fe4722c1"
+    },
+    {
+      "path": "evidence/save_callbacks.il.txt",
+      "size_bytes": 14800,
+      "sha256": "b1175d6d8b9df86b981a10d1c4c9b8b01856b2b0d6ae2b42a7fce83bbc81cec4"
+    },
+    {
+      "path": "evidence/save_control.il.txt",
+      "size_bytes": 6922,
+      "sha256": "125e2c70911b9818b23b10dfcfe957f40e603861b066d34477ee80b9054cf13d"
+    },
+    {
+      "path": "evidence/save_methods.il.txt",
+      "size_bytes": 19960,
+      "sha256": "4df27855e5c20eaffc3e1ba4e563b57ca990bb897bb06332118a4ebd9d703698"
+    },
+    {
+      "path": "logs/OLD_HTTP_LOG_2026-04-19.txt",
+      "size_bytes": 5642,
+      "sha256": "257befb075c4f9d414a2a1f390012769240483a0c362f58670c7705fbc7dc0b7"
+    },
+    {
+      "path": "logs/log_323642fac6c0714da6a8fdf63da50256.txt",
+      "size_bytes": 4183,
+      "sha256": "276cf0167b8393db9b873dd388ba055c85690098c9ac48a6418f02ed9de2a9d8"
+    },
+    {
+      "path": "manifest.json",
+      "size_bytes": 7668,
+      "sha256": "18823e7b95c0aacdb74abeb9a15d09ddee982539a12cb017c9ced821916d2239"
+    },
+    {
+      "path": "screenshots/Screenshot 2026-12-11 131118.png",
+      "size_bytes": 89652,
+      "sha256": "bf4ebbce8efe92e6e33ac2104b06745f12a47cffcec7d324fc98126c3c85834e"
+    },
+    {
+      "path": "screenshots/Screenshot 2026-12-11 131231.png",
+      "size_bytes": 884790,
+      "sha256": "23d070d485b3c6e7300e04e6bbfbb13873c57611e19f1324522dfaa6c8385e48"
+    },
+    {
+      "path": "screenshots/Screenshot 2026-12-11 131240.png",
+      "size_bytes": 1608635,
+      "sha256": "48e4f8a033dfc2d71d67349fe30213cc074255f15835a2b9eb004296e925301f"
+    },
+    {
+      "path": "screenshots/Screenshot 2026-12-11 131247.png",
+      "size_bytes": 1514403,
+      "sha256": "9beebc9e9ea75b1672acc4ce457297407bea39d3adbad6fa1b7d6ad8c67e4a5e"
+    },
+    {
+      "path": "screenshots/Screenshot 2026-12-11 131254.png",
+      "size_bytes": 8324,
+      "sha256": "8d02ef9feda33555391738d6aa0185cd8cd615f99ab265882a8e93adaad43b87"
+    },
+    {
+      "path": "screenshots/image(20261211-101124).png",
+      "size_bytes": 77399,
+      "sha256": "f39a4ae2ee5d74adbdb0e3dce0d9fe3fffdd9174ba09dafb87d88b6819a502da"
+    },
+    {
+      "path": "screenshots/image(20261211-104053).png",
+      "size_bytes": 53231,
+      "sha256": "3c2c5d38d8f2cbb7d9cc820b1a10209c4ebe51e0c7f0c68edc160c0d5a65bd78"
+    },
+    {
+      "path": "tools/README.txt",
+      "size_bytes": 1062,
+      "sha256": "d56f0da689505a5956d56d22c3794aed72eabf8a7e4aedf90a22801b3f058485"
+    },
+    {
+      "path": "tools/disasm_reference.py",
+      "size_bytes": 1503,
+      "sha256": "cbf9fbd2b5574b37770187e0f4637541da990a49986e11f1191abae06472e490"
+    },
+    {
+      "path": "tools/requirements.txt",
+      "size_bytes": 46,
+      "sha256": "b26fa789d02cc8e819048295c03d2192b7451b78cffaedb6d48987985fc32330"
+    }
+  ]
+}

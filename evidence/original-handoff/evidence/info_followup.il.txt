@@ -1,0 +1,299 @@
+
+METHOD GuiTextScrollManager::OnLoadDone RVA 0xd530 signature 2002011182b40e
+000c ldarg.1         
+000d brtrue          56
+0012 ldarg.0         
+0013 ldfld           GuiTextScrollManager::continueClicked
+0018 brfalse         51
+001d ldc.r4          3.0
+0022 ldarg.0         
+0023 ldftn           GuiTextScrollManager::OnSplashMusicFadeOut
+0029 newobj          SoundManagerCallback::.ctor
+002e call            SoundManager::FadeOutMusic
+0033 br              185
+0038 ldarg.1         
+0039 ldc.i4.3        
+003a bne.un          101
+003f ldarg.0         
+0040 ldfld           GuiTextScrollManager::continueClicked
+0045 brfalse         96
+004a ldsfld          GuiConnectionPopup::instance
+004f callvirt        GuiConnectionPopup::showLoginPopup
+0054 ldarg.0         
+0055 ldfld           GuiTextScrollManager::continueButton
+005a ldc.i4.0        
+005b stfld           GuiObject::MouseEnabled
+0060 br              185
+0065 ldarg.1         
+0066 ldc.i4.1        
+0067 beq             115
+006c ldarg.1         
+006d ldc.i4.2        
+006e bne.un          185
+0073 ldarg.0         
+0074 ldfld           GuiTextScrollManager::continueClicked
+0079 brfalse         185
+007e ldsfld          GuiConnectionPopup::instance
+0083 callvirt        GuiConnectionPopup::IsErrorPopupVisible
+0088 brtrue          185
+008d ldsfld          GuiConnectionPopup::instance
+0092 ldarg.0         
+0093 ldftn           GuiTextScrollManager::retryLoad
+0099 newobj          GuiConnectionPopupCallBack::.ctor
+009e callvirt        GuiConnectionPopup::SetRetryCB
+00a3 ldsfld          GuiConnectionPopup::instance
+00a8 callvirt        GuiConnectionPopup::showErrorPopup
+00ad ldarg.0         
+00ae ldfld           GuiTextScrollManager::continueButton
+00b3 ldc.i4.0        
+00b4 stfld           GuiObject::MouseEnabled
+00b9 ret             
+
+METHOD GuiTextScrollManager::OnGetURLDone RVA 0xd5ec signature 2002011182b40e
+000c ldarg.1         
+000d brtrue          125
+0012 ldarg.0         
+0013 ldc.i4.0        
+0014 stfld           GuiTextScrollManager::errorOnGetURL
+0019 ldstr           'The Login URL is: {0}'
+001e ldarg.2         
+001f call            System.String::Format
+0024 call            UnityEngine.Debug::Log
+0029 ldarg.2         
+002a stsfld          ConfigParams::LegoWebSite
+002f ldstr           'BackEnd'
+0034 call            UnityEngine.GameObject::Find
+0039 stloc.0         
+003a ldloc.0         
+003b ldnull          
+003c call            UnityEngine.Object::op_Inequality
+0041 brfalse         120
+0046 ldarg.0         
+0047 ldloc.0         
+0048 ldtoken         .BackEnd
+004d call            System.Type::GetTypeFromHandle
+0052 callvirt        UnityEngine.GameObject::GetComponent
+0057 isinst          .BackEnd
+005c stfld           GuiTextScrollManager::_be
+0061 ldarg.0         
+0062 ldfld           GuiTextScrollManager::_be
+0067 ldarg.0         
+0068 ldftn           GuiTextScrollManager::OnLoadDone
+006e newobj          LegoBackEndCallbackStr::.ctor
+0073 callvirt        BackEnd::Load
+0078 br              216
+007d ldarg.1         
+007e ldc.i4.1        
+007f beq             139
+0084 ldarg.1         
+0085 ldc.i4.2        
+0086 bne.un          216
+008b ldarg.0         
+008c ldc.i4.1        
+008d stfld           GuiTextScrollManager::errorOnGetURL
+0092 ldarg.0         
+0093 ldfld           GuiTextScrollManager::continueClicked
+0098 brfalse         216
+009d ldsfld          GuiConnectionPopup::instance
+00a2 callvirt        GuiConnectionPopup::IsErrorPopupVisible
+00a7 brtrue          216
+00ac ldsfld          GuiConnectionPopup::instance
+00b1 ldarg.0         
+00b2 ldftn           GuiTextScrollManager::retryGetURL
+00b8 newobj          GuiConnectionPopupCallBack::.ctor
+00bd callvirt        GuiConnectionPopup::SetRetryCB
+00c2 ldsfld          GuiConnectionPopup::instance
+00c7 callvirt        GuiConnectionPopup::showErrorPopup
+00cc ldarg.0         
+00cd ldfld           GuiTextScrollManager::continueButton
+00d2 ldc.i4.0        
+00d3 stfld           GuiObject::MouseEnabled
+00d8 ret             
+
+METHOD LegoBackEndGetToken::.ctor RVA 0x1fbf4 signature 200001
+0001 ldarg.0         
+0002 call            LegoBackEndCommand::.ctor
+0007 ldarg.0         
+0008 ldstr           'getToken'
+000d stfld           LegoBackEndCommand::_cmdNiceName
+0012 ret             
+
+METHOD LegoBackEndGetToken::GetToken RVA 0x1fc08 signature 20010112878c
+000c ldarg.0         
+000d dup             
+000e ldfld           LegoBackEndCommand::_onCommandDone
+0013 ldarg.1         
+0014 call            System.Delegate::Combine
+0019 castclass       .LegoBackEndCallbackStr
+001e stfld           LegoBackEndCommand::_onCommandDone
+0023 ldarg.0         
+0024 ldc.i4.4        
+0025 stfld           LegoBackEndCommand::_status
+002a ldarg.0         
+002b call            LegoBackEndGetToken::GetTokenStart
+0030 ret             
+
+METHOD LegoBackEndGetToken::GetTokenStart RVA 0x1fc3c signature 200001
+000c ldstr           '<root gamename="{0}" method="gettoken"/>'
+0011 ldstr           'StarwarsQuest'
+0016 call            System.String::Format
+001b stloc.0         
+001c ldloc.0         
+001d call            LegoEncryptionSystem::Encrypt
+0022 stloc.1         
+0023 ldarg.0         
+0024 call            UnityEngine.Time::get_realtimeSinceStartup
+0029 stfld           LegoBackEndCommand::_sendStartTime
+002e ldstr           '<getToken send>'
+0033 ldc.i4.0        
+0034 newarr          System.Object
+0039 call            System.String::Format
+003e call            UnityEngine.Debug::Log
+0043 ldloc.1         
+0044 ldc.i4.s        39
+0046 call            LegoBackEndHttpUtil::PostMethod
+004b ret             
+
+METHOD LegoBackEndGetToken::CommandEnd RVA 0x1fc88 signature 200102100e
+000c ldarg.1         
+000d ldsfld          System.String::Empty
+0012 stind.ref       
+0013 call            LegoBackEndHttpUtil::GetData
+0018 stloc.0         
+0019 ldloc.0         
+001a ldsfld          System.String::Empty
+001f call            System.String::op_Equality
+0024 brfalse         50
+0029 ldarg.1         
+002a ldstr           ''
+002f stind.ref       
+0030 ldc.i4.0        
+0031 ret             
+0032 ldloc.0         
+0033 ldstr           ''
+0038 call            System.String::op_Inequality
+003d brfalse         164
+0042 ldloc.0         
+0043 ldstr           'method name is not valid'
+0048 callvirt        System.String::IndexOf
+004d ldc.i4.m1       
+004e bne.un          164
+0053 ldloc.0         
+0054 call            LegoBackEndResponseParser::ParseFirstResponse
+0059 stloc.1         
+005a ldloc.1         
+005b call            LegoEncryptionSystem::Decrypt
+0060 stloc.2         
+0061 ldloc.2         
+0062 brfalse         127
+0067 ldloc.2         
+0068 ldarg.0         
+0069 ldflda          LegoBackEndGetToken::token
+006e ldarg.0         
+006f ldflda          LegoBackEndGetToken::username
+0074 call            LegoBackEndResponseParser::ParseGetTokenResponse
+0079 pop             
+007a br              159
+007f ldarg.0         
+0080 ldstr           'ERR'
+0085 stfld           LegoBackEndGetToken::token
+008a ldarg.0         
+008b ldstr           ''
+0090 stfld           LegoBackEndGetToken::username
+0095 ldstr           'Invalid data from LegoBackEndHttpUtil.GetData.'
+009a call            UnityEngine.Debug::Log
+009f br              196
+00a4 ldarg.0         
+00a5 ldstr           'ERR'
+00aa stfld           LegoBackEndGetToken::token
+00af ldarg.0         
+00b0 ldstr           ''
+00b5 stfld           LegoBackEndGetToken::username
+00ba ldstr           'Invalid data from LegoBackEndHttpUtil.GetData.'
+00bf call            UnityEngine.Debug::Log
+00c4 ldarg.0         
+00c5 ldfld           LegoBackEndGetToken::username
+00ca ldstr           ''
+00cf call            System.String::op_Equality
+00d4 brfalse         226
+00d9 ldarg.1         
+00da ldstr           'NOT_LOGGED_IN'
+00df stind.ref       
+00e0 ldc.i4.0        
+00e1 ret             
+00e2 ldc.i4.1        
+00e3 ret             
+
+METHOD LegoBackEnd::GetTokenAndGetState RVA 0x20518 signature 00010112878c
+000c ldc.i4.0        
+000d stsfld          LegoBackEnd::cancel
+0012 ldarg.0         
+0013 stsfld          LegoBackEnd::_onGetTokenAndGetStateDone
+0018 ldc.i4.1        
+0019 stsfld          LegoBackEnd::status
+001e ldsfld          LegoBackEnd::_cmdGetToken
+0023 stsfld          LegoBackEnd::_cmdCurCommand
+0028 ldsfld          LegoBackEnd::_cmdGetToken
+002d ldnull          
+002e ldftn           LegoBackEnd::OnGetTokenDoneToGetState
+0034 newobj          LegoBackEndCallbackStr::.ctor
+0039 callvirt        LegoBackEndGetToken::GetToken
+003e ret             
+
+METHOD LegoBackEnd::OnGetTokenDoneToGetState RVA 0x20558 signature 0002011182b40e
+000c ldarg.0         
+000d ldc.i4.2        
+000e beq             26
+0013 ldarg.0         
+0014 ldc.i4.1        
+0015 bne.un          75
+001a ldc.i4.0        
+001b stsfld          LegoBackEnd::status
+0020 ldnull          
+0021 stsfld          LegoBackEnd::_cmdCurCommand
+0026 ldsfld          LegoBackEnd::_onGetTokenAndGetStateDone
+002b brfalse         70
+0030 ldsfld          LegoBackEnd::_onGetTokenAndGetStateDone
+0035 ldarg.0         
+0036 ldsfld          System.String::Empty
+003b callvirt        LegoBackEndCallbackStr::Invoke
+0040 ldnull          
+0041 stsfld          LegoBackEnd::_onGetTokenAndGetStateDone
+0046 br              220
+004b ldarg.0         
+004c ldc.i4.3        
+004d bne.un          141
+0052 ldstr           ''
+0057 stsfld          LegoBackEnd::username
+005c ldc.i4.0        
+005d stsfld          LegoBackEnd::status
+0062 ldnull          
+0063 stsfld          LegoBackEnd::_cmdCurCommand
+0068 ldsfld          LegoBackEnd::_onGetTokenAndGetStateDone
+006d brfalse         136
+0072 ldsfld          LegoBackEnd::_onGetTokenAndGetStateDone
+0077 ldarg.0         
+0078 ldsfld          System.String::Empty
+007d callvirt        LegoBackEndCallbackStr::Invoke
+0082 ldnull          
+0083 stsfld          LegoBackEnd::_onGetTokenAndGetStateDone
+0088 br              220
+008d ldarg.0         
+008e brtrue          220
+0093 ldsfld          LegoBackEnd::_cmdGetToken
+0098 ldfld           LegoBackEndGetToken::username
+009d stsfld          LegoBackEnd::username
+00a2 ldc.i4.2        
+00a3 stsfld          LegoBackEnd::status
+00a8 ldsfld          LegoBackEnd::_cmdGetState
+00ad stsfld          LegoBackEnd::_cmdCurCommand
+00b2 ldsfld          LegoBackEnd::_cmdGetState
+00b7 ldsfld          LegoBackEnd::_cmdGetToken
+00bc ldfld           LegoBackEndGetToken::token
+00c1 ldsfld          LegoBackEnd::_cmdGetToken
+00c6 ldfld           LegoBackEndGetToken::username
+00cb ldnull          
+00cc ldftn           LegoBackEnd::OnGetStateDone
+00d2 newobj          LegoBackEndCallbackStr::.ctor
+00d7 callvirt        LegoBackEndGetState::GetState
+00dc ret             

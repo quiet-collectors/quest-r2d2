@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-11",
+  "scope": "Original supplied archives; checked before any recovery patch",
+  "inputs": [
+    {
+      "name": "d66ca361-8381-2257-70e7-1157e1ef6bd2-1711285296243.zip",
+      "path": "legacy/originals/d66ca361-8381-2257-70e7-1157e1ef6bd2-1711285296243.zip",
+      "size_bytes": 12184792,
+      "sha256": "a1e36ee241918a9fd69095d0dedfc250e2d06377ef00cb21973372e79146e0d6",
+      "matches_supplied_manifest": true
+    },
+    {
+      "name": "UnityWebPlayer.zip",
+      "path": "legacy/originals/UnityWebPlayer.zip",
+      "size_bytes": 126216435,
+      "sha256": "e049740583e448b78e1075fef4b5d963de418060afd6b6e491dbbdb0d239ea09",
+      "matches_supplied_manifest": true
+    },
+    {
+      "name": "htdocs.zip",
+      "path": "legacy/originals/htdocs.zip",
+      "size_bytes": 10890800,
+      "sha256": "90b31820daa196030e6dbaa1cf54facaedec2796b5bbddebbf647fdbf91623f6",
+      "matches_supplied_manifest": true
+    }
+  ]
+}

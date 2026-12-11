@@ -1,0 +1,208 @@
+
+METHOD LegoBackEndGetGridStatus::GetGridStatusStart RVA 0x1f460 signature 200001
+000c ldstr           '<root method="getbalancesheet"></root>'
+0011 ldc.i4.0        
+0012 newarr          System.Object
+0017 call            System.String::Format
+001c stloc.0         
+001d ldloc.0         
+001e call            LegoEncryptionSystem::Encrypt
+0023 stloc.1         
+0024 ldarg.0         
+0025 call            UnityEngine.Time::get_realtimeSinceStartup
+002a stfld           LegoBackEndCommand::_sendStartTime
+002f ldloc.1         
+0030 ldc.i4.s        39
+0032 call            LegoBackEndHttpUtil::PostMethod
+0037 ret             
+
+METHOD LegoBackEndSaveHighScore::SaveScoreStart RVA 0x1ffc0 signature 2005010e0e080808
+000c ldstr           '<root method="savescoretotoplist"><token>{0}</token><username>{1}</username><stage>{2}</stage><difficulty>{3}</difficulty><data><score>{4}</score></data></root>'
+0011 ldc.i4.5        
+0012 newarr          System.Object
+0017 dup             
+0018 ldc.i4.0        
+0019 ldarg.1         
+001a stelem.ref      
+001b dup             
+001c ldc.i4.1        
+001d ldarg.2         
+001e stelem.ref      
+001f dup             
+0020 ldc.i4.2        
+0021 ldarg.s         argument(0x0004)
+0023 box             System.Int32
+0028 stelem.ref      
+0029 dup             
+002a ldc.i4.3        
+002b ldarg.3         
+002c box             System.Int32
+0031 stelem.ref      
+0032 dup             
+0033 ldc.i4.4        
+0034 ldarg.s         argument(0x0005)
+0036 box             System.Int32
+003b stelem.ref      
+003c call            System.String::Format
+0041 stloc.0         
+0042 ldloc.0         
+0043 call            LegoEncryptionSystem::Encrypt
+0048 stloc.1         
+0049 ldloc.0         
+004a call            UnityEngine.Debug::Log
+004f ldarg.0         
+0050 call            UnityEngine.Time::get_realtimeSinceStartup
+0055 stfld           LegoBackEndCommand::_sendStartTime
+005a ldstr           '<savescoretotoplist send> {0}'
+005f ldloc.0         
+0060 call            System.String::Format
+0065 call            UnityEngine.Debug::Log
+006a ldloc.1         
+006b ldc.i4.s        39
+006d call            LegoBackEndHttpUtil::PostMethod
+0072 ret             
+
+METHOD LegoBackEndSetGridStatus::SetGridStatusStart RVA 0x20208 signature 2005010e0e0811840008
+000c ldstr           '<root method="addtoteamscores"><token>{0}</token><username>{1}</username><stage>{2}</stage><data><score teamnumber="{3}">{4}</score></data></root>'
+0011 ldc.i4.5        
+0012 newarr          System.Object
+0017 dup             
+0018 ldc.i4.0        
+0019 ldarg.1         
+001a stelem.ref      
+001b dup             
+001c ldc.i4.1        
+001d ldarg.2         
+001e stelem.ref      
+001f dup             
+0020 ldc.i4.2        
+0021 ldarg.3         
+0022 box             System.Int32
+0027 stelem.ref      
+0028 dup             
+0029 ldc.i4.3        
+002a ldarg.s         argument(0x0004)
+002c brtrue          55
+0031 ldc.i4.1        
+0032 br              56
+0037 ldc.i4.2        
+0038 box             System.Int32
+003d stelem.ref      
+003e dup             
+003f ldc.i4.4        
+0040 ldarg.s         argument(0x0005)
+0042 box             System.Int32
+0047 stelem.ref      
+0048 call            System.String::Format
+004d stloc.0         
+004e ldloc.0         
+004f call            LegoEncryptionSystem::Encrypt
+0054 stloc.1         
+0055 ldarg.0         
+0056 call            UnityEngine.Time::get_realtimeSinceStartup
+005b stfld           LegoBackEndCommand::_sendStartTime
+0060 ldstr           '<addtoteamscores send>: {0}'
+0065 ldloc.0         
+0066 call            System.String::Format
+006b call            UnityEngine.Debug::Log
+0070 ldloc.1         
+0071 ldc.i4.s        39
+0073 call            LegoBackEndHttpUtil::PostMethod
+0078 ret             
+
+METHOD BackEnd::OnLoadDone RVA 0x2a3ac signature 2002011182b40e
+000c ldc.i4.1        
+000d stloc.0         
+000e ldarg.0         
+000f ldarg.1         
+0010 stfld           BackEnd::commResult
+0015 ldarg.1         
+0016 brtrue          80
+001b ldarg.0         
+001c ldc.i4.1        
+001d stfld           BackEnd::isLoggedIn
+0022 ldarg.2         
+0023 call            PlayerSession::ParseXMLData
+0028 ldarg.0         
+0029 ldstr           'BackEnd player progress was read ok. Get Grid Status'
+002e stfld           BackEnd::_msg
+0033 ldstr           'Get Grid Status'
+0038 call            UnityEngine.Debug::Log
+003d ldarg.0         
+003e ldftn           BackEnd::OnGridLoadedFromLoad
+0044 newobj          LegoBackEndCallbackStr::.ctor
+0049 call            Grid::Load
+004e pop             
+004f ret             
+0050 ldarg.1         
+0051 ldc.i4.3        
+0052 bne.un          110
+0057 ldarg.0         
+0058 ldc.i4.0        
+0059 stfld           BackEnd::isLoggedIn
+005e ldarg.0         
+005f ldstr           'BackEnd player is not logged in.'
+0064 stfld           BackEnd::_msg
+0069 br              261
+006e ldarg.1         
+006f ldc.i4.2        
+0070 bne.un          188
+0075 ldarg.0         
+0076 ldfld           BackEnd::_retries
+007b ldc.i4.0        
+007c ble             172
+0081 ldarg.0         
+0082 ldstr           'BackEnd load operation error. Retrying.'
+0087 stfld           BackEnd::_msg
+008c ldc.i4.0        
+008d stloc.0         
+008e ldarg.0         
+008f call            UnityEngine.Time::get_realtimeSinceStartup
+0094 stfld           BackEnd::_tryLogInOnceAgainStartTime
+0099 ldarg.0         
+009a ldc.i4.1        
+009b stfld           BackEnd::_tryLogInOnceAgain
+00a0 ldarg.0         
+00a1 ldc.i4.4        
+00a2 stfld           BackEnd::commResult
+00a7 br              183
+00ac ldarg.0         
+00ad ldstr           'BackEnd load operation error.'
+00b2 stfld           BackEnd::_msg
+00b7 br              261
+00bc ldarg.1         
+00bd ldc.i4.1        
+00be bne.un          261
+00c3 ldarg.0         
+00c4 ldfld           BackEnd::_retries
+00c9 ldc.i4.0        
+00ca ble             250
+00cf ldarg.0         
+00d0 ldstr           'BackEnd load operation timeout. Retrying.'
+00d5 stfld           BackEnd::_msg
+00da ldc.i4.0        
+00db stloc.0         
+00dc ldarg.0         
+00dd call            UnityEngine.Time::get_realtimeSinceStartup
+00e2 stfld           BackEnd::_tryLogInOnceAgainStartTime
+00e7 ldarg.0         
+00e8 ldc.i4.1        
+00e9 stfld           BackEnd::_tryLogInOnceAgain
+00ee ldarg.0         
+00ef ldc.i4.4        
+00f0 stfld           BackEnd::commResult
+00f5 br              261
+00fa ldarg.0         
+00fb ldstr           'BackEnd load operation timeout.'
+0100 stfld           BackEnd::_msg
+0105 ldloc.0         
+0106 brfalse         287
+010b ldarg.0         
+010c ldfld           BackEnd::_onGetStateDone
+0111 ldarg.1         
+0112 ldarg.2         
+0113 callvirt        LegoBackEndCallbackStr::Invoke
+0118 ldarg.0         
+0119 ldnull          
+011a stfld           BackEnd::_onGetStateDone
+011f ret             

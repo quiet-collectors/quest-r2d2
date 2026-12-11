@@ -1,0 +1,1248 @@
+
+METHOD LegoBackEndCommand::.ctor RVA 0x1f290 signature 200001
+0001 ldarg.0         
+0002 call            System.Object::.ctor
+0007 ret             
+
+METHOD LegoBackEndCommand::GetStatus RVA 0x1f298 signature 20001182b4
+0001 ldarg.0         
+0002 ldfld           LegoBackEndCommand::_status
+0007 ret             
+
+METHOD LegoBackEndCommand::Update RVA 0x1f2a0 signature 200001
+000c ldarg.0         
+000d ldfld           LegoBackEndCommand::_status
+0012 ldc.i4.4        
+0013 bne.un          361
+0018 ldarg.0         
+0019 ldflda          LegoBackEndCommand::_timeout
+001e ldarg.0         
+001f ldflda          LegoBackEndCommand::_error
+0024 call            LegoBackEndHttpUtil::IsDone
+0029 stloc.0         
+002a ldarg.0         
+002b ldfld           LegoBackEndCommand::_error
+0030 brfalse         133
+0035 ldstr           '[BackEnd][{0}] Error: {1}'
+003a ldarg.0         
+003b ldfld           LegoBackEndCommand::_cmdNiceName
+0040 ldarg.0         
+0041 ldfld           LegoBackEndCommand::_error
+0046 box             System.Boolean
+004b call            System.String::Format
+0050 call            UnityEngine.Debug::Log
+0055 ldarg.0         
+0056 ldc.i4.2        
+0057 stfld           LegoBackEndCommand::_status
+005c ldarg.0         
+005d ldfld           LegoBackEndCommand::_onCommandDone
+0062 brfalse         132
+0067 ldarg.0         
+0068 ldfld           LegoBackEndCommand::_onCommandDone
+006d ldarg.0         
+006e ldfld           LegoBackEndCommand::_status
+0073 ldsfld          System.String::Empty
+0078 callvirt        LegoBackEndCallbackStr::Invoke
+007d ldarg.0         
+007e ldnull          
+007f stfld           LegoBackEndCommand::_onCommandDone
+0084 ret             
+0085 ldarg.0         
+0086 ldfld           LegoBackEndCommand::_timeout
+008b brfalse         224
+0090 ldstr           '[BackEnd][{0}] Timeout: {1}'
+0095 ldarg.0         
+0096 ldfld           LegoBackEndCommand::_cmdNiceName
+009b ldarg.0         
+009c ldfld           LegoBackEndCommand::_timeout
+00a1 box             System.Boolean
+00a6 call            System.String::Format
+00ab call            UnityEngine.Debug::Log
+00b0 ldarg.0         
+00b1 ldc.i4.1        
+00b2 stfld           LegoBackEndCommand::_status
+00b7 ldarg.0         
+00b8 ldfld           LegoBackEndCommand::_onCommandDone
+00bd brfalse         223
+00c2 ldarg.0         
+00c3 ldfld           LegoBackEndCommand::_onCommandDone
+00c8 ldarg.0         
+00c9 ldfld           LegoBackEndCommand::_status
+00ce ldsfld          System.String::Empty
+00d3 callvirt        LegoBackEndCallbackStr::Invoke
+00d8 ldarg.0         
+00d9 ldnull          
+00da stfld           LegoBackEndCommand::_onCommandDone
+00df ret             
+00e0 ldloc.0         
+00e1 brfalse         361
+00e6 ldstr           '[BackEnd][{0}] Ok'
+00eb ldarg.0         
+00ec ldfld           LegoBackEndCommand::_cmdNiceName
+00f1 call            System.String::Format
+00f6 call            UnityEngine.Debug::Log
+00fb ldarg.0         
+00fc ldarg.0         
+00fd ldflda          LegoBackEndCommand::msg
+0102 callvirt        LegoBackEndCommand::CommandEnd
+0107 brfalse         280
+010c ldarg.0         
+010d ldc.i4.0        
+010e stfld           LegoBackEndCommand::_status
+0113 br              320
+0118 ldarg.0         
+0119 ldfld           LegoBackEndCommand::msg
+011e ldstr           'NOT_LOGGED_IN'
+0123 call            System.String::op_Equality
+0128 brfalse         313
+012d ldarg.0         
+012e ldc.i4.3        
+012f stfld           LegoBackEndCommand::_status
+0134 br              320
+0139 ldarg.0         
+013a ldc.i4.2        
+013b stfld           LegoBackEndCommand::_status
+0140 ldarg.0         
+0141 ldfld           LegoBackEndCommand::_onCommandDone
+0146 brfalse         361
+014b ldarg.0         
+014c ldfld           LegoBackEndCommand::_onCommandDone
+0151 ldarg.0         
+0152 ldfld           LegoBackEndCommand::_status
+0157 ldarg.0         
+0158 ldfld           LegoBackEndCommand::msg
+015d callvirt        LegoBackEndCallbackStr::Invoke
+0162 ldarg.0         
+0163 ldnull          
+0164 stfld           LegoBackEndCommand::_onCommandDone
+0169 ret             
+
+METHOD LegoBackEndCommand::CommandEnd RVA 0x1f40c signature 200102100e
+0001 ldarg.1         
+0002 ldsfld          System.String::Empty
+0007 stind.ref       
+0008 ldc.i4.1        
+0009 ret             
+
+METHOD LegoBackEndGetURLs::.ctor RVA 0x1fd6c signature 200001
+0001 ldarg.0         
+0002 call            LegoBackEndCommand::.ctor
+0007 ldarg.0         
+0008 ldstr           'getURLs'
+000d stfld           LegoBackEndCommand::_cmdNiceName
+0012 ret             
+
+METHOD LegoBackEndGetURLs::GetURLs RVA 0x1fd80 signature 2002010e12878c
+0001 ldarg.0         
+0002 dup             
+0003 ldfld           LegoBackEndCommand::_onCommandDone
+0008 ldarg.2         
+0009 call            System.Delegate::Combine
+000e castclass       .LegoBackEndCallbackStr
+0013 stfld           LegoBackEndCommand::_onCommandDone
+0018 ldarg.0         
+0019 ldc.i4.4        
+001a stfld           LegoBackEndCommand::_status
+001f ldarg.0         
+0020 ldarg.1         
+0021 call            LegoBackEndGetURLs::GetURLsStart
+0026 ret             
+
+METHOD LegoBackEndGetURLs::GetURLsStart RVA 0x1fda8 signature 2001010e
+000c ldstr           '<root method="getloginurl"></root>'
+0011 ldarg.1         
+0012 call            System.String::Format
+0017 stloc.0         
+0018 ldloc.0         
+0019 call            LegoEncryptionSystem::Encrypt
+001e stloc.1         
+001f ldarg.0         
+0020 call            UnityEngine.Time::get_realtimeSinceStartup
+0025 stfld           LegoBackEndCommand::_sendStartTime
+002a ldstr           '<getloginurl send> {0}'
+002f ldloc.0         
+0030 call            System.String::Format
+0035 call            UnityEngine.Debug::Log
+003a ldloc.1         
+003b ldc.i4.s        39
+003d call            LegoBackEndHttpUtil::PostMethod
+0042 ret             
+
+METHOD LegoBackEndGetURLs::CommandEnd RVA 0x1fdec signature 200102100e
+000c call            LegoBackEndHttpUtil::GetData
+0011 stloc.0         
+0012 ldloc.0         
+0013 ldsfld          System.String::Empty
+0018 call            System.String::op_Equality
+001d brfalse         43
+0022 ldarg.1         
+0023 ldstr           ''
+0028 stind.ref       
+0029 ldc.i4.0        
+002a ret             
+002b ldloc.0         
+002c call            LegoBackEndResponseParser::ParseFirstResponse
+0031 stloc.1         
+0032 ldloc.1         
+0033 call            LegoEncryptionSystem::Decrypt
+0038 stloc.2         
+0039 ldarg.1         
+003a ldloc.2         
+003b stind.ref       
+003c ldloc.2         
+003d ldstr           'method="getloginurl"'
+0042 callvirt        System.String::IndexOf
+0047 ldc.i4.m1       
+0048 beq             88
+004d ldarg.1         
+004e ldarg.0         
+004f ldloc.2         
+0050 call            LegoBackEndGetURLs::parseGetURLs
+0055 stind.ref       
+0056 ldc.i4.1        
+0057 ret             
+0058 ldarg.1         
+0059 ldloc.2         
+005a stind.ref       
+005b ldc.i4.0        
+005c ret             
+
+METHOD LegoBackEndGetURLs::parseGetURLs RVA 0x1fe4c signature 20010e0e
+000c ldstr           '<loginurl>'
+0011 stloc.0         
+0012 ldstr           '</loginurl>'
+0017 stloc.1         
+0018 ldarg.1         
+0019 ldc.i4.2        
+001a newarr          System.String
+001f dup             
+0020 ldc.i4.0        
+0021 ldloc.0         
+0022 stelem.ref      
+0023 dup             
+0024 ldc.i4.1        
+0025 ldloc.1         
+0026 stelem.ref      
+0027 ldc.i4.0        
+0028 callvirt        System.String::Split
+002d stloc.2         
+002e ldloc.2         
+002f ldlen           
+0030 conv.i4         
+0031 ldc.i4.1        
+0032 ble             59
+0037 ldloc.2         
+0038 ldc.i4.1        
+0039 ldelem.ref      
+003a ret             
+003b ldnull          
+003c ret             
+
+METHOD LegoBackEnd::SetURI RVA 0x204f0 signature 0001010e
+0001 ldarg.0         
+0002 stsfld          LegoBackEnd::URI
+0007 ret             
+
+METHOD LegoBackEnd::GetURLs RVA 0x207c4 signature 00010112878c
+0001 ldc.i4.0        
+0002 stsfld          LegoBackEnd::cancel
+0007 ldarg.0         
+0008 stsfld          LegoBackEnd::_onGetURLsDone
+000d ldc.i4.6        
+000e stsfld          LegoBackEnd::status
+0013 ldsfld          LegoBackEnd::_cmdGetURLs
+0018 stsfld          LegoBackEnd::_cmdCurCommand
+001d ldsfld          LegoBackEnd::_cmdGetURLs
+0022 ldsfld          System.String::Empty
+0027 ldnull          
+0028 ldftn           LegoBackEnd::OnGetURLsDone
+002e newobj          LegoBackEndCallbackStr::.ctor
+0033 callvirt        LegoBackEndGetURLs::GetURLs
+0038 ret             
+
+METHOD LegoBackEnd::OnGetURLsDone RVA 0x20800 signature 0002011182b40e
+000c ldc.i4.0        
+000d stsfld          LegoBackEnd::status
+0012 ldnull          
+0013 stsfld          LegoBackEnd::_cmdCurCommand
+0018 ldsfld          LegoBackEnd::cancel
+001d brtrue          46
+0022 ldsfld          LegoBackEnd::_onGetURLsDone
+0027 ldarg.0         
+0028 ldarg.1         
+0029 callvirt        LegoBackEndCallbackStr::Invoke
+002e ret             
+
+METHOD LegoBackEndHttpUtil::.ctor RVA 0x20cc0 signature 200001
+0001 ldarg.0         
+0002 call            System.Object::.ctor
+0007 ret             
+
+METHOD LegoBackEndHttpUtil::PostMethod RVA 0x20cc8 signature 0002010e08
+000c newobj          UnityEngine.WWWForm::.ctor
+0011 stloc.0         
+0012 ldloc.0         
+0013 ldstr           'Input'
+0018 ldarg.0         
+0019 callvirt        UnityEngine.WWWForm::AddField
+001e ldloc.0         
+001f ldstr           'GameId'
+0024 ldarg.1         
+0025 callvirt        UnityEngine.WWWForm::AddField
+002a ldsfld          LegoBackEnd::URI
+002f ldloc.0         
+0030 newobj          UnityEngine.WWW::.ctor
+0035 stsfld          LegoBackEndHttpUtil::www
+003a call            UnityEngine.Time::get_realtimeSinceStartup
+003f stsfld          LegoBackEndHttpUtil::sendTime
+0044 ret             
+
+METHOD LegoBackEndHttpUtil::IsDone RVA 0x20d10 signature 00020210021002
+000c ldsfld          LegoBackEndHttpUtil::www
+0011 ldnull          
+0012 beq             92
+0017 ldsfld          LegoBackEndHttpUtil::www
+001c callvirt        UnityEngine.WWW::get_error
+0021 brfalse         46
+0026 ldarg.1         
+0027 ldc.i4.1        
+0028 stind.i1        
+0029 ldarg.0         
+002a ldc.i4.0        
+002b stind.i1        
+002c ldc.i4.1        
+002d ret             
+002e call            UnityEngine.Time::get_realtimeSinceStartup
+0033 ldsfld          LegoBackEndHttpUtil::sendTime
+0038 sub             
+0039 ldc.r4          30.0
+003e bge.un          84
+0043 ldarg.1         
+0044 ldc.i4.0        
+0045 stind.i1        
+0046 ldarg.0         
+0047 ldc.i4.0        
+0048 stind.i1        
+0049 ldsfld          LegoBackEndHttpUtil::www
+004e callvirt        UnityEngine.WWW::get_isDone
+0053 ret             
+0054 ldarg.1         
+0055 ldc.i4.0        
+0056 stind.i1        
+0057 ldarg.0         
+0058 ldc.i4.1        
+0059 stind.i1        
+005a ldc.i4.1        
+005b ret             
+005c ldarg.1         
+005d ldc.i4.1        
+005e stind.i1        
+005f ldarg.0         
+0060 ldc.i4.0        
+0061 stind.i1        
+0062 ldc.i4.1        
+0063 ret             
+
+METHOD LegoBackEndHttpUtil::GetData RVA 0x20d74 signature 00000e
+000c ldsfld          LegoBackEndHttpUtil::www
+0011 callvirt        UnityEngine.WWW::get_error
+0016 brfalse         43
+001b ldstr           'LegoBackEndHttpUtil.GetData: www.error is not null.'
+0020 call            UnityEngine.Debug::Log
+0025 ldsfld          System.String::Empty
+002a ret             
+002b ldsfld          LegoBackEndHttpUtil::www
+0030 ldnull          
+0031 beq             65
+0036 ldsfld          LegoBackEndHttpUtil::www
+003b callvirt        UnityEngine.WWW::get_data
+0040 ret             
+0041 ldsfld          System.String::Empty
+0046 ret             
+
+METHOD LegoBackEndResponseParser::.ctor RVA 0x20dbc signature 200001
+0001 ldarg.0         
+0002 call            System.Object::.ctor
+0007 ret             
+
+METHOD LegoBackEndResponseParser::ParseFirstResponse RVA 0x20dc4 signature 00010e0e
+000c ldarg.0         
+000d newobj          System.IO.StringReader::.ctor
+0012 stloc.0         
+0013 ldloc.0         
+0014 newobj          System.Xml.XmlTextReader::.ctor
+0019 stloc.1         
+001a ldsfld          System.String::Empty
+001f stloc.2         
+0020 br              99
+0025 ldloc.1         
+0026 callvirt        System.Xml.XmlTextReader::get_NodeType
+002b stloc.3         
+002c ldloc.3         
+002d ldc.i4.1        
+002e sub             
+002f switch          [77, 64, 87]
+0040 ldloc.3         
+0041 ldc.i4.s        15
+0043 beq             82
+0048 br              99
+004d br              99
+0052 br              99
+0057 ldloc.1         
+0058 callvirt        System.Xml.XmlTextReader::get_Value
+005d stloc.2         
+005e br              99
+0063 ldloc.1         
+0064 callvirt        System.Xml.XmlTextReader::Read
+0069 brtrue          37
+006e ldloc.1         
+006f callvirt        System.Xml.XmlTextReader::Close
+0074 ldloc.0         
+0075 callvirt        System.IO.TextReader::Close
+007a ldloc.2         
+007b ret             
+
+METHOD LegoBackEndResponseParser::ParseGetTokenResponse RVA 0x20e40 signature 0003020e100e100e
+000c ldarg.1         
+000d ldsfld          System.String::Empty
+0012 stind.ref       
+0013 ldarg.2         
+0014 ldsfld          System.String::Empty
+0019 stind.ref       
+001a ldc.i4.0        
+001b stloc.0         
+001c ldarg.0         
+001d newobj          System.IO.StringReader::.ctor
+0022 stloc.1         
+0023 ldloc.1         
+0024 newobj          System.Xml.XmlTextReader::.ctor
+0029 stloc.2         
+002a br              236
+002f ldloc.2         
+0030 callvirt        System.Xml.XmlTextReader::get_NodeType
+0035 stloc.3         
+0036 ldloc.3         
+0037 ldc.i4.1        
+0038 sub             
+0039 switch          [87, 74, 181]
+004a ldloc.3         
+004b ldc.i4.s        15
+004d beq             176
+0052 br              236
+0057 ldloc.2         
+0058 callvirt        System.Xml.XmlTextReader::get_Name
+005d stloc.s         local(0x0004)
+005f ldloc.s         local(0x0004)
+0061 brfalse         171
+0066 ldloc.s         local(0x0004)
+0068 call            System.String::IsInterned
+006d stloc.s         local(0x0004)
+006f nop             
+0070 ldloc.s         local(0x0004)
+0072 ldstr           'root'
+0077 bne.un          132
+007c ldc.i4.1        
+007d stloc.0         
+007e br              171
+0083 nop             
+0084 ldloc.s         local(0x0004)
+0086 ldstr           'token'
+008b bne.un          152
+0090 ldc.i4.2        
+0091 stloc.0         
+0092 br              171
+0097 nop             
+0098 ldloc.s         local(0x0004)
+009a ldstr           'username'
+009f bne.un          171
+00a4 ldc.i4.3        
+00a5 stloc.0         
+00a6 br              171
+00ab br              236
+00b0 br              236
+00b5 ldloc.0         
+00b6 stloc.s         local(0x0005)
+00b8 ldloc.s         local(0x0005)
+00ba ldc.i4.2        
+00bb beq             205
+00c0 ldloc.s         local(0x0005)
+00c2 ldc.i4.3        
+00c3 beq             218
+00c8 br              231
+00cd ldarg.1         
+00ce ldloc.2         
+00cf callvirt        System.Xml.XmlTextReader::get_Value
+00d4 stind.ref       
+00d5 br              231
+00da ldarg.2         
+00db ldloc.2         
+00dc callvirt        System.Xml.XmlTextReader::get_Value
+00e1 stind.ref       
+00e2 br              231
+00e7 br              236
+00ec ldloc.2         
+00ed callvirt        System.Xml.XmlTextReader::Read
+00f2 brtrue          47
+00f7 ldloc.2         
+00f8 callvirt        System.Xml.XmlTextReader::Close
+00fd ldloc.1         
+00fe callvirt        System.IO.TextReader::Close
+0103 ldc.i4.1        
+0104 ret             
+
+METHOD LegoEncryptionSystem::.ctor RVA 0x20f48 signature 200001
+0001 ldarg.0         
+0002 call            System.Object::.ctor
+0007 ret             
+
+METHOD LegoEncryptionSystem::.cctor RVA 0x20f50 signature 000001
+0001 ldc.i4.s        64
+0003 newarr          System.Char
+0008 dup             
+0009 ldtoken         <PrivateImplementationDetails>::$$field-0
+000e call            System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+0013 stsfld          LegoEncryptionSystem::_b64Chars
+0018 ldstr           '17F4F048-3DCB-4146-8E0C-2076E37A18E0'
+001d stsfld          LegoEncryptionSystem::_encryptionKeySW
+0022 ret             
+
+METHOD LegoEncryptionSystem::buildB64Lookup RVA 0x20f74 signature 00001d08
+000c ldc.i4          256
+0011 newarr          System.Int32
+0016 stloc.0         
+0017 ldc.i4.0        
+0018 stloc.1         
+0019 br              44
+001e ldloc.0         
+001f ldsfld          LegoEncryptionSystem::_b64Chars
+0024 ldloc.1         
+0025 ldelem.u2       
+0026 ldloc.1         
+0027 stelem.i4       
+0028 ldloc.1         
+0029 ldc.i4.1        
+002a add             
+002b stloc.1         
+002c ldloc.1         
+002d ldsfld          LegoEncryptionSystem::_b64Chars
+0032 ldlen           
+0033 conv.i4         
+0034 blt             30
+0039 ldloc.0         
+003a ret             
+
+METHOD LegoEncryptionSystem::utf8Encode RVA 0x20fb0 signature 00010e0e
+000c ldstr           ''
+0011 stloc.0         
+0012 ldc.i4.0        
+0013 stloc.1         
+0014 br              201
+0019 ldarg.0         
+001a ldloc.1         
+001b callvirt        System.String::get_Chars
+0020 stloc.2         
+0021 ldloc.2         
+0022 ldc.i4          128
+0027 bge             62
+002c ldloc.0         
+002d ldloc.2         
+002e call            System.Char::ConvertFromUtf32
+0033 call            System.String::Concat
+0038 stloc.0         
+0039 br              197
+003e ldloc.2         
+003f ldc.i4.s        127
+0041 ble             129
+0046 ldloc.2         
+0047 ldc.i4          2048
+004c bge             129
+0051 ldloc.0         
+0052 ldloc.2         
+0053 ldc.i4.6        
+0054 shr             
+0055 ldc.i4          192
+005a or              
+005b call            System.Char::ConvertFromUtf32
+0060 call            System.String::Concat
+0065 stloc.0         
+0066 ldloc.0         
+0067 ldloc.2         
+0068 ldc.i4.s        63
+006a and             
+006b ldc.i4          128
+0070 or              
+0071 call            System.Char::ConvertFromUtf32
+0076 call            System.String::Concat
+007b stloc.0         
+007c br              197
+0081 ldloc.0         
+0082 ldloc.2         
+0083 ldc.i4.s        12
+0085 shr             
+0086 ldc.i4          224
+008b or              
+008c call            System.Char::ConvertFromUtf32
+0091 call            System.String::Concat
+0096 stloc.0         
+0097 ldloc.0         
+0098 ldloc.2         
+0099 ldc.i4.6        
+009a shr             
+009b ldc.i4.s        63
+009d and             
+009e ldc.i4          128
+00a3 or              
+00a4 call            System.Char::ConvertFromUtf32
+00a9 call            System.String::Concat
+00ae stloc.0         
+00af ldloc.0         
+00b0 ldloc.2         
+00b1 ldc.i4.s        63
+00b3 and             
+00b4 ldc.i4          128
+00b9 or              
+00ba call            System.Char::ConvertFromUtf32
+00bf call            System.String::Concat
+00c4 stloc.0         
+00c5 ldloc.1         
+00c6 ldc.i4.1        
+00c7 add             
+00c8 stloc.1         
+00c9 ldloc.1         
+00ca ldarg.0         
+00cb callvirt        System.String::get_Length
+00d0 blt             25
+00d5 ldloc.0         
+00d6 ret             
+
+METHOD LegoEncryptionSystem::utf8Decode RVA 0x21088 signature 00010e0e
+000c ldstr           ''
+0011 stloc.0         
+0012 ldc.i4.0        
+0013 stloc.1         
+0014 br              340
+0019 ldarg.0         
+001a ldloc.1         
+001b callvirt        System.String::get_Chars
+0020 stloc.2         
+0021 ldloc.2         
+0022 ldc.i4          128
+0027 bge             67
+002c ldloc.0         
+002d ldloc.2         
+002e conv.u2         
+002f box             System.Char
+0034 call            System.String::Concat
+0039 stloc.0         
+003a ldloc.1         
+003b ldc.i4.1        
+003c add             
+003d stloc.1         
+003e br              340
+0043 ldloc.2         
+0044 ldc.i4          193
+0049 ble             136
+004e ldloc.2         
+004f ldc.i4          223
+0054 bgt             136
+0059 ldarg.0         
+005a ldloc.1         
+005b ldc.i4.1        
+005c add             
+005d callvirt        System.String::get_Chars
+0062 stloc.3         
+0063 ldloc.2         
+0064 ldc.i4.s        31
+0066 and             
+0067 ldc.i4.6        
+0068 shl             
+0069 stloc.2         
+006a ldloc.3         
+006b ldc.i4.s        63
+006d and             
+006e stloc.3         
+006f ldloc.0         
+0070 ldloc.2         
+0071 ldloc.3         
+0072 or              
+0073 conv.u2         
+0074 box             System.Char
+0079 call            System.String::Concat
+007e stloc.0         
+007f ldloc.1         
+0080 ldc.i4.2        
+0081 add             
+0082 stloc.1         
+0083 br              340
+0088 ldloc.2         
+0089 ldc.i4          224
+008e blt             229
+0093 ldloc.2         
+0094 ldc.i4          239
+0099 bgt             229
+009e ldarg.0         
+009f ldloc.1         
+00a0 ldc.i4.1        
+00a1 add             
+00a2 callvirt        System.String::get_Chars
+00a7 stloc.3         
+00a8 ldarg.0         
+00a9 ldloc.1         
+00aa ldc.i4.2        
+00ab add             
+00ac callvirt        System.String::get_Chars
+00b1 stloc.s         local(0x0004)
+00b3 ldloc.2         
+00b4 ldc.i4.s        15
+00b6 and             
+00b7 ldc.i4.s        12
+00b9 shl             
+00ba stloc.2         
+00bb ldloc.3         
+00bc ldc.i4.s        63
+00be and             
+00bf ldc.i4.6        
+00c0 shl             
+00c1 stloc.3         
+00c2 ldloc.s         local(0x0004)
+00c4 ldc.i4.s        63
+00c6 and             
+00c7 stloc.s         local(0x0004)
+00c9 ldloc.0         
+00ca ldloc.2         
+00cb ldloc.3         
+00cc or              
+00cd ldloc.s         local(0x0004)
+00cf or              
+00d0 conv.u2         
+00d1 box             System.Char
+00d6 call            System.String::Concat
+00db stloc.0         
+00dc ldloc.1         
+00dd ldc.i4.3        
+00de add             
+00df stloc.1         
+00e0 br              340
+00e5 ldloc.2         
+00e6 ldc.i4          240
+00eb blt             340
+00f0 ldloc.2         
+00f1 ldc.i4          244
+00f6 bgt             340
+00fb ldarg.0         
+00fc ldloc.1         
+00fd ldc.i4.1        
+00fe add             
+00ff callvirt        System.String::get_Chars
+0104 stloc.3         
+0105 ldarg.0         
+0106 ldloc.1         
+0107 ldc.i4.2        
+0108 add             
+0109 callvirt        System.String::get_Chars
+010e stloc.s         local(0x0004)
+0110 ldarg.0         
+0111 ldloc.1         
+0112 ldc.i4.3        
+0113 add             
+0114 callvirt        System.String::get_Chars
+0119 stloc.s         local(0x0005)
+011b ldloc.2         
+011c ldc.i4.7        
+011d and             
+011e ldc.i4.s        18
+0120 shl             
+0121 stloc.2         
+0122 ldloc.3         
+0123 ldc.i4.s        63
+0125 and             
+0126 ldc.i4.s        12
+0128 shl             
+0129 stloc.3         
+012a ldloc.s         local(0x0004)
+012c ldc.i4.s        63
+012e and             
+012f ldc.i4.6        
+0130 shl             
+0131 stloc.s         local(0x0004)
+0133 ldloc.s         local(0x0005)
+0135 ldc.i4.s        63
+0137 and             
+0138 stloc.s         local(0x0005)
+013a ldloc.0         
+013b ldloc.2         
+013c ldloc.3         
+013d or              
+013e ldloc.s         local(0x0004)
+0140 or              
+0141 ldloc.s         local(0x0005)
+0143 or              
+0144 conv.u2         
+0145 box             System.Char
+014a call            System.String::Concat
+014f stloc.0         
+0150 ldloc.1         
+0151 ldc.i4.4        
+0152 add             
+0153 stloc.1         
+0154 ldloc.1         
+0155 ldarg.0         
+0156 callvirt        System.String::get_Length
+015b blt             25
+0160 ldloc.0         
+0161 ret             
+
+METHOD LegoEncryptionSystem::decodeBase64 RVA 0x211ec signature 00020e0e0e
+000c ldstr           ''
+0011 stloc.0         
+0012 ldc.i4.0        
+0013 stloc.1         
+0014 ldc.i4.0        
+0015 stloc.2         
+0016 ldc.i4.0        
+0017 stloc.3         
+0018 ldc.i4.0        
+0019 stloc.s         local(0x0004)
+001b ldc.i4.0        
+001c stloc.s         local(0x0005)
+001e ldc.i4.0        
+001f stloc.s         local(0x0006)
+0021 ldc.i4.0        
+0022 stloc.s         local(0x0007)
+0024 br              291
+0029 ldsfld          LegoEncryptionSystem::_b64Lookup
+002e ldarg.0         
+002f ldloc.s         local(0x0007)
+0031 callvirt        System.String::get_Chars
+0036 ldelem.i4       
+0037 stloc.3         
+0038 ldsfld          LegoEncryptionSystem::_b64Lookup
+003d ldarg.0         
+003e ldloc.s         local(0x0007)
+0040 ldc.i4.1        
+0041 add             
+0042 callvirt        System.String::get_Chars
+0047 ldelem.i4       
+0048 stloc.s         local(0x0004)
+004a ldsfld          LegoEncryptionSystem::_b64Lookup
+004f ldarg.0         
+0050 ldloc.s         local(0x0007)
+0052 ldc.i4.2        
+0053 add             
+0054 callvirt        System.String::get_Chars
+0059 ldelem.i4       
+005a stloc.s         local(0x0005)
+005c ldsfld          LegoEncryptionSystem::_b64Lookup
+0061 ldarg.0         
+0062 ldloc.s         local(0x0007)
+0064 ldc.i4.3        
+0065 add             
+0066 callvirt        System.String::get_Chars
+006b ldelem.i4       
+006c stloc.s         local(0x0006)
+006e ldloc.3         
+006f ldc.i4.2        
+0070 shl             
+0071 ldc.i4          255
+0076 and             
+0077 ldloc.s         local(0x0004)
+0079 ldc.i4.4        
+007a shr             
+007b or              
+007c stloc.2         
+007d ldloc.0         
+007e ldloc.2         
+007f ldarg.1         
+0080 ldloc.1         
+0081 ldarg.1         
+0082 callvirt        System.String::get_Length
+0087 rem             
+0088 callvirt        System.String::get_Chars
+008d xor             
+008e call            System.Char::ConvertFromUtf32
+0093 call            System.String::Concat
+0098 stloc.0         
+0099 ldloc.1         
+009a ldc.i4.1        
+009b add             
+009c stloc.1         
+009d ldarg.0         
+009e ldloc.s         local(0x0007)
+00a0 ldc.i4.2        
+00a1 add             
+00a2 callvirt        System.String::get_Chars
+00a7 ldc.i4.s        61
+00a9 beq             222
+00ae ldloc.s         local(0x0004)
+00b0 ldc.i4.4        
+00b1 shl             
+00b2 ldc.i4          255
+00b7 and             
+00b8 ldloc.s         local(0x0005)
+00ba ldc.i4.2        
+00bb shr             
+00bc or              
+00bd stloc.2         
+00be ldloc.0         
+00bf ldloc.2         
+00c0 ldarg.1         
+00c1 ldloc.1         
+00c2 ldarg.1         
+00c3 callvirt        System.String::get_Length
+00c8 rem             
+00c9 callvirt        System.String::get_Chars
+00ce xor             
+00cf call            System.Char::ConvertFromUtf32
+00d4 call            System.String::Concat
+00d9 stloc.0         
+00da ldloc.1         
+00db ldc.i4.1        
+00dc add             
+00dd stloc.1         
+00de ldarg.0         
+00df ldloc.s         local(0x0007)
+00e1 ldc.i4.3        
+00e2 add             
+00e3 callvirt        System.String::get_Chars
+00e8 ldc.i4.s        61
+00ea beq             285
+00ef ldloc.s         local(0x0005)
+00f1 ldc.i4.6        
+00f2 shl             
+00f3 ldc.i4          255
+00f8 and             
+00f9 ldloc.s         local(0x0006)
+00fb or              
+00fc stloc.2         
+00fd ldloc.0         
+00fe ldloc.2         
+00ff ldarg.1         
+0100 ldloc.1         
+0101 ldarg.1         
+0102 callvirt        System.String::get_Length
+0107 rem             
+0108 callvirt        System.String::get_Chars
+010d xor             
+010e call            System.Char::ConvertFromUtf32
+0113 call            System.String::Concat
+0118 stloc.0         
+0119 ldloc.1         
+011a ldc.i4.1        
+011b add             
+011c stloc.1         
+011d ldloc.s         local(0x0007)
+011f ldc.i4.4        
+0120 add             
+0121 stloc.s         local(0x0007)
+0123 ldloc.s         local(0x0007)
+0125 ldarg.0         
+0126 callvirt        System.String::get_Length
+012b blt             41
+0130 ldloc.0         
+0131 ret             
+
+METHOD LegoEncryptionSystem::encodeBase64 RVA 0x21320 signature 00020e0e0e
+000c ldstr           ''
+0011 stloc.0         
+0012 ldarg.0         
+0013 callvirt        System.String::get_Length
+0018 stloc.1         
+0019 ldc.i4.0        
+001a stloc.2         
+001b ldc.i4.0        
+001c stloc.3         
+001d br              523
+0022 ldarg.0         
+0023 ldloc.3         
+0024 callvirt        System.String::get_Chars
+0029 ldarg.1         
+002a ldloc.3         
+002b ldarg.1         
+002c callvirt        System.String::get_Length
+0031 rem             
+0032 callvirt        System.String::get_Chars
+0037 xor             
+0038 ldc.i4.2        
+0039 shr             
+003a stloc.2         
+003b ldloc.0         
+003c ldsfld          LegoEncryptionSystem::_b64Chars
+0041 ldloc.2         
+0042 ldelem.u2       
+0043 box             System.Char
+0048 call            System.String::Concat
+004d stloc.0         
+004e ldloc.1         
+004f ldloc.3         
+0050 sub             
+0051 ldc.i4.1        
+0052 bne.un          155
+0057 ldarg.0         
+0058 ldloc.3         
+0059 callvirt        System.String::get_Chars
+005e ldarg.1         
+005f ldloc.3         
+0060 ldarg.1         
+0061 callvirt        System.String::get_Length
+0066 rem             
+0067 callvirt        System.String::get_Chars
+006c xor             
+006d ldc.i4.4        
+006e shl             
+006f ldc.i4.s        48
+0071 and             
+0072 stloc.2         
+0073 ldloc.0         
+0074 ldsfld          LegoEncryptionSystem::_b64Chars
+0079 ldloc.2         
+007a ldelem.u2       
+007b box             System.Char
+0080 call            System.String::Concat
+0085 stloc.0         
+0086 ldloc.0         
+0087 ldstr           '=='
+008c call            System.String::Concat
+0091 stloc.0         
+0092 ldloc.3         
+0093 ldc.i4.1        
+0094 add             
+0095 stloc.3         
+0096 br              523
+009b ldloc.1         
+009c ldloc.3         
+009d sub             
+009e ldc.i4.2        
+009f bne.un          314
+00a4 ldarg.0         
+00a5 ldloc.3         
+00a6 callvirt        System.String::get_Chars
+00ab ldarg.1         
+00ac ldloc.3         
+00ad ldarg.1         
+00ae callvirt        System.String::get_Length
+00b3 rem             
+00b4 callvirt        System.String::get_Chars
+00b9 xor             
+00ba ldc.i4.4        
+00bb shl             
+00bc ldc.i4.s        48
+00be and             
+00bf ldarg.0         
+00c0 ldloc.3         
+00c1 ldc.i4.1        
+00c2 add             
+00c3 callvirt        System.String::get_Chars
+00c8 ldarg.1         
+00c9 ldloc.3         
+00ca ldc.i4.1        
+00cb add             
+00cc ldarg.1         
+00cd callvirt        System.String::get_Length
+00d2 rem             
+00d3 callvirt        System.String::get_Chars
+00d8 xor             
+00d9 ldc.i4.4        
+00da shr             
+00db or              
+00dc stloc.2         
+00dd ldloc.0         
+00de ldsfld          LegoEncryptionSystem::_b64Chars
+00e3 ldloc.2         
+00e4 ldelem.u2       
+00e5 box             System.Char
+00ea call            System.String::Concat
+00ef stloc.0         
+00f0 ldarg.0         
+00f1 ldloc.3         
+00f2 ldc.i4.1        
+00f3 add             
+00f4 callvirt        System.String::get_Chars
+00f9 ldarg.1         
+00fa ldloc.3         
+00fb ldc.i4.1        
+00fc add             
+00fd ldarg.1         
+00fe callvirt        System.String::get_Length
+0103 rem             
+0104 callvirt        System.String::get_Chars
+0109 xor             
+010a stloc.2         
+010b ldloc.2         
+010c ldc.i4.2        
+010d shl             
+010e ldc.i4.s        60
+0110 and             
+0111 stloc.2         
+0112 ldloc.0         
+0113 ldsfld          LegoEncryptionSystem::_b64Chars
+0118 ldloc.2         
+0119 ldelem.u2       
+011a box             System.Char
+011f call            System.String::Concat
+0124 stloc.0         
+0125 ldloc.0         
+0126 ldstr           '='
+012b call            System.String::Concat
+0130 stloc.0         
+0131 ldloc.3         
+0132 ldc.i4.2        
+0133 add             
+0134 stloc.3         
+0135 br              523
+013a ldarg.0         
+013b ldloc.3         
+013c callvirt        System.String::get_Chars
+0141 ldarg.1         
+0142 ldloc.3         
+0143 ldarg.1         
+0144 callvirt        System.String::get_Length
+0149 rem             
+014a callvirt        System.String::get_Chars
+014f xor             
+0150 ldc.i4.4        
+0151 shl             
+0152 ldc.i4.s        48
+0154 and             
+0155 ldarg.0         
+0156 ldloc.3         
+0157 ldc.i4.1        
+0158 add             
+0159 callvirt        System.String::get_Chars
+015e ldarg.1         
+015f ldloc.3         
+0160 ldc.i4.1        
+0161 add             
+0162 ldarg.1         
+0163 callvirt        System.String::get_Length
+0168 rem             
+0169 callvirt        System.String::get_Chars
+016e xor             
+016f ldc.i4.4        
+0170 shr             
+0171 or              
+0172 stloc.2         
+0173 ldloc.0         
+0174 ldsfld          LegoEncryptionSystem::_b64Chars
+0179 ldloc.2         
+017a ldelem.u2       
+017b box             System.Char
+0180 call            System.String::Concat
+0185 stloc.0         
+0186 ldarg.0         
+0187 ldloc.3         
+0188 ldc.i4.1        
+0189 add             
+018a callvirt        System.String::get_Chars
+018f ldarg.1         
+0190 ldloc.3         
+0191 ldc.i4.1        
+0192 add             
+0193 ldarg.1         
+0194 callvirt        System.String::get_Length
+0199 rem             
+019a callvirt        System.String::get_Chars
+019f xor             
+01a0 ldc.i4.2        
+01a1 shl             
+01a2 ldc.i4.s        60
+01a4 and             
+01a5 ldarg.0         
+01a6 ldloc.3         
+01a7 ldc.i4.2        
+01a8 add             
+01a9 callvirt        System.String::get_Chars
+01ae ldarg.1         
+01af ldloc.3         
+01b0 ldc.i4.2        
+01b1 add             
+01b2 ldarg.1         
+01b3 callvirt        System.String::get_Length
+01b8 rem             
+01b9 callvirt        System.String::get_Chars
+01be xor             
+01bf ldc.i4.6        
+01c0 shr             
+01c1 or              
+01c2 stloc.2         
+01c3 ldloc.0         
+01c4 ldsfld          LegoEncryptionSystem::_b64Chars
+01c9 ldloc.2         
+01ca ldelem.u2       
+01cb box             System.Char
+01d0 call            System.String::Concat
+01d5 stloc.0         
+01d6 ldarg.0         
+01d7 ldloc.3         
+01d8 ldc.i4.2        
+01d9 add             
+01da callvirt        System.String::get_Chars
+01df ldarg.1         
+01e0 ldloc.3         
+01e1 ldc.i4.2        
+01e2 add             
+01e3 ldarg.1         
+01e4 callvirt        System.String::get_Length
+01e9 rem             
+01ea callvirt        System.String::get_Chars
+01ef xor             
+01f0 ldc.i4.s        63
+01f2 and             
+01f3 stloc.2         
+01f4 ldloc.0         
+01f5 ldsfld          LegoEncryptionSystem::_b64Chars
+01fa ldloc.2         
+01fb ldelem.u2       
+01fc box             System.Char
+0201 call            System.String::Concat
+0206 stloc.0         
+0207 ldloc.3         
+0208 ldc.i4.3        
+0209 add             
+020a stloc.3         
+020b ldloc.3         
+020c ldloc.1         
+020d blt             34
+0212 ldloc.0         
+0213 ret             
+
+METHOD LegoEncryptionSystem::strToByteArray RVA 0x21534 signature 00011d050e
+000c newobj          System.Text.ASCIIEncoding::.ctor
+0011 stloc.0         
+0012 ldloc.0         
+0013 ldarg.0         
+0014 callvirt        System.Text.Encoding::GetBytes
+0019 ret             
+
+METHOD LegoEncryptionSystem::Encrypt RVA 0x21550 signature 00010e0e
+000c ldsfld          LegoEncryptionSystem::_b64Lookup
+0011 ldnull          
+0012 bne.un          33
+0017 call            LegoEncryptionSystem::buildB64Lookup
+001c stsfld          LegoEncryptionSystem::_b64Lookup
+0021 ldarg.0         
+0022 call            LegoEncryptionSystem::utf8Encode
+0027 stloc.0         
+0028 ldloc.0         
+0029 ldsfld          LegoEncryptionSystem::_encryptionKeySW
+002e call            LegoEncryptionSystem::encodeBase64
+0033 ret             
+
+METHOD LegoEncryptionSystem::Decrypt RVA 0x21584 signature 00010e0e
+000c ldsfld          LegoEncryptionSystem::_b64Lookup
+0011 ldnull          
+0012 bne.un          33
+0017 call            LegoEncryptionSystem::buildB64Lookup
+001c stsfld          LegoEncryptionSystem::_b64Lookup
+0021 ldarg.0         
+0022 ldstr           'Unable to handle request'
+0027 callvirt        System.String::StartsWith
+002c brfalse         51
+0031 ldnull          
+0032 ret             
+0033 ldarg.0         
+0034 ldsfld          LegoEncryptionSystem::_encryptionKeySW
+0039 call            LegoEncryptionSystem::decodeBase64
+003e stloc.0         
+003f ldloc.0         
+0040 call            LegoEncryptionSystem::utf8Decode
+0045 ret             
