@@ -16,6 +16,8 @@ The first successful Win64 player came from the editor run logged in `work/edito
 
 Build 03 reached the character-selection screen. The captured diagnostic ray at Anakin returned no hit. Confirm that a click selects a character and advances into the lobby in the next Windows test. The next source snapshot restores the 17 original bitmap atlases, marks 100 clips for legacy animation and updates selection-shadow renderer lookup. Keep the original Flashpoint rendering available for comparison. [Build 03 capture](../evidence/2026-12-11/stage2-player/build03-character-selection.png)
 
+The collider restoration and managed picker updates follow the observed selection miss. Reproduce collider settings with `tools/recovery/assets/legacy_colliders.py`; verify the isolated picker with `pwsh -File tools/recovery/scripts/check_picker.ps1`. Player 06 provided title and character-selection captures before the latest Alpha8 tint adjustment. Use `tools/acceptance-standalone` for two-session save and offline evidence. Optional diagnostic probes belong in separate scratch builds. [Collider records](../manifests/recovery/legacy-colliders.json) · [Player 06 capture](../evidence/2026-12-11/stage2-player/build06-character-selection.png)
+
 ## Installed host and game card
 
 The active game ID is `d66ca361-8381-2257-70e7-1157e1ef6bd2`. Flashpoint uses `game_data.id=158789` for the actual launch. The two launch fields select `FPSoftware/FlashpointSecurePlayer.exe` and template `quest_r2d2_fixed` with the original Launcher.html URL. The host lives in `D:/Flashpoint/FPSoftware/QuestR2D2`. Its fresh profile points at Flashpoint's loopback proxy on port 22500. Keep the existing profiles and PlayerPrefs.

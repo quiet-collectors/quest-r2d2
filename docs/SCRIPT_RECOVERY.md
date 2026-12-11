@@ -45,6 +45,7 @@ The MonoScript GUID is the lowercase hexadecimal MD5 of the UTF-8 bytes of `ques
 | GuiDropDown and GuiTileableTexture during scene serialization | Gameplay initialization runs in play mode. The tile builder copies rows from the readable ten-pixel interference texture, including partial edges. |
 | TileFloorBorderWall editor preview | The UV preview runs during editing and gameplay. Player builds skip the edit-mode mesh clone while serializing scenes. |
 | Map shadows | The animator finds all mesh renderers under its own GridLevelShadows container, including inactive children. The lobby contains the original L1 through L15 shadow meshes and the shadows_grid material. |
+| Same-frame button press and release | Picker3D delivers MouseUp and ends the drag when both button flags arrive together. Character selection, the lobby table and the mission grid consume MouseUp. Seven controlled frames can be replayed with `tools/recovery/scripts/check_picker.ps1`. |
 | Legacy animation | The asset finalizer enables Legacy playback on all 100 original AnimationClip assets. Unity 6 can then bind the clips to the existing Animation components. |
 | Bitmap text | GuiLabel, buttons, boxes, input fields and text measurements use the original 17 font atlases through QuestBitmapText. Glyph quads, advances and kerning determine placement, wrapping and alignment. The text field retains native editing and keyboard focus. |
 

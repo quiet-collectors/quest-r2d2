@@ -1,0 +1,31 @@
+{
+  "collider_restoration": {
+    "source": "Original serialized collider classes across 33 restored scenes and prefabs",
+    "mesh": 6068,
+    "box": 11626,
+    "sphere": 19,
+    "total": 17713,
+    "manifest": "manifests/recovery/legacy-colliders.json"
+  },
+  "managed_picker": {
+    "command": "pwsh -NoProfile -File tools/recovery/scripts/check_picker.ps1",
+    "result": "PASS",
+    "frames": 7,
+    "coverage": "Controlled press, release and hover transitions including same-frame presses and releases on a target and on a miss",
+    "scope": "Managed input fixture; scene geometry and physical target selection require the player."
+  },
+  "bitmap_tint": {
+    "original_alpha8_atlases_verified": 17,
+    "texture_headers_changed_to_cpu_readable": 16,
+    "originally_cpu_readable": 1,
+    "per_atlas_hashes": "manifests/recovery/bitmap-fonts.json",
+    "static_reference": "evidence/2026-12-11/stage2-bitmap-fonts/source-atlas-reference.png"
+  },
+  "acceptance_kit_fixture": {
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/recovery/check_standalone_kit.ps1",
+    "powershell": "5.1.26100.10248",
+    "result": "PASS",
+    "coverage": "PS syntax, absent profile, four characters with 15 XML level slots each, scores, mission availability, malformed backup, byte-identical source snapshots",
+    "scope": "Fixture uses isolated synthetic profile data. The separate player kit records actual game sessions."
+  }
+}

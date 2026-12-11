@@ -15,7 +15,7 @@ public static class QuestBitmapText
         public Face(Font font)
         {
             Font = font;
-            Atlas = font.material.mainTexture;
+            Atlas = QuestBitmapFontData.TintAtlas(font);
             LineHeight = QuestBitmapFontData.LineHeight(font);
             foreach (CharacterInfo info in font.characterInfo)
                 Glyphs[(char)info.index] = info;

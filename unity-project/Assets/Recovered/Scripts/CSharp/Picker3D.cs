@@ -42,7 +42,8 @@ public class Picker3D : MonoBehaviour
 	{
 		_newEvent = false;
 		RaycastHit hit;
-		if (Input.GetMouseButtonDown(0))
+		bool released = Input.GetMouseButtonUp(0);
+		if (!released && Input.GetMouseButtonDown(0))
 		{
 			_dragging = true;
 			if (isPicking(_layerNum, out hit))
@@ -54,7 +55,7 @@ public class Picker3D : MonoBehaviour
 				_lastEvent.mousePos = Input.mousePosition;
 			}
 		}
-		else if (Input.GetMouseButtonUp(0))
+		else if (released)
 		{
 			_dragging = false;
 			if (isPicking(_layerNum, out hit))

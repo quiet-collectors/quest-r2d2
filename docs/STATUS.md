@@ -14,6 +14,8 @@ The licensed editor produced the first Windows x64 Mono player (`standalone-test
 
 A subsequent standalone run reached the character-selection screen. A diagnostic ray aimed at Anakin returned no hit, so character selection and entry into the lobby still require verification. The source now renders the 17 original bitmap-font atlases with their 4,392 glyph metrics and 1,458 kerning pairs, sets the legacy animation flag on 100 clips and resolves selection shadows through their local renderers. These changes passed the source and compile checks. [Character-selection capture](../evidence/2026-12-11/stage2-player/build03-character-selection.png) · [Font recovery](BITMAP_FONTS.md)
 
+A scene comparison with original serialized data identified 17,713 colliders disabled by the exporter. The converter restores 6,068 mesh, 11,626 box and 19 sphere collider records across 33 scenes and prefabs. A controlled seven-frame picker test verifies press, drag and release handling, including press and release in the same frame and a release on a miss. The source also tints bitmap text using the recovered Alpha8 pixels. The standalone acceptance kit records a pair of real player processes, logs and before/after profile snapshots. [Collider manifest](../manifests/recovery/legacy-colliders.json) · [Atlas verification](BITMAP_FONTS.md) · [Two-session test](../tools/acceptance-standalone/README.md)
+
 ## Flashpoint baseline reproduction
 
 On the user's Windows machine, the original game was launched through Flashpoint 14.0.3 Infinity. Anakin → continue → lobby table → map → mission 1 ship reproduced the gray screen before the briefing or Start button.

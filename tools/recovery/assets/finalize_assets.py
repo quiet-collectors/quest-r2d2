@@ -17,6 +17,7 @@ from readable_textures import enable_interference_pixels
 from texture_blocks import expand_unaligned_textures
 from legacy_clips import enable_legacy_clips
 from bitmap_fonts import restore_bitmap_fonts
+from legacy_colliders import restore_colliders
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'particles'))
@@ -97,6 +98,7 @@ def finalize(export, project, report_dir, game, runtime):
     result['expanded_unaligned_bc_textures'] = expand_unaligned_textures(recovered)
     result['legacy_animation_clips'] = enable_legacy_clips(export, recovered)
     result['bitmap_fonts'] = restore_bitmap_fonts(project, game, runtime, report_dir)
+    result['legacy_colliders'] = restore_colliders(game, recovered, report_dir)
     result['originally_unbound_components'] = preserve_unbound(game, export, report_dir)
     result['shader_queue_materials'] = restore_queues(recovered)
     for path in recovered.rglob('*.ogg.meta'):

@@ -26,6 +26,12 @@ def normalize_source(name, source):
                                 "pos = new Vector3(x, y, z);")
     if name == "GuiObject":
         source = source.replace("public Vector2 pivot = pivot;", "public Vector2 pivot;")
+    if name == "Picker3D":
+        # A complete click can occur in one frame. The picker exposes one event
+        # per frame and all three menu consumers select on the release.
+        source = source.replace("if (Input.GetMouseButtonDown(0))",
+                                "bool released = Input.GetMouseButtonUp(0);\n\t\tif (!released && Input.GetMouseButtonDown(0))")
+        source = source.replace("else if (Input.GetMouseButtonUp(0))", "else if (released)")
     if name == "AnimGridLevelShadows":
         source = source.replace("GameObject[] ShadowGameObjects", "MeshRenderer[] shadowRenderers")
         source = source.replace('ShadowGameObjects = GameObject.FindGameObjectsWithTag("GridLevelShadows");',
