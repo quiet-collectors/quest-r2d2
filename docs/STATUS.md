@@ -68,3 +68,5 @@ Between C02 and C03 the actual installation was rolled back. The original active
 ## Remaining acceptance run
 
 Close the game and Flashpoint, disconnect external network connections and double-click `Start-Offline-Test.cmd` in the delivered `Проверка-игры` folder. If Flashpoint displays Home, select **The Quest for R2-D2** and press **Play**. Choose **Continue without saving**, play as Anakin, complete mission 1, return to the lobby and start another available mission. Record the second mission and its controls. Close the game and wait for the capture to finish before reconnecting. The kit writes the Unity log, modules, ZIP response hashes and adapter/route counts in `Результаты/<timestamp>`. Record the player's observation of the offline interval and victory along with those files. Kit sources and packaging instructions are in `tools/acceptance`.
+
+Live tests covered normal play without saving in missions 1 and 2. All other missions, characters beyond Anakin and Asajj, other modes and cross-session progress remain untested.
