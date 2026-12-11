@@ -42,6 +42,8 @@ The MonoScript GUID is the lowercase hexadecimal MD5 of the UTF-8 bytes of `ques
 | Web Player scene stream progress, LoadLevel and loadedLevelName | Availability of bundled build scenes, SceneManager.LoadScene and active scene name. The original transition state machine still selects scenes. |
 | Strings data component | The legacy class had System.Object as base, static methods and zero instance fields. Five serialized MonoBehaviours referenced it. The port makes the class an attachable MonoBehaviour and preserves its static lookup table. |
 | SoundList's R-key development command | The optional soundlist.xml is opened only when present. The 103 authored sound settings remain available in the standalone install. |
+| GuiDropDown and GuiTileableTexture during scene serialization | Gameplay initialization runs in play mode. The tile builder copies rows from the readable ten-pixel interference texture, including partial edges. |
+| TileFloorBorderWall editor preview | The UV preview runs during editing and gameplay. Player builds skip the edit-mode mesh clone while serializing scenes. |
 
 To check the generated code without starting Unity, use the actual editor's UnityEngine module directory, the .NET Standard 2.1 reference assemblies, and the .NET SDK Roslyn compiler. The check emits separate assemblies, SARIF diagnostics and logs into a new local directory. Replace the three paths below with those on the build machine.
 

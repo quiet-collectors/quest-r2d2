@@ -1,0 +1,62 @@
+{
+  "build": "first successful Win64 Mono player, standalone-test-03",
+  "target": "StandaloneWindows64",
+  "build_log": {
+    "file": "editor-build-20261211-194046-537.log",
+    "size": 1847022,
+    "sha256": "dbe5fcea57f391cf89184b13b03e5342d2a9d29ae77050972c47729a4f697815"
+  },
+  "build_markers": {
+    "Build Finished, Result: Success.": 25559,
+    "Exiting without the bug reporter. Application will terminate with return code 0": 25594
+  },
+  "files": [
+    {
+      "file": "QuestForR2D2.exe",
+      "size": 667136,
+      "sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1"
+    },
+    {
+      "file": "UnityPlayer.dll",
+      "size": 36913584,
+      "sha256": "b734a6782a712da6a526084524ed932fd025c59bb752acdbc90bf06ca4f160c5"
+    }
+  ],
+  "player_log_scope": "Selected first-launch markers. Repeated font errors are represented by one example.",
+  "player_markers": {
+    "editor": {
+      "line": 6,
+      "message": "Initialize engine version: 6000.3.30f1 (2fdaaa454674)"
+    },
+    "graphics_api": {
+      "line": 10,
+      "message": "Version:  Direct3D 11.0 [level 11.1]"
+    },
+    "renderer": {
+      "line": 11,
+      "message": "Renderer: Intel(R) Iris(R) Xe Graphics (ID=0xa7a0)"
+    },
+    "splash": {
+      "line": 54,
+      "message": "Load Splash"
+    },
+    "missing_bitmap_font": {
+      "line": 64,
+      "message": "Unable to load font face for [20pt-TradeGothicBoldExt]. Make sure \"Include Font Data\" is enabled in the Font Import Settings."
+    },
+    "grid": {
+      "line": 50061,
+      "message": "Get Grid Status"
+    },
+    "shadow_error": {
+      "line": 61192,
+      "message": "at AnimGridLevelShadows.Update () [0x0002f] in <fb280e9713a7466ab751c6f9f1d03534>:0"
+    },
+    "animation_error": {
+      "line": 64910,
+      "message": "at DelayedAnimation.StartAnim () [0x00017] in <fb280e9713a7466ab751c6f9f1d03534>:0"
+    }
+  },
+  "operator_observation": "The running Windows player displayed the original title logo. Clicking through showed the opening scroll with readable original PNG text. The local service responded during the URL and grid-status sequence.",
+  "scope": "Title and scroll reached. Mission play, save/reload and network-isolated acceptance are tracked separately."
+}

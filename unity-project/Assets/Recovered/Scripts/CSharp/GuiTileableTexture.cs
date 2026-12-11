@@ -7,43 +7,26 @@ public class GuiTileableTexture : GuiTexture
 	protected override void Awake()
 	{
 		base.Awake();
-		if (!(texture != null))
+		if (!Application.isPlaying || texture == null || width <= 0 || height <= 0) return;
+		Color32[] tile = texture.GetPixels32();
+		Color32[] pixels = new Color32[width * height];
+		for (int y = 0; y < height; y++)
 		{
-			return;
-		}
-		tileableTexture = new Texture2D(width, height, TextureFormat.ARGB32, mipChain: false);
-		float num = Mathf.Floor(width / texture.width);
-		float num2 = Mathf.Floor(height / texture.height);
-		float num3 = (float)width - num * (float)texture.width;
-		float num4 = (float)height - num2 * (float)texture.height;
-		Color[] pixels = texture.GetPixels(0, 0, texture.width, texture.height);
-		Color[] pixels2 = texture.GetPixels(0, 0, (int)num3, texture.height);
-		Color[] pixels3 = texture.GetPixels(0, 0, (int)num3, (int)num4);
-		int num5 = 0;
-		int num6 = 0;
-		for (int i = 0; !((float)i >= num); i++)
-		{
-			num6 = 0;
-			for (int j = 0; !((float)j >= num2); j++)
+			int sourceRow = (y % texture.height) * texture.width;
+			for (int x = 0; x < width; x += texture.width)
 			{
-				tileableTexture.SetPixels(num5, num6, texture.width, texture.height, pixels, 0);
-				num6 += texture.height;
-				if ((float)j == num2 - 1f && num4 > 0f)
-				{
-					tileableTexture.SetPixels(num5, num6, texture.width, (int)num4, pixels, 0);
-				}
-				if ((float)i == num - 1f && num3 > 0f)
-				{
-					tileableTexture.SetPixels(num5 + texture.width, num6 - texture.height, (int)num3, texture.height, pixels2, 0);
-				}
-				if ((float)i == num - 1f && (float)j == num2 - 1f && num3 > 0f && num4 > 0f)
-				{
-					tileableTexture.SetPixels(num5 + texture.width, num6, (int)num3, (int)num4, pixels3, 0);
-				}
+				int count = Mathf.Min(texture.width, width - x);
+				System.Array.Copy(tile, sourceRow, pixels, y * width + x, count);
 			}
-			num5 += texture.width;
 		}
-		tileableTexture.Apply(updateMipmaps: false);
+		tileableTexture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+		tileableTexture.SetPixels32(pixels);
+		tileableTexture.Apply(false, true);
+	}
+
+	private void OnDestroy()
+	{
+		if (tileableTexture) Destroy(tileableTexture);
 	}
 
 	public override void GuiDraw()

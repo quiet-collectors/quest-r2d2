@@ -1,0 +1,910 @@
+[
+  {
+    "name": "cursor",
+    "peak_delta": 1,
+    "mismatch": 77,
+    "total": 2500,
+    "hist": {
+      "0": 2423,
+      "1": 77
+    },
+    "source": "ba96ed3cc3b1137d728f37acdd657db0262f10e79a40fbce75ae0d3ea70452cb",
+    "build": "987a54348e59afbad8e57137858b0f0a8f8c3b4d0a723dfb8976bf6453b9f73e"
+  },
+  {
+    "name": "fs_watermark_blue",
+    "peak_delta": 1,
+    "mismatch": 2627,
+    "total": 78184,
+    "hist": {
+      "0": 75557,
+      "1": 2627
+    },
+    "source": "75904e55b097a5113585f7cc8671b38315303777642d92f81a8669e2608be7a8",
+    "build": "2d259da25ec864d5184c3bf6f0527b822491f5e333499bb0bbc4820a9641e518"
+  },
+  {
+    "name": "fs_watermark_red",
+    "peak_delta": 1,
+    "mismatch": 2595,
+    "total": 78068,
+    "hist": {
+      "0": 75473,
+      "1": 2595
+    },
+    "source": "8de5af842ec9cc8f08e0bb8bb6d1ccd9c3c8fcc2bb497d3a1382bb7aa839685e",
+    "build": "7edad4cfac949a3e4ad4acc724d0c156a4ddcb8b3899fff79082641993194859"
+  },
+  {
+    "name": "3mCreditsLogo",
+    "peak_delta": 1,
+    "mismatch": 2551,
+    "total": 110544,
+    "hist": {
+      "0": 107993,
+      "1": 2551
+    },
+    "source": "d9fe4ee9b11b333955460c8f9eb5538cbb5e368b52eaa53c391da7416c202727",
+    "build": "04fa89eca2a1eaa851a9dfc6994e7919983b2f38b8753c862126c6095e6daa34"
+  },
+  {
+    "name": "change_icon",
+    "peak_delta": 1,
+    "mismatch": 40,
+    "total": 1200,
+    "hist": {
+      "0": 1160,
+      "1": 40
+    },
+    "source": "735f0cf29c0aa42a1e36facddc4a7f01af951e4b4a30ca1e754dd6a2934e4f75",
+    "build": "6de83e4b10ecc7d235d82bd0c58f7fe8a4ab5799d0c30af8307d989b443f3650"
+  },
+  {
+    "name": "data_file",
+    "peak_delta": 1,
+    "mismatch": 225,
+    "total": 6536,
+    "hist": {
+      "0": 6311,
+      "1": 225
+    },
+    "source": "3f01f407c83308b68f070e8f91b3706423ab1b91c8c2f95d6a171f83d8f7b100",
+    "build": "fedcddc10ed768889576154de7d675920ecc11ec821f03d3ff6dc8e56b793f4e"
+  },
+  {
+    "name": "dooku_upgrade",
+    "peak_delta": 1,
+    "mismatch": 951,
+    "total": 33120,
+    "hist": {
+      "0": 32169,
+      "1": 951
+    },
+    "source": "63351f824a2f9e340358775ebd312e5d82e601d61ae82a170cc0eb4b59a122df",
+    "build": "8d1a9b9ba9f32300173c730d9c885508aedbceca51c10b47f39a72f35bd10c2e"
+  },
+  {
+    "name": "droid",
+    "peak_delta": 1,
+    "mismatch": 1507,
+    "total": 45900,
+    "hist": {
+      "0": 44393,
+      "1": 1507
+    },
+    "source": "f22d43f3f1d97e2dcc906aa0b422acbca2c371a37161dcbe28a1f306cdd6f495",
+    "build": "af227a1f48e24e8830304ec08cbf8aee1b1ba35cafc2517732d2358ebf3300ab"
+  },
+  {
+    "name": "energy_bar",
+    "peak_delta": 1,
+    "mismatch": 45,
+    "total": 960,
+    "hist": {
+      "0": 915,
+      "1": 45
+    },
+    "source": "678f64e824ccf61951af328a7a996699b63185fa9ccf22ddf4bd31c3950687da",
+    "build": "f76b66533f3a034435ae3f946254b54700a8658ea492a77483b9702d5d3e1332"
+  },
+  {
+    "name": "energy_bar_red",
+    "peak_delta": 1,
+    "mismatch": 45,
+    "total": 960,
+    "hist": {
+      "0": 915,
+      "1": 45
+    },
+    "source": "5192dbb2b48667f97c7ea8218ee61332767c26d7d1376ebff941903f40b62458",
+    "build": "8b819b2ea0b7432d7fe7e1dd170b04f32987a598418367b2c2b49b696535cb40"
+  },
+  {
+    "name": "fade",
+    "peak_delta": 0,
+    "mismatch": 0,
+    "total": 30000,
+    "hist": {
+      "0": 30000
+    },
+    "source": "fe716ff914a3fa5f1b4be2125ad37c1fc56a37bbb0663706c82e6876f7a9fdfa",
+    "build": "fe716ff914a3fa5f1b4be2125ad37c1fc56a37bbb0663706c82e6876f7a9fdfa"
+  },
+  {
+    "name": "flow_arrow",
+    "peak_delta": 1,
+    "mismatch": 305,
+    "total": 9072,
+    "hist": {
+      "0": 8767,
+      "1": 305
+    },
+    "source": "4f1e8be9a572f0f2ae9f1fa823a72a5dfae0645554d7609a7f162da988abdc0d",
+    "build": "cd2bdc4ca6698e9f45b721e7ab0780e1667251cb376cb05178934d5ee3bb02dc"
+  },
+  {
+    "name": "howto_move_arrows",
+    "peak_delta": 1,
+    "mismatch": 314,
+    "total": 13600,
+    "hist": {
+      "0": 13286,
+      "1": 314
+    },
+    "source": "3be253eb3336e76a3674027143ff979a230af5ec10c65de349fb6179c8383fbb",
+    "build": "a51d637486d2a7ba1f70e247b0cb1778231e576f4fd13033b9c9a87678f15532"
+  },
+  {
+    "name": "hud_time_icon",
+    "peak_delta": 1,
+    "mismatch": 369,
+    "total": 7396,
+    "hist": {
+      "0": 7027,
+      "1": 369
+    },
+    "source": "4686c59cc56b25e3164dbd56ee400a62348b6584ead2e1290752b9735752cbc3",
+    "build": "19fad4881725b460f614eee32459c657c04de44eae463fb347e33230c31da648"
+  },
+  {
+    "name": "loading_icon",
+    "peak_delta": 1,
+    "mismatch": 133,
+    "total": 3348,
+    "hist": {
+      "0": 3215,
+      "1": 133
+    },
+    "source": "70e5f9416a02e22ac93c9a501b3ff078fb82e1bff6c27e933190d190c044225f",
+    "build": "834b4b45d5196f2391138b639bb6f9e0e1e2e1f40cf118c5714938d73b8d617b"
+  },
+  {
+    "name": "logo_light_side",
+    "peak_delta": 0,
+    "mismatch": 0,
+    "total": 101760,
+    "hist": {
+      "0": 101760
+    },
+    "source": "ad89fc327522515add746980b2ab8bc341b2e70a757de0bab25e155e6c896036",
+    "build": "ad89fc327522515add746980b2ab8bc341b2e70a757de0bab25e155e6c896036"
+  },
+  {
+    "name": "logo_red",
+    "peak_delta": 1,
+    "mismatch": 7147,
+    "total": 266636,
+    "hist": {
+      "0": 259489,
+      "1": 7147
+    },
+    "source": "5766c3b37063e0a93ac5b3e731f9f47679b8d545b69da643f3e4527f2445f2b6",
+    "build": "08a35edbf428424260e3140731514a3604cbdaa947253fd94deae0ad37149dbb"
+  },
+  {
+    "name": "mission10",
+    "peak_delta": 1,
+    "mismatch": 1488,
+    "total": 49720,
+    "hist": {
+      "0": 48232,
+      "1": 1488
+    },
+    "source": "436690aaaa0f429cd2bb2586d0203d24f4e7e109b21fd611861d1d265e574489",
+    "build": "ff45b8f052ae00c6e40590d9e4f85e9ac291dfaf53e3840106d20cb08e732541"
+  },
+  {
+    "name": "mission11_dark",
+    "peak_delta": 1,
+    "mismatch": 1511,
+    "total": 48944,
+    "hist": {
+      "0": 47433,
+      "1": 1511
+    },
+    "source": "0a23bb12d296b328be7934533c58d411c73d73be87a66f7430acf02cff6bf8ba",
+    "build": "e38cbf8ac35e3b6d232653209730dacf434a60891c9b1b29a7174b207abc2e97"
+  },
+  {
+    "name": "mission11_light",
+    "peak_delta": 1,
+    "mismatch": 1181,
+    "total": 38092,
+    "hist": {
+      "0": 36911,
+      "1": 1181
+    },
+    "source": "d0ec2104a85aaa6b8e90d9c4e5e35c00901aeb5d0c77c1746d2d3d3bacdd32c9",
+    "build": "9d3cbb2a09ee9cfefae46a4ab3f50b11464c4763c9405ea35decfbc0ba848267"
+  },
+  {
+    "name": "mission1_9",
+    "peak_delta": 1,
+    "mismatch": 1583,
+    "total": 48500,
+    "hist": {
+      "0": 46917,
+      "1": 1583
+    },
+    "source": "d8621075be4b3a7b3f71a45f232e99315cf5e2c882b5549b3b1420914c899297",
+    "build": "2360688a225a8543741bdcd6774d403ab21faf6809fcd3d25299b2d85769022b"
+  },
+  {
+    "name": "mission3_7",
+    "peak_delta": 1,
+    "mismatch": 1213,
+    "total": 35840,
+    "hist": {
+      "0": 34627,
+      "1": 1213
+    },
+    "source": "526c39157d12c22e21c76a322dec3bb951c12b386d672e8171463c4d7ab2c754",
+    "build": "5cb90e32c9a4bb572ff889c22bd9076b91ce380f74ad0e990f3d886690932c70"
+  },
+  {
+    "name": "mission8",
+    "peak_delta": 1,
+    "mismatch": 1095,
+    "total": 36064,
+    "hist": {
+      "0": 34969,
+      "1": 1095
+    },
+    "source": "bf8492b1d6ce428cfaa76411ed79c0cd128abf4897241ef02f3c11702fcb7584",
+    "build": "9a5c353677ae9bac40629ef7b3806408ff99fbb0d0043b26f6f9822cc7a6140a"
+  },
+  {
+    "name": "mission_objective_image",
+    "peak_delta": 1,
+    "mismatch": 1264,
+    "total": 43076,
+    "hist": {
+      "0": 41812,
+      "1": 1264
+    },
+    "source": "7d50596b1ff36d3744ec68ec52c64d9c34131cf8a569c71607736700c435900f",
+    "build": "2f24a985c3b9ea74ea3d623823d2762b3589b3a838151d7c2af0f2cb646b1df0"
+  },
+  {
+    "name": "obiwan_upgrade",
+    "peak_delta": 1,
+    "mismatch": 879,
+    "total": 33120,
+    "hist": {
+      "0": 32241,
+      "1": 879
+    },
+    "source": "0d7698cc03b06180c976b0ea2d4a5dbfb30ca2d61385533e708a90208975878d",
+    "build": "176c3d143f7bf7353df9b1e9670fa731c30bc2b79cd16082cbb36cb90c0ee876"
+  },
+  {
+    "name": "platinum_brick",
+    "peak_delta": 1,
+    "mismatch": 221,
+    "total": 17812,
+    "hist": {
+      "0": 17591,
+      "1": 221
+    },
+    "source": "1cb9b69347ebee8a0b0197c7eeeb01d089bc9b5729931d90b7f847cb3cea430b",
+    "build": "77dec5bff1f2fedb5360e1c66cc8cc13adfd16e66af167c5f2a1a1cdd2172f13"
+  },
+  {
+    "name": "popup_shadow",
+    "peak_delta": 1,
+    "mismatch": 16308,
+    "total": 421200,
+    "hist": {
+      "0": 404892,
+      "1": 16308
+    },
+    "source": "9fc022f1cbd86e2421a539038d9084bac282a174ad1a3f449cab7d37c34b9c17",
+    "build": "ad4e09697456bbcf828fd99a12ccb66285a423671c4b9964401f1f1552223be2"
+  },
+  {
+    "name": "r2d2_preloader_light",
+    "peak_delta": 1,
+    "mismatch": 231,
+    "total": 27412,
+    "hist": {
+      "0": 27181,
+      "1": 231
+    },
+    "source": "66269595b8cdc8f0587cbc80cfb30d5616068bed839d2f71c657520d61cc7c13",
+    "build": "12810700a8b508bffab7d1b515980226cc6c48a76550ddfbfaa8ca3e22cf5ee9"
+  },
+  {
+    "name": "R2D2_progress_icon",
+    "peak_delta": 1,
+    "mismatch": 226,
+    "total": 7224,
+    "hist": {
+      "0": 6998,
+      "1": 226
+    },
+    "source": "d6e1e262bcd1206e1f461da73bfd5b272f3f7df6244be6e1bd9ceab7b88c41bf",
+    "build": "81c6aee591757124ddd5af3b3113ac7e771814e17edc60d0adf50c1b7f3719b5"
+  },
+  {
+    "name": "rank_laurels1",
+    "peak_delta": 1,
+    "mismatch": 87,
+    "total": 4500,
+    "hist": {
+      "0": 4413,
+      "1": 87
+    },
+    "source": "dc3e9659d55915e1288a9d0821a3a1ab070f47f4338cd7c4b3fe5488d9a2b015",
+    "build": "1ed6f5463236265f7827da6e5342706f1d282a7d8786773f21d4f46eb9d5cf00"
+  },
+  {
+    "name": "rank_laurels2",
+    "peak_delta": 1,
+    "mismatch": 121,
+    "total": 4500,
+    "hist": {
+      "0": 4379,
+      "1": 121
+    },
+    "source": "75f17f1e36b2da234e2b318fc12c81f0293c3add54e7c5edce6450ca6e89ff30",
+    "build": "9902709039b562c3de2aa38a376f902e99285c212c4476b7a4ed0a8d9a91b300"
+  },
+  {
+    "name": "rank_laurels3",
+    "peak_delta": 1,
+    "mismatch": 187,
+    "total": 4500,
+    "hist": {
+      "0": 4313,
+      "1": 187
+    },
+    "source": "53f4cae456fa39bf7363565a5f27eb067afaf46cda716f46347a70b15c8826eb",
+    "build": "0286188e396f3e55a24abf4092e3861587674d387860f89e6373505615468f4b"
+  },
+  {
+    "name": "rank_star3bronce",
+    "peak_delta": 1,
+    "mismatch": 170,
+    "total": 7200,
+    "hist": {
+      "0": 7030,
+      "1": 170
+    },
+    "source": "7e9b5492016289be6cc4568b7a7035f5e333f01aba15e96f2b584ab3f7f988c7",
+    "build": "4022d3abbb8ec5d4e3b2c1ef79de222eda536ffd032ba6043520f3a92db67648"
+  },
+  {
+    "name": "rank_star3gold",
+    "peak_delta": 1,
+    "mismatch": 170,
+    "total": 7200,
+    "hist": {
+      "0": 7030,
+      "1": 170
+    },
+    "source": "41a34d5f6820c0e95da5ba699ee1c8aa84118bc7717df478e78131058f7487e1",
+    "build": "f606674e878d2f3801c9cd001bce84d8c78f48dd2d4562fd8806b5baecad7081"
+  },
+  {
+    "name": "rank_star3silver",
+    "peak_delta": 1,
+    "mismatch": 170,
+    "total": 7200,
+    "hist": {
+      "0": 7030,
+      "1": 170
+    },
+    "source": "016c70295e85ce2d992771de5132a4413645aa1a28c1d9e31c3eb58e764fb77e",
+    "build": "00d6af3de8c7879169b1c75280a00b06894d00273de8088c1eafc2f0b6e32f80"
+  },
+  {
+    "name": "rank_star4bronce",
+    "peak_delta": 1,
+    "mismatch": 161,
+    "total": 7200,
+    "hist": {
+      "0": 7039,
+      "1": 161
+    },
+    "source": "c1411b07a63dafee7026a63b374cc4ee56527f9e88d864b6d1cc5a43beeca59c",
+    "build": "98c110185d351abaf8f75a1fdf8f59749aac7b243cabc710447ef3ddabe80fef"
+  },
+  {
+    "name": "rank_star4gold",
+    "peak_delta": 1,
+    "mismatch": 164,
+    "total": 7200,
+    "hist": {
+      "0": 7036,
+      "1": 164
+    },
+    "source": "eb698f76a02ff74e22155dbaa1c815cbbb18332c5425e9fb4bf001e5c5c75213",
+    "build": "0ab5a888db90a19d836e92019e938d2d026cb909297d3bdd9feaa2ec2eb777e6"
+  },
+  {
+    "name": "rank_star4silver",
+    "peak_delta": 1,
+    "mismatch": 161,
+    "total": 7200,
+    "hist": {
+      "0": 7039,
+      "1": 161
+    },
+    "source": "9f9542bb2843c3ce7991e1396c132f298e09c99b735e1a7b1384d22e552ed4fe",
+    "build": "3647ec1a50f9e231bd91fa49ae4b6505327aae36612b705d365d7ac8869dc903"
+  },
+  {
+    "name": "rank_star5gold",
+    "peak_delta": 1,
+    "mismatch": 219,
+    "total": 7200,
+    "hist": {
+      "0": 6981,
+      "1": 219
+    },
+    "source": "d97f5991845261619a2dcb23c59cd3bb7019583b83b1d32afc385faa34ca290f",
+    "build": "004026876e5bea2493b287d72b0e51559775cfac1e452c3eacee674dad5585af"
+  },
+  {
+    "name": "screen_button_arrow",
+    "peak_delta": 1,
+    "mismatch": 21,
+    "total": 728,
+    "hist": {
+      "0": 707,
+      "1": 21
+    },
+    "source": "20d8cfb96fc53612684b67113467a348b04b730c6ecda8b405a38095eb6aee09",
+    "build": "b337413dae4ad669504e7a861cfe0c2d8bc9706cf7a0b6d1a242f5fae3619461"
+  },
+  {
+    "name": "screen_button_box",
+    "peak_delta": 1,
+    "mismatch": 417,
+    "total": 13144,
+    "hist": {
+      "0": 12727,
+      "1": 417
+    },
+    "source": "4004ee4b45aea45d8e7a3c57d5214063f023e14e4a8d11ccb0f19de4bfb306c0",
+    "build": "c927bfab3b9794a03af75eb2dcda04dc71c3de7bfa3adc38832e1dab98bf32af"
+  },
+  {
+    "name": "screen_grid",
+    "peak_delta": 1,
+    "mismatch": 415,
+    "total": 174080,
+    "hist": {
+      "0": 173665,
+      "1": 415
+    },
+    "source": "029696ec3f81587b6bea0bcd1c030ec3fa668081bd80e1f4832402f21ac9e07b",
+    "build": "91f6a21c3e93040fa91978758fdd6ac4b7ee7838d4f0db93c26b84717b0d8cba"
+  },
+  {
+    "name": "screen_item_crystals",
+    "peak_delta": 1,
+    "mismatch": 610,
+    "total": 16536,
+    "hist": {
+      "0": 15926,
+      "1": 610
+    },
+    "source": "fee5fdcacbf050b3ae71e895f13d73d9d4544772d97e8a93561a6bce3f1c9671",
+    "build": "d184e805fe360202542097633298503a95651e97900343ac80052a0a835b300c"
+  },
+  {
+    "name": "screen_item_heart",
+    "peak_delta": 1,
+    "mismatch": 374,
+    "total": 9384,
+    "hist": {
+      "0": 9010,
+      "1": 374
+    },
+    "source": "47710c7894b4da7ad7880991c769ac763816c77c2e8288b75fbbe2b544381f88",
+    "build": "10a4cf47cfce60b74d46e99665016b49139e23c6d6c99efa3a0ec3f0a36adfb5"
+  },
+  {
+    "name": "screen_item_time",
+    "peak_delta": 1,
+    "mismatch": 461,
+    "total": 12996,
+    "hist": {
+      "0": 12535,
+      "1": 461
+    },
+    "source": "7c38836981dfe478f9196392748c0c87298906c6526636457adc3a9a8ac813d7",
+    "build": "f5499ccde95b58f675e02a0f42029676750a9b9bfd9acd02c9d2ace4b146ff84"
+  },
+  {
+    "name": "screen_light",
+    "peak_delta": 1,
+    "mismatch": 5194,
+    "total": 120000,
+    "hist": {
+      "0": 114806,
+      "1": 5194
+    },
+    "source": "7c7a13f647d50da34f40a565e6f22980a063a8efaf43057edf34face29fe62d1",
+    "build": "ce4f894f55c7baf6651fc602b77606b8ff022e70799bbbfc785f3a3194781331"
+  },
+  {
+    "name": "screen_misc_arrow",
+    "peak_delta": 1,
+    "mismatch": 517,
+    "total": 22440,
+    "hist": {
+      "0": 21923,
+      "1": 517
+    },
+    "source": "cc0824b01d7993e460d861b7436386f50e80b661eacdea08bb7cc05635d00e79",
+    "build": "12ef47f26c4c047ac190ea5840b652b8f7d0a7ebc77a31f81fe2ac424b49342a"
+  },
+  {
+    "name": "screen_misc_dot",
+    "peak_delta": 1,
+    "mismatch": 116,
+    "total": 2704,
+    "hist": {
+      "0": 2588,
+      "1": 116
+    },
+    "source": "562ada3f226bf686f54a20c01c4023b4a2925ef1c08fe0712ad5da21485f2f93",
+    "build": "dde4172d784d68d799bfee3cc196ee6e8634e172ceb64d9dc9d1aad144072a55"
+  },
+  {
+    "name": "screen_misc_grad",
+    "peak_delta": 1,
+    "mismatch": 338,
+    "total": 53720,
+    "hist": {
+      "0": 53382,
+      "1": 338
+    },
+    "source": "331492dae180cf00b41cc0f8cc950c02fd4bc1bdcccd5876c08aff66092265f5",
+    "build": "68442135607f7ca80a7013a7df2093ad441cf2ed92741edad0c40065d2bdb275"
+  },
+  {
+    "name": "screen_misc_semicirc",
+    "peak_delta": 1,
+    "mismatch": 1729,
+    "total": 77760,
+    "hist": {
+      "0": 76031,
+      "1": 1729
+    },
+    "source": "2019fb64125d4c30650bcb5a2d58cca160e6417c66fb5f2db601041c58af2a22",
+    "build": "c85e5c160a731e1c31336e5ef3aeb56975a57741ef70ce71adff7ba9f8aa61af"
+  },
+  {
+    "name": "screen_misc_semicirc_score",
+    "peak_delta": 1,
+    "mismatch": 2598,
+    "total": 131852,
+    "hist": {
+      "0": 129254,
+      "1": 2598
+    },
+    "source": "fd507adbc79222aba48318b2b62037ee0cac208a0aca8395b82a9796d0de10cb",
+    "build": "ffd3e7e9198191de83e5ce8af836771e82a1810583c38b24949528e38a089708"
+  },
+  {
+    "name": "screen_misc_text_madness",
+    "peak_delta": 1,
+    "mismatch": 240,
+    "total": 4104,
+    "hist": {
+      "0": 3864,
+      "1": 240
+    },
+    "source": "b574e70f3f16f22652b86399ba89ee0023082384bccb91418a82469173266799",
+    "build": "3df2d0dbe7e473465feaec5139aa3dbda3e419e067ab44f23c9b9512900df06a"
+  },
+  {
+    "name": "screen_panel",
+    "peak_delta": 1,
+    "mismatch": 1004,
+    "total": 58560,
+    "hist": {
+      "0": 57556,
+      "1": 1004
+    },
+    "source": "7c7b41f5556760393bfa06a6cb54050888ba3ea36088a0d5a0a4b732ab66375d",
+    "build": "1e28d45c998fe1aa86ec62e92ace1f087f4accb7e2e23b90035522715f7b288c"
+  },
+  {
+    "name": "skill_damage",
+    "peak_delta": 1,
+    "mismatch": 152,
+    "total": 2116,
+    "hist": {
+      "0": 1964,
+      "1": 152
+    },
+    "source": "dfefc509df22b79e2cc5e6256e5a2e04bf36acf80bcd9174ae76dc0184bea3c1",
+    "build": "0b702c8188239ff65030510f6c2e05f7c3c7a55ec5e518370ae8d0917d8b2dfa"
+  },
+  {
+    "name": "skill_force_damage",
+    "peak_delta": 1,
+    "mismatch": 92,
+    "total": 2116,
+    "hist": {
+      "0": 2024,
+      "1": 92
+    },
+    "source": "9e6dc011f94f084eae90b4f8094a18fc753900cfdf515654d5e1a7db40bcee5d",
+    "build": "f12de939b8c56b12836fe2dcfc5674604b51dafb4fd08532f4028816c9cfec92"
+  },
+  {
+    "name": "skill_force_radius",
+    "peak_delta": 1,
+    "mismatch": 96,
+    "total": 2116,
+    "hist": {
+      "0": 2020,
+      "1": 96
+    },
+    "source": "0ac2a9a8d68868ca69cb8a25229ef5d3e35a2d246fb83477e3044c96611ae8e3",
+    "build": "afb06b7b8730570ed0603c9a6fd521598bc0420e1aadf9f6f914d9ec0e27c25d"
+  },
+  {
+    "name": "skill_force_speed",
+    "peak_delta": 1,
+    "mismatch": 61,
+    "total": 2116,
+    "hist": {
+      "0": 2055,
+      "1": 61
+    },
+    "source": "1078fda08215ddabc6b2355512b952e3351317b224405d53b9131b46cbb97d1b",
+    "build": "2447eedd2aa3acf52b6c36b22a965f27c975b9c28ec25618dc6621ba58fb5e00"
+  },
+  {
+    "name": "skill_jump",
+    "peak_delta": 1,
+    "mismatch": 64,
+    "total": 2116,
+    "hist": {
+      "0": 2052,
+      "1": 64
+    },
+    "source": "8fbb2676d54c535c8a4fe5dde838567e66e7b7a6adb42a740b0d051b165982e9",
+    "build": "c222693c61d322387364988cb1a5758d98449135dfceff8b28f811a520b5a3d1"
+  },
+  {
+    "name": "skill_laser_ref",
+    "peak_delta": 1,
+    "mismatch": 73,
+    "total": 2116,
+    "hist": {
+      "0": 2043,
+      "1": 73
+    },
+    "source": "5021e0d05288d9b049e04b84a01309d7a294227faff02dba0a36b489b6b3d0ac",
+    "build": "d849e3a666f79b934cbe2bfc71a1d0f1782e8d2f03f804e1d12c8013b49f2271"
+  },
+  {
+    "name": "skill_life_energy",
+    "peak_delta": 1,
+    "mismatch": 51,
+    "total": 2116,
+    "hist": {
+      "0": 2065,
+      "1": 51
+    },
+    "source": "c984bccf5bb35bfa2afece7dac7af2f2b39650f7fc070c868766b34048d17dd1",
+    "build": "e90c02cf275c78e593e0c1c057cafd9764e678e97bf6ed77ea1447a8d3b98741"
+  },
+  {
+    "name": "slider_thumb",
+    "peak_delta": 1,
+    "mismatch": 66,
+    "total": 1152,
+    "hist": {
+      "0": 1086,
+      "1": 66
+    },
+    "source": "013bad222081197bb856984623173c8b59230c15a5d05c111b16a55a624036fa",
+    "build": "b7d4f73205850853d6b9bbd302f3e5f6cb03a6f7f124739de8a211734b68764f"
+  },
+  {
+    "name": "spark2",
+    "peak_delta": 0,
+    "mismatch": 0,
+    "total": 96,
+    "hist": {
+      "0": 96
+    },
+    "source": "a493eff2941c41fce9396c2f6f02e1c117ed84f0aebdd09094816607f7762d7f",
+    "build": "a493eff2941c41fce9396c2f6f02e1c117ed84f0aebdd09094816607f7762d7f"
+  },
+  {
+    "name": "splash_3mlogo",
+    "peak_delta": 1,
+    "mismatch": 341,
+    "total": 20664,
+    "hist": {
+      "0": 20323,
+      "1": 341
+    },
+    "source": "379621f6b2b4de590c934d6a5c5fead62cb35027e5c017ae46d935957d4743f4",
+    "build": "9a14c21ded0921b05514b313bb6a8b001e752b951a67bba4bdf01da66d3ee550"
+  },
+  {
+    "name": "splash_characters",
+    "peak_delta": 1,
+    "mismatch": 25857,
+    "total": 1264360,
+    "hist": {
+      "0": 1238503,
+      "1": 25857
+    },
+    "source": "1b2903a9c2db7d9c5992522c83b3415b1141363a97f91f7a116a9959e43a0e5b",
+    "build": "fc2195a5b19c8d3a60cc1bfc6863ed3b49743ecb2dafa180bf6768351f7adfed"
+  },
+  {
+    "name": "splash_glow",
+    "peak_delta": 1,
+    "mismatch": 23679,
+    "total": 1500000,
+    "hist": {
+      "0": 1476321,
+      "1": 23679
+    },
+    "source": "2a0e5142c6a7d902f9c3a67b7b13060c2a23ea283d4c2584c73a86331189e756",
+    "build": "73edbc9ad0c23d041d6da9f65a15534711fa84e0015f127f1679dcadda6b45b2"
+  },
+  {
+    "name": "splash_r2back",
+    "peak_delta": 1,
+    "mismatch": 14497,
+    "total": 1500000,
+    "hist": {
+      "0": 1485503,
+      "1": 14497
+    },
+    "source": "ff2426e68cadbcb270858a8f2444811a3a8896aae6715fb7e83d80ea1a1e5b78",
+    "build": "0f3c5047d87a8be230d21e506fbac4caa4dfee1884b4fa9fa8dc605a5ae32775"
+  },
+  {
+    "name": "star_preloader",
+    "peak_delta": 1,
+    "mismatch": 11,
+    "total": 484,
+    "hist": {
+      "0": 473,
+      "1": 11
+    },
+    "source": "153bc7535a918c4865055c006dbaaff62e0f694816a35157c1c77a9abd3ef8f9",
+    "build": "dc9ac23716c1564d3f539c733e07b689f5e3908818c2c95af23298923f7d851f"
+  },
+  {
+    "name": "tooltip_box",
+    "peak_delta": 1,
+    "mismatch": 305,
+    "total": 13144,
+    "hist": {
+      "0": 12839,
+      "1": 305
+    },
+    "source": "b8548444279fc1fbc117ff2cad7a78527f569f6acb8990760433272c215047c3",
+    "build": "93d88de094340e4dd119b7ed041c978c1342d129fa21b364d95f30ca3c9a1092"
+  },
+  {
+    "name": "yellow_aim",
+    "peak_delta": 1,
+    "mismatch": 543,
+    "total": 17160,
+    "hist": {
+      "0": 16617,
+      "1": 543
+    },
+    "source": "64188117164b507bcb4a0548e538d52d237234896c98eef7a60ebc7984571f14",
+    "build": "08d8a5134371b6ddad0d6d9d1317c06463815dd943c6c605b92208b1e50dcd45"
+  },
+  {
+    "name": "r2d2_signal0",
+    "peak_delta": 0,
+    "mismatch": 0,
+    "total": 6192,
+    "hist": {
+      "0": 6192
+    },
+    "source": "ea2cc79c290bf7737c7b13ef9342c3e9818ee4b6eb7fdb306f2fa7ab0d1a9629",
+    "build": "ea2cc79c290bf7737c7b13ef9342c3e9818ee4b6eb7fdb306f2fa7ab0d1a9629"
+  },
+  {
+    "name": "r2d2_signal1",
+    "peak_delta": 1,
+    "mismatch": 62,
+    "total": 6192,
+    "hist": {
+      "0": 6130,
+      "1": 62
+    },
+    "source": "39e4a784fddc7d4159be37026256c939013c7683e15a309941229e1da86e1a87",
+    "build": "cd62e0ff01c19a0ab96c5d7de748e74dd883a354998707c7b6b542a0f32019b2"
+  },
+  {
+    "name": "r2d2_signal2",
+    "peak_delta": 1,
+    "mismatch": 162,
+    "total": 6192,
+    "hist": {
+      "0": 6030,
+      "1": 162
+    },
+    "source": "eceff7e9c7b340d5e2580f8e6bb50a41b6bb825672eeb93a279f9331463d6583",
+    "build": "ba6510a15a9dd503cef15789b93bb54ead0f9b90a8d30b226ee5b93f9e6be7a4"
+  },
+  {
+    "name": "r2d2_signal3",
+    "peak_delta": 1,
+    "mismatch": 246,
+    "total": 6192,
+    "hist": {
+      "0": 5946,
+      "1": 246
+    },
+    "source": "1d452c9c766fea512ecc5a0103e040523e3c9dd0c2c28c23dec9dea949498a9a",
+    "build": "b306c222d16e9344e50f032afa7781ef27463fa639b797a0cf06746608d2c7e2"
+  },
+  {
+    "name": "screen_misc_text1",
+    "peak_delta": 1,
+    "mismatch": 751,
+    "total": 13456,
+    "hist": {
+      "0": 12705,
+      "1": 751
+    },
+    "source": "c8f395bf698382298c340952f725bc82344b1b2d0a6a032d28aa6f6497a79717",
+    "build": "1cbb70d1803b49714fa1fd0341bfa210837775921f5efb057e2c1b7d4ce10e7d"
+  },
+  {
+    "name": "screen_misc_text2",
+    "peak_delta": 1,
+    "mismatch": 737,
+    "total": 13456,
+    "hist": {
+      "0": 12719,
+      "1": 737
+    },
+    "source": "b442bbcd3aeea89379e29ce1a55e2841d11c7886bcf68a9f46f17ba0a6a4f880",
+    "build": "d7cff3a5ea3f32b88e49235f705f24a0cf83ff3087c5fb1247e90b55de9d6e60"
+  },
+  {
+    "name": "screen_misc_text3",
+    "peak_delta": 1,
+    "mismatch": 721,
+    "total": 13456,
+    "hist": {
+      "0": 12735,
+      "1": 721
+    },
+    "source": "82ed15c3d1c7c337559bbb29ebad4487f0bc6aa383c85f68f111fd2df46fd2aa",
+    "build": "aa77e269b6d1a1bb39a00a599ef39e773e49e902a6a2252cd52e79de1d6fc92e"
+  }
+]

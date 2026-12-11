@@ -1,0 +1,782 @@
+{
+  "Resources/cursor.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 25,
+    "rgba_sha256_per_mip": [
+      "ba96ed3cc3b1137d728f37acdd657db0262f10e79a40fbce75ae0d3ea70452cb"
+    ],
+    "source_sha256": "9b796ff43f95d1e4b0fa721c9d1801252e4412862b640a5c2171c515ecce9b34",
+    "width": 25
+  },
+  "Resources/fs_watermark_blue.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 29,
+    "rgba_sha256_per_mip": [
+      "75904e55b097a5113585f7cc8671b38315303777642d92f81a8669e2608be7a8"
+    ],
+    "source_sha256": "3e72fbd3c45d2ec3c63008fcf806fc4ec6df5bc60d588450553d0bfbbd3227d4",
+    "width": 674
+  },
+  "Resources/fs_watermark_red.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 29,
+    "rgba_sha256_per_mip": [
+      "8de5af842ec9cc8f08e0bb8bb6d1ccd9c3c8fcc2bb497d3a1382bb7aa839685e"
+    ],
+    "source_sha256": "5df96d67b6c38444aa5f3caf1eedb753339e67eaa574be6f9900449820008b58",
+    "width": 673
+  },
+  "Resources/r2d2_signal/r2d2_signal0.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 43,
+    "rgba_sha256_per_mip": [
+      "ea2cc79c290bf7737c7b13ef9342c3e9818ee4b6eb7fdb306f2fa7ab0d1a9629"
+    ],
+    "source_sha256": "1dcc00c4ca1528451a21684b2fb75f4f3b809df2ba190f2bc69ba288be8500ab",
+    "width": 36
+  },
+  "Resources/r2d2_signal/r2d2_signal1.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 43,
+    "rgba_sha256_per_mip": [
+      "39e4a784fddc7d4159be37026256c939013c7683e15a309941229e1da86e1a87"
+    ],
+    "source_sha256": "a7e3c283b3ef687616dd053e72144e16b7d816269956b1937824982388580eb8",
+    "width": 36
+  },
+  "Resources/r2d2_signal/r2d2_signal2.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 43,
+    "rgba_sha256_per_mip": [
+      "eceff7e9c7b340d5e2580f8e6bb50a41b6bb825672eeb93a279f9331463d6583"
+    ],
+    "source_sha256": "8dd77261a8b6fb09c0e475f5333f342761251c5421a75e5a2463a8b6e342cb95",
+    "width": 36
+  },
+  "Resources/r2d2_signal/r2d2_signal3.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 43,
+    "rgba_sha256_per_mip": [
+      "1d452c9c766fea512ecc5a0103e040523e3c9dd0c2c28c23dec9dea949498a9a"
+    ],
+    "source_sha256": "e940d30584f6e3c72a4b85f7168ac251fa2b3b6f028727ca1013c50734cfb214",
+    "width": 36
+  },
+  "Resources/screen_misc_text/screen_misc_text1.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 29,
+    "rgba_sha256_per_mip": [
+      "c8f395bf698382298c340952f725bc82344b1b2d0a6a032d28aa6f6497a79717"
+    ],
+    "source_sha256": "223e09efd2e197e89aeeeb057d6e57124cc398dbc4e3a071ead5e8d250a9e7f7",
+    "width": 116
+  },
+  "Resources/screen_misc_text/screen_misc_text2.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 29,
+    "rgba_sha256_per_mip": [
+      "b442bbcd3aeea89379e29ce1a55e2841d11c7886bcf68a9f46f17ba0a6a4f880"
+    ],
+    "source_sha256": "1f6cb5bbcf4ec0e99db22667af03f8dbf0192000d514fd3bb723b10eca032add",
+    "width": 116
+  },
+  "Resources/screen_misc_text/screen_misc_text3.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 29,
+    "rgba_sha256_per_mip": [
+      "82ed15c3d1c7c337559bbb29ebad4487f0bc6aa383c85f68f111fd2df46fd2aa"
+    ],
+    "source_sha256": "327973973f0d5f8a9fa6de948f2f9dbb246907017b41f7a4f843d6ed13d95651",
+    "width": 116
+  },
+  "Texture2D/3mCreditsLogo.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 98,
+    "rgba_sha256_per_mip": [
+      "d9fe4ee9b11b333955460c8f9eb5538cbb5e368b52eaa53c391da7416c202727"
+    ],
+    "source_sha256": "1879b2303adfca085f2b2a6c980ac5225100737643e20022a053e47c2f03f136",
+    "width": 282
+  },
+  "Texture2D/R2D2_progress_icon.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 42,
+    "rgba_sha256_per_mip": [
+      "d6e1e262bcd1206e1f461da73bfd5b272f3f7df6244be6e1bd9ceab7b88c41bf"
+    ],
+    "source_sha256": "83ecd908d28349155084c24feb476dd14fa2a7aa7eb9c88f924a17d4252329f1",
+    "width": 43
+  },
+  "Texture2D/change_icon.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 15,
+    "rgba_sha256_per_mip": [
+      "735f0cf29c0aa42a1e36facddc4a7f01af951e4b4a30ca1e754dd6a2934e4f75"
+    ],
+    "source_sha256": "5d4e2b1d361f4e9c5a256d3d0f8e38c2a04a444e7f3a7f0087ecf59415ba7c89",
+    "width": 20
+  },
+  "Texture2D/data_file.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 43,
+    "rgba_sha256_per_mip": [
+      "3f01f407c83308b68f070e8f91b3706423ab1b91c8c2f95d6a171f83d8f7b100"
+    ],
+    "source_sha256": "cfa4b2c457efbda34bc45b21fc7fbb5826bbedb8c5bf26ca43591b7709eff624",
+    "width": 38
+  },
+  "Texture2D/dooku_upgrade.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 90,
+    "rgba_sha256_per_mip": [
+      "63351f824a2f9e340358775ebd312e5d82e601d61ae82a170cc0eb4b59a122df"
+    ],
+    "source_sha256": "8a05bac1d37eb9cb3ab29abce31536182f7226ac887b095916e3d9c1b01fa391",
+    "width": 92
+  },
+  "Texture2D/droid.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 135,
+    "rgba_sha256_per_mip": [
+      "f22d43f3f1d97e2dcc906aa0b422acbca2c371a37161dcbe28a1f306cdd6f495"
+    ],
+    "source_sha256": "3a33f8df6b57f5eaf3139409443ade7595b865eb4374fffdf9916e361fb08ed7",
+    "width": 85
+  },
+  "Texture2D/energy_bar.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 16,
+    "rgba_sha256_per_mip": [
+      "678f64e824ccf61951af328a7a996699b63185fa9ccf22ddf4bd31c3950687da"
+    ],
+    "source_sha256": "3df0a7a136e8e7bc4c273c61557196e5570448d995f727f63ac235d24f0d29a4",
+    "width": 15
+  },
+  "Texture2D/energy_bar_red.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 16,
+    "rgba_sha256_per_mip": [
+      "5192dbb2b48667f97c7ea8218ee61332767c26d7d1376ebff941903f40b62458"
+    ],
+    "source_sha256": "ea19e1b96921d4802dbbe94d3c802552522b6c241e6f1b3081176fca3c36b017",
+    "width": 15
+  },
+  "Texture2D/fade.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 50,
+    "rgba_sha256_per_mip": [
+      "fe716ff914a3fa5f1b4be2125ad37c1fc56a37bbb0663706c82e6876f7a9fdfa"
+    ],
+    "source_sha256": "d7043f5d91cad3f0e70d9cad89d0507ea2ee4e5fcf8f7b73effa5d4c82bd789d",
+    "width": 150
+  },
+  "Texture2D/flow_arrow.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 54,
+    "rgba_sha256_per_mip": [
+      "4f1e8be9a572f0f2ae9f1fa823a72a5dfae0645554d7609a7f162da988abdc0d"
+    ],
+    "source_sha256": "4ac9637b19564a5fb093f82b4118ef8d4de684b7ef2fdfe8dc30996ac54f26bd",
+    "width": 42
+  },
+  "Texture2D/howto_move_arrows.asset": {
+    "exported_mips": 7,
+    "format": 12,
+    "height": 34,
+    "rgba_sha256_per_mip": [
+      "3be253eb3336e76a3674027143ff979a230af5ec10c65de349fb6179c8383fbb",
+      "e47f1e88cf9ca174d7b51932becbfd545d25a0ac61454c0e5d0a482eb60d6e0f",
+      "409cd818d4254bb90acc507621cda5333bcd96cb2d4eeee2bd72bd5b1c8161fa",
+      "ce42a226dcceeb7393f4b854314c5bfce53d12157b90499e86bf830e294733a1",
+      "46f297a076f6b0aa143e8794e2126c5933bb9d82ffe42739445c0f12b67f7317",
+      "49d3028a91b24ba97f6abd0a9e5cb115c49a920ed4b707832ed29e9492e84cb6",
+      "7d3f659b4bf82423bc531b41f5363fe25f6a9d4c36f54d351cae8620cb9210ad"
+    ],
+    "source_sha256": "f4bd943c55958957e442180622c1c8451bde70376f28866e5974986e393d73bf",
+    "width": 100
+  },
+  "Texture2D/hud_time_icon.asset": {
+    "exported_mips": 5,
+    "format": 12,
+    "height": 43,
+    "rgba_sha256_per_mip": [
+      "4686c59cc56b25e3164dbd56ee400a62348b6584ead2e1290752b9735752cbc3",
+      "a02c36b76facba27a9ddf63982fa420f225257563fb266684fec11b57aef2600",
+      "6c869cf8724eba433621781261c5ee919dcd217ae108a346a9cb5a1a2ad6971f",
+      "5593433888cd7648e7d7cf24507f9dc9743435797c07060f6e7083f5e14d065f",
+      "6e78388623d1997f8f7fc4156a8b25d4d8f1ead4983934464e9026fdf398a754",
+      "6d08f0efbb9b0db1fa3eaf37923abaee149fce80f6974cab86c7bcecda7e2431"
+    ],
+    "source_sha256": "9a24494f4d4dcbd717a37d62066e42c659d31640c65bd576202d3f8ae1f48867",
+    "width": 43
+  },
+  "Texture2D/loading_icon.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 31,
+    "rgba_sha256_per_mip": [
+      "70e5f9416a02e22ac93c9a501b3ff078fb82e1bff6c27e933190d190c044225f"
+    ],
+    "source_sha256": "c0840b59a51675dc81c659284206ce157972597cc74066426344869c4ce1feba",
+    "width": 27
+  },
+  "Texture2D/logo_light_side.asset": {
+    "exported_mips": 7,
+    "format": 10,
+    "height": 159,
+    "rgba_sha256_per_mip": [
+      "ad89fc327522515add746980b2ab8bc341b2e70a757de0bab25e155e6c896036",
+      "314c6b0ae04ad832cd36151f0f164910a2bc79c158623dc9ee027804a8a2c64a",
+      "58851cfae6deed2ae4b22d009cdc0bc8517deed2064e153633624b11825d6a38",
+      "98d2a38e397332caab6109edc4a8d5fc7680a1f0b50be0ff0332eaf4752cbfbf",
+      "2c5fd2553f837867d41fa0df69e8d4b9cee70c1da02e3514a09d18572a93c02e",
+      "41ae96ef2fc6ad3d0a88dde0a64f97c84abc9dd3e062033e851a5802b2eca69a",
+      "13e05b355547dd7c2051c4d9e802f17dc5a82b81d3336dbbcc725f00f305682b",
+      "0a3ff07ae10b988efccb4f8aab754a9f0d57ebe9a43bc26e8d9aed5fb862714f"
+    ],
+    "source_sha256": "72a8efe013712170cec9d1f595cc132671841c185b6d2350ca7653e43617ccc9",
+    "width": 160
+  },
+  "Texture2D/logo_red.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 191,
+    "rgba_sha256_per_mip": [
+      "5766c3b37063e0a93ac5b3e731f9f47679b8d545b69da643f3e4527f2445f2b6"
+    ],
+    "source_sha256": "4be1ce530a676bee16e91daf142ad84bedc72ef3473abb7c3bd8c9ff715c2009",
+    "width": 349
+  },
+  "Texture2D/mission10.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 110,
+    "rgba_sha256_per_mip": [
+      "436690aaaa0f429cd2bb2586d0203d24f4e7e109b21fd611861d1d265e574489"
+    ],
+    "source_sha256": "0c5831b7d5ed5e5696182a2cb5d133014854e2a2548dbd55aedcbeacfb4d85c8",
+    "width": 113
+  },
+  "Texture2D/mission11_dark.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 133,
+    "rgba_sha256_per_mip": [
+      "0a23bb12d296b328be7934533c58d411c73d73be87a66f7430acf02cff6bf8ba"
+    ],
+    "source_sha256": "76582054452dbbbbd598853d1509d09ffd5f1db67ee003156fbd77aae142a5b9",
+    "width": 92
+  },
+  "Texture2D/mission11_light.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 89,
+    "rgba_sha256_per_mip": [
+      "d0ec2104a85aaa6b8e90d9c4e5e35c00901aeb5d0c77c1746d2d3d3bacdd32c9"
+    ],
+    "source_sha256": "5f63c35f37f2c5d4ce98adaa51cde38daca131ff3cc277d242c8842bc2a4dcf7",
+    "width": 107
+  },
+  "Texture2D/mission1_9.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 125,
+    "rgba_sha256_per_mip": [
+      "d8621075be4b3a7b3f71a45f232e99315cf5e2c882b5549b3b1420914c899297"
+    ],
+    "source_sha256": "b12ceb1ddde77443922687e7732eda3e437aeecaa431e7592df97f05db0a8481",
+    "width": 97
+  },
+  "Texture2D/mission3_7.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 128,
+    "rgba_sha256_per_mip": [
+      "526c39157d12c22e21c76a322dec3bb951c12b386d672e8171463c4d7ab2c754"
+    ],
+    "source_sha256": "655999ec06f741a13ef30fb56e615520ec786110d2747af61eee56ac4256d9f6",
+    "width": 70
+  },
+  "Texture2D/mission8.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 92,
+    "rgba_sha256_per_mip": [
+      "bf8492b1d6ce428cfaa76411ed79c0cd128abf4897241ef02f3c11702fcb7584"
+    ],
+    "source_sha256": "48a2065d29de590c86ca3543c92899e45d623fa4327aec0ec188201e425f9cb1",
+    "width": 98
+  },
+  "Texture2D/mission_objective_image.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 121,
+    "rgba_sha256_per_mip": [
+      "7d50596b1ff36d3744ec68ec52c64d9c34131cf8a569c71607736700c435900f"
+    ],
+    "source_sha256": "a58966cd85e8a1b8862d3ae99229aa95ae65bd4e23e10bb33b0bba210df38f3a",
+    "width": 89
+  },
+  "Texture2D/obiwan_upgrade.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 90,
+    "rgba_sha256_per_mip": [
+      "0d7698cc03b06180c976b0ea2d4a5dbfb30ca2d61385533e708a90208975878d"
+    ],
+    "source_sha256": "368ec9c1778ede6d0b4d2357e9bba1ed004490cfadca8208c7032148e1b96ec0",
+    "width": 92
+  },
+  "Texture2D/platinum_brick.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 61,
+    "rgba_sha256_per_mip": [
+      "1cb9b69347ebee8a0b0197c7eeeb01d089bc9b5729931d90b7f847cb3cea430b"
+    ],
+    "source_sha256": "5c76b414d9223a4b3499d18d2ac373cb404017ed12409e53377ff69f27d36f5b",
+    "width": 73
+  },
+  "Texture2D/popup_shadow.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 325,
+    "rgba_sha256_per_mip": [
+      "9fc022f1cbd86e2421a539038d9084bac282a174ad1a3f449cab7d37c34b9c17"
+    ],
+    "source_sha256": "ad050fef0a974991ce5325322f819d8868dc85ad710bca6e155b908ac657c427",
+    "width": 324
+  },
+  "Texture2D/r2d2_preloader_light.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 89,
+    "rgba_sha256_per_mip": [
+      "66269595b8cdc8f0587cbc80cfb30d5616068bed839d2f71c657520d61cc7c13"
+    ],
+    "source_sha256": "ab36be074909c1085638366fe341dce25d7e235ea987af7fcc0ec66ce0ac2115",
+    "width": 77
+  },
+  "Texture2D/rank_laurels1.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 25,
+    "rgba_sha256_per_mip": [
+      "dc3e9659d55915e1288a9d0821a3a1ab070f47f4338cd7c4b3fe5488d9a2b015"
+    ],
+    "source_sha256": "24a45df62ae83f2f55c7e574642354afef583cd9327cc2df437e77a860372430",
+    "width": 45
+  },
+  "Texture2D/rank_laurels2.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 25,
+    "rgba_sha256_per_mip": [
+      "75f17f1e36b2da234e2b318fc12c81f0293c3add54e7c5edce6450ca6e89ff30"
+    ],
+    "source_sha256": "cb51281809f5cad4b51c0f4a0789bd01d57e78b2d5cb28dc833e396e194db548",
+    "width": 45
+  },
+  "Texture2D/rank_laurels3.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 25,
+    "rgba_sha256_per_mip": [
+      "53f4cae456fa39bf7363565a5f27eb067afaf46cda716f46347a70b15c8826eb"
+    ],
+    "source_sha256": "e81b8ff3db568e3ab8d99a782b47c8048ac5b1fab559cf950891f17f5563fc07",
+    "width": 45
+  },
+  "Texture2D/rank_star3bronce.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 40,
+    "rgba_sha256_per_mip": [
+      "7e9b5492016289be6cc4568b7a7035f5e333f01aba15e96f2b584ab3f7f988c7"
+    ],
+    "source_sha256": "4ca0641ff19208deefbe6165df47538a921925e555f27a6c9f017199540d580e",
+    "width": 45
+  },
+  "Texture2D/rank_star3gold.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 40,
+    "rgba_sha256_per_mip": [
+      "41a34d5f6820c0e95da5ba699ee1c8aa84118bc7717df478e78131058f7487e1"
+    ],
+    "source_sha256": "e8c1ace7b7259479c375dc1215df59157b635ddaac582b3ab5a69e33909e030d",
+    "width": 45
+  },
+  "Texture2D/rank_star3silver.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 40,
+    "rgba_sha256_per_mip": [
+      "016c70295e85ce2d992771de5132a4413645aa1a28c1d9e31c3eb58e764fb77e"
+    ],
+    "source_sha256": "e98d79fcb3826069b938eb71ea15d454a5952cecb66a3604c03296d85699ce94",
+    "width": 45
+  },
+  "Texture2D/rank_star4bronce.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 40,
+    "rgba_sha256_per_mip": [
+      "c1411b07a63dafee7026a63b374cc4ee56527f9e88d864b6d1cc5a43beeca59c"
+    ],
+    "source_sha256": "ea3b18bd3ba899adf1d42ecfad39b707e622f9c7cb4a600000341d23f4685931",
+    "width": 45
+  },
+  "Texture2D/rank_star4gold.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 40,
+    "rgba_sha256_per_mip": [
+      "eb698f76a02ff74e22155dbaa1c815cbbb18332c5425e9fb4bf001e5c5c75213"
+    ],
+    "source_sha256": "ebdd2708f36886d87e2d91fa273f30db97ac054d81c79744a650f0fe4a1afbdf",
+    "width": 45
+  },
+  "Texture2D/rank_star4silver.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 40,
+    "rgba_sha256_per_mip": [
+      "9f9542bb2843c3ce7991e1396c132f298e09c99b735e1a7b1384d22e552ed4fe"
+    ],
+    "source_sha256": "b6391aab0c6fd857480d4b14c9e3af3df7d07d36ef42a2082e4c7d41ca694ace",
+    "width": 45
+  },
+  "Texture2D/rank_star5gold.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 40,
+    "rgba_sha256_per_mip": [
+      "d97f5991845261619a2dcb23c59cd3bb7019583b83b1d32afc385faa34ca290f"
+    ],
+    "source_sha256": "f415d5146086f8911aaf99a003adcb9805baf27fec58beb2a2feb0a62fefdd21",
+    "width": 45
+  },
+  "Texture2D/screen_button_arrow.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 14,
+    "rgba_sha256_per_mip": [
+      "20d8cfb96fc53612684b67113467a348b04b730c6ecda8b405a38095eb6aee09"
+    ],
+    "source_sha256": "7d542becf66945b8bb7f2d685c5cc93186b09cc6292822371542831d2859e987",
+    "width": 13
+  },
+  "Texture2D/screen_button_box.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 53,
+    "rgba_sha256_per_mip": [
+      "4004ee4b45aea45d8e7a3c57d5214063f023e14e4a8d11ccb0f19de4bfb306c0"
+    ],
+    "source_sha256": "5eff2b6e7b8533167bd994541a3b6c3fe41ceac5a9d72fcfa0b09c8064bae2fd",
+    "width": 62
+  },
+  "Texture2D/screen_grid.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 170,
+    "rgba_sha256_per_mip": [
+      "029696ec3f81587b6bea0bcd1c030ec3fa668081bd80e1f4832402f21ac9e07b"
+    ],
+    "source_sha256": "b327d1535ecd7cf04ea2d9e7dc761a1b69a0e1b042f979b9d537e0c831eb91c3",
+    "width": 256
+  },
+  "Texture2D/screen_item_crystals.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 53,
+    "rgba_sha256_per_mip": [
+      "fee5fdcacbf050b3ae71e895f13d73d9d4544772d97e8a93561a6bce3f1c9671"
+    ],
+    "source_sha256": "94b540620f836d6da9cbf86aaa79e00100626dfade6fb10494c84735e4843730",
+    "width": 78
+  },
+  "Texture2D/screen_item_heart.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 46,
+    "rgba_sha256_per_mip": [
+      "47710c7894b4da7ad7880991c769ac763816c77c2e8288b75fbbe2b544381f88"
+    ],
+    "source_sha256": "357ecca697d060427684e441e786e12eba2e142da9a6f598965740e8053ed3fa",
+    "width": 51
+  },
+  "Texture2D/screen_item_time.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 57,
+    "rgba_sha256_per_mip": [
+      "7c38836981dfe478f9196392748c0c87298906c6526636457adc3a9a8ac813d7"
+    ],
+    "source_sha256": "dca952771a84c1d0daf84d6c3403f9b41dd8d0fbe7715af827e35500bd5f4132",
+    "width": 57
+  },
+  "Texture2D/screen_light.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 40,
+    "rgba_sha256_per_mip": [
+      "7c7a13f647d50da34f40a565e6f22980a063a8efaf43057edf34face29fe62d1"
+    ],
+    "source_sha256": "dcaf8c99963822ace85bc5dc6fb7b11ab46b579846d5db8d7f6d6b5b6b632547",
+    "width": 750
+  },
+  "Texture2D/screen_misc_arrow.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 85,
+    "rgba_sha256_per_mip": [
+      "cc0824b01d7993e460d861b7436386f50e80b661eacdea08bb7cc05635d00e79"
+    ],
+    "source_sha256": "dc38a1884bb96070d9d7bdd02ddf3b9e58b7f39e31afd1b5700c60a88ef8eb60",
+    "width": 66
+  },
+  "Texture2D/screen_misc_dot.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 26,
+    "rgba_sha256_per_mip": [
+      "562ada3f226bf686f54a20c01c4023b4a2925ef1c08fe0712ad5da21485f2f93"
+    ],
+    "source_sha256": "98143c5dba4c693befa28a53346d7a32ea31eb9e786ccc27634216d6a0303e1c",
+    "width": 26
+  },
+  "Texture2D/screen_misc_grad.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 79,
+    "rgba_sha256_per_mip": [
+      "331492dae180cf00b41cc0f8cc950c02fd4bc1bdcccd5876c08aff66092265f5"
+    ],
+    "source_sha256": "e12173e19db6fd18c8a864abc25bc6919979edcbb9cc9dfe6bfca12ccb67fd73",
+    "width": 170
+  },
+  "Texture2D/screen_misc_semicirc.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 216,
+    "rgba_sha256_per_mip": [
+      "2019fb64125d4c30650bcb5a2d58cca160e6417c66fb5f2db601041c58af2a22"
+    ],
+    "source_sha256": "4d436e2d75b1171e550d386b1de36e02d73ac9f1b23dbc59ee8bcb9db4e26fcc",
+    "width": 90
+  },
+  "Texture2D/screen_misc_semicirc_score.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 119,
+    "rgba_sha256_per_mip": [
+      "fd507adbc79222aba48318b2b62037ee0cac208a0aca8395b82a9796d0de10cb"
+    ],
+    "source_sha256": "faa9b101c64624744c4076b64583d091318d7a806ef0b0bc79062f2ff99459bf",
+    "width": 277
+  },
+  "Texture2D/screen_misc_text_madness.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 19,
+    "rgba_sha256_per_mip": [
+      "b574e70f3f16f22652b86399ba89ee0023082384bccb91418a82469173266799"
+    ],
+    "source_sha256": "5afa406eb4811ddd4936376a9bce4c0323b8fbe7a05e51002e7477afa6a194c0",
+    "width": 54
+  },
+  "Texture2D/screen_panel.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 122,
+    "rgba_sha256_per_mip": [
+      "7c7b41f5556760393bfa06a6cb54050888ba3ea36088a0d5a0a4b732ab66375d"
+    ],
+    "source_sha256": "21071e183ac9708a1e5104b13458224b86d4e76fde4d9935461ab6d8384ee839",
+    "width": 120
+  },
+  "Texture2D/skill_damage.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 23,
+    "rgba_sha256_per_mip": [
+      "dfefc509df22b79e2cc5e6256e5a2e04bf36acf80bcd9174ae76dc0184bea3c1"
+    ],
+    "source_sha256": "f3eee1f9cf4c4d18c857721df7aea581cd244cc1917d715c77c88781833e7daa",
+    "width": 23
+  },
+  "Texture2D/skill_force_damage.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 23,
+    "rgba_sha256_per_mip": [
+      "9e6dc011f94f084eae90b4f8094a18fc753900cfdf515654d5e1a7db40bcee5d"
+    ],
+    "source_sha256": "d4f60e8d5f7d1dbd452ca2571964e302b448d5dfa3b6e9c52066cbf72345c4fd",
+    "width": 23
+  },
+  "Texture2D/skill_force_radius.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 23,
+    "rgba_sha256_per_mip": [
+      "0ac2a9a8d68868ca69cb8a25229ef5d3e35a2d246fb83477e3044c96611ae8e3"
+    ],
+    "source_sha256": "db33d612242639a0e0da7c518afcdc2612f13fe464791b5e013aa8aa2900ed8c",
+    "width": 23
+  },
+  "Texture2D/skill_force_speed.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 23,
+    "rgba_sha256_per_mip": [
+      "1078fda08215ddabc6b2355512b952e3351317b224405d53b9131b46cbb97d1b"
+    ],
+    "source_sha256": "2503598c7d5168d3305a4f131ccb86201a8ee0cc3fd0f89860092e41eb18d74f",
+    "width": 23
+  },
+  "Texture2D/skill_jump.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 23,
+    "rgba_sha256_per_mip": [
+      "8fbb2676d54c535c8a4fe5dde838567e66e7b7a6adb42a740b0d051b165982e9"
+    ],
+    "source_sha256": "08b7ab52ce1d06352571b3466c359b4ab6724626fe3c160643e5d91bc41ca9ae",
+    "width": 23
+  },
+  "Texture2D/skill_laser_ref.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 23,
+    "rgba_sha256_per_mip": [
+      "5021e0d05288d9b049e04b84a01309d7a294227faff02dba0a36b489b6b3d0ac"
+    ],
+    "source_sha256": "743fc9fdf6706b685b832ad1168cee25caefe2b194f8c8773190be29e0a570ff",
+    "width": 23
+  },
+  "Texture2D/skill_life_energy.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 23,
+    "rgba_sha256_per_mip": [
+      "c984bccf5bb35bfa2afece7dac7af2f2b39650f7fc070c868766b34048d17dd1"
+    ],
+    "source_sha256": "203eacfb716821fed29d8ca2431e0a4d2991111226c146c34c5abe60205d69a5",
+    "width": 23
+  },
+  "Texture2D/slider_thumb.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 18,
+    "rgba_sha256_per_mip": [
+      "013bad222081197bb856984623173c8b59230c15a5d05c111b16a55a624036fa"
+    ],
+    "source_sha256": "74880eb64e1a6cd2b0426117b7aae619630ae29bbd25b59955d7dfd05a71395d",
+    "width": 16
+  },
+  "Texture2D/spark2.asset": {
+    "exported_mips": 3,
+    "format": 12,
+    "height": 6,
+    "rgba_sha256_per_mip": [
+      "a493eff2941c41fce9396c2f6f02e1c117ed84f0aebdd09094816607f7762d7f",
+      "ab3c932802d3bd13cdb26ba6ee885701f30946f19049f8af2fafb5dbe039417f",
+      "50d81afd1bfd649ecdd46310f1799cd495bc68340933ddc0db3e1334b31cf02d"
+    ],
+    "source_sha256": "57fa09eb9f895c8d440c448074ecc3b266ed43531af286eb4b5e27bdff016561",
+    "width": 4
+  },
+  "Texture2D/splash_3mlogo.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 42,
+    "rgba_sha256_per_mip": [
+      "379621f6b2b4de590c934d6a5c5fead62cb35027e5c017ae46d935957d4743f4"
+    ],
+    "source_sha256": "282e29bd1d3d06caace8940d23f164124e4c825a82f4c1a927d9f4f9d06da057",
+    "width": 123
+  },
+  "Texture2D/splash_characters.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 433,
+    "rgba_sha256_per_mip": [
+      "1b2903a9c2db7d9c5992522c83b3415b1141363a97f91f7a116a9959e43a0e5b"
+    ],
+    "source_sha256": "53a7f5942bbf75a44cff076e9ac6d94524298d4046e9b9a64d5e5b21938fd9f7",
+    "width": 730
+  },
+  "Texture2D/splash_glow.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 500,
+    "rgba_sha256_per_mip": [
+      "2a0e5142c6a7d902f9c3a67b7b13060c2a23ea283d4c2584c73a86331189e756"
+    ],
+    "source_sha256": "23743ef7743b9e791c23c2ae9b90e7d235c2318bf74eb439af504baadf377a62",
+    "width": 750
+  },
+  "Texture2D/splash_r2back.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 500,
+    "rgba_sha256_per_mip": [
+      "ff2426e68cadbcb270858a8f2444811a3a8896aae6715fb7e83d80ea1a1e5b78"
+    ],
+    "source_sha256": "7a955574f3299e2da5472b426041e64870d9c01769463fd69885a7214237dcec",
+    "width": 750
+  },
+  "Texture2D/star_preloader.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 11,
+    "rgba_sha256_per_mip": [
+      "153bc7535a918c4865055c006dbaaff62e0f694816a35157c1c77a9abd3ef8f9"
+    ],
+    "source_sha256": "0c00423a6fe3b13f2614ff24884af9b01707da9f6f38667689c1eff89c6d4ca0",
+    "width": 11
+  },
+  "Texture2D/tooltip_box.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 53,
+    "rgba_sha256_per_mip": [
+      "b8548444279fc1fbc117ff2cad7a78527f569f6acb8990760433272c215047c3"
+    ],
+    "source_sha256": "ddcd96e0b5cc473198a78b7930785fe3e179cab96add5f06d97f2ab10b7bec3f",
+    "width": 62
+  },
+  "Texture2D/yellow_aim.asset": {
+    "exported_mips": 1,
+    "format": 12,
+    "height": 66,
+    "rgba_sha256_per_mip": [
+      "64188117164b507bcb4a0548e538d52d237234896c98eef7a60ebc7984571f14"
+    ],
+    "source_sha256": "e286d70a6529e43dc721f7c62f354b65148528c660dc4c294266510ba5671492",
+    "width": 65
+  }
+}

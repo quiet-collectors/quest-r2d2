@@ -27,6 +27,7 @@ public class GuiDropDown : GuiObjectContainer
 
 	protected override void Start()
 	{
+		if (!Application.isPlaying) return;
 		base.Start();
 		Component[] componentsInChildren = OptionsObj.GetComponentsInChildren(typeof(GuiLabel));
 		OptionButtons = new GuiLabel[componentsInChildren.Length + 1];

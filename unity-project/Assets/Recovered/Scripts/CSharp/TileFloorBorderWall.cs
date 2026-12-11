@@ -36,6 +36,9 @@ public class TileFloorBorderWall : MonoBehaviour
 
 	private void setUVs()
 	{
+#if UNITY_EDITOR
+		if (UnityEditor.BuildPipeline.isBuildingPlayer) return;
+#endif
 		if (originalMesh == null)
 		{
 			Debug.Log("originalMesh of " + base.gameObject.name + "(" + base.gameObject.transform.parent.gameObject.name + ") is null");

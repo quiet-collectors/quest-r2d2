@@ -26,6 +26,38 @@ def normalize_source(name, source):
                                 "pos = new Vector3(x, y, z);")
     if name == "GuiObject":
         source = source.replace("public Vector2 pivot = pivot;", "public Vector2 pivot;")
+    if name == "GuiDropDown":
+        source = source.replace("\t\tbase.Start();", "\t\tif (!Application.isPlaying) return;\n\t\tbase.Start();")
+    if name == "GuiTileableTexture":
+        begin = source.index("\t\tif (!(texture != null))")
+        end = source.index("\n\t}", begin)
+        source = source[:begin] + """		if (!Application.isPlaying || texture == null || width <= 0 || height <= 0) return;
+		Color32[] tile = texture.GetPixels32();
+		Color32[] pixels = new Color32[width * height];
+		for (int y = 0; y < height; y++)
+		{
+			int sourceRow = (y % texture.height) * texture.width;
+			for (int x = 0; x < width; x += texture.width)
+			{
+				int count = Mathf.Min(texture.width, width - x);
+				System.Array.Copy(tile, sourceRow, pixels, y * width + x, count);
+			}
+		}
+		tileableTexture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+		tileableTexture.SetPixels32(pixels);
+		tileableTexture.Apply(false, true);""" + source[end:]
+        source = source.replace("\tpublic override void GuiDraw()", """	private void OnDestroy()
+	{
+		if (tileableTexture) Destroy(tileableTexture);
+	}
+
+	public override void GuiDraw()""")
+    if name == "TileFloorBorderWall":
+        source = source.replace("private void setUVs()\n\t{", """private void setUVs()
+	{
+#if UNITY_EDITOR
+		if (UnityEditor.BuildPipeline.isBuildingPlayer) return;
+#endif""")
     if name == "Strings":
         source = source.replace("internal class Strings", "public class Strings : MonoBehaviour")
     if name == "GuiCharSelManager":

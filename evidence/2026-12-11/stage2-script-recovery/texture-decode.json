@@ -1,0 +1,1983 @@
+{
+  "named_import_warnings": 76,
+  "pillow": "12.0.0",
+  "records": {
+    "Resources/cursor.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          4
+        ]
+      ]
+    },
+    "Resources/fs_watermark_blue.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          49
+        ]
+      ]
+    },
+    "Resources/fs_watermark_red.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          35
+        ]
+      ]
+    },
+    "Resources/r2d2_signal/r2d2_signal0.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          15
+        ]
+      ]
+    },
+    "Resources/r2d2_signal/r2d2_signal1.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          44
+        ]
+      ]
+    },
+    "Resources/r2d2_signal/r2d2_signal2.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          26
+        ]
+      ]
+    },
+    "Resources/r2d2_signal/r2d2_signal3.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          57
+        ]
+      ]
+    },
+    "Resources/screen_misc_text/screen_misc_text1.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          28
+        ]
+      ]
+    },
+    "Resources/screen_misc_text/screen_misc_text2.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          19
+        ]
+      ]
+    },
+    "Resources/screen_misc_text/screen_misc_text3.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          11
+        ]
+      ]
+    },
+    "Texture2D/3mCreditsLogo.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          101
+        ]
+      ]
+    },
+    "Texture2D/R2D2_progress_icon.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          61
+        ]
+      ]
+    },
+    "Texture2D/change_icon.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          23
+        ]
+      ]
+    },
+    "Texture2D/data_file.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          48
+        ]
+      ]
+    },
+    "Texture2D/dooku_upgrade.asset": {
+      "rgba_channel_extrema": [
+        [
+          8,
+          255
+        ],
+        [
+          28,
+          239
+        ],
+        [
+          0,
+          239
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets4.assets",
+          2
+        ]
+      ]
+    },
+    "Texture2D/droid.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          26
+        ]
+      ]
+    },
+    "Texture2D/energy_bar.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          252,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          16
+        ]
+      ]
+    },
+    "Texture2D/energy_bar_red.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          2
+        ]
+      ]
+    },
+    "Texture2D/fade.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          1,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          43
+        ]
+      ]
+    },
+    "Texture2D/flow_arrow.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          16
+        ]
+      ]
+    },
+    "Texture2D/howto_move_arrows.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          58
+        ]
+      ]
+    },
+    "Texture2D/hud_time_icon.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          239
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          25
+        ]
+      ]
+    },
+    "Texture2D/loading_icon.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets1.assets",
+          10
+        ]
+      ]
+    },
+    "Texture2D/logo_light_side.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          165
+        ],
+        [
+          0,
+          162
+        ],
+        [
+          0,
+          165
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          75
+        ]
+      ]
+    },
+    "Texture2D/logo_red.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets1.assets",
+          14
+        ]
+      ]
+    },
+    "Texture2D/mission10.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          37
+        ]
+      ]
+    },
+    "Texture2D/mission11_dark.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          17
+        ]
+      ]
+    },
+    "Texture2D/mission11_light.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          12
+        ]
+      ]
+    },
+    "Texture2D/mission1_9.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          9
+        ]
+      ]
+    },
+    "Texture2D/mission3_7.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          30
+        ]
+      ]
+    },
+    "Texture2D/mission8.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          51
+        ]
+      ]
+    },
+    "Texture2D/mission_objective_image.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          45
+        ]
+      ]
+    },
+    "Texture2D/obiwan_upgrade.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          40,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets4.assets",
+          7
+        ]
+      ]
+    },
+    "Texture2D/platinum_brick.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          63
+        ]
+      ]
+    },
+    "Texture2D/popup_shadow.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          254
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          27
+        ]
+      ]
+    },
+    "Texture2D/r2d2_preloader_light.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          13
+        ]
+      ]
+    },
+    "Texture2D/rank_laurels1.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          77
+        ]
+      ]
+    },
+    "Texture2D/rank_laurels2.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          25
+        ]
+      ]
+    },
+    "Texture2D/rank_laurels3.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          21
+        ]
+      ]
+    },
+    "Texture2D/rank_star3bronce.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          95
+        ]
+      ]
+    },
+    "Texture2D/rank_star3gold.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          36
+        ]
+      ]
+    },
+    "Texture2D/rank_star3silver.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          52
+        ]
+      ]
+    },
+    "Texture2D/rank_star4bronce.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          92
+        ]
+      ]
+    },
+    "Texture2D/rank_star4gold.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          4
+        ]
+      ]
+    },
+    "Texture2D/rank_star4silver.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          6
+        ]
+      ]
+    },
+    "Texture2D/rank_star5gold.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          2
+        ]
+      ]
+    },
+    "Texture2D/screen_button_arrow.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          53
+        ]
+      ]
+    },
+    "Texture2D/screen_button_box.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          40
+        ]
+      ]
+    },
+    "Texture2D/screen_grid.asset": {
+      "rgba_channel_extrema": [
+        [
+          165,
+          255
+        ],
+        [
+          168,
+          255
+        ],
+        [
+          165,
+          255
+        ],
+        [
+          0,
+          69
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          50
+        ]
+      ]
+    },
+    "Texture2D/screen_item_crystals.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets3.assets",
+          2
+        ]
+      ]
+    },
+    "Texture2D/screen_item_heart.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets4.assets",
+          6
+        ]
+      ]
+    },
+    "Texture2D/screen_item_time.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets4.assets",
+          5
+        ]
+      ]
+    },
+    "Texture2D/screen_light.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          173
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          20
+        ]
+      ]
+    },
+    "Texture2D/screen_misc_arrow.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          64
+        ]
+      ]
+    },
+    "Texture2D/screen_misc_dot.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          69
+        ]
+      ]
+    },
+    "Texture2D/screen_misc_grad.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          98
+        ]
+      ]
+    },
+    "Texture2D/screen_misc_semicirc.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          43
+        ]
+      ]
+    },
+    "Texture2D/screen_misc_semicirc_score.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets4.assets",
+          3
+        ]
+      ]
+    },
+    "Texture2D/screen_misc_text_madness.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          19
+        ]
+      ]
+    },
+    "Texture2D/screen_panel.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          38
+        ]
+      ]
+    },
+    "Texture2D/skill_damage.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          8
+        ]
+      ]
+    },
+    "Texture2D/skill_force_damage.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          72
+        ]
+      ]
+    },
+    "Texture2D/skill_force_radius.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          7
+        ]
+      ]
+    },
+    "Texture2D/skill_force_speed.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          83
+        ]
+      ]
+    },
+    "Texture2D/skill_jump.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          59
+        ]
+      ]
+    },
+    "Texture2D/skill_laser_ref.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          33
+        ]
+      ]
+    },
+    "Texture2D/skill_life_energy.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets2.assets",
+          66
+        ]
+      ]
+    },
+    "Texture2D/slider_thumb.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          245,
+          255
+        ],
+        [
+          0,
+          239
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          31
+        ]
+      ]
+    },
+    "Texture2D/spark2.asset": {
+      "rgba_channel_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          223,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets5.assets",
+          19
+        ]
+      ]
+    },
+    "Texture2D/splash_3mlogo.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets1.assets",
+          8
+        ]
+      ]
+    },
+    "Texture2D/splash_characters.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets1.assets",
+          21
+        ]
+      ]
+    },
+    "Texture2D/splash_glow.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          247
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets1.assets",
+          19
+        ]
+      ]
+    },
+    "Texture2D/splash_r2back.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets1.assets",
+          11
+        ]
+      ]
+    },
+    "Texture2D/star_preloader.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          46
+        ]
+      ]
+    },
+    "Texture2D/tooltip_box.asset": {
+      "rgba_channel_extrema": [
+        [
+          16,
+          255
+        ],
+        [
+          16,
+          255
+        ],
+        [
+          16,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets0.assets",
+          50
+        ]
+      ]
+    },
+    "Texture2D/yellow_aim.asset": {
+      "rgba_channel_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "source_file_and_path_ids": [
+        [
+          "sharedassets4.assets",
+          4
+        ]
+      ]
+    }
+  },
+  "validation": "Compared independent decoder with Pillow BCN for every RGBA byte of all mip levels"
+}

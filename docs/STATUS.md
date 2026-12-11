@@ -10,6 +10,8 @@ The complete editable scene and resource set, the conversion tools and static ch
 
 The first licensed Win64 player build stopped when Unity loaded a retired native `GUILayer` from the preloader scene. The recovery step removed six such camera components and their six local references across five scenes. The next build passed the preloader, splash and lobby scene loading and reported a texture-read error in `screen_interference`. The updated static audit resolved 815,960 local references and 196,765 external references. The game and runtime verification logs belong to the subsequent player tests.
 
+The licensed editor produced the first Windows x64 Mono player (`standalone-test-03`) and exited with code 0. On Intel Iris Xe using Direct3D 11, the running game displayed its original title logo and the opening scroll after a click. Its own log recorded `Load Splash` and `Get Grid Status`. This run also reported missing bitmap-font faces and exceptions in two animation scripts. The source now provides CPU-readable pixels for the interference tile and converts 76 legacy block-compressed textures, verifying all 96 mip levels. Mission play and campaign reload remain open at this checkpoint. [First player startup](../evidence/2026-12-11/stage2-editor/first-player-startup.json)
+
 ## Flashpoint baseline reproduction
 
 On the user's Windows machine, the original game was launched through Flashpoint 14.0.3 Infinity. Anakin → continue → lobby table → map → mission 1 ship reproduced the gray screen before the briefing or Start button.
