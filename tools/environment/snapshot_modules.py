@@ -5,9 +5,15 @@ Toolhelp32 provides explicit SysWOW64 paths, avoiding System32 hash alias ambigu
 """
 import argparse, ctypes as C, datetime, hashlib, json, pathlib, struct
 from ctypes import wintypes as W
-from capture_native_crash import MODULEENTRY32W
 
 P = C.c_void_p
+
+class MODULEENTRY32W(C.Structure):
+    _fields_ = [('dwSize', W.DWORD), ('th32ModuleID', W.DWORD),
+                ('th32ProcessID', W.DWORD), ('GlblcntUsage', W.DWORD),
+                ('ProccntUsage', W.DWORD), ('modBaseAddr', P),
+                ('modBaseSize', W.DWORD), ('hModule', P),
+                ('szModule', W.WCHAR * 256), ('szExePath', W.WCHAR * 260)]
 
 def file_version(path):
     api = C.WinDLL('version', use_last_error=True)

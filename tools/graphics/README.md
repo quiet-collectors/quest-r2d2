@@ -1,6 +1,6 @@
 # Quest for R2-D2 scoped graphics experiment
 
-Status: prepared candidate, not a verified game repair. No Windows graphics settings, drivers, registry entries or Flashpoint files are modified by the tools in this directory.
+Status: graphics-path candidate with positive runtime observations; see STATUS for outstanding acceptance tests. Preparation tools leave Flashpoint unchanged. `manage_persistent_install.py` explicitly installs a separate QuestR2D2 host/template and changes only the selected game's two launch fields. It does not replace Windows DLLs, drivers, or the shared browser/Unity runtime. At launch, SecurePlayer performs the same temporary Unity registry selection as the original template.
 
 The diagnostic investigation reported a first-chance access violation in `dxilconv.dll` while using D3D9On12. The experiment changes the graphics implementation used by the same legacy Web Player; it must keep the game bytes, Info behavior, character and mission route fixed. See the current STATUS and experiment log for runtime evidence.
 
@@ -24,6 +24,8 @@ The original package explicitly lists `d3d11_fl11_0` as a supported value. It al
 The preparation script checks archive/member hashes and refuses to replace an unknown existing output. It does not choose a host directory or install either output. This is intentionally a specific Quest for R2-D2 experiment, not a general wrapper bundled into Flashpoint.
 
 ## Installation boundary and verification
+
+For persistent game-specific install/check/rollback commands and their exact scope, see [PERSISTENT_INSTALL.md](PERSISTENT_INSTALL.md). The installer requires Flashpoint and related game hosts closed, verifies all input hashes, and refuses unknown existing targets. Rollback restores the two launch fields and archives the task host/profile without deleting data.
 
 The actual 2.x `webplayer_win.dll` device initialization was statically observed to call `LoadLibraryA("d3d9.dll")` then resolve `Direct3DCreate9`. This supports testing an application-local x86 wrapper, but actual loaded-module paths must establish that it was selected. In NPAPI the relevant host is `plugin-container.exe`; the standalone Flashpoint launcher is not the renderer.
 

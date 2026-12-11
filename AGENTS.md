@@ -4,6 +4,8 @@ User request: restore the original LEGO Star Wars: The Quest for R2-D2, preservi
 
 - Read `docs/STATUS.md` and `docs/SESSION_HANDOFF.md` first. Continue from recorded results.
 - Work on Stage 1 (Flashpoint stability) until its runtime acceptance criteria pass. Do not substitute a modern port for an unfinished diagnosis.
+- T02 captured the first native fault in dxilconv on the D3D9-on-12 path. T03 and T04 reached the mission card and playable level with a game-local x86 dgVoodoo D3D9→D3D11 FL11.0 host; T04 used the original bundle. Preserve the active ZIP and Unity 2.x runtime. Backend errors persisted through the successful transition. Check current STATUS for acceptance; these diagnostic passes alone do not authorize Stage 2.
+- The persistent installer changes only this game's active `game_data` row (158789), its own host and template `quest_r2d2_fixed`. Inspect its receipt and loaded module paths, not just files on disk. The standard Flashpoint 14.0.3 row launch accepts `flashpoint://run/d66ca361-8381-2257-70e7-1157e1ef6bd2`.
 - The ship click opens the mission briefing. Room loading begins only after Start. `Info` is the encoded XML backend endpoint; its 404 is not a proven cause of the gray screen.
 - Label evidence as observation, inference, hypothesis, candidate patch or verified in game. Supplied IL and response examples are static research, not a verified repair.
 - Preserve original archives and user data. Change one substantial factor per experiment. Record dates, steps, hashes, served HTTP bodies, active ZIP/mount, cache behavior, loaded runtime paths and game logs.

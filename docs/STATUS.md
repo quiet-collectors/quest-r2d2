@@ -1,6 +1,6 @@
 # Status — 2026-12-11
 
-Stage 1 is **not fixed**. Stage 2 has not started.
+Stage 1 acceptance is in progress. One of three cold launches of the persistent repair passed the ship → briefing → playable mission route. Stage 2 awaits full Stage 1 acceptance.
 
 ## Runtime observation: baseline B01
 
@@ -32,10 +32,20 @@ The isolated app-local dgVoodoo 2.87.6 x86 D3D9 → D3D11 FL11.0 host passed the
 
 This is **one positive diagnostic run**, not acceptance. It uses trace01 and a fresh isolated browser profile. A managed WigDisabler.checkTexture/OnEnable NullReference occurs during level initialization without preventing play; origin/impact remains unresolved. See `evidence/2026-12-11/t03-runtime`.
 
-## Current next experiment
+## Original bundle and persistent repair
 
-Trace01 override has been rolled back (receipt retained); the original ZIP is untouched. Repeat with the original game bundle, then test a persistent game-specific Flashpoint launch configuration. No system DLL or global driver changes. Trace02 remains undeployed. The extracted native shader bytecode strongly suggests legacy Glass/fixed-function translation, but the exact material/PSO remains unproven.
+T04 repeated the same Anakin/mission1 route with the **original game bundle** after trace01 rollback. Actual ZIP responses, original URL and runtime hashes were checked. Card15:00:40 MSK (click15:00:32.958), Start15:00:47.718, level/jump succeeded. Backend error and nonfatal WigDisabler NRE remain. This is a second positive route, but Flashpoint server was not restarted between T03/T04, so neither substitutes for the final three cold integrated tests.
+
+The persistent host was installed at 15:08:24 MSK. The installer verified the game ZIP, Unity runtime and 87 browser source files, then created the game-specific host and SecurePlayer template `quest_r2d2_fixed`. The active data row 158789 now launches that template and the original Launcher URL. A local full database backup and exact-row receipt precede the update. See `evidence/2026-12-11/persistent-install` and `tools/graphics/PERSISTENT_INSTALL.md`.
+
+## First cold launch C01
+
+After all Flashpoint processes closed, the ordinary Flashpoint entry launched the persistent host. Asajj selected the mission 2 ship at 15:11:04 MSK, saw the briefing and pressed Start at 15:11:14. The level loaded and jump/pause inputs responded. Captures in `evidence/2026-12-11/cold-c01` show the map, briefing, level, jump and pause.
+
+Plugin PID 7872 ran from `D:/Flashpoint/FPSoftware/QuestR2D2/Browser`. Its loaded wrapper and all three original Unity modules matched the pinned hashes. The renderer reported dgVoodoo on Intel Iris Xe and D3D11 was loaded. The proxy delivered all five expected payloads from the original ZIP. The missing Info endpoint still returned 404.
+
+After C01 closed, the diagnostic template was archived at 15:12:51 MSK. The archived bytes matched the original T03 receipt. In a separate rolled-back test fixture, fresh extraction from the vendor ZIP and reinstallation reproduced all 90 immutable file hashes, the template hash and the expected active row. See `evidence/2026-12-11/persistent-install-validation/clean-reapplication.json`.
 
 ## Acceptance remaining
 
-Three cold successful starts, both initially available missions and opposing-side characters, one completed mission and return to lobby, offline test, and clean-copy reproducibility all remain unpassed.
+Two further cold launches, mission completion and return to lobby, and an offline run remain. T04 covered Anakin/mission 1 in the original game on the temporary host. C01 covered Asajj/mission 2 on the persistent host. Repeat Anakin on the persistent host and collect the completion route. The clean fixture confirmed reproducible installation on disk. A live clean reapplication followed by another cold launch can also verify the resulting game behavior.

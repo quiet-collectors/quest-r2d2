@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "completed_utc": "2026-12-11T12:13:57.358558+00:00",
+  "scope": "Reapplication after a full prior fixture rollback. Disposable workspace Flashpoint directory and SQLite fixture, disk/row checks only.",
+  "prior_receipt_status": "rolled_back",
+  "prior_host_absent": true,
+  "prior_template_absent": true,
+  "prior_exact_original_row": true,
+  "verified_browser_source_files": 87,
+  "original_pack_and_three_runtime_hashes": true,
+  "vendor_zip_reextracted": true,
+  "new_install_receipt": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\quest-r2d2\\work\\persistent-fixture-20261211-150427\\clean-reapply-20261211T121344Z\\installation.json",
+  "repeated_immutable_files": 90,
+  "ordered_immutable_file_manifest_matches": true,
+  "ordered_immutable_file_manifest_sha256": "dce250c146f44b3c6e9dd1e7254250387948eee66ef21209bb0fc987bd552249",
+  "template_sha256": "b330417c09cab0a665be9bb7de00c0a389eb2dcfb795e59f1aef0c4f727557ec",
+  "template_matches_prior_install": true,
+  "expected_target_row": true,
+  "unrelated_rows_match": 1
+}

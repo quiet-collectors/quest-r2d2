@@ -1,0 +1,4 @@
+{"time_utc": "2026-12-11T12:09:16.300880+00:00", "event": "capture_started", "label": "cold-c01", "expected_host": "D:\\Flashpoint\\FPSoftware\\QuestR2D2\\Browser\\plugin-container.exe", "timeout_minutes": 45.0, "offline_verification": "manual; not enforced by this collector"}
+{"time_utc": "2026-12-11T12:09:47.949111+00:00", "event": "game_process_observed", "pid": 7872}
+{"time_utc": "2026-12-11T12:09:48.388470+00:00", "event": "loaded_modules_captured", "pid": 7872, "path": "modules-7872.json"}
+{"time_utc": "2026-12-11T12:12:12.482172+00:00", "event": "capture_ended", "reason": "observed_game_closed"}

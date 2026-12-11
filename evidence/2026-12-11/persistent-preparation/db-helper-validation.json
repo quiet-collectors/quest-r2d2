@@ -1,0 +1,28 @@
+{
+  "checked_utc": "2026-12-11T12:03:44.278469+00:00",
+  "scope": "Disposable workspace SQLite fixture and read-only live preflight; no live installation",
+  "fixture_result": "PASS",
+  "checks": [
+    "original plan",
+    "install",
+    "installed check",
+    "idempotent install",
+    "refuse modified row rollback",
+    "rollback",
+    "idempotent rollback",
+    "unrelated row unchanged",
+    "exact original row restored",
+    "interrupted rollback after DB commit recovers without overwriting row"
+  ],
+  "live_plan": {
+    "utc": "2026-12-11T12:02:34.752782+00:00",
+    "state": "original",
+    "game_data_id": 158789
+  },
+  "live_closed_check": {
+    "utc": "2026-12-11T12:02:36.536863+00:00",
+    "closed": true,
+    "process_count": 294
+  },
+  "review": "static_analysis reviewed exact-row guards and requested crash-safe rollback receipt recovery; implemented and exercised"
+}

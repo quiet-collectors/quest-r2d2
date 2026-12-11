@@ -1,0 +1,96 @@
+{
+  "run": "cold-c01",
+  "summary_time": "2026-12-11T15:12:49.050938+03:00",
+  "http_probe_time": "2026-12-11T15:09:58.702463+03:00",
+  "game_pack": {
+    "path": "D:\\Flashpoint\\Data\\Games\\d66ca361-8381-2257-70e7-1157e1ef6bd2-1711285296243.zip",
+    "sha256": "a1e36ee241918a9fd69095d0dedfc250e2d06377ef00cb21973372e79146e0d6",
+    "matches": true
+  },
+  "http": [
+    {
+      "name": "Launcher.html",
+      "url": "http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html",
+      "status": 200,
+      "size": 1036,
+      "sha256": "424f0926eafecc2e22b68ceccaa0e8a477c4102d028cdf9bb7f9b47220f8b81c",
+      "expected_sha256": "424f0926eafecc2e22b68ceccaa0e8a477c4102d028cdf9bb7f9b47220f8b81c",
+      "zip_source": "content/files.maskofdestiny.com/lego/gms/download/starwars/questforr2-d2.zip/questforr2-d2/launcher.html",
+      "matches": true
+    },
+    {
+      "name": "config.xml",
+      "url": "http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/config.xml",
+      "status": 200,
+      "size": 25202,
+      "sha256": "747c66e2f6033ffbd995428148a63fd64197d02bfe8bc39fa231bbc1312ae418",
+      "expected_sha256": "747c66e2f6033ffbd995428148a63fd64197d02bfe8bc39fa231bbc1312ae418",
+      "zip_source": "content/files.maskofdestiny.com/lego/gms/download/starwars/questforr2-d2.zip/questforr2-d2/config.xml",
+      "matches": true
+    },
+    {
+      "name": "trivia.xml",
+      "url": "http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/trivia.xml",
+      "status": 200,
+      "size": 10482,
+      "sha256": "628ba2bbfbc75150b41b8db58d016e255f7fe31826f39465a3ed4967ae74620a",
+      "expected_sha256": "628ba2bbfbc75150b41b8db58d016e255f7fe31826f39465a3ed4967ae74620a",
+      "zip_source": "content/files.maskofdestiny.com/lego/gms/download/starwars/questforr2-d2.zip/questforr2-d2/trivia.xml",
+      "matches": true
+    },
+    {
+      "name": "text.png",
+      "url": "http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/text.png",
+      "status": 200,
+      "size": 51728,
+      "sha256": "06796c7715216646c51455ca69a28257493bed9449dbe28ca49dc1f2b834ea28",
+      "expected_sha256": "06796c7715216646c51455ca69a28257493bed9449dbe28ca49dc1f2b834ea28",
+      "zip_source": "content/files.maskofdestiny.com/lego/gms/download/starwars/questforr2-d2.zip/questforr2-d2/text.png",
+      "matches": true
+    },
+    {
+      "name": "LegoStarWars-QuestForR2D2-1.7.3c-en.unity3d",
+      "url": "http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/LegoStarWars-QuestForR2D2-1.7.3c-en.unity3d?config=config.xml&starWarText=text.png&trivia=trivia.xml&be=Info&retUrl=&obiwanURL=&anakinURL=&asajjURL=&dookuURL=",
+      "status": 200,
+      "size": 12107567,
+      "sha256": "cb4157615a08588bb553348d3ab644fcd1df848fd10f965c2e650d99c1a50271",
+      "expected_sha256": "cb4157615a08588bb553348d3ab644fcd1df848fd10f965c2e650d99c1a50271",
+      "zip_source": "content/files.maskofdestiny.com/lego/gms/download/starwars/questforr2-d2.zip/questforr2-d2/legostarwars-questforr2d2-1.7.3c-en.unity3d",
+      "matches": true
+    }
+  ],
+  "process": {
+    "pid": 7872,
+    "executable": "D:\\Flashpoint\\FPSoftware\\QuestR2D2\\Browser\\plugin-container.exe",
+    "modules_capture": "2026-12-11T15:09:48.346396+03:00"
+  },
+  "runtime": {
+    "npunity3d32.dll": {
+      "path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\loader\\npUnity3D32.dll",
+      "sha256": "e09fc6910b65ae10d18e90c38853a6dabb761ed93a8b26e1370a13e56b72df6a",
+      "matches": true
+    },
+    "webplayer_win.dll": {
+      "path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\player\\2.x.x\\webplayer_win.dll",
+      "sha256": "ea8927be3a9f6f616c06f9ac896117fb5ffb4eedfabe48a82dae300a89499e7d",
+      "matches": true
+    },
+    "mono-1-vc.dll": {
+      "path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\mono\\2.x.x\\mono-1-vc.dll",
+      "sha256": "eb7e470c7753ae301b75a4bf238f9951638893fc5965fce46de95d4db82c24a7",
+      "matches": true
+    }
+  },
+  "wrapper": {
+    "path": "D:\\Flashpoint\\FPSoftware\\QuestR2D2\\Browser\\d3d9.dll",
+    "sha256": "060cb161eb7a0c608a520185f0b334db325ad71d69016bc26060c9d5b9651f7d",
+    "matches": true
+  },
+  "d3d11_loaded": true,
+  "d3d9on12_loaded": false,
+  "dxilconv_loaded": false,
+  "unity_log": "log_cfda81b1403f0d4b85355886059f18be.txt",
+  "renderer": "Renderer: Intel(R) Iris(R) Xe Graphics (dgVoodoo DX API Layer)",
+  "datafile": "261211 15:09:45 Datafile http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/LegoStarWars-QuestForR2D2-1.7.3c-en.unity3d?config=config.xml&starWarText=text.png&trivia=trivia.xml&be=Info&retUrl=&obiwanURL=&anakinURL=&asajjURL=&dookuURL=",
+  "scope": "Observed process, runtime, original payloads and active graphics path. Gameplay and offline outcomes are recorded separately."
+}

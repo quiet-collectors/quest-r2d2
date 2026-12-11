@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "fixture": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\quest-r2d2\\work\\persistent-fixture-20261211-150427",
+  "checks": [
+    "install",
+    "check",
+    "idempotent install",
+    "changed-template rollback refusal",
+    "row restoration",
+    "profile preserved in archive",
+    "idempotent rollback",
+    "other game row unchanged"
+  ],
+  "runs": [
+    {
+      "mode": "install",
+      "expected_success": true,
+      "returncode": 0,
+      "stdout": "{\n  \"checked_utc\": \"2026-12-11T12:04:33.704896+00:00\",\n  \"database\": \"C:\\\\Users\\\\mr_al\\\\Documents\\\\Codex\\\\2026-12-11\\\\lego-star-wars-the-quest-for\\\\work\\\\quest-r2d2\\\\work\\\\persistent-fixture-20261211-150427\\\\Flashpoint\\\\Data\\\\flashpoint.sqlite\",\n  \"game_data_id\": 158789,\n  \"state\": \"original\",\n  \"row\": {\n    \"id\": 158789,\n    \"gameId\": \"d66ca361-8381-2257-70e7-1157e1ef6bd2\",\n    \"title\": \"Data Pack\",\n    \"dateAdded\": \"2024-03-24T13:01:36.243804Z\",\n    \"sha256\": \"a1e36ee241918a9fd69095d0dedfc250e2d06377ef00cb21973372e79146e0d6\",\n    \"crc32\": 0,\n    \"presentOnDisk\": 1,\n    \"path\": \"d66ca361-8381-2257-70e7-1157e1ef6bd2-1711285296243.zip\",\n    \"size\": 12184792,\n    \"parameters\": null,\n    \"applicationPath\": \"FPSoftware\\\\startUnity.bat\",\n    \"launchCommand\": \"2.x http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html\"\n  },\n  \"changes\": {\n    \"applicationPath\": {\n      \"before\": \"FPSoftware\\\\startUnity.bat\",\n      \"after\": \"FPSoftware\\\\FlashpointSecurePlayer.exe\"\n    },\n    \"launchCommand\": {\n      \"before\": \"2.x http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html\",\n      \"after\": \"quest_r2d2_fixed http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html\"\n    }\n  }\n}\n{\n  \"status\": \"installed\",\n  \"receipt\": \"C:\\\\Users\\\\mr_al\\\\Documents\\\\Codex\\\\2026-12-11\\\\lego-star-wars-the-quest-for\\\\work\\\\quest-r2d2\\\\work\\\\persistent-fixture-20261211-150427\\\\receipts\\\\game-launch-row.json\",\n  \"database\": \"C:\\\\Users\\\\mr_al\\\\Documents\\\\Codex\\\\2026-12-11\\\\lego-star-wars-the-quest-for\\\\work\\\\quest-r2d2\\\\work\\\\persistent-fixture-20261211-150427\\\\Flashpoint\\\\Data\\\\flashpoint.sqlite\",\n  \"game_data_id\": 158789,\n  \"changed_columns\": [\n    \"applicationPath\",\n    \"launchCommand\"\n  ]\n}\n{\n  \"checked_utc\": \"2026-12-11T12:04:39.405599+00:00\",\n  \"database\": \"C:\\\\Users\\\\mr_al\\\\Documents\\\\Codex\\\\2026-12-11\\\\lego-star-wars-the-quest-for\\\\work\\\\quest-r2d2\\\\work\\\\persistent-fixture-20261211-150427\\\\Flashpoint\\\\Data\\\\flashpoint.sqlite\",\n  \"game_data_id\": 158789,\n  \"state\": \"installed\",\n  \"row\": {\n    \"id\": 158789,\n    \"gameId\": \"d66ca361-8381-2257-70e7-1157e1ef6bd2\",\n    \"title\": \"Data Pack\",\n    \"dateAdded\": \"2024-03-24T13:01:36.243804Z\",\n    \"sha256\": \"a1e36ee241918a9fd69095d0dedfc250e2d06377ef00cb21973372e79146e0d6\",\n    \"crc32\": 0,\n    \"presentOnDisk\": 1,\n    \"path\": \"d66ca361-8381-2257-70e7-1157e1ef6bd2-1711285296243.zip\",\n    \"size\": 12184792,\n    \"parameters\": null,\n    \"applicationPath\": \"FPSoftware\\\\FlashpointSecurePlayer.exe\",\n    \"launchCommand\": \"quest_r2d2_fixed http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html\"\n  },\n  \"changes\": {\n    \"applicationPath\": {\n      \"before\": \"FPSoftware\\\\startUnity.bat\",\n      \"after\": \"FPSoftware\\\\FlashpointSecurePlayer.exe\"\n    },\n    \"launchCommand\": {\n      \"before\": \"2.x http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html\",\n      \"after\": \"quest_r2d2_fixed http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html\"\n    }\n  }\n}\n{\n  \"checked_utc\": \"2026-12-11T12:04:39.417517+00:00\",\n  \"all_owned_files_match\": true,\n  \"original_pack_and_runtime_match\": true,\n  \"database_checked\": true,\n  \"scope\": \"Disk/row verification only; not a runtime or gameplay test\"\n}\nInstalled only game d66ca361-8381-2257-70e7-1157e1ef6bd2; receipt C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\quest-r2d2\\work\\persistent-fixture-20261211-150427\\receipts\\installation.json. No game launched.\n",
+      "stderr": ""
+    },
+    {
+      "mode": "check",
+      "expected_success": true,
+      "returncode": 0,
+      "stdout": "{\n  \"checked_utc\": \"2026-12-11T12:04:40.215946+00:00\",\n  \"database\": \"C:\\\\Users\\\\mr_al\\\\Documents\\\\Codex\\\\2026-12-11\\\\lego-star-wars-the-quest-for\\\\work\\\\quest-r2d2\\\\work\\\\persistent-fixture-20261211-150427\\\\Flashpoint\\\\Data\\\\flashpoint.sqlite\",\n  \"game_data_id\": 158789,\n  \"state\": \"installed\",\n  \"row\": {\n    \"id\": 158789,\n    \"gameId\": \"d66ca361-8381-2257-70e7-1157e1ef6bd2\",\n    \"title\": \"Data Pack\",\n    \"dateAdded\": \"2024-03-24T13:01:36.243804Z\",\n    \"sha256\": \"a1e36ee241918a9fd69095d0dedfc250e2d06377ef00cb21973372e79146e0d6\",\n    \"crc32\": 0,\n    \"presentOnDisk\": 1,\n    \"path\": \"d66ca361-8381-2257-70e7-1157e1ef6bd2-1711285296243.zip\",\n    \"size\": 12184792,\n    \"parameters\": null,\n    \"applicationPath\": \"FPSoftware\\\\FlashpointSecurePlayer.exe\",\n    \"launchCommand\": \"quest_r2d2_fixed http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html\"\n  },\n  \"changes\": {\n    \"applicationPath\": {\n      \"before\": \"FPSoftware\\\\startUnity.bat\",\n      \"after\": \"FPSoftware\\\\FlashpointSecurePlayer.exe\"\n    },\n    \"launchCommand\": {\n      \"before\": \"2.x http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html\",\n      \"after\": \"quest_r2d2_fixed http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html\"\n    }\n  }\n}\n{\n  \"checked_utc\": \"2026-12-11T12:04:40.230116+00:00\",\n  \"all_owned_files_match\": true,\n  \"original_pack_and_runtime_match\": true,\n  \"database_checked\": true,\n  \"scope\": \"Disk/row verification only; not a runtime or gameplay test\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "mode": "install",
+      "expected_success": true,
+      "returncode": 0,
+      "stdout": "{\n  \"checked_utc\": \"2026-12-11T12:04:41.933350+00:00\",\n  \"database\": \"C:\\\\Users\\\\mr_al\\\\Documents\\\\Codex\\\\2026-12-11\\\\lego-star-wars-the-quest-for\\\\work\\\\quest-r2d2\\\\work\\\\persistent-fixture-20261211-150427\\\\Flashpoint\\\\Data\\\\flashpoint.sqlite\",\n  \"game_data_id\": 158789,\n  \"state\": \"installed\",\n  \"row\": {\n    \"id\": 158789,\n    \"gameId\": \"d66ca361-8381-2257-70e7-1157e1ef6bd2\",\n    \"title\": \"Data Pack\",\n    \"dateAdded\": \"2024-03-24T13:01:36.243804Z\",\n    \"sha256\": \"a1e36ee241918a9fd69095d0dedfc250e2d06377ef00cb21973372e79146e0d6\",\n    \"crc32\": 0,\n    \"presentOnDisk\": 1,\n    \"path\": \"d66ca361-8381-2257-70e7-1157e1ef6bd2-1711285296243.zip\",\n    \"size\": 12184792,\n    \"parameters\": null,\n    \"applicationPath\": \"FPSoftware\\\\FlashpointSecurePlayer.exe\",\n    \"launchCommand\": \"quest_r2d2_fixed http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html\"\n  },\n  \"changes\": {\n    \"applicationPath\": {\n      \"before\": \"FPSoftware\\\\startUnity.bat\",\n      \"after\": \"FPSoftware\\\\FlashpointSecurePlayer.exe\"\n    },\n    \"launchCommand\": {\n      \"before\": \"2.x http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html\",\n      \"after\": \"quest_r2d2_fixed http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html\"\n    }\n  }\n}\n{\n  \"checked_utc\": \"2026-12-11T12:04:41.944433+00:00\",\n  \"all_owned_files_match\": true,\n  \"original_pack_and_runtime_match\": true,\n  \"database_checked\": true,\n  \"scope\": \"Disk/row verification only; not a runtime or gameplay test\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "mode": "rollback",
+      "expected_success": false,
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\quest-r2d2\\tools\\graphics\\manage_persistent_install.py\", line 269, in <module>\n    main()\n    ~~~~^^\n  File \"C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\quest-r2d2\\tools\\graphics\\manage_persistent_install.py\", line 253, in main\n    raise ValueError('Rollback refused: task template changed; preserve and inspect it first')\nValueError: Rollback refused: task template changed; preserve and inspect it first\n"
+    },
+    {
+      "mode": "rollback",
+      "expected_success": true,
+      "returncode": 0,
+      "stdout": "{\n  \"status\": \"rolled_back\",\n  \"receipt\": \"C:\\\\Users\\\\mr_al\\\\Documents\\\\Codex\\\\2026-12-11\\\\lego-star-wars-the-quest-for\\\\work\\\\quest-r2d2\\\\work\\\\persistent-fixture-20261211-150427\\\\receipts\\\\game-launch-row.json\",\n  \"database\": \"C:\\\\Users\\\\mr_al\\\\Documents\\\\Codex\\\\2026-12-11\\\\lego-star-wars-the-quest-for\\\\work\\\\quest-r2d2\\\\work\\\\persistent-fixture-20261211-150427\\\\Flashpoint\\\\Data\\\\flashpoint.sqlite\",\n  \"game_data_id\": 158789,\n  \"changed_columns\": [\n    \"applicationPath\",\n    \"launchCommand\"\n  ]\n}\nOriginal game launch restored; own files/profile archived at C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\quest-r2d2\\work\\persistent-fixture-20261211-150427\\Flashpoint\\FPSoftware\\QuestR2D2-backups\\20261211T120445293455Z\n",
+      "stderr": ""
+    },
+    {
+      "mode": "rollback",
+      "expected_success": true,
+      "returncode": 0,
+      "stdout": "Already rolled back\n",
+      "stderr": ""
+    }
+  ]
+}
