@@ -6,6 +6,8 @@ Stage 1 restores the original Unity Web Player game in Flashpoint. The reported 
 
 Read `AGENTS.md`, `docs/STATUS.md` and `docs/SESSION_HANDOFF.md` before continuing. Original research is preserved under `evidence/original-handoff/`; statements there are historical observations or hypotheses, not current runtime verification.
 
+The baseline was reproduced on 2026-12-11 in Flashpoint 14.0.3: clicking mission 1 with Anakin caused a native `plugin-container.exe` crash, access violation `0xc0000005` at `mono-1-vc.dll + 0xf2b3`, before the briefing appeared. The `trace01` candidate adds diagnostic logging and has a reproducible offline build; it is not a repair. Its deployed proxy bytes match the build, and the initial Unity execution marker was observed. The mission-transition result and remaining runtime checks belong in the current status and experiment log.
+
 ## Original materials
 
 The three supplied archives are preserved in `legacy/originals/` using Git LFS. Run `git lfs pull` after cloning. Their byte counts and SHA-256 values are recorded in `manifests/original-inputs.json`; the supplied research manifest is retained unchanged in `evidence/original-handoff/manifest.json`.

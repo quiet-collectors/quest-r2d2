@@ -1,0 +1,14 @@
+[
+  {
+    "TimeCreated": "2026-12-11T13:12:46.6437204+03:00",
+    "Id": 1001,
+    "ProviderName": "Windows Error Reporting",
+    "Message": "Fault bucket 1228096179750180479, type 1\r\nEvent Name: APPCRASH\r\nResponse: Not available\r\nCab Id: 0\r\n\r\nProblem signature:\r\nP1: plugin-container.exe\r\nP2: 5.1.0.8241\r\nP3: 62dded17\r\nP4: mono-1-vc.dll\r\nP5: 0.0.0.0\r\nP6: 4a3898bb\r\nP7: c0000005\r\nP8: 0000f2b3\r\nP9: \r\nP10: \r\n\r\nAttached files:\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.8569bb05-9138-468a-a55b-dac5a06f0ab4.tmp.dmp\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.39503290-744f-409d-8a4e-540fd4201609.tmp.WERInternalMetadata.xml\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.233572fe-add3-4012-aba2-ee0207166ea3.tmp.csv\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.c13e6d3e-1373-4365-ba24-d5ed16a79125.tmp.txt\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.a7aa96ee-f19e-483a-a2fc-3e980b39bbb5.tmp.xml\r\n\r\nThese files may be available here:\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_plugin-container_d5bf84f7bbdae48e8ab2c2a673bfe6477d8c8c_c755bf8b_5710ee4c-3086-4905-a248-4679494692e7\r\n\r\nAnalysis symbol: \r\nRechecking for solution: 0\r\nReport Id: 2d778e18-0c32-4f09-8595-2eda6724d343\r\nReport Status: 268435456\r\nHashed bucket: c3d90fd3656e1964b10b12f80006167f\r\nCab Guid: 0"
+  },
+  {
+    "TimeCreated": "2026-12-11T13:12:42.0988149+03:00",
+    "Id": 1000,
+    "ProviderName": "Application Error",
+    "Message": "Faulting application name: plugin-container.exe, version: 5.1.0.8241, time stamp: 0x62dded17\r\nFaulting module name: mono-1-vc.dll, version: 0.0.0.0, time stamp: 0x4a3898bb\r\nException code: 0xc0000005\r\nFault offset: 0x0000f2b3\r\nFaulting process id: 0x4334\r\nFaulting application start time: 0x1DD89580D48614E\r\nFaulting application path: D:\\Flashpoint\\FPSoftware\\fpnavigator-portable\\Bin\\flashpointnavigator\\plugin-container.exe\r\nFaulting module path: D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\mono\\2.x.x\\mono-1-vc.dll\r\nReport Id: 2d778e18-0c32-4f09-8595-2eda6724d343\r\nFaulting package full name: \r\nFaulting package-relative application ID: "
+  }
+]

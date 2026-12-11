@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "tag": "trace01",
+  "status": "installed",
+  "created_utc": "2026-12-11T11:26:08.1282806Z",
+  "flashpoint_root": "D:\\Flashpoint",
+  "override_root": "D:\\Flashpoint\\Legacy\\middleware_overrides",
+  "source_zip": "D:\\Flashpoint\\Data\\Games\\d66ca361-8381-2257-70e7-1157e1ef6bd2-1711285296243.zip",
+  "source_zip_sha256": "a1e36ee241918a9fd69095d0dedfc250e2d06377ef00cb21973372e79146e0d6",
+  "original_launcher_sha256": "424f0926eafecc2e22b68ceccaa0e8a477c4102d028cdf9bb7f9b47220f8b81c",
+  "config_path": "D:\\Flashpoint\\Server\\proxySettings.json",
+  "config_sha256": "09a27ea8e8fa5e6213ca85bfe581c1ce79bdedb6dbe33ddcd4f33fdfe01b5143",
+  "resolved_override_paths": [
+    "D:\\Flashpoint\\Legacy\\middleware_overrides"
+  ],
+  "proxy_url": "http://127.0.0.1:22500/",
+  "files": [
+    {
+      "name": "quest-r2d2-trace01.unity3d",
+      "path": "D:\\Flashpoint\\Legacy\\middleware_overrides\\files.maskofdestiny.com\\LEGO\\gms\\download\\StarWars\\QuestForR2-D2.zip\\QuestForR2-D2\\quest-r2d2-trace01.unity3d",
+      "sha256": "0345397e75ae5bf0b7a7ad69c97d91c95c7d46900e3011a2507f2fd58dafac17",
+      "created_by_this_receipt": true,
+      "url": "http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/quest-r2d2-trace01.unity3d?config=config.xml&starWarText=text.png&trivia=trivia.xml&be=Info&retUrl=&obiwanURL=&anakinURL=&asajjURL=&dookuURL="
+    },
+    {
+      "name": "Launcher.html",
+      "path": "D:\\Flashpoint\\Legacy\\middleware_overrides\\files.maskofdestiny.com\\LEGO\\gms\\download\\StarWars\\QuestForR2-D2.zip\\QuestForR2-D2\\Launcher.html",
+      "sha256": "373bbd98364c0896ae056155c6b9210cb666128a593103d076a4e77de2f5e63b",
+      "created_by_this_receipt": true,
+      "url": "http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html"
+    }
+  ],
+  "scope": "Diagnostic instrumentation only; does not establish a gameplay fix."
+}

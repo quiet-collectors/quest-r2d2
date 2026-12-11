@@ -1,0 +1,49 @@
+{
+  "checked_utc": "2026-12-11T11:26:36.1849310Z",
+  "tag": "trace01",
+  "proxy": "http://127.0.0.1:22500/",
+  "results": [
+    {
+      "url": "http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/quest-r2d2-trace01.unity3d?config=config.xml&starWarText=text.png&trivia=trivia.xml&be=Info&retUrl=&obiwanURL=&anakinURL=&asajjURL=&dookuURL=",
+      "status": 200,
+      "size_bytes": 12005124,
+      "sha256": "0345397e75ae5bf0b7a7ad69c97d91c95c7d46900e3011a2507f2fd58dafac17",
+      "expected_sha256": "0345397e75ae5bf0b7a7ad69c97d91c95c7d46900e3011a2507f2fd58dafac17",
+      "matches": true,
+      "headers": {
+        "Accept-Ranges": "bytes",
+        "Access-Control-Allow-Headers": "*",
+        "Access-Control-Allow-Methods": "*",
+        "Access-Control-Allow-Origin": "*",
+        "Date": "Fri, 11 Dec 2026 11:26:35 GMT",
+        "Zipsvr_filename": "../Legacy/middleware_overrides/files.maskofdestiny.com/lego/gms/download/starwars/questforr2-d2.zip/questforr2-d2/quest-r2d2-trace01.unity3d",
+        "Content-Length": "12005124",
+        "Content-Type": "application/vnd.unity",
+        "Last-Modified": "Fri, 11 Dec 2026 11:26:12 GMT"
+      },
+      "body_file": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\quest-r2d2\\evidence\\2026-12-11\\trace01-deploy\\http-20261211T112635649Z\\quest-r2d2-trace01.unity3d"
+    },
+    {
+      "url": "http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html",
+      "status": 200,
+      "size_bytes": 1002,
+      "sha256": "373bbd98364c0896ae056155c6b9210cb666128a593103d076a4e77de2f5e63b",
+      "expected_sha256": "373bbd98364c0896ae056155c6b9210cb666128a593103d076a4e77de2f5e63b",
+      "matches": true,
+      "headers": {
+        "Accept-Ranges": "bytes",
+        "Access-Control-Allow-Headers": "*",
+        "Access-Control-Allow-Methods": "*",
+        "Access-Control-Allow-Origin": "*",
+        "Date": "Fri, 11 Dec 2026 11:26:36 GMT",
+        "Zipsvr_filename": "../Legacy/middleware_overrides/files.maskofdestiny.com/lego/gms/download/starwars/questforr2-d2.zip/questforr2-d2/launcher.html",
+        "Content-Length": "1002",
+        "Content-Type": "text/html",
+        "Last-Modified": "Fri, 11 Dec 2026 11:26:13 GMT"
+      },
+      "body_file": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\quest-r2d2\\evidence\\2026-12-11\\trace01-deploy\\http-20261211T112635649Z\\Launcher.html"
+    }
+  ],
+  "all_match": true,
+  "scope": "Actual loopback proxy HTTP responses; Unity/browser cache and managed execution still require runtime log verification."
+}

@@ -1,0 +1,215 @@
+
+METHOD System.Void CharacterProgress::.ctor(System.Int32) TOKEN [Method:0x067d] RVA 2abb4
+IL_0000: ldarg.0
+IL_0001: call System.Void System.Object::.ctor()
+IL_0006: ldarg.0
+IL_0007: ldarg.1
+IL_0008: stfld System.Int32 CharacterProgress::characterId
+IL_000d: ldarg.0
+IL_000e: ldc.i4.0
+IL_000f: stfld System.Int32 CharacterProgress::_lifeEnergyUpgrades
+IL_0014: ldarg.0
+IL_0015: ldc.i4.0
+IL_0016: stfld System.Int32 CharacterProgress::_lifeEnergyUpgradesNC
+IL_001b: ldarg.0
+IL_001c: ldc.i4.0
+IL_001d: stfld System.Int32 CharacterProgress::_jumpUpgrades
+IL_0022: ldarg.0
+IL_0023: ldc.i4.0
+IL_0024: stfld System.Int32 CharacterProgress::_damageUpgrades
+IL_0029: ldarg.0
+IL_002a: ldc.i4.0
+IL_002b: stfld System.Int32 CharacterProgress::_laserRefHitUpgrades
+IL_0030: ldarg.0
+IL_0031: ldc.i4.0
+IL_0032: stfld System.Int32 CharacterProgress::_forceDamageUpgrades
+IL_0037: ldarg.0
+IL_0038: ldc.i4.0
+IL_0039: stfld System.Int32 CharacterProgress::_forceHitRadiusUpgrades
+IL_003e: ldarg.0
+IL_003f: ldc.i4.0
+IL_0040: stfld System.Int32 CharacterProgress::_forceChargeSpeedUpgrades
+IL_0045: ldarg.0
+IL_0046: ldfld System.Int32 CharacterProgress::characterId
+IL_004b: ldc.i4.1
+IL_004c: beq IL_005c
+IL_0051: ldarg.0
+IL_0052: ldfld System.Int32 CharacterProgress::characterId
+IL_0057: brtrue IL_0062
+IL_005c: ldc.i4.0
+IL_005d: br IL_0063
+IL_0062: ldc.i4.1
+IL_0063: stloc.0
+IL_0064: ldarg.0
+IL_0065: ldc.i4.s 15
+IL_0067: newarr LevelProgress
+IL_006c: stfld LevelProgress[] CharacterProgress::levelProgress
+IL_0071: ldc.i4.0
+IL_0072: stloc.1
+IL_0073: br IL_008b
+IL_0078: ldarg.0
+IL_0079: ldfld LevelProgress[] CharacterProgress::levelProgress
+IL_007e: ldloc.1
+IL_007f: ldloc.0
+IL_0080: ldloc.1
+IL_0081: newobj System.Void LevelProgress::.ctor(Team,System.Int32)
+IL_0086: stelem.ref
+IL_0087: ldloc.1
+IL_0088: ldc.i4.1
+IL_0089: add
+IL_008a: stloc.1
+IL_008b: ldloc.1
+IL_008c: ldarg.0
+IL_008d: ldfld LevelProgress[] CharacterProgress::levelProgress
+IL_0092: ldlen
+IL_0093: conv.i4
+IL_0094: blt IL_0078
+IL_0099: ret
+
+METHOD System.Int32 Grid::GetLightSideScoreForLevel(System.Int32) TOKEN [Method:0x06bc] RVA 2b9b4
+IL_0000: ldsfld GridLevelPoints[] Grid::gridLevels
+IL_0005: ldnull
+IL_0006: beq IL_0018
+IL_000b: ldsfld GridLevelPoints[] Grid::gridLevels
+IL_0010: ldarg.0
+IL_0011: ldelem.ref
+IL_0012: ldfld System.Int32 GridLevelPoints::lightSidePerc
+IL_0017: ret
+IL_0018: ldc.i4.0
+IL_0019: ret
+
+METHOD System.Int32 Grid::GetDarkSideScoreForLevel(System.Int32) TOKEN [Method:0x06be] RVA 2ba2c
+IL_0000: ldsfld GridLevelPoints[] Grid::gridLevels
+IL_0005: ldnull
+IL_0006: beq IL_0018
+IL_000b: ldsfld GridLevelPoints[] Grid::gridLevels
+IL_0010: ldarg.0
+IL_0011: ldelem.ref
+IL_0012: ldfld System.Int32 GridLevelPoints::darkSidePerc
+IL_0017: ret
+IL_0018: ldc.i4.0
+IL_0019: ret
+
+METHOD AchievementType LevelProgress::GetAchievementType() TOKEN [Method:0x06d3] RVA 2bd98
+IL_0000: ldarg.0
+IL_0001: ldfld System.Boolean LevelProgress::won
+IL_0006: brtrue IL_000d
+IL_000b: ldc.i4.0
+IL_000c: ret
+IL_000d: ldarg.0
+IL_000e: call System.Single LevelProgress::GetAccuracy()
+IL_0013: stloc.0
+IL_0014: ldloc.0
+IL_0015: ldc.r4 0.95
+IL_001a: blt.un IL_0021
+IL_001f: ldc.i4.3
+IL_0020: ret
+IL_0021: ldloc.0
+IL_0022: ldc.r4 0.7
+IL_0027: blt.un IL_002e
+IL_002c: ldc.i4.2
+IL_002d: ret
+IL_002e: ldc.i4.1
+IL_002f: ret
+
+METHOD AchievementType LevelProgress::GetAchievementType(System.Single) TOKEN [Method:0x06d4] RVA 2bdd4
+IL_0000: ldarg.0
+IL_0001: ldfld System.Boolean LevelProgress::won
+IL_0006: brtrue IL_000d
+IL_000b: ldc.i4.0
+IL_000c: ret
+IL_000d: ldarg.1
+IL_000e: ldc.r4 0.95
+IL_0013: blt.un IL_001a
+IL_0018: ldc.i4.3
+IL_0019: ret
+IL_001a: ldarg.1
+IL_001b: ldc.r4 0.7
+IL_0020: blt.un IL_0027
+IL_0025: ldc.i4.2
+IL_0026: ret
+IL_0027: ldc.i4.1
+IL_0028: ret
+
+METHOD System.Void PlayerSession::Clear() TOKEN [Method:0x06eb] RVA 2c984
+IL_0000: ldc.i4.m1
+IL_0001: stsfld System.Int32 PlayerSession::selectedCharacter
+IL_0006: ldc.i4.m1
+IL_0007: stsfld System.Int32 PlayerSession::lastCharUnlocked
+IL_000c: ldc.i4.0
+IL_000d: stsfld System.Int32 PlayerSession::lastLevelUnlocked
+IL_0012: ldc.i4.5
+IL_0013: newarr System.Boolean
+IL_0018: stsfld System.Boolean[] PlayerSession::unlockFlags
+IL_001d: ldc.i4.0
+IL_001e: stloc.0
+IL_001f: br IL_0030
+IL_0024: ldsfld System.Boolean[] PlayerSession::unlockFlags
+IL_0029: ldloc.0
+IL_002a: ldc.i4.0
+IL_002b: stelem.i1
+IL_002c: ldloc.0
+IL_002d: ldc.i4.1
+IL_002e: add
+IL_002f: stloc.0
+IL_0030: ldloc.0
+IL_0031: ldsfld System.Boolean[] PlayerSession::unlockFlags
+IL_0036: ldlen
+IL_0037: conv.i4
+IL_0038: blt IL_0024
+IL_003d: call System.Void LevelUnLockRules::Init()
+IL_0042: ldc.i4.0
+IL_0043: stloc.1
+IL_0044: br IL_005a
+IL_0049: ldsfld CharacterProgress[] PlayerSession::characterPrg
+IL_004e: ldloc.1
+IL_004f: ldloc.1
+IL_0050: newobj System.Void CharacterProgress::.ctor(System.Int32)
+IL_0055: stelem.ref
+IL_0056: ldloc.1
+IL_0057: ldc.i4.1
+IL_0058: add
+IL_0059: stloc.1
+IL_005a: ldloc.1
+IL_005b: ldc.i4.4
+IL_005c: blt IL_0049
+IL_0061: ldsfld CharacterProgress[] PlayerSession::characterPrg
+IL_0066: ldc.i4.1
+IL_0067: ldelem.ref
+IL_0068: ldc.i4.0
+IL_0069: ldc.i4.1
+IL_006a: ldc.i4.0
+IL_006b: ldc.i4.2
+IL_006c: callvirt System.Void CharacterProgress::SetDefaultSkills(System.Int32,System.Int32,System.Int32,System.Int32)
+IL_0071: ldsfld CharacterProgress[] PlayerSession::characterPrg
+IL_0076: ldc.i4.0
+IL_0077: ldelem.ref
+IL_0078: ldc.i4.2
+IL_0079: ldc.i4.1
+IL_007a: ldc.i4.0
+IL_007b: ldc.i4.0
+IL_007c: callvirt System.Void CharacterProgress::SetDefaultSkills(System.Int32,System.Int32,System.Int32,System.Int32)
+IL_0081: ldsfld CharacterProgress[] PlayerSession::characterPrg
+IL_0086: ldc.i4.2
+IL_0087: ldelem.ref
+IL_0088: ldc.i4.1
+IL_0089: ldc.i4.1
+IL_008a: ldc.i4.0
+IL_008b: ldc.i4.1
+IL_008c: callvirt System.Void CharacterProgress::SetDefaultSkills(System.Int32,System.Int32,System.Int32,System.Int32)
+IL_0091: ldsfld CharacterProgress[] PlayerSession::characterPrg
+IL_0096: ldc.i4.3
+IL_0097: ldelem.ref
+IL_0098: ldc.i4.1
+IL_0099: ldc.i4.1
+IL_009a: ldc.i4.1
+IL_009b: ldc.i4.0
+IL_009c: callvirt System.Void CharacterProgress::SetDefaultSkills(System.Int32,System.Int32,System.Int32,System.Int32)
+IL_00a1: ret
+
+METHOD System.Void PlayerSession::ClearUnlockFlag(System.Int32) TOKEN [Method:0x06f6] RVA 2ccec
+IL_0000: ldsfld System.Boolean[] PlayerSession::unlockFlags
+IL_0005: ldarg.0
+IL_0006: ldc.i4.0
+IL_0007: stelem.i1
+IL_0008: ret

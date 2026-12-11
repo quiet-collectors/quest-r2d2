@@ -1,0 +1,1395 @@
+
+METHOD System.Void AnimCameraPosition::goToSection(System.Object,System.Int32) TOKEN [Method:0x02a3] RVA e674
+IL_0000: ldarg.0
+IL_0001: ldarg.2
+IL_0002: call System.Void AnimCameraPosition::goToSection(System.Int32)
+IL_0007: ret
+
+METHOD System.Void AnimCameraPosition::goToSection(System.Int32) TOKEN [Method:0x02a4] RVA e680
+IL_0000: ldarg.1
+IL_0001: ldc.i4.s 100
+IL_0003: beq IL_0017
+IL_0008: ldarg.1
+IL_0009: ldc.i4.s 101
+IL_000b: beq IL_0017
+IL_0010: ldarg.1
+IL_0011: ldc.i4.2
+IL_0012: bne.un IL_0024
+IL_0017: ldc.i4.s 88
+IL_0019: call System.Int32 SoundManager::PlaySound(SndId)
+IL_001e: pop
+IL_001f: br IL_0040
+IL_0024: ldarg.1
+IL_0025: ldc.i4.7
+IL_0026: beq IL_0038
+IL_002b: ldarg.1
+IL_002c: ldc.i4.5
+IL_002d: beq IL_0038
+IL_0032: ldarg.1
+IL_0033: brtrue IL_0040
+IL_0038: ldc.i4.s 89
+IL_003a: call System.Int32 SoundManager::PlaySound(SndId)
+IL_003f: pop
+IL_0040: ldarg.0
+IL_0041: ldfld Tween Tweenable::t
+IL_0046: ldarg.0
+IL_0047: ldarg.0
+IL_0048: ldfld Tweenable/easings AnimCameraPosition::easing
+IL_004d: call easing Tweenable::getEasingFunction(System.Int32)
+IL_0052: stfld easing Tween::func
+IL_0057: ldarg.0
+IL_0058: ldfld Tween Tweenable::t
+IL_005d: ldarg.0
+IL_005e: ldfld System.Single AnimCameraPosition::animDuration
+IL_0063: callvirt System.Void Tween::set_duration(System.Single)
+IL_0068: ldarg.1
+IL_0069: stloc.0
+IL_006a: ldloc.0
+IL_006b: switch IL_04ed,IL_0167,IL_0119,IL_018e,IL_01b5,IL_0140,IL_01dc,IL_0203,IL_022a,IL_0251,IL_00ca,IL_0362,IL_03b1,IL_0400,IL_044f,IL_049e
+IL_00b0: ldloc.0
+IL_00b1: ldc.i4.s 100
+IL_00b3: sub
+IL_00b4: switch IL_0278,IL_02c6,IL_0314
+IL_00c5: br IL_04ed
+IL_00ca: ldarg.0
+IL_00cb: ldfld Tween Tweenable::t
+IL_00d0: ldarg.0
+IL_00d1: ldarg.0
+IL_00d2: ldfld Tweenable/easings AnimCameraPosition::introEasing
+IL_00d7: call easing Tweenable::getEasingFunction(System.Int32)
+IL_00dc: stfld easing Tween::func
+IL_00e1: ldarg.0
+IL_00e2: ldfld Tween Tweenable::t
+IL_00e7: ldarg.0
+IL_00e8: ldfld System.Single AnimCameraPosition::introAnimDuration
+IL_00ed: callvirt System.Void Tween::set_duration(System.Single)
+IL_00f2: ldarg.0
+IL_00f3: ldarg.0
+IL_00f4: ldfld UnityEngine.Transform AnimCameraPosition::CharacterSelectionSource
+IL_00f9: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_00fe: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_0103: ldarg.0
+IL_0104: ldarg.0
+IL_0105: ldfld UnityEngine.Transform AnimCameraPosition::CharacterSelectionTarget
+IL_010a: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_010f: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_0114: br IL_053c
+IL_0119: ldarg.0
+IL_011a: ldarg.0
+IL_011b: ldfld UnityEngine.Transform AnimCameraPosition::LevelSelectionSource
+IL_0120: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0125: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_012a: ldarg.0
+IL_012b: ldarg.0
+IL_012c: ldfld UnityEngine.Transform AnimCameraPosition::LevelSelectionTarget
+IL_0131: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0136: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_013b: br IL_053c
+IL_0140: ldarg.0
+IL_0141: ldarg.0
+IL_0142: ldfld UnityEngine.Transform AnimCameraPosition::LevelSelectionGridSource
+IL_0147: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_014c: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_0151: ldarg.0
+IL_0152: ldarg.0
+IL_0153: ldfld UnityEngine.Transform AnimCameraPosition::LevelSelectionGridTarget
+IL_0158: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_015d: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_0162: br IL_053c
+IL_0167: ldarg.0
+IL_0168: ldarg.0
+IL_0169: ldfld UnityEngine.Transform AnimCameraPosition::CharacterSelectionSource
+IL_016e: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0173: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_0178: ldarg.0
+IL_0179: ldarg.0
+IL_017a: ldfld UnityEngine.Transform AnimCameraPosition::CharacterSelectionTarget
+IL_017f: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0184: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_0189: br IL_053c
+IL_018e: ldarg.0
+IL_018f: ldarg.0
+IL_0190: ldfld UnityEngine.Transform AnimCameraPosition::OptionsSource
+IL_0195: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_019a: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_019f: ldarg.0
+IL_01a0: ldarg.0
+IL_01a1: ldfld UnityEngine.Transform AnimCameraPosition::OptionsTarget
+IL_01a6: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_01ab: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_01b0: br IL_053c
+IL_01b5: ldarg.0
+IL_01b6: ldarg.0
+IL_01b7: ldfld UnityEngine.Transform AnimCameraPosition::ProfileSource
+IL_01bc: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_01c1: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_01c6: ldarg.0
+IL_01c7: ldarg.0
+IL_01c8: ldfld UnityEngine.Transform AnimCameraPosition::ProfileTarget
+IL_01cd: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_01d2: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_01d7: br IL_053c
+IL_01dc: ldarg.0
+IL_01dd: ldarg.0
+IL_01de: ldfld UnityEngine.Transform AnimCameraPosition::ProfileZoomedSource
+IL_01e3: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_01e8: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_01ed: ldarg.0
+IL_01ee: ldarg.0
+IL_01ef: ldfld UnityEngine.Transform AnimCameraPosition::ProfileZoomedTarget
+IL_01f4: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_01f9: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_01fe: br IL_053c
+IL_0203: ldarg.0
+IL_0204: ldarg.0
+IL_0205: ldfld UnityEngine.Transform AnimCameraPosition::OptionsZoomedSource
+IL_020a: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_020f: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_0214: ldarg.0
+IL_0215: ldarg.0
+IL_0216: ldfld UnityEngine.Transform AnimCameraPosition::OptionsZoomedTarget
+IL_021b: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0220: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_0225: br IL_053c
+IL_022a: ldarg.0
+IL_022b: ldarg.0
+IL_022c: ldfld UnityEngine.Transform AnimCameraPosition::LevelSelectedSource
+IL_0231: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0236: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_023b: ldarg.0
+IL_023c: ldarg.0
+IL_023d: ldfld UnityEngine.Transform AnimCameraPosition::LevelSelectedTarget
+IL_0242: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0247: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_024c: br IL_053c
+IL_0251: ldarg.0
+IL_0252: ldarg.0
+IL_0253: ldfld UnityEngine.Transform AnimCameraPosition::CharacterProfileSource
+IL_0258: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_025d: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_0262: ldarg.0
+IL_0263: ldarg.0
+IL_0264: ldfld UnityEngine.Transform AnimCameraPosition::CharacterProfileTarget
+IL_0269: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_026e: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_0273: br IL_053c
+IL_0278: ldarg.0
+IL_0279: ldfld Tween Tweenable::t
+IL_027e: ldarg.0
+IL_027f: ldarg.0
+IL_0280: ldfld Tweenable/easings AnimCameraPosition::easingInSkip
+IL_0285: call easing Tweenable::getEasingFunction(System.Int32)
+IL_028a: stfld easing Tween::func
+IL_028f: ldarg.0
+IL_0290: ldfld Tween Tweenable::t
+IL_0295: ldc.r4 0.5
+IL_029a: callvirt System.Void Tween::set_duration(System.Single)
+IL_029f: ldarg.0
+IL_02a0: ldarg.0
+IL_02a1: ldfld UnityEngine.Transform AnimCameraPosition::ProfileSource
+IL_02a6: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_02ab: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_02b0: ldarg.0
+IL_02b1: ldarg.0
+IL_02b2: ldfld UnityEngine.Transform AnimCameraPosition::ProfileTarget
+IL_02b7: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_02bc: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_02c1: br IL_053c
+IL_02c6: ldarg.0
+IL_02c7: ldfld Tween Tweenable::t
+IL_02cc: ldarg.0
+IL_02cd: ldarg.0
+IL_02ce: ldfld Tweenable/easings AnimCameraPosition::easingOutSkip
+IL_02d3: call easing Tweenable::getEasingFunction(System.Int32)
+IL_02d8: stfld easing Tween::func
+IL_02dd: ldarg.0
+IL_02de: ldfld Tween Tweenable::t
+IL_02e3: ldc.r4 1
+IL_02e8: callvirt System.Void Tween::set_duration(System.Single)
+IL_02ed: ldarg.0
+IL_02ee: ldarg.0
+IL_02ef: ldfld UnityEngine.Transform AnimCameraPosition::OptionsSource
+IL_02f4: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_02f9: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_02fe: ldarg.0
+IL_02ff: ldarg.0
+IL_0300: ldfld UnityEngine.Transform AnimCameraPosition::OptionsTarget
+IL_0305: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_030a: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_030f: br IL_053c
+IL_0314: ldarg.0
+IL_0315: ldfld Tween Tweenable::t
+IL_031a: ldarg.0
+IL_031b: ldarg.0
+IL_031c: ldfld Tweenable/easings AnimCameraPosition::easingOutSkip
+IL_0321: call easing Tweenable::getEasingFunction(System.Int32)
+IL_0326: stfld easing Tween::func
+IL_032b: ldarg.0
+IL_032c: ldfld Tween Tweenable::t
+IL_0331: ldc.r4 1
+IL_0336: callvirt System.Void Tween::set_duration(System.Single)
+IL_033b: ldarg.0
+IL_033c: ldarg.0
+IL_033d: ldfld UnityEngine.Transform AnimCameraPosition::LevelSelectionSource
+IL_0342: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0347: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_034c: ldarg.0
+IL_034d: ldarg.0
+IL_034e: ldfld UnityEngine.Transform AnimCameraPosition::LevelSelectionTarget
+IL_0353: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0358: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_035d: br IL_053c
+IL_0362: ldarg.0
+IL_0363: ldfld Tween Tweenable::t
+IL_0368: ldarg.0
+IL_0369: ldarg.0
+IL_036a: ldfld Tweenable/easings AnimCameraPosition::introEasing
+IL_036f: call easing Tweenable::getEasingFunction(System.Int32)
+IL_0374: stfld easing Tween::func
+IL_0379: ldarg.0
+IL_037a: ldfld Tween Tweenable::t
+IL_037f: ldarg.0
+IL_0380: ldfld System.Single AnimCameraPosition::introAnimDuration
+IL_0385: callvirt System.Void Tween::set_duration(System.Single)
+IL_038a: ldarg.0
+IL_038b: ldarg.0
+IL_038c: ldfld UnityEngine.Transform AnimCameraPosition::ObiwanSource
+IL_0391: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0396: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_039b: ldarg.0
+IL_039c: ldarg.0
+IL_039d: ldfld UnityEngine.Transform AnimCameraPosition::ObiwanTarget
+IL_03a2: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_03a7: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_03ac: br IL_053c
+IL_03b1: ldarg.0
+IL_03b2: ldfld Tween Tweenable::t
+IL_03b7: ldarg.0
+IL_03b8: ldarg.0
+IL_03b9: ldfld Tweenable/easings AnimCameraPosition::introEasing
+IL_03be: call easing Tweenable::getEasingFunction(System.Int32)
+IL_03c3: stfld easing Tween::func
+IL_03c8: ldarg.0
+IL_03c9: ldfld Tween Tweenable::t
+IL_03ce: ldarg.0
+IL_03cf: ldfld System.Single AnimCameraPosition::introAnimDuration
+IL_03d4: callvirt System.Void Tween::set_duration(System.Single)
+IL_03d9: ldarg.0
+IL_03da: ldarg.0
+IL_03db: ldfld UnityEngine.Transform AnimCameraPosition::AnakinSource
+IL_03e0: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_03e5: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_03ea: ldarg.0
+IL_03eb: ldarg.0
+IL_03ec: ldfld UnityEngine.Transform AnimCameraPosition::AnakinTarget
+IL_03f1: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_03f6: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_03fb: br IL_053c
+IL_0400: ldarg.0
+IL_0401: ldfld Tween Tweenable::t
+IL_0406: ldarg.0
+IL_0407: ldarg.0
+IL_0408: ldfld Tweenable/easings AnimCameraPosition::introEasing
+IL_040d: call easing Tweenable::getEasingFunction(System.Int32)
+IL_0412: stfld easing Tween::func
+IL_0417: ldarg.0
+IL_0418: ldfld Tween Tweenable::t
+IL_041d: ldarg.0
+IL_041e: ldfld System.Single AnimCameraPosition::introAnimDuration
+IL_0423: callvirt System.Void Tween::set_duration(System.Single)
+IL_0428: ldarg.0
+IL_0429: ldarg.0
+IL_042a: ldfld UnityEngine.Transform AnimCameraPosition::AsajjSource
+IL_042f: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0434: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_0439: ldarg.0
+IL_043a: ldarg.0
+IL_043b: ldfld UnityEngine.Transform AnimCameraPosition::AsajjTarget
+IL_0440: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0445: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_044a: br IL_053c
+IL_044f: ldarg.0
+IL_0450: ldfld Tween Tweenable::t
+IL_0455: ldarg.0
+IL_0456: ldarg.0
+IL_0457: ldfld Tweenable/easings AnimCameraPosition::introEasing
+IL_045c: call easing Tweenable::getEasingFunction(System.Int32)
+IL_0461: stfld easing Tween::func
+IL_0466: ldarg.0
+IL_0467: ldfld Tween Tweenable::t
+IL_046c: ldarg.0
+IL_046d: ldfld System.Single AnimCameraPosition::introAnimDuration
+IL_0472: callvirt System.Void Tween::set_duration(System.Single)
+IL_0477: ldarg.0
+IL_0478: ldarg.0
+IL_0479: ldfld UnityEngine.Transform AnimCameraPosition::DookuSource
+IL_047e: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0483: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_0488: ldarg.0
+IL_0489: ldarg.0
+IL_048a: ldfld UnityEngine.Transform AnimCameraPosition::DookuTarget
+IL_048f: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0494: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_0499: br IL_053c
+IL_049e: ldarg.0
+IL_049f: ldfld Tween Tweenable::t
+IL_04a4: ldarg.0
+IL_04a5: ldarg.0
+IL_04a6: ldfld Tweenable/easings AnimCameraPosition::introEasing
+IL_04ab: call easing Tweenable::getEasingFunction(System.Int32)
+IL_04b0: stfld easing Tween::func
+IL_04b5: ldarg.0
+IL_04b6: ldfld Tween Tweenable::t
+IL_04bb: ldarg.0
+IL_04bc: ldfld System.Single AnimCameraPosition::introAnimDuration
+IL_04c1: callvirt System.Void Tween::set_duration(System.Single)
+IL_04c6: ldarg.0
+IL_04c7: ldarg.0
+IL_04c8: ldfld UnityEngine.Transform AnimCameraPosition::GameWinSource
+IL_04cd: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_04d2: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_04d7: ldarg.0
+IL_04d8: ldarg.0
+IL_04d9: ldfld UnityEngine.Transform AnimCameraPosition::GameWinTarget
+IL_04de: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_04e3: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_04e8: br IL_053c
+IL_04ed: ldarg.0
+IL_04ee: ldfld Tween Tweenable::t
+IL_04f3: ldarg.0
+IL_04f4: ldarg.0
+IL_04f5: ldfld Tweenable/easings AnimCameraPosition::introEasing
+IL_04fa: call easing Tweenable::getEasingFunction(System.Int32)
+IL_04ff: stfld easing Tween::func
+IL_0504: ldarg.0
+IL_0505: ldfld Tween Tweenable::t
+IL_050a: ldarg.0
+IL_050b: ldfld System.Single AnimCameraPosition::introAnimDuration
+IL_0510: callvirt System.Void Tween::set_duration(System.Single)
+IL_0515: ldarg.0
+IL_0516: ldarg.0
+IL_0517: ldfld UnityEngine.Transform AnimCameraPosition::SpaceSource
+IL_051c: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0521: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionEnd
+IL_0526: ldarg.0
+IL_0527: ldarg.0
+IL_0528: ldfld UnityEngine.Transform AnimCameraPosition::SpaceTarget
+IL_052d: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0532: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionEnd
+IL_0537: br IL_053c
+IL_053c: ldarg.0
+IL_053d: ldarg.0
+IL_053e: ldfld UnityEngine.Transform AnimCameraPosition::CameraSource
+IL_0543: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0548: stfld UnityEngine.Vector3 AnimCameraPosition::SourcePositionStart
+IL_054d: ldarg.0
+IL_054e: ldarg.0
+IL_054f: ldfld UnityEngine.Transform AnimCameraPosition::CameraTarget
+IL_0554: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_0559: stfld UnityEngine.Vector3 AnimCameraPosition::TargetPositionStart
+IL_055e: ldarg.0
+IL_055f: ldfld Tween Tweenable::t
+IL_0564: ldc.r4 0
+IL_0569: stfld System.Single Tween::begin
+IL_056e: ldarg.0
+IL_056f: ldfld Tween Tweenable::t
+IL_0574: ldc.r4 1
+IL_0579: callvirt System.Void Tween::set_finish(System.Single)
+IL_057e: ldarg.0
+IL_057f: call System.Void Tweenable::start()
+IL_0584: ret
+
+METHOD System.Void GuiLevelSelected::reset() TOKEN [Method:0x0372] RVA 14534
+IL_0000: ldarg.0
+IL_0001: ldfld GuiSpecialButton GuiLevelSelected::BackButton
+IL_0006: ldc.i4.1
+IL_0007: stfld System.Boolean GuiObject::MouseEnabled
+IL_000c: ldarg.0
+IL_000d: ldfld GuiSpecialButton GuiLevelSelected::StartButton
+IL_0012: ldc.i4.1
+IL_0013: stfld System.Boolean GuiObject::MouseEnabled
+IL_0018: ldarg.0
+IL_0019: call System.Void GuiLevelSelected::colorizeGui()
+IL_001e: ldarg.0
+IL_001f: ldfld GuiLabel GuiLevelSelected::CharacterName
+IL_0024: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_0029: call System.String Characters::GetFirstName(System.Int32)
+IL_002e: stfld System.String GuiLabel::text
+IL_0033: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_0038: stloc.0
+IL_0039: ldloc.0
+IL_003a: switch IL_0054,IL_006a,IL_0080,IL_0096
+IL_004f: br IL_00ac
+IL_0054: ldarg.0
+IL_0055: ldfld GuiTexture GuiLevelSelected::CharacterIcon
+IL_005a: ldarg.0
+IL_005b: ldfld UnityEngine.Texture2D GuiLevelSelected::ObiwanIcon
+IL_0060: stfld UnityEngine.Texture2D GuiTexture::texture
+IL_0065: br IL_00ac
+IL_006a: ldarg.0
+IL_006b: ldfld GuiTexture GuiLevelSelected::CharacterIcon
+IL_0070: ldarg.0
+IL_0071: ldfld UnityEngine.Texture2D GuiLevelSelected::AnakinIcon
+IL_0076: stfld UnityEngine.Texture2D GuiTexture::texture
+IL_007b: br IL_00ac
+IL_0080: ldarg.0
+IL_0081: ldfld GuiTexture GuiLevelSelected::CharacterIcon
+IL_0086: ldarg.0
+IL_0087: ldfld UnityEngine.Texture2D GuiLevelSelected::AsajjIcon
+IL_008c: stfld UnityEngine.Texture2D GuiTexture::texture
+IL_0091: br IL_00ac
+IL_0096: ldarg.0
+IL_0097: ldfld GuiTexture GuiLevelSelected::CharacterIcon
+IL_009c: ldarg.0
+IL_009d: ldfld UnityEngine.Texture2D GuiLevelSelected::DookuIcon
+IL_00a2: stfld UnityEngine.Texture2D GuiTexture::texture
+IL_00a7: br IL_00ac
+IL_00ac: ldarg.0
+IL_00ad: ldfld GuiLabel GuiLevelSelected::HighScore
+IL_00b2: ldsfld CharacterProgress[] PlayerSession::characterPrg
+IL_00b7: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_00bc: ldelem.ref
+IL_00bd: ldfld LevelProgress[] CharacterProgress::levelProgress
+IL_00c2: ldsfld System.Int32 GuiLevelSelected::selectedMission
+IL_00c7: ldc.i4.1
+IL_00c8: sub
+IL_00c9: ldelem.ref
+IL_00ca: ldflda System.Int32 LevelProgress::levelScore
+IL_00cf: call System.String System.Int32::ToString()
+IL_00d4: stfld System.String GuiLabel::text
+IL_00d9: ldarg.0
+IL_00da: ldfld GuiGroup GuiLevelSelected::NoAchievement
+IL_00df: ldc.i4.0
+IL_00e0: stfld System.Boolean GuiObject::visible
+IL_00e5: ldarg.0
+IL_00e6: ldfld GuiGroup GuiLevelSelected::BronceAchievement
+IL_00eb: ldc.i4.0
+IL_00ec: stfld System.Boolean GuiObject::visible
+IL_00f1: ldarg.0
+IL_00f2: ldfld GuiGroup GuiLevelSelected::SilverAchievement
+IL_00f7: ldc.i4.0
+IL_00f8: stfld System.Boolean GuiObject::visible
+IL_00fd: ldarg.0
+IL_00fe: ldfld GuiGroup GuiLevelSelected::GoldAchievement
+IL_0103: ldc.i4.0
+IL_0104: stfld System.Boolean GuiObject::visible
+IL_0109: ldsfld CharacterProgress[] PlayerSession::characterPrg
+IL_010e: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_0113: ldelem.ref
+IL_0114: ldfld LevelProgress[] CharacterProgress::levelProgress
+IL_0119: ldsfld System.Int32 GuiLevelSelected::selectedMission
+IL_011e: ldc.i4.1
+IL_011f: sub
+IL_0120: ldelem.ref
+IL_0121: callvirt AchievementType LevelProgress::GetAchievementType()
+IL_0126: stloc.1
+IL_0127: ldloc.1
+IL_0128: switch IL_0142,IL_0153,IL_0164,IL_0175
+IL_013d: br IL_0186
+IL_0142: ldarg.0
+IL_0143: ldfld GuiGroup GuiLevelSelected::NoAchievement
+IL_0148: ldc.i4.1
+IL_0149: stfld System.Boolean GuiObject::visible
+IL_014e: br IL_0186
+IL_0153: ldarg.0
+IL_0154: ldfld GuiGroup GuiLevelSelected::BronceAchievement
+IL_0159: ldc.i4.1
+IL_015a: stfld System.Boolean GuiObject::visible
+IL_015f: br IL_0186
+IL_0164: ldarg.0
+IL_0165: ldfld GuiGroup GuiLevelSelected::SilverAchievement
+IL_016a: ldc.i4.1
+IL_016b: stfld System.Boolean GuiObject::visible
+IL_0170: br IL_0186
+IL_0175: ldarg.0
+IL_0176: ldfld GuiGroup GuiLevelSelected::GoldAchievement
+IL_017b: ldc.i4.1
+IL_017c: stfld System.Boolean GuiObject::visible
+IL_0181: br IL_0186
+IL_0186: ldarg.0
+IL_0187: ldfld GuiLabel GuiLevelSelected::DsPerc
+IL_018c: ldsfld System.Int32 GuiLevelSelected::selectedMission
+IL_0191: ldc.i4.1
+IL_0192: sub
+IL_0193: call System.Int32 Grid::GetDarkSideScoreForLevel(System.Int32)
+IL_0198: stloc.2
+IL_0199: ldloca.s V_2
+IL_019b: call System.String System.Int32::ToString()
+IL_01a0: ldstr "%"
+IL_01a5: call System.String System.String::Concat(System.String,System.String)
+IL_01aa: stfld System.String GuiLabel::text
+IL_01af: ldarg.0
+IL_01b0: ldfld GuiLabel GuiLevelSelected::LsPerc
+IL_01b5: ldsfld System.Int32 GuiLevelSelected::selectedMission
+IL_01ba: ldc.i4.1
+IL_01bb: sub
+IL_01bc: call System.Int32 Grid::GetLightSideScoreForLevel(System.Int32)
+IL_01c1: stloc.3
+IL_01c2: ldloca.s V_3
+IL_01c4: call System.String System.Int32::ToString()
+IL_01c9: ldstr "%"
+IL_01ce: call System.String System.String::Concat(System.String,System.String)
+IL_01d3: stfld System.String GuiLabel::text
+IL_01d8: ldarg.0
+IL_01d9: ldfld GuiLabel GuiLevelSelected::MissionTitle
+IL_01de: ldc.i4.s 95
+IL_01e0: call System.String Strings::Get(StringConsts)
+IL_01e5: ldstr " "
+IL_01ea: ldsflda System.Int32 GuiLevelSelected::selectedMission
+IL_01ef: call System.String System.Int32::ToString()
+IL_01f4: call System.String System.String::Concat(System.String,System.String,System.String)
+IL_01f9: stfld System.String GuiLabel::text
+IL_01fe: ldarg.0
+IL_01ff: ldfld GuiObjectiveImage GuiLevelSelected::MissionImage
+IL_0204: ldsfld System.Int32 GuiLevelSelected::selectedMission
+IL_0209: callvirt System.Void GuiObjectiveImage::setObjectiveImage(System.Int32)
+IL_020e: ldsfld System.Int32 GuiLevelSelected::selectedMission
+IL_0213: stloc.s V_4
+IL_0215: ldloc.s V_4
+IL_0217: ldc.i4.1
+IL_0218: sub
+IL_0219: switch IL_025f,IL_02c3,IL_0327,IL_038e,IL_03f5,IL_045c,IL_04c3,IL_052a,IL_0591,IL_05f8,IL_065f,IL_06c6,IL_072d,IL_0794,IL_07fb
+IL_025a: br IL_0862
+IL_025f: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_0264: call Team PlayerSession::GetCharacterTeam(System.Int32)
+IL_0269: brtrue IL_029a
+IL_026e: ldarg.0
+IL_026f: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_0274: ldc.i4.s 111
+IL_0276: call System.String Strings::Get(StringConsts)
+IL_027b: stfld System.String GuiLabel::text
+IL_0280: ldarg.0
+IL_0281: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_0286: ldc.i4 141
+IL_028b: call System.String Strings::Get(StringConsts)
+IL_0290: stfld System.String GuiLabel::text
+IL_0295: br IL_02be
+IL_029a: ldarg.0
+IL_029b: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_02a0: ldc.i4.s 96
+IL_02a2: call System.String Strings::Get(StringConsts)
+IL_02a7: stfld System.String GuiLabel::text
+IL_02ac: ldarg.0
+IL_02ad: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_02b2: ldc.i4.s 126
+IL_02b4: call System.String Strings::Get(StringConsts)
+IL_02b9: stfld System.String GuiLabel::text
+IL_02be: br IL_0862
+IL_02c3: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_02c8: call Team PlayerSession::GetCharacterTeam(System.Int32)
+IL_02cd: brtrue IL_02fe
+IL_02d2: ldarg.0
+IL_02d3: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_02d8: ldc.i4.s 112
+IL_02da: call System.String Strings::Get(StringConsts)
+IL_02df: stfld System.String GuiLabel::text
+IL_02e4: ldarg.0
+IL_02e5: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_02ea: ldc.i4 142
+IL_02ef: call System.String Strings::Get(StringConsts)
+IL_02f4: stfld System.String GuiLabel::text
+IL_02f9: br IL_0322
+IL_02fe: ldarg.0
+IL_02ff: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_0304: ldc.i4.s 97
+IL_0306: call System.String Strings::Get(StringConsts)
+IL_030b: stfld System.String GuiLabel::text
+IL_0310: ldarg.0
+IL_0311: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_0316: ldc.i4.s 127
+IL_0318: call System.String Strings::Get(StringConsts)
+IL_031d: stfld System.String GuiLabel::text
+IL_0322: br IL_0862
+IL_0327: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_032c: call Team PlayerSession::GetCharacterTeam(System.Int32)
+IL_0331: brtrue IL_0362
+IL_0336: ldarg.0
+IL_0337: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_033c: ldc.i4.s 113
+IL_033e: call System.String Strings::Get(StringConsts)
+IL_0343: stfld System.String GuiLabel::text
+IL_0348: ldarg.0
+IL_0349: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_034e: ldc.i4 143
+IL_0353: call System.String Strings::Get(StringConsts)
+IL_0358: stfld System.String GuiLabel::text
+IL_035d: br IL_0389
+IL_0362: ldarg.0
+IL_0363: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_0368: ldc.i4.s 98
+IL_036a: call System.String Strings::Get(StringConsts)
+IL_036f: stfld System.String GuiLabel::text
+IL_0374: ldarg.0
+IL_0375: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_037a: ldc.i4 128
+IL_037f: call System.String Strings::Get(StringConsts)
+IL_0384: stfld System.String GuiLabel::text
+IL_0389: br IL_0862
+IL_038e: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_0393: call Team PlayerSession::GetCharacterTeam(System.Int32)
+IL_0398: brtrue IL_03c9
+IL_039d: ldarg.0
+IL_039e: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_03a3: ldc.i4.s 114
+IL_03a5: call System.String Strings::Get(StringConsts)
+IL_03aa: stfld System.String GuiLabel::text
+IL_03af: ldarg.0
+IL_03b0: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_03b5: ldc.i4 144
+IL_03ba: call System.String Strings::Get(StringConsts)
+IL_03bf: stfld System.String GuiLabel::text
+IL_03c4: br IL_03f0
+IL_03c9: ldarg.0
+IL_03ca: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_03cf: ldc.i4.s 99
+IL_03d1: call System.String Strings::Get(StringConsts)
+IL_03d6: stfld System.String GuiLabel::text
+IL_03db: ldarg.0
+IL_03dc: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_03e1: ldc.i4 129
+IL_03e6: call System.String Strings::Get(StringConsts)
+IL_03eb: stfld System.String GuiLabel::text
+IL_03f0: br IL_0862
+IL_03f5: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_03fa: call Team PlayerSession::GetCharacterTeam(System.Int32)
+IL_03ff: brtrue IL_0430
+IL_0404: ldarg.0
+IL_0405: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_040a: ldc.i4.s 115
+IL_040c: call System.String Strings::Get(StringConsts)
+IL_0411: stfld System.String GuiLabel::text
+IL_0416: ldarg.0
+IL_0417: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_041c: ldc.i4 145
+IL_0421: call System.String Strings::Get(StringConsts)
+IL_0426: stfld System.String GuiLabel::text
+IL_042b: br IL_0457
+IL_0430: ldarg.0
+IL_0431: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_0436: ldc.i4.s 100
+IL_0438: call System.String Strings::Get(StringConsts)
+IL_043d: stfld System.String GuiLabel::text
+IL_0442: ldarg.0
+IL_0443: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_0448: ldc.i4 130
+IL_044d: call System.String Strings::Get(StringConsts)
+IL_0452: stfld System.String GuiLabel::text
+IL_0457: br IL_0862
+IL_045c: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_0461: call Team PlayerSession::GetCharacterTeam(System.Int32)
+IL_0466: brtrue IL_0497
+IL_046b: ldarg.0
+IL_046c: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_0471: ldc.i4.s 116
+IL_0473: call System.String Strings::Get(StringConsts)
+IL_0478: stfld System.String GuiLabel::text
+IL_047d: ldarg.0
+IL_047e: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_0483: ldc.i4 146
+IL_0488: call System.String Strings::Get(StringConsts)
+IL_048d: stfld System.String GuiLabel::text
+IL_0492: br IL_04be
+IL_0497: ldarg.0
+IL_0498: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_049d: ldc.i4.s 101
+IL_049f: call System.String Strings::Get(StringConsts)
+IL_04a4: stfld System.String GuiLabel::text
+IL_04a9: ldarg.0
+IL_04aa: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_04af: ldc.i4 131
+IL_04b4: call System.String Strings::Get(StringConsts)
+IL_04b9: stfld System.String GuiLabel::text
+IL_04be: br IL_0862
+IL_04c3: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_04c8: call Team PlayerSession::GetCharacterTeam(System.Int32)
+IL_04cd: brtrue IL_04fe
+IL_04d2: ldarg.0
+IL_04d3: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_04d8: ldc.i4.s 117
+IL_04da: call System.String Strings::Get(StringConsts)
+IL_04df: stfld System.String GuiLabel::text
+IL_04e4: ldarg.0
+IL_04e5: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_04ea: ldc.i4 147
+IL_04ef: call System.String Strings::Get(StringConsts)
+IL_04f4: stfld System.String GuiLabel::text
+IL_04f9: br IL_0525
+IL_04fe: ldarg.0
+IL_04ff: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_0504: ldc.i4.s 102
+IL_0506: call System.String Strings::Get(StringConsts)
+IL_050b: stfld System.String GuiLabel::text
+IL_0510: ldarg.0
+IL_0511: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_0516: ldc.i4 132
+IL_051b: call System.String Strings::Get(StringConsts)
+IL_0520: stfld System.String GuiLabel::text
+IL_0525: br IL_0862
+IL_052a: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_052f: call Team PlayerSession::GetCharacterTeam(System.Int32)
+IL_0534: brtrue IL_0565
+IL_0539: ldarg.0
+IL_053a: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_053f: ldc.i4.s 118
+IL_0541: call System.String Strings::Get(StringConsts)
+IL_0546: stfld System.String GuiLabel::text
+IL_054b: ldarg.0
+IL_054c: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_0551: ldc.i4 148
+IL_0556: call System.String Strings::Get(StringConsts)
+IL_055b: stfld System.String GuiLabel::text
+IL_0560: br IL_058c
+IL_0565: ldarg.0
+IL_0566: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_056b: ldc.i4.s 103
+IL_056d: call System.String Strings::Get(StringConsts)
+IL_0572: stfld System.String GuiLabel::text
+IL_0577: ldarg.0
+IL_0578: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_057d: ldc.i4 133
+IL_0582: call System.String Strings::Get(StringConsts)
+IL_0587: stfld System.String GuiLabel::text
+IL_058c: br IL_0862
+IL_0591: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_0596: call Team PlayerSession::GetCharacterTeam(System.Int32)
+IL_059b: brtrue IL_05cc
+IL_05a0: ldarg.0
+IL_05a1: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_05a6: ldc.i4.s 119
+IL_05a8: call System.String Strings::Get(StringConsts)
+IL_05ad: stfld System.String GuiLabel::text
+IL_05b2: ldarg.0
+IL_05b3: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_05b8: ldc.i4 149
+IL_05bd: call System.String Strings::Get(StringConsts)
+IL_05c2: stfld System.String GuiLabel::text
+IL_05c7: br IL_05f3
+IL_05cc: ldarg.0
+IL_05cd: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_05d2: ldc.i4.s 104
+IL_05d4: call System.String Strings::Get(StringConsts)
+IL_05d9: stfld System.String GuiLabel::text
+IL_05de: ldarg.0
+IL_05df: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_05e4: ldc.i4 134
+IL_05e9: call System.String Strings::Get(StringConsts)
+IL_05ee: stfld System.String GuiLabel::text
+IL_05f3: br IL_0862
+IL_05f8: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_05fd: call Team PlayerSession::GetCharacterTeam(System.Int32)
+IL_0602: brtrue IL_0633
+IL_0607: ldarg.0
+IL_0608: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_060d: ldc.i4.s 120
+IL_060f: call System.String Strings::Get(StringConsts)
+IL_0614: stfld System.String GuiLabel::text
+IL_0619: ldarg.0
+IL_061a: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_061f: ldc.i4 150
+IL_0624: call System.String Strings::Get(StringConsts)
+IL_0629: stfld System.String GuiLabel::text
+IL_062e: br IL_065a
+IL_0633: ldarg.0
+IL_0634: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_0639: ldc.i4.s 105
+IL_063b: call System.String Strings::Get(StringConsts)
+IL_0640: stfld System.String GuiLabel::text
+IL_0645: ldarg.0
+IL_0646: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_064b: ldc.i4 135
+IL_0650: call System.String Strings::Get(StringConsts)
+IL_0655: stfld System.String GuiLabel::text
+IL_065a: br IL_0862
+IL_065f: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_0664: call Team PlayerSession::GetCharacterTeam(System.Int32)
+IL_0669: brtrue IL_069a
+IL_066e: ldarg.0
+IL_066f: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_0674: ldc.i4.s 121
+IL_0676: call System.String Strings::Get(StringConsts)
+IL_067b: stfld System.String GuiLabel::text
+IL_0680: ldarg.0
+IL_0681: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_0686: ldc.i4 151
+IL_068b: call System.String Strings::Get(StringConsts)
+IL_0690: stfld System.String GuiLabel::text
+IL_0695: br IL_06c1
+IL_069a: ldarg.0
+IL_069b: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_06a0: ldc.i4.s 106
+IL_06a2: call System.String Strings::Get(StringConsts)
+IL_06a7: stfld System.String GuiLabel::text
+IL_06ac: ldarg.0
+IL_06ad: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_06b2: ldc.i4 136
+IL_06b7: call System.String Strings::Get(StringConsts)
+IL_06bc: stfld System.String GuiLabel::text
+IL_06c1: br IL_0862
+IL_06c6: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_06cb: call Team PlayerSession::GetCharacterTeam(System.Int32)
+IL_06d0: brtrue IL_0701
+IL_06d5: ldarg.0
+IL_06d6: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_06db: ldc.i4.s 122
+IL_06dd: call System.String Strings::Get(StringConsts)
+IL_06e2: stfld System.String GuiLabel::text
+IL_06e7: ldarg.0
+IL_06e8: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_06ed: ldc.i4 152
+IL_06f2: call System.String Strings::Get(StringConsts)
+IL_06f7: stfld System.String GuiLabel::text
+IL_06fc: br IL_0728
+IL_0701: ldarg.0
+IL_0702: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_0707: ldc.i4.s 107
+IL_0709: call System.String Strings::Get(StringConsts)
+IL_070e: stfld System.String GuiLabel::text
+IL_0713: ldarg.0
+IL_0714: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_0719: ldc.i4 137
+IL_071e: call System.String Strings::Get(StringConsts)
+IL_0723: stfld System.String GuiLabel::text
+IL_0728: br IL_0862
+IL_072d: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_0732: call Team PlayerSession::GetCharacterTeam(System.Int32)
+IL_0737: brtrue IL_0768
+IL_073c: ldarg.0
+IL_073d: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_0742: ldc.i4.s 123
+IL_0744: call System.String Strings::Get(StringConsts)
+IL_0749: stfld System.String GuiLabel::text
+IL_074e: ldarg.0
+IL_074f: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_0754: ldc.i4 153
+IL_0759: call System.String Strings::Get(StringConsts)
+IL_075e: stfld System.String GuiLabel::text
+IL_0763: br IL_078f
+IL_0768: ldarg.0
+IL_0769: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_076e: ldc.i4.s 108
+IL_0770: call System.String Strings::Get(StringConsts)
+IL_0775: stfld System.String GuiLabel::text
+IL_077a: ldarg.0
+IL_077b: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_0780: ldc.i4 138
+IL_0785: call System.String Strings::Get(StringConsts)
+IL_078a: stfld System.String GuiLabel::text
+IL_078f: br IL_0862
+IL_0794: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_0799: call Team PlayerSession::GetCharacterTeam(System.Int32)
+IL_079e: brtrue IL_07cf
+IL_07a3: ldarg.0
+IL_07a4: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_07a9: ldc.i4.s 124
+IL_07ab: call System.String Strings::Get(StringConsts)
+IL_07b0: stfld System.String GuiLabel::text
+IL_07b5: ldarg.0
+IL_07b6: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_07bb: ldc.i4 154
+IL_07c0: call System.String Strings::Get(StringConsts)
+IL_07c5: stfld System.String GuiLabel::text
+IL_07ca: br IL_07f6
+IL_07cf: ldarg.0
+IL_07d0: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_07d5: ldc.i4.s 109
+IL_07d7: call System.String Strings::Get(StringConsts)
+IL_07dc: stfld System.String GuiLabel::text
+IL_07e1: ldarg.0
+IL_07e2: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_07e7: ldc.i4 139
+IL_07ec: call System.String Strings::Get(StringConsts)
+IL_07f1: stfld System.String GuiLabel::text
+IL_07f6: br IL_0862
+IL_07fb: ldsfld System.Int32 PlayerSession::selectedCharacter
+IL_0800: call Team PlayerSession::GetCharacterTeam(System.Int32)
+IL_0805: brtrue IL_0836
+IL_080a: ldarg.0
+IL_080b: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_0810: ldc.i4.s 125
+IL_0812: call System.String Strings::Get(StringConsts)
+IL_0817: stfld System.String GuiLabel::text
+IL_081c: ldarg.0
+IL_081d: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_0822: ldc.i4 155
+IL_0827: call System.String Strings::Get(StringConsts)
+IL_082c: stfld System.String GuiLabel::text
+IL_0831: br IL_085d
+IL_0836: ldarg.0
+IL_0837: ldfld GuiLabel GuiLevelSelected::MissionObjective
+IL_083c: ldc.i4.s 110
+IL_083e: call System.String Strings::Get(StringConsts)
+IL_0843: stfld System.String GuiLabel::text
+IL_0848: ldarg.0
+IL_0849: ldfld GuiLabel GuiLevelSelected::MissionBrief
+IL_084e: ldc.i4 140
+IL_0853: call System.String Strings::Get(StringConsts)
+IL_0858: stfld System.String GuiLabel::text
+IL_085d: br IL_0862
+IL_0862: ret
+
+METHOD System.Void GuiLevelSelected::showContents() TOKEN [Method:0x0379] RVA 14e38
+IL_0000: ldarg.0
+IL_0001: ldstr "showLevel"
+IL_0006: ldc.r4 0.5
+IL_000b: call System.Void UnityEngine.MonoBehaviour::Invoke(System.String,System.Single)
+IL_0010: ldarg.0
+IL_0011: ldfld AnimColorFromTo GuiLevelSelected::ContentsAnim
+IL_0016: ldarg.0
+IL_0017: ldfld AnimColorFromTo GuiLevelSelected::ContentsAnim
+IL_001c: callvirt System.String UnityEngine.Object::get_name()
+IL_0021: callvirt System.Void AnimColorFromTo::goToColor(System.String)
+IL_0026: ret
+
+METHOD System.Void GuiMainMenuManager::goToSection(System.Object,System.Int32) TOKEN [Method:0x038f] RVA 157e8
+IL_0000: ldarg.0
+IL_0001: ldarg.2
+IL_0002: call System.Void GuiMainMenuManager::goToSection(System.Int32)
+IL_0007: ret
+
+METHOD System.Void GuiMainMenuManager::goToSection(System.Int32) TOKEN [Method:0x0390] RVA 157f4
+IL_0000: ldc.i4.0
+IL_0001: stloc.0
+IL_0002: call System.Void IntervalEx::ClearAll()
+IL_0007: ldarg.0
+IL_0008: ldarg.0
+IL_0009: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_000e: stfld System.Int32 GuiMainMenuManager::previousSection
+IL_0013: ldarg.0
+IL_0014: ldarg.1
+IL_0015: stfld System.Int32 GuiMainMenuManager::currentSection
+IL_001a: ldarg.0
+IL_001b: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_0020: ldc.i4.s 9
+IL_0022: beq IL_002e
+IL_0027: ldarg.0
+IL_0028: ldc.i4.0
+IL_0029: stfld System.Boolean GuiMainMenuManager::comingFromProfileButton
+IL_002e: ldarg.0
+IL_002f: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_0034: ldc.i4.m1
+IL_0035: beq IL_0570
+IL_003a: ldarg.0
+IL_003b: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_0040: brfalse IL_0570
+IL_0045: ldarg.0
+IL_0046: ldarg.0
+IL_0047: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_004c: call System.Void GuiMainMenuManager::hideSection(System.Int32)
+IL_0051: ldarg.0
+IL_0052: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_0057: ldc.i4.5
+IL_0058: bne.un IL_00a0
+IL_005d: ldarg.0
+IL_005e: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_0063: ldc.i4.2
+IL_0064: bne.un IL_00a0
+IL_0069: ldc.i4.1
+IL_006a: stloc.0
+IL_006b: ldc.r4 0.5
+IL_0070: ldarg.0
+IL_0071: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_0076: ldftn System.Void AnimCameraPosition::goToSection(System.Object,System.Int32)
+IL_007c: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_0081: ldarg.1
+IL_0082: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_0087: pop
+IL_0088: ldc.r4 1
+IL_008d: ldarg.0
+IL_008e: ldftn System.Void GuiMainMenuManager::showSection(System.Object,System.Int32)
+IL_0094: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_0099: ldarg.1
+IL_009a: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_009f: pop
+IL_00a0: ldarg.0
+IL_00a1: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_00a6: ldc.i4.2
+IL_00a7: bne.un IL_0107
+IL_00ac: ldarg.0
+IL_00ad: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_00b2: ldc.i4.5
+IL_00b3: bne.un IL_0107
+IL_00b8: ldc.i4.1
+IL_00b9: stloc.0
+IL_00ba: ldc.r4 0
+IL_00bf: ldarg.0
+IL_00c0: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_00c5: ldftn System.Void AnimCameraPosition::goToSection(System.Object,System.Int32)
+IL_00cb: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_00d0: ldarg.1
+IL_00d1: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_00d6: pop
+IL_00d7: ldarg.0
+IL_00d8: ldarg.0
+IL_00d9: ldfld UnityEngine.GameObject GuiMainMenuManager::LevelGridHotspot
+IL_00de: call System.Void GuiMainMenuManager::disableHotspot(UnityEngine.GameObject)
+IL_00e3: ldarg.0
+IL_00e4: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_00e9: ldfld System.Single AnimCameraPosition::animDuration
+IL_00ee: ldc.r4 1
+IL_00f3: sub
+IL_00f4: ldarg.0
+IL_00f5: ldftn System.Void GuiMainMenuManager::showSection(System.Object,System.Int32)
+IL_00fb: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_0100: ldarg.1
+IL_0101: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_0106: pop
+IL_0107: ldarg.0
+IL_0108: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_010d: ldc.i4.8
+IL_010e: bne.un IL_0156
+IL_0113: ldarg.0
+IL_0114: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_0119: ldc.i4.5
+IL_011a: bne.un IL_0156
+IL_011f: ldc.i4.1
+IL_0120: stloc.0
+IL_0121: ldc.r4 0
+IL_0126: ldarg.0
+IL_0127: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_012c: ldftn System.Void AnimCameraPosition::goToSection(System.Object,System.Int32)
+IL_0132: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_0137: ldarg.1
+IL_0138: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_013d: pop
+IL_013e: ldc.r4 0.6
+IL_0143: ldarg.0
+IL_0144: ldftn System.Void GuiMainMenuManager::showSection(System.Object,System.Int32)
+IL_014a: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_014f: ldarg.1
+IL_0150: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_0155: pop
+IL_0156: ldarg.0
+IL_0157: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_015c: ldc.i4.6
+IL_015d: bne.un IL_01a5
+IL_0162: ldarg.0
+IL_0163: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_0168: ldc.i4.4
+IL_0169: bne.un IL_01a5
+IL_016e: ldc.i4.1
+IL_016f: stloc.0
+IL_0170: ldc.r4 1
+IL_0175: ldarg.0
+IL_0176: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_017b: ldftn System.Void AnimCameraPosition::goToSection(System.Object,System.Int32)
+IL_0181: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_0186: ldarg.1
+IL_0187: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_018c: pop
+IL_018d: ldc.r4 1.5
+IL_0192: ldarg.0
+IL_0193: ldftn System.Void GuiMainMenuManager::showSection(System.Object,System.Int32)
+IL_0199: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_019e: ldarg.1
+IL_019f: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_01a4: pop
+IL_01a5: ldarg.0
+IL_01a6: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_01ab: ldc.i4.7
+IL_01ac: bne.un IL_01f4
+IL_01b1: ldarg.0
+IL_01b2: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_01b7: ldc.i4.3
+IL_01b8: bne.un IL_01f4
+IL_01bd: ldc.i4.1
+IL_01be: stloc.0
+IL_01bf: ldc.r4 1
+IL_01c4: ldarg.0
+IL_01c5: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_01ca: ldftn System.Void AnimCameraPosition::goToSection(System.Object,System.Int32)
+IL_01d0: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_01d5: ldarg.1
+IL_01d6: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_01db: pop
+IL_01dc: ldc.r4 1.5
+IL_01e1: ldarg.0
+IL_01e2: ldftn System.Void GuiMainMenuManager::showSection(System.Object,System.Int32)
+IL_01e8: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_01ed: ldarg.1
+IL_01ee: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_01f3: pop
+IL_01f4: ldarg.0
+IL_01f5: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_01fa: ldc.i4.8
+IL_01fb: bne.un IL_024e
+IL_0200: ldarg.0
+IL_0201: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_0206: ldc.i4.s 9
+IL_0208: bne.un IL_024e
+IL_020d: ldc.i4.1
+IL_020e: stloc.0
+IL_020f: ldsfld GuiLevelSelected GuiLevelSelected::instance
+IL_0214: callvirt System.Void GuiLevelSelected::hideLevel()
+IL_0219: ldc.r4 0.5
+IL_021e: ldarg.0
+IL_021f: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_0224: ldftn System.Void AnimCameraPosition::goToSection(System.Object,System.Int32)
+IL_022a: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_022f: ldarg.1
+IL_0230: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_0235: pop
+IL_0236: ldc.r4 1
+IL_023b: ldarg.0
+IL_023c: ldftn System.Void GuiMainMenuManager::showSection(System.Object,System.Int32)
+IL_0242: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_0247: ldarg.1
+IL_0248: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_024d: pop
+IL_024e: ldarg.0
+IL_024f: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_0254: ldc.i4.5
+IL_0255: bne.un IL_029e
+IL_025a: ldarg.0
+IL_025b: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_0260: ldc.i4.s 9
+IL_0262: bne.un IL_029e
+IL_0267: ldc.i4.1
+IL_0268: stloc.0
+IL_0269: ldc.r4 0.5
+IL_026e: ldarg.0
+IL_026f: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_0274: ldftn System.Void AnimCameraPosition::goToSection(System.Object,System.Int32)
+IL_027a: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_027f: ldarg.1
+IL_0280: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_0285: pop
+IL_0286: ldc.r4 1
+IL_028b: ldarg.0
+IL_028c: ldftn System.Void GuiMainMenuManager::showSection(System.Object,System.Int32)
+IL_0292: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_0297: ldarg.1
+IL_0298: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_029d: pop
+IL_029e: ldarg.0
+IL_029f: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_02a4: ldc.i4.s 9
+IL_02a6: bne.un IL_02ee
+IL_02ab: ldarg.0
+IL_02ac: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_02b1: ldc.i4.5
+IL_02b2: bne.un IL_02ee
+IL_02b7: ldc.i4.1
+IL_02b8: stloc.0
+IL_02b9: ldc.r4 0
+IL_02be: ldarg.0
+IL_02bf: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_02c4: ldftn System.Void AnimCameraPosition::goToSection(System.Object,System.Int32)
+IL_02ca: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_02cf: ldarg.1
+IL_02d0: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_02d5: pop
+IL_02d6: ldc.r4 1
+IL_02db: ldarg.0
+IL_02dc: ldftn System.Void GuiMainMenuManager::showSection(System.Object,System.Int32)
+IL_02e2: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_02e7: ldarg.1
+IL_02e8: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_02ed: pop
+IL_02ee: ldarg.0
+IL_02ef: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_02f4: ldc.i4.2
+IL_02f5: bne.un IL_035c
+IL_02fa: ldarg.0
+IL_02fb: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_0300: ldc.i4.3
+IL_0301: bne.un IL_035c
+IL_0306: ldc.i4.1
+IL_0307: stloc.0
+IL_0308: ldc.r4 0
+IL_030d: ldarg.0
+IL_030e: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_0313: ldftn System.Void AnimCameraPosition::goToSection(System.Object,System.Int32)
+IL_0319: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_031e: ldc.i4.s 100
+IL_0320: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_0325: pop
+IL_0326: ldc.r4 0.5
+IL_032b: ldarg.0
+IL_032c: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_0331: ldftn System.Void AnimCameraPosition::goToSection(System.Object,System.Int32)
+IL_0337: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_033c: ldc.i4.s 101
+IL_033e: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_0343: pop
+IL_0344: ldc.r4 1
+IL_0349: ldarg.0
+IL_034a: ldftn System.Void GuiMainMenuManager::showSection(System.Object,System.Int32)
+IL_0350: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_0355: ldarg.1
+IL_0356: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_035b: pop
+IL_035c: ldarg.0
+IL_035d: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_0362: ldc.i4.3
+IL_0363: bne.un IL_03ca
+IL_0368: ldarg.0
+IL_0369: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_036e: ldc.i4.2
+IL_036f: bne.un IL_03ca
+IL_0374: ldc.i4.1
+IL_0375: stloc.0
+IL_0376: ldc.r4 0
+IL_037b: ldarg.0
+IL_037c: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_0381: ldftn System.Void AnimCameraPosition::goToSection(System.Object,System.Int32)
+IL_0387: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_038c: ldc.i4.s 100
+IL_038e: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_0393: pop
+IL_0394: ldc.r4 0.5
+IL_0399: ldarg.0
+IL_039a: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_039f: ldftn System.Void AnimCameraPosition::goToSection(System.Object,System.Int32)
+IL_03a5: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_03aa: ldc.i4.s 102
+IL_03ac: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_03b1: pop
+IL_03b2: ldc.r4 1
+IL_03b7: ldarg.0
+IL_03b8: ldftn System.Void GuiMainMenuManager::showSection(System.Object,System.Int32)
+IL_03be: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_03c3: ldarg.1
+IL_03c4: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_03c9: pop
+IL_03ca: ldarg.0
+IL_03cb: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_03d0: ldc.i4.s 11
+IL_03d2: bne.un IL_0419
+IL_03d7: ldarg.0
+IL_03d8: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_03dd: ldc.i4.1
+IL_03de: bne.un IL_0419
+IL_03e3: ldc.i4.1
+IL_03e4: stloc.0
+IL_03e5: ldarg.0
+IL_03e6: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_03eb: ldc.i4.s 10
+IL_03ed: callvirt System.Void AnimCameraPosition::goToSection(System.Int32)
+IL_03f2: ldc.r4 2
+IL_03f7: ldarg.0
+IL_03f8: ldftn System.Void GuiMainMenuManager::showSection(System.Object,System.Int32)
+IL_03fe: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_0403: ldarg.1
+IL_0404: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_0409: pop
+IL_040a: ldsfld GuiCharSelManager GuiCharSelManager::instance
+IL_040f: ldfld CharacterSlot GuiCharSelManager::slotObiwan
+IL_0414: callvirt System.Void CharacterSlot::comeFromColor()
+IL_0419: ldarg.0
+IL_041a: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_041f: ldc.i4.s 12
+IL_0421: bne.un IL_0468
+IL_0426: ldarg.0
+IL_0427: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_042c: ldc.i4.1
+IL_042d: bne.un IL_0468
+IL_0432: ldc.i4.1
+IL_0433: stloc.0
+IL_0434: ldarg.0
+IL_0435: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_043a: ldc.i4.s 10
+IL_043c: callvirt System.Void AnimCameraPosition::goToSection(System.Int32)
+IL_0441: ldc.r4 2
+IL_0446: ldarg.0
+IL_0447: ldftn System.Void GuiMainMenuManager::showSection(System.Object,System.Int32)
+IL_044d: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_0452: ldarg.1
+IL_0453: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_0458: pop
+IL_0459: ldsfld GuiCharSelManager GuiCharSelManager::instance
+IL_045e: ldfld CharacterSlot GuiCharSelManager::slotAnakin
+IL_0463: callvirt System.Void CharacterSlot::comeFromColor()
+IL_0468: ldarg.0
+IL_0469: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_046e: ldc.i4.s 13
+IL_0470: bne.un IL_04b7
+IL_0475: ldarg.0
+IL_0476: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_047b: ldc.i4.1
+IL_047c: bne.un IL_04b7
+IL_0481: ldc.i4.1
+IL_0482: stloc.0
+IL_0483: ldarg.0
+IL_0484: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_0489: ldc.i4.s 10
+IL_048b: callvirt System.Void AnimCameraPosition::goToSection(System.Int32)
+IL_0490: ldc.r4 2
+IL_0495: ldarg.0
+IL_0496: ldftn System.Void GuiMainMenuManager::showSection(System.Object,System.Int32)
+IL_049c: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_04a1: ldarg.1
+IL_04a2: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_04a7: pop
+IL_04a8: ldsfld GuiCharSelManager GuiCharSelManager::instance
+IL_04ad: ldfld CharacterSlot GuiCharSelManager::slotAsajj
+IL_04b2: callvirt System.Void CharacterSlot::comeFromColor()
+IL_04b7: ldarg.0
+IL_04b8: ldfld System.Int32 GuiMainMenuManager::previousSection
+IL_04bd: ldc.i4.s 14
+IL_04bf: bne.un IL_0506
+IL_04c4: ldarg.0
+IL_04c5: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_04ca: ldc.i4.1
+IL_04cb: bne.un IL_0506
+IL_04d0: ldc.i4.1
+IL_04d1: stloc.0
+IL_04d2: ldarg.0
+IL_04d3: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_04d8: ldc.i4.s 10
+IL_04da: callvirt System.Void AnimCameraPosition::goToSection(System.Int32)
+IL_04df: ldc.r4 2
+IL_04e4: ldarg.0
+IL_04e5: ldftn System.Void GuiMainMenuManager::showSection(System.Object,System.Int32)
+IL_04eb: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_04f0: ldarg.1
+IL_04f1: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_04f6: pop
+IL_04f7: ldsfld GuiCharSelManager GuiCharSelManager::instance
+IL_04fc: ldfld CharacterSlot GuiCharSelManager::slotDooku
+IL_0501: callvirt System.Void CharacterSlot::comeFromColor()
+IL_0506: ldarg.0
+IL_0507: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_050c: ldc.i4.s 15
+IL_050e: bne.un IL_0540
+IL_0513: ldc.i4.1
+IL_0514: stloc.0
+IL_0515: ldarg.0
+IL_0516: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_051b: ldarg.1
+IL_051c: callvirt System.Void AnimCameraPosition::goToSection(System.Int32)
+IL_0521: ldc.r4 3
+IL_0526: ldarg.0
+IL_0527: ldftn System.Void GuiMainMenuManager::showSection(System.Object,System.Int32)
+IL_052d: newobj System.Void TimerElapsedEx::.ctor(System.Object,System.IntPtr)
+IL_0532: ldarg.1
+IL_0533: call System.Int32 IntervalEx::SetInterval(System.Single,TimerElapsedEx,System.Int32)
+IL_0538: pop
+IL_0539: ldarg.0
+IL_053a: ldc.i4.0
+IL_053b: stfld System.Boolean GuiMainMenuManager::hotspotsEnabled
+IL_0540: ldarg.0
+IL_0541: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_0546: ldc.i4.4
+IL_0547: bne.un IL_0558
+IL_054c: ldarg.0
+IL_054d: ldarg.0
+IL_054e: ldfld UnityEngine.GameObject GuiMainMenuManager::ProfileHotspot
+IL_0553: call System.Void GuiMainMenuManager::disableHotspot(UnityEngine.GameObject)
+IL_0558: ldarg.0
+IL_0559: ldfld System.Int32 GuiMainMenuManager::currentSection
+IL_055e: ldc.i4.3
+IL_055f: bne.un IL_0570
+IL_0564: ldarg.0
+IL_0565: ldarg.0
+IL_0566: ldfld UnityEngine.GameObject GuiMainMenuManager::OptionsHotspot
+IL_056b: call System.Void GuiMainMenuManager::disableHotspot(UnityEngine.GameObject)
+IL_0570: ldloc.0
+IL_0571: brtrue IL_0589
+IL_0576: ldarg.0
+IL_0577: ldfld AnimCameraPosition GuiMainMenuManager::cameraAnim
+IL_057c: ldarg.1
+IL_057d: callvirt System.Void AnimCameraPosition::goToSection(System.Int32)
+IL_0582: ldarg.0
+IL_0583: ldarg.1
+IL_0584: call System.Void GuiMainMenuManager::showSection(System.Int32)
+IL_0589: ret

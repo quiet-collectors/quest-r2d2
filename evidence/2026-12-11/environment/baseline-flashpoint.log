@@ -1,0 +1,74 @@
+[DEBUG] [11/12/2026, 14:14:48]: (Main) - override: null
+[DEBUG] [11/12/2026, 14:14:48]: (Launcher) - Found active game data
+[DEBUG] [11/12/2026, 14:14:48]: (Extensions) - [GameZIP Auto Mounter] GameData present on disk, mounting...
+[DEBUG] [11/12/2026, 14:14:48]: (Extensions) - [GameZIP Auto Mounter] Mount parameters: "undefined"
+[DEBUG] [11/12/2026, 14:14:48]: (Server) - Executable: "D:/Flashpoint/FPSoftware/startUnity.bat" - Arguments: 2.x http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html
+[INFO ] [11/12/2026, 14:14:48]: (LEGO Star Wars: The Quest for R2-D2) - LEGO Star Wars: The Quest for R2-D2 has been started
+[INFO ] [11/12/2026, 14:14:48]: (Game Launcher) - Launch Game "LEGO Star Wars: The Quest for R2-D2" (PID: 7892) [
+    applicationPath: "D:/Flashpoint/FPSoftware/startUnity.bat",
+    launchCommand:   "2.x http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html",
+    command:         ""D:/Flashpoint/FPSoftware/startUnity.bat" 2.x http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html" ]
+[INFO ] [11/12/2026, 14:14:49]: (Game Server) - Error (MountFs Zip): Zip already mounted (D:\Flashpoint\Data\Games\d66ca361-8381-2257-70e7-1157e1ef6bd2-1711285296243.zip) D:\Flashpoint\Data\Games\d66ca361-8381-2257-70e7-1157e1ef6bd2-1711285296243.zip[Zipfs] Serving Zipped File: content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html
+[INFO ] [11/12/2026, 14:14:49]: (Game Server) - Response: Status=200, URL=http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html
+[INFO ] [11/12/2026, 14:14:52]: (Game Server) - Response: Status=200, URL=http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html
+[INFO ] [11/12/2026, 14:14:52]: (Game Server) - [Zipfs] Serving Zipped File: content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html
+[INFO ] [11/12/2026, 14:14:53]: (Game Server) - Response: Status=200, URL=http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/LegoStarWars-QuestForR2D2-1.7.3c-en.unity3d?config=config.xml&starWarText=text.png&trivia=trivia.xml&be=Info&retUrl=&obiwanURL=&anakinURL=&asajjURL=&dookuURL=
+[INFO ] [11/12/2026, 14:14:53]: (Server) - [Fri Dec 11 14:14:53 2026] 127.0.0.1:29349 Accepted
+[INFO ] [11/12/2026, 14:14:53]: (Server) - Serving File From HTDOCS: htdocs/webplayer.unity3d.com/autodownload_webplugin-2.x/revisions.plist
+[INFO ] [11/12/2026, 14:14:53]: (Server) - [Fri Dec 11 14:14:53 2026] 127.0.0.1:29349 Closing
+[INFO ] [11/12/2026, 14:14:53]: (Game Server) - 	Serving from External Legacy...
+[INFO ] [11/12/2026, 14:14:53]: (Game Server) - Response: Status=200, URL=http://webplayer.unity3d.com/autodownload_webplugin-2.x/revisions.plist
+[INFO ] [11/12/2026, 14:14:53]: (Game Server) - [Zipfs] Serving Zipped File: content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/LegoStarWars-QuestForR2D2-1.7.3c-en.unity3d
+[INFO ] [11/12/2026, 14:14:55]: (Game Server) - Response: Status=200, URL=http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/config.xml
+[INFO ] [11/12/2026, 14:14:55]: (Game Server) - [Zipfs] Serving Zipped File: content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/config.xml
+[INFO ] [11/12/2026, 14:14:56]: (Game Server) - [Zipfs] Serving Zipped File: content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/trivia.xml
+[INFO ] [11/12/2026, 14:14:56]: (Game Server) - Response: Status=200, URL=http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/trivia.xml
+[INFO ] [11/12/2026, 14:14:56]: (Game Server) - Response: Status=200, URL=http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/text.png
+[INFO ] [11/12/2026, 14:14:56]: (Game Server) - [Zipfs] Serving Zipped File: content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/text.png
+[INFO ] [11/12/2026, 14:15:01]: (Game Server) - [Zipfs] Serving Zipped File: content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html
+[INFO ] [11/12/2026, 14:15:01]: (Game Server) - Response: Status=200, URL=http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html
+[INFO ] [11/12/2026, 14:15:01]: (Game Server) - Response: Status=200, URL=http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/config.xml
+[INFO ] [11/12/2026, 14:15:01]: (Game Server) - [Zipfs] Serving Zipped File: content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/config.xml
+[INFO ] [11/12/2026, 14:15:01]: (Game Server) - Response: Status=200, URL=http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/trivia.xml
+[INFO ] [11/12/2026, 14:15:01]: (Game Server) - [Zipfs] Serving Zipped File: content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/trivia.xml
+[INFO ] [11/12/2026, 14:15:01]: (Game Server) - Response: Status=200, URL=http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/text.png
+[INFO ] [11/12/2026, 14:15:01]: (Game Server) - [Zipfs] Serving Zipped File: content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/text.png
+[INFO ] [11/12/2026, 14:15:01]: (Game Server) - Response: Status=200, URL=http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/LegoStarWars-QuestForR2D2-1.7.3c-en.unity3d?config=config.xml&starWarText=text.png&trivia=trivia.xml&be=Info&retUrl=&obiwanURL=&anakinURL=&asajjURL=&dookuURL=
+[INFO ] [11/12/2026, 14:15:01]: (Game Server) - [Zipfs] Serving Zipped File: content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/LegoStarWars-QuestForR2D2-1.7.3c-en.unity3d
+[INFO ] [11/12/2026, 14:15:11]: (Game Server) - [Zipfs] Serving Zipped File: content/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/config.xml
+[INFO ] [11/12/2026, 14:15:11]: (Game Server) - Response: Status=200, URL=http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/config.xml
+[INFO ] [11/12/2026, 14:15:29]: (Server) - [Fri Dec 11 14:15:29 2026] 127.0.0.1:29506 Accepted
+[INFO ] [11/12/2026, 14:15:29]: (Server) - Serving File From Base URLs: /files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Info
+[INFO ] [11/12/2026, 14:15:29]: (Server) - 	Using Base: Dri0m
+[INFO ] [11/12/2026, 14:15:29]: (Server) - 	Creating File Pointer Resource From URL: http://infinity.flashpointarchive.org/Flashpoint/Legacy/htdocs/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Info
+[INFO ] [11/12/2026, 14:15:30]: (Server) - 	Failed to Open File
+[INFO ] [11/12/2026, 14:15:30]: (Server) - 	Using Base: Dri0m_Mirror
+[INFO ] [11/12/2026, 14:15:30]: (Server) - 	Creating File Pointer Resource From URL: http://infinity.unstable.life/Flashpoint/Legacy/htdocs/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Info
+[INFO ] [11/12/2026, 14:15:32]: (Server) - 	Failed to Open File
+[INFO ] [11/12/2026, 14:15:32]: (Server) - 	Using Base: Archive.org
+[INFO ] [11/12/2026, 14:15:32]: (Server) - 	Creating File Pointer Resource From URL: http://archive.org/download/FP90Data/FP90Data.zip/htdocs/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Info
+[INFO ] [11/12/2026, 14:15:33]: (Server) - 	Failed to Open File
+[INFO ] [11/12/2026, 14:15:33]: (Server) - Serving File From Base URLs: /files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Info
+[INFO ] [11/12/2026, 14:15:33]: (Server) - 	Using Base: Dri0m
+[INFO ] [11/12/2026, 14:15:33]: (Server) - 	Creating File Pointer Resource From URL: http://infinity.flashpointarchive.org/Flashpoint/Legacy/htdocs/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Info/index.html
+[INFO ] [11/12/2026, 14:15:34]: (Server) - 	Failed to Open File
+[INFO ] [11/12/2026, 14:15:34]: (Server) - 	Using Base: Dri0m_Mirror
+[INFO ] [11/12/2026, 14:15:34]: (Server) - 	Creating File Pointer Resource From URL: http://infinity.unstable.life/Flashpoint/Legacy/htdocs/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Info/index.html
+[INFO ] [11/12/2026, 14:15:35]: (Server) - 	Failed to Open File
+[INFO ] [11/12/2026, 14:15:35]: (Server) - 	Using Base: Archive.org
+[INFO ] [11/12/2026, 14:15:35]: (Server) - 	Creating File Pointer Resource From URL: http://archive.org/download/FP90Data/FP90Data.zip/htdocs/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Info/index.html
+[INFO ] [11/12/2026, 14:15:36]: (Server) - Serving File From Base URLs: /files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Info
+[INFO ] [11/12/2026, 14:15:36]: (Server) - 	Creating File Pointer Resource From URL: http://infinity.flashpointarchive.org/Flashpoint/Legacy/htdocs/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Info/index.htm
+[INFO ] [11/12/2026, 14:15:36]: (Server) - 	Using Base: Dri0m
+[INFO ] [11/12/2026, 14:15:36]: (Server) - 	Failed to Open File
+[INFO ] [11/12/2026, 14:15:37]: (Server) - 	Failed to Open File
+[INFO ] [11/12/2026, 14:15:37]: (Server) - 	Using Base: Dri0m_Mirror
+[INFO ] [11/12/2026, 14:15:37]: (Server) - 	Creating File Pointer Resource From URL: http://infinity.unstable.life/Flashpoint/Legacy/htdocs/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Info/index.htm
+[INFO ] [11/12/2026, 14:15:38]: (Server) - 	Failed to Open File
+[INFO ] [11/12/2026, 14:15:38]: (Server) - 	Using Base: Archive.org
+[INFO ] [11/12/2026, 14:15:38]: (Server) - 	Creating File Pointer Resource From URL: http://archive.org/download/FP90Data/FP90Data.zip/htdocs/files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Info/index.htm
+[INFO ] [11/12/2026, 14:15:39]: (Server) - 	Failed to Open File
+[INFO ] [11/12/2026, 14:15:39]: (Server) - Serving File From Base URLs: /files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Info
+[INFO ] [11/12/2026, 14:15:39]: (Server) - [Fri Dec 11 14:15:39 2026] 127.0.0.1:29506 Closing
+[INFO ] [11/12/2026, 14:15:39]: (Game Server) - 	Serving from External Legacy...
+[INFO ] [11/12/2026, 14:15:39]: (Game Server) - Response: Status=404, URL=http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Info

@@ -1,0 +1,424 @@
+{
+  "status": "DIAGNOSTIC CANDIDATE; NOT VERIFIED IN WEB PLAYER",
+  "input_sha256": "cb4157615a08588bb553348d3ab644fcd1df848fd10f965c2e650d99c1a50271",
+  "output_sha256": "30caf4c001d316a6cb8ecf30dca975dc89ae52ae49375e86220c120c31232504",
+  "output_size": 12008966,
+  "dll_sha256": "65dd546e2f7b6c50818484b9e285c184a7223824dc5023949402a142c8ea196d",
+  "streaming_stages": [
+    [
+      1308928,
+      5917679
+    ],
+    [
+      4230144,
+      11376601
+    ],
+    [
+      5286656,
+      20975265
+    ],
+    [
+      5292288,
+      21063712
+    ],
+    [
+      5315328,
+      21376846
+    ],
+    [
+      6381568,
+      28685176
+    ],
+    [
+      7196416,
+      32955918
+    ],
+    [
+      7604224,
+      36613192
+    ],
+    [
+      8066048,
+      40728507
+    ],
+    [
+      8521216,
+      44056456
+    ],
+    [
+      8719616,
+      47039021
+    ],
+    [
+      8774656,
+      48330726
+    ],
+    [
+      8941056,
+      51374719
+    ],
+    [
+      9282304,
+      56951923
+    ],
+    [
+      9334016,
+      57875819
+    ],
+    [
+      9509376,
+      60567030
+    ],
+    [
+      9730560,
+      64830272
+    ],
+    [
+      9842432,
+      67108557
+    ],
+    [
+      9901312,
+      69149176
+    ],
+    [
+      10092544,
+      72526052
+    ],
+    [
+      10661632,
+      76749396
+    ],
+    [
+      11107584,
+      82063310
+    ],
+    [
+      11170560,
+      83642464
+    ],
+    [
+      11368960,
+      86968814
+    ],
+    [
+      11451392,
+      90334492
+    ],
+    [
+      11814400,
+      96156826
+    ],
+    [
+      12008706,
+      100331748
+    ]
+  ],
+  "files": [
+    {
+      "name": "Assembly - CSharp.dll",
+      "size": 562176,
+      "sha256": "65dd546e2f7b6c50818484b9e285c184a7223824dc5023949402a142c8ea196d"
+    },
+    {
+      "name": "Assembly - UnityScript.dll",
+      "size": 8704,
+      "sha256": "35925e2679d95728d5de3f4835195963ddcbd8e5a067a1c166bddb4236feee58"
+    },
+    {
+      "name": "Mono.Security.dll",
+      "size": 287744,
+      "sha256": "995f3d33018a7888d5a0b6520f1b7f6f2ce084fc062a0fb76c5be428d6456baf"
+    },
+    {
+      "name": "System.Configuration.dll",
+      "size": 117760,
+      "sha256": "6d01682332500af4bda03d5e8092adb1dd032123b8e8b4674e53eff6078e360a"
+    },
+    {
+      "name": "System.Security.dll",
+      "size": 132608,
+      "sha256": "6aeb05bdd4f6b048329ae770488ea8b5c8439bfa80c1edc752420fa4c8a809df"
+    },
+    {
+      "name": "System.Xml.dll",
+      "size": 1250304,
+      "sha256": "52c099c899d86777db1ba2d06a98c52eae49630c25828ba352bf1c065bd8afea"
+    },
+    {
+      "name": "System.dll",
+      "size": 1467392,
+      "sha256": "853c74b466600729289dddf571598624e665dbd57646e0daaa05dbb7a2092e17"
+    },
+    {
+      "name": "mainData",
+      "size": 94088,
+      "sha256": "df0cc9e481be3d0d31e975a79e80bdda56aa04625ea42ba0f1ff9801ca80b0c3"
+    },
+    {
+      "name": "sharedassets0.assets",
+      "size": 1994163,
+      "sha256": "13edbd0817b5ee6525426efe57a6eab9ac20f5fbd1efadb1d059e6cd1dff0a58"
+    },
+    {
+      "name": "level0",
+      "size": 154227,
+      "sha256": "1756b45bc0a5206ec87645a00cf0887924c41b832810f9598b87e56db04ba0ee"
+    },
+    {
+      "name": "sharedassets1.assets",
+      "size": 5305569,
+      "sha256": "695957697b6caabcb18efa9273012e7937d1cbeb46207cfac673d866bf7b764a"
+    },
+    {
+      "name": "level1",
+      "size": 5298464,
+      "sha256": "f920f440f23597f3325787080b3e4f251bd00a028d42fd67c834ca7907369043"
+    },
+    {
+      "name": "sharedassets2.assets",
+      "size": 4297585,
+      "sha256": "42160c3b9174163db602cbb81b25a3ac7de34906a35855751b4ab87235de55fd"
+    },
+    {
+      "name": "level2",
+      "size": 83566,
+      "sha256": "8f48010ad402742c4f65f131e9a53ac9148474e9b69af2b2e0214e038d3693c5"
+    },
+    {
+      "name": "sharedassets3.assets",
+      "size": 5866,
+      "sha256": "035d29f41db3c5b31ccd78fce3715a68d4fc6726cc09c625d28101c215bc3524"
+    },
+    {
+      "name": "level3",
+      "size": 149515,
+      "sha256": "816e9634a79fca10b501aba55a05dd6006c65d54b77d1a6da80e60cb462e9fc9"
+    },
+    {
+      "name": "sharedassets4.assets",
+      "size": 63090,
+      "sha256": "383716bd3abb210d6984b904105e46a3facf010a054c23c7e99c6afc00ff9960"
+    },
+    {
+      "name": "level4",
+      "size": 4419540,
+      "sha256": "7d6f2ffc1698714aa40d529b938f28b773ac8b7aa801aa3fbd4faa84631f81ff"
+    },
+    {
+      "name": "sharedassets5.assets",
+      "size": 2965757,
+      "sha256": "fc04da30b11ccf1d18b00e68c9c6e9e2f31d31532a6c874d7acdfb5cd6db9e37"
+    },
+    {
+      "name": "level5",
+      "size": 1794095,
+      "sha256": "ca19229284f7e3515833f6a1a7a6870fd5d58e1ed55f5ac52f4c28895cf6c81d"
+    },
+    {
+      "name": "sharedassets6.assets",
+      "size": 2439790,
+      "sha256": "c04d73f53f46f4e8524b7e78c7be0434057824dfdf7b0a45d942b08b5ce40056"
+    },
+    {
+      "name": "level6",
+      "size": 2876123,
+      "sha256": "706f0dbf7a6ed1081b2c0db6e93ec1288683c7cd492ea342d7315875c55c96a2"
+    },
+    {
+      "name": "sharedassets7.assets",
+      "size": 838962,
+      "sha256": "e8940436cdc2bb4b10d588f6bd90bbf4cc5bdf8e4df333b65f41a81cbba5d0c1"
+    },
+    {
+      "name": "level7",
+      "size": 2644860,
+      "sha256": "19a9372eb3d34488afd04fc06b87dcf045e76886429e7a49634bf33c3937e0ad"
+    },
+    {
+      "name": "sharedassets8.assets",
+      "size": 1441320,
+      "sha256": "9b3e1e47c11188c17096185767a589e45dccd10c93e9290209c8994e14533bee"
+    },
+    {
+      "name": "level8",
+      "size": 2375780,
+      "sha256": "c524122f1e6f3858b1516450f367c09b1e0e65b3b2bd50d0b6e57fd8e5b9bd02"
+    },
+    {
+      "name": "sharedassets9.assets",
+      "size": 985254,
+      "sha256": "eb5a536d63bb558d4e17ffb35f5bec9bcd6f71578e8f08a4fc9459a2158f915d"
+    },
+    {
+      "name": "level9",
+      "size": 2620636,
+      "sha256": "576bc551e392423f240a718564e8b693f3c1c11d274a4d46d38fe676f17b68c3"
+    },
+    {
+      "name": "sharedassets10.assets",
+      "size": 347204,
+      "sha256": "a84543b8cd250eed703c50363041e2deaac3e3d6cb4171f71d348c87d662b79e"
+    },
+    {
+      "name": "level10",
+      "size": 1262222,
+      "sha256": "65354263bc0821897a79fd3d2c91cc3b048f25261c66e58fc3a38c304ded6d6c"
+    },
+    {
+      "name": "sharedassets11.assets",
+      "size": 10092,
+      "sha256": "7de20d0aafeb0396fe2fb2a143b65b30bc6b3860ea85755dcb03bd2dcd613728"
+    },
+    {
+      "name": "level11",
+      "size": 2986678,
+      "sha256": "5aaf9e41c0b0b8252ed8627f4e4e833cac5b6eb10070de8afc0d72b769bd2615"
+    },
+    {
+      "name": "sharedassets12.assets",
+      "size": 92128,
+      "sha256": "93e83d49e3b7f04f15f283cf62d3f78e55c2cc6aa67557f50537279c276287fc"
+    },
+    {
+      "name": "level12",
+      "size": 4901203,
+      "sha256": "b1991d2a1c7d58402e473dfab0c7381301e8258bf1ce2ba54a2c66948208e1be"
+    },
+    {
+      "name": "sharedassets13.assets",
+      "size": 330144,
+      "sha256": "46e23790fc108628c8284a2aa9ffd6c9cf94f22ee9c4c265ed6a4cc73792a50b"
+    },
+    {
+      "name": "level13",
+      "size": 1255110,
+      "sha256": "feef898fadddb4d41f2516b044ddbc3b74f1152eeea0a1fd817d3bbfd3160614"
+    },
+    {
+      "name": "sharedassets14.assets",
+      "size": 12677,
+      "sha256": "a5b69c94f6d891c9472812727e2ceb883d96d18e8f597cdee1d787105a5ce776"
+    },
+    {
+      "name": "level14",
+      "size": 2665519,
+      "sha256": "70501c33cbf538a2626c34952cea54afe28570c51bb939bd2ffae35364a017fe"
+    },
+    {
+      "name": "sharedassets15.assets",
+      "size": 27416,
+      "sha256": "62cbd531f02ad27cdf95e1e782990325efe4f6f37623be9dffa576d43dc6ac3c"
+    },
+    {
+      "name": "level15",
+      "size": 4262985,
+      "sha256": "248852cc93171a794ab19cbf1f356ccd801ffb9bbbc37ffc0706b5f8cd8411e3"
+    },
+    {
+      "name": "sharedassets16.assets",
+      "size": 481,
+      "sha256": "d86f3dcca77304ff10c09006c872c9ee1468e56b7020107bcc9d3009585b0088"
+    },
+    {
+      "name": "level16",
+      "size": 2271468,
+      "sha256": "6da88baa5ddf3b2a91cfbbba7cc685ebc260c31cfbf97936ed853c3e115c10fb"
+    },
+    {
+      "name": "sharedassets17.assets",
+      "size": 481,
+      "sha256": "d86f3dcca77304ff10c09006c872c9ee1468e56b7020107bcc9d3009585b0088"
+    },
+    {
+      "name": "level17",
+      "size": 2018316,
+      "sha256": "362a7fbf5470d4cccf1e158d67514f6732ff1ac9ebcac8c4ae7cfc87ef3d92e2"
+    },
+    {
+      "name": "sharedassets18.assets",
+      "size": 2742,
+      "sha256": "03598d9e886e9e9bf1289105a9da683dbdbc6903b937e4bcedaf26f7cb7bb937"
+    },
+    {
+      "name": "level18",
+      "size": 3388546,
+      "sha256": "868a817ecd2f0657f234852541d1251259271fe5c1af6a52897d599c716dbad0"
+    },
+    {
+      "name": "sharedassets19.assets",
+      "size": 10421,
+      "sha256": "79b1552dbc91d14986541cfe6bc11ad2d1bb6727724e4de215581f56665b109e"
+    },
+    {
+      "name": "level19",
+      "size": 3187389,
+      "sha256": "fe9d14037465449e908566199c5ab9ec16f28c88f768c1911c928eb46870f5e5"
+    },
+    {
+      "name": "sharedassets20.assets",
+      "size": 1038002,
+      "sha256": "bdf6b635f0d7af3737c618fc1ef9573ab2014320402fbf9d0c8c6fda639be996"
+    },
+    {
+      "name": "level20",
+      "size": 4616364,
+      "sha256": "7334d85aa9a600dc47d4d8cfa6c9abd87d4ce1f0fbb3e56b18eb8f215d884a12"
+    },
+    {
+      "name": "sharedassets21.assets",
+      "size": 672714,
+      "sha256": "717361c81d8a83096e771d72c5f3c328ff870348123f6240aa42edec5d976e67"
+    },
+    {
+      "name": "level21",
+      "size": 1516867,
+      "sha256": "4ed0a041a47dedfd9da055e7f1795d229578a8159eb1d21937e5100921e35c22"
+    },
+    {
+      "name": "sharedassets22.assets",
+      "size": 23932,
+      "sha256": "6210615c2d5a9cb1b105861b091002cb44791a4bad0f25ba70b721c9bde0e98d"
+    },
+    {
+      "name": "level22",
+      "size": 3358580,
+      "sha256": "f0204d1e04ea450807ff18c19d78bbba485c3b55b9d704c5515637d29ea06fa7"
+    },
+    {
+      "name": "sharedassets23.assets",
+      "size": 32068,
+      "sha256": "9cc31ab48fc0a801d2540252c55db00f096b757d0949df4291408da214a5d2eb"
+    },
+    {
+      "name": "level23",
+      "size": 3358648,
+      "sha256": "2aa51a6ffccca33d913595443c4a052094b3d321cf90860f48e2300603515efb"
+    },
+    {
+      "name": "sharedassets24.assets",
+      "size": 481,
+      "sha256": "d86f3dcca77304ff10c09006c872c9ee1468e56b7020107bcc9d3009585b0088"
+    },
+    {
+      "name": "level24",
+      "size": 4807320,
+      "sha256": "de8f4ceeee067be1f00b4dca8fb34714372719d846e1a59131a6dd51960edd3e"
+    },
+    {
+      "name": "sharedassets25.assets",
+      "size": 441522,
+      "sha256": "0c438153c2fc4e99cc0879f09c4d723dab09fa77c48d22d9e295e0341ce8b138"
+    },
+    {
+      "name": "level25",
+      "size": 4755113,
+      "sha256": "8562494d2bb2fa06834cd6a91d8436d4916c51ce63ee7a7ad13e076cd04fec68"
+    },
+    {
+      "name": "sharedassets26.assets",
+      "size": 481,
+      "sha256": "d86f3dcca77304ff10c09006c872c9ee1468e56b7020107bcc9d3009585b0088"
+    }
+  ]
+}

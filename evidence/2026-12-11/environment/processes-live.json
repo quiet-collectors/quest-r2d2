@@ -1,0 +1,79 @@
+[
+  {
+    "ProcessId": 15176,
+    "ParentProcessId": 9248,
+    "Name": "Flashpoint.exe",
+    "ExecutablePath": "D:\\Flashpoint\\Launcher\\Flashpoint.exe",
+    "CommandLine": "\"D:\\Flashpoint\\Launcher\\Flashpoint.exe\" "
+  },
+  {
+    "ProcessId": 7856,
+    "ParentProcessId": 15176,
+    "Name": "Flashpoint.exe",
+    "ExecutablePath": "D:\\Flashpoint\\Launcher\\Flashpoint.exe",
+    "CommandLine": "\"D:\\Flashpoint\\Launcher\\Flashpoint.exe\" --type=gpu-process --user-data-dir=\"C:\\Users\\mr_al\\AppData\\Roaming\\flashpoint-launcher\" --gpu-preferences=UAAAAAAAAADgAAAYAAAAAAAAAAAAAAAAAABgAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEgAAAAAAAAASAAAAAAAAAAYAAAAAgAAABAAAAAAAAAAGAAAAAAAAAAQAAAAAAAAAAAAAAAOAAAAEAAAAAAAAAABAAAADgAAAAgAAAAAAAAACAAAAAAAAAA= --use-gl=angle --use-angle=swiftshader-webgl --mojo-platform-channel-handle=1772 --field-trial-handle=1816,i,193549597218330014,9289049281600944116,131072 --disable-features=SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand /prefetch:2"
+  },
+  {
+    "ProcessId": 5392,
+    "ParentProcessId": 15176,
+    "Name": "Flashpoint.exe",
+    "ExecutablePath": "D:\\Flashpoint\\Launcher\\Flashpoint.exe",
+    "CommandLine": "\"D:\\Flashpoint\\Launcher\\Flashpoint.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\Users\\mr_al\\AppData\\Roaming\\flashpoint-launcher\" --mojo-platform-channel-handle=2080 --field-trial-handle=1816,i,193549597218330014,9289049281600944116,131072 --disable-features=SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand /prefetch:8"
+  },
+  {
+    "ProcessId": 4376,
+    "ParentProcessId": 15176,
+    "Name": "Flashpoint.exe",
+    "ExecutablePath": "D:\\Flashpoint\\Launcher\\Flashpoint.exe",
+    "CommandLine": "D:\\Flashpoint\\Launcher\\Flashpoint.exe D:\\Flashpoint\\Launcher\\resources\\app.asar\\build\\back\\index.js \"\""
+  },
+  {
+    "ProcessId": 7108,
+    "ParentProcessId": 15176,
+    "Name": "Flashpoint.exe",
+    "ExecutablePath": "D:\\Flashpoint\\Launcher\\Flashpoint.exe",
+    "CommandLine": "\"D:\\Flashpoint\\Launcher\\Flashpoint.exe\" --type=renderer --user-data-dir=\"C:\\Users\\mr_al\\AppData\\Roaming\\flashpoint-launcher\" --app-path=\"D:\\Flashpoint\\Launcher\\resources\\app.asar\" --no-sandbox --no-zygote --disable-gpu-compositing --lang=en-US --device-scale-factor=2 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=6986683046 --mojo-platform-channel-handle=2712 --field-trial-handle=1816,i,193549597218330014,9289049281600944116,131072 --disable-features=SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand /prefetch:1"
+  },
+  {
+    "ProcessId": 19884,
+    "ParentProcessId": 4376,
+    "Name": "php.exe",
+    "ExecutablePath": "D:\\Flashpoint\\Legacy\\php.exe",
+    "CommandLine": "php -S 127.0.0.1:22600 router.php"
+  },
+  {
+    "ProcessId": 11660,
+    "ParentProcessId": 4376,
+    "Name": "Flashpoint Game Server.exe",
+    "ExecutablePath": "D:\\Flashpoint\\Server\\Flashpoint Game Server.exe",
+    "CommandLine": "\"Flashpoint Game Server.exe\" -useInfinityServer=true \"-rootPath=\\\"../\\\"\" -proxyPort=22500"
+  },
+  {
+    "ProcessId": 24408,
+    "ParentProcessId": 7892,
+    "Name": "FlashpointSecurePlayer.exe",
+    "ExecutablePath": "D:\\Flashpoint\\FPSoftware\\FlashpointSecurePlayer.exe",
+    "CommandLine": "FlashpointSecurePlayer  unitywebplayer2 \"http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html\""
+  },
+  {
+    "ProcessId": 5480,
+    "ParentProcessId": 24408,
+    "Name": "FPNavigator.exe",
+    "ExecutablePath": "D:\\Flashpoint\\FPSoftware\\fpnavigator-portable\\FPNavigator.exe",
+    "CommandLine": "\"D:\\Flashpoint\\FPSoftware\\fpnavigator-portable\\FPNavigator.exe\" \"http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html\""
+  },
+  {
+    "ProcessId": 4356,
+    "ParentProcessId": 5480,
+    "Name": "flashpointnavigator.exe",
+    "ExecutablePath": "D:\\Flashpoint\\FPSoftware\\fpnavigator-portable\\Bin\\flashpointnavigator\\flashpointnavigator.exe",
+    "CommandLine": "\"D:\\Flashpoint\\FPSoftware\\fpnavigator-portable\\Bin\\flashpointnavigator\\flashpointnavigator.exe\" -profile \"D:\\Flashpoint\\FPSoftware\\fpnavigator-portable\\User\\flashpointnavigator\\Profiles\\Default\" \"http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html\""
+  },
+  {
+    "ProcessId": 23928,
+    "ParentProcessId": 4356,
+    "Name": "plugin-container.exe",
+    "ExecutablePath": "D:\\Flashpoint\\FPSoftware\\fpnavigator-portable\\Bin\\flashpointnavigator\\plugin-container.exe",
+    "CommandLine": "\"D:\\Flashpoint\\FPSoftware\\fpnavigator-portable\\Bin\\flashpointnavigator\\plugin-container.exe\" --channel=\"4356.0.1865170877\\889995777\" \"D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\loader\\npUnity3D32.dll\" -greomni \"D:\\Flashpoint\\FPSoftware\\fpnavigator-portable\\Bin\\flashpointnavigator\\omni.ja\" -appomni \"D:\\Flashpoint\\FPSoftware\\fpnavigator-portable\\Bin\\flashpointnavigator\\browser\\omni.ja\" -appdir \"D:\\Flashpoint\\FPSoftware\\fpnavigator-portable\\Bin\\flashpointnavigator\\browser\" - 4356 plugin"
+  }
+]

@@ -1,0 +1,662 @@
+[
+  {
+    "name": "mono_domain_set",
+    "rva": 5089,
+    "rva_hex": "0x13e1"
+  },
+  {
+    "name": "ves_icall_System_AppDomain_createDomain",
+    "rva": 5836,
+    "rva_hex": "0x16cc"
+  },
+  {
+    "name": "ves_icall_System_AppDomain_InternalUnload",
+    "rva": 9670,
+    "rva_hex": "0x25c6"
+  },
+  {
+    "name": "mono_set_dirs",
+    "rva": 12894,
+    "rva_hex": "0x325e"
+  },
+  {
+    "name": "mono_set_assembly_paths",
+    "rva": 13105,
+    "rva_hex": "0x3331"
+  },
+  {
+    "name": "mono_assembly_preload_references",
+    "rva": 14667,
+    "rva_hex": "0x394b"
+  },
+  {
+    "name": "mono_assembly_open",
+    "rva": 16111,
+    "rva_hex": "0x3eef"
+  },
+  {
+    "name": "mono_assembly_load_from_full",
+    "rva": 16132,
+    "rva_hex": "0x3f04"
+  },
+  {
+    "name": "mono_assembly_load_from",
+    "rva": 16692,
+    "rva_hex": "0x4134"
+  },
+  {
+    "name": "mono_assembly_close",
+    "rva": 20591,
+    "rva_hex": "0x506f"
+  },
+  {
+    "name": "mono_assembly_foreach",
+    "rva": 20843,
+    "rva_hex": "0x516b"
+  },
+  {
+    "name": "mono_assembly_get_image",
+    "rva": 21139,
+    "rva_hex": "0x5293"
+  },
+  {
+    "name": "mono_gc_collect",
+    "rva": 21171,
+    "rva_hex": "0x52b3"
+  },
+  {
+    "name": "mono_gc_max_generation",
+    "rva": 21176,
+    "rva_hex": "0x52b8"
+  },
+  {
+    "name": "mono_gc_disable",
+    "rva": 21185,
+    "rva_hex": "0x52c1"
+  },
+  {
+    "name": "mono_type_get_name",
+    "rva": 23346,
+    "rva_hex": "0x5b32"
+  },
+  {
+    "name": "mono_class_from_mono_type",
+    "rva": 41484,
+    "rva_hex": "0xa20c"
+  },
+  {
+    "name": "mono_array_class_get",
+    "rva": 43327,
+    "rva_hex": "0xa93f"
+  },
+  {
+    "name": "mono_class_instance_size",
+    "rva": 43348,
+    "rva_hex": "0xa954"
+  },
+  {
+    "name": "mono_class_get_field_from_name",
+    "rva": 43650,
+    "rva_hex": "0xaa82"
+  },
+  {
+    "name": "mono_class_get_property_from_name",
+    "rva": 43969,
+    "rva_hex": "0xabc1"
+  },
+  {
+    "name": "mono_class_from_name",
+    "rva": 45859,
+    "rva_hex": "0xb323"
+  },
+  {
+    "name": "mono_class_is_subclass_of",
+    "rva": 46395,
+    "rva_hex": "0xb53b"
+  },
+  {
+    "name": "mono_class_array_element_size",
+    "rva": 47126,
+    "rva_hex": "0xb816"
+  },
+  {
+    "name": "mono_class_get_image",
+    "rva": 47814,
+    "rva_hex": "0xbac6"
+  },
+  {
+    "name": "mono_field_get_type",
+    "rva": 47814,
+    "rva_hex": "0xbac6"
+  },
+  {
+    "name": "mono_type_get_class",
+    "rva": 47814,
+    "rva_hex": "0xbac6"
+  },
+  {
+    "name": "mono_class_is_valuetype",
+    "rva": 47821,
+    "rva_hex": "0xbacd"
+  },
+  {
+    "name": "mono_class_is_enum",
+    "rva": 47835,
+    "rva_hex": "0xbadb"
+  },
+  {
+    "name": "mono_class_get_parent",
+    "rva": 47849,
+    "rva_hex": "0xbae9"
+  },
+  {
+    "name": "mono_class_get_nesting_type",
+    "rva": 47857,
+    "rva_hex": "0xbaf1"
+  },
+  {
+    "name": "mono_class_get_flags",
+    "rva": 47865,
+    "rva_hex": "0xbaf9"
+  },
+  {
+    "name": "mono_class_get_name",
+    "rva": 47873,
+    "rva_hex": "0xbb01"
+  },
+  {
+    "name": "mono_class_get_namespace",
+    "rva": 47881,
+    "rva_hex": "0xbb09"
+  },
+  {
+    "name": "mono_class_get_type",
+    "rva": 47889,
+    "rva_hex": "0xbb11"
+  },
+  {
+    "name": "mono_class_get_byref_type",
+    "rva": 47899,
+    "rva_hex": "0xbb1b"
+  },
+  {
+    "name": "mono_class_get_fields",
+    "rva": 47909,
+    "rva_hex": "0xbb25"
+  },
+  {
+    "name": "mono_class_get_methods",
+    "rva": 47979,
+    "rva_hex": "0xbb6b"
+  },
+  {
+    "name": "mono_class_get_properties",
+    "rva": 48071,
+    "rva_hex": "0xbbc7"
+  },
+  {
+    "name": "mono_class_get_interfaces",
+    "rva": 48234,
+    "rva_hex": "0xbc6a"
+  },
+  {
+    "name": "mono_field_get_flags",
+    "rva": 48315,
+    "rva_hex": "0xbcbb"
+  },
+  {
+    "name": "mono_method_get_class",
+    "rva": 48326,
+    "rva_hex": "0xbcc6"
+  },
+  {
+    "name": "mono_property_get_get_method",
+    "rva": 48326,
+    "rva_hex": "0xbcc6"
+  },
+  {
+    "name": "mono_class_get_method_from_name",
+    "rva": 48334,
+    "rva_hex": "0xbcce"
+  },
+  {
+    "name": "mono_get_root_domain",
+    "rva": 67569,
+    "rva_hex": "0x107f1"
+  },
+  {
+    "name": "mono_domain_get",
+    "rva": 67575,
+    "rva_hex": "0x107f7"
+  },
+  {
+    "name": "mono_domain_assembly_open",
+    "rva": 67733,
+    "rva_hex": "0x10895"
+  },
+  {
+    "name": "mono_domain_get_id",
+    "rva": 68570,
+    "rva_hex": "0x10bda"
+  },
+  {
+    "name": "mono_get_corlib",
+    "rva": 68713,
+    "rva_hex": "0x10c69"
+  },
+  {
+    "name": "mono_get_object_class",
+    "rva": 68719,
+    "rva_hex": "0x10c6f"
+  },
+  {
+    "name": "mono_get_string_class",
+    "rva": 68725,
+    "rva_hex": "0x10c75"
+  },
+  {
+    "name": "mono_get_enum_class",
+    "rva": 68731,
+    "rva_hex": "0x10c7b"
+  },
+  {
+    "name": "mono_get_array_class",
+    "rva": 68737,
+    "rva_hex": "0x10c81"
+  },
+  {
+    "name": "mono_get_exception_class",
+    "rva": 68743,
+    "rva_hex": "0x10c87"
+  },
+  {
+    "name": "mono_exception_from_name_msg",
+    "rva": 70047,
+    "rva_hex": "0x1119f"
+  },
+  {
+    "name": "mono_gchandle_new",
+    "rva": 75520,
+    "rva_hex": "0x12700"
+  },
+  {
+    "name": "mono_gchandle_new_weakref",
+    "rva": 75554,
+    "rva_hex": "0x12722"
+  },
+  {
+    "name": "mono_gchandle_get_target",
+    "rva": 75586,
+    "rva_hex": "0x12742"
+  },
+  {
+    "name": "mono_gchandle_is_in_domain",
+    "rva": 75850,
+    "rva_hex": "0x1284a"
+  },
+  {
+    "name": "mono_gchandle_free",
+    "rva": 75993,
+    "rva_hex": "0x128d9"
+  },
+  {
+    "name": "mono_set_unity_secure_callback",
+    "rva": 109348,
+    "rva_hex": "0x1ab24"
+  },
+  {
+    "name": "mono_set_unity_secure_enabled",
+    "rva": 109367,
+    "rva_hex": "0x1ab37"
+  },
+  {
+    "name": "mono_add_internal_call",
+    "rva": 109667,
+    "rva_hex": "0x1ac63"
+  },
+  {
+    "name": "mono_image_open_from_data_full",
+    "rva": 115440,
+    "rva_hex": "0x1c2f0"
+  },
+  {
+    "name": "mono_image_close",
+    "rva": 115914,
+    "rva_hex": "0x1c4ca"
+  },
+  {
+    "name": "mono_image_get_name",
+    "rva": 118099,
+    "rva_hex": "0x1cd53"
+  },
+  {
+    "name": "mono_method_get_name",
+    "rva": 118099,
+    "rva_hex": "0x1cd53"
+  },
+  {
+    "name": "mono_image_get_filename",
+    "rva": 118107,
+    "rva_hex": "0x1cd5b"
+  },
+  {
+    "name": "mono_image_get_assembly",
+    "rva": 118115,
+    "rva_hex": "0x1cd63"
+  },
+  {
+    "name": "mono_set_unity_pinvoke_enabled",
+    "rva": 122939,
+    "rva_hex": "0x1e03b"
+  },
+  {
+    "name": "mono_set_find_plugin_callback",
+    "rva": 122949,
+    "rva_hex": "0x1e045"
+  },
+  {
+    "name": "mono_method_get_last_managed",
+    "rva": 126469,
+    "rva_hex": "0x1ee05"
+  },
+  {
+    "name": "mono_method_signature",
+    "rva": 126526,
+    "rva_hex": "0x1ee3e"
+  },
+  {
+    "name": "mono_method_get_flags",
+    "rva": 127557,
+    "rva_hex": "0x1f245"
+  },
+  {
+    "name": "mono_type_get_type",
+    "rva": 208964,
+    "rva_hex": "0x33044"
+  },
+  {
+    "name": "mono_field_get_name",
+    "rva": 208973,
+    "rva_hex": "0x3304d"
+  },
+  {
+    "name": "mono_signature_get_return_type",
+    "rva": 208973,
+    "rva_hex": "0x3304d"
+  },
+  {
+    "name": "mono_signature_get_params",
+    "rva": 208981,
+    "rva_hex": "0x33055"
+  },
+  {
+    "name": "mono_signature_get_param_count",
+    "rva": 209040,
+    "rva_hex": "0x33090"
+  },
+  {
+    "name": "mono_signature_is_instance",
+    "rva": 209049,
+    "rva_hex": "0x33099"
+  },
+  {
+    "name": "mono_debug_init",
+    "rva": 213501,
+    "rva_hex": "0x341fd"
+  },
+  {
+    "name": "mono_debug_open_image_from_memory",
+    "rva": 213783,
+    "rva_hex": "0x34317"
+  },
+  {
+    "name": "mono_runtime_object_init",
+    "rva": 217508,
+    "rva_hex": "0x351a4"
+  },
+  {
+    "name": "mono_thread_set_main",
+    "rva": 217604,
+    "rva_hex": "0x35204"
+  },
+  {
+    "name": "mono_class_vtable",
+    "rva": 221079,
+    "rva_hex": "0x35f97"
+  },
+  {
+    "name": "mono_runtime_invoke",
+    "rva": 224902,
+    "rva_hex": "0x36e86"
+  },
+  {
+    "name": "mono_field_set_value",
+    "rva": 225280,
+    "rva_hex": "0x37000"
+  },
+  {
+    "name": "mono_field_get_value",
+    "rva": 225435,
+    "rva_hex": "0x3709b"
+  },
+  {
+    "name": "mono_field_static_get_value",
+    "rva": 226017,
+    "rva_hex": "0x372e1"
+  },
+  {
+    "name": "mono_runtime_delegate_invoke",
+    "rva": 226584,
+    "rva_hex": "0x37518"
+  },
+  {
+    "name": "mono_set_unhandled_exception_handler",
+    "rva": 227527,
+    "rva_hex": "0x378c7"
+  },
+  {
+    "name": "mono_runtime_exec_main",
+    "rva": 227772,
+    "rva_hex": "0x379bc"
+  },
+  {
+    "name": "mono_object_new",
+    "rva": 228857,
+    "rva_hex": "0x37df9"
+  },
+  {
+    "name": "mono_object_new_specific",
+    "rva": 228887,
+    "rva_hex": "0x37e17"
+  },
+  {
+    "name": "mono_object_new_alloc_specific",
+    "rva": 229087,
+    "rva_hex": "0x37edf"
+  },
+  {
+    "name": "mono_array_new_full",
+    "rva": 229802,
+    "rva_hex": "0x381aa"
+  },
+  {
+    "name": "mono_array_new",
+    "rva": 230282,
+    "rva_hex": "0x3838a"
+  },
+  {
+    "name": "mono_string_new_wrapper",
+    "rva": 230876,
+    "rva_hex": "0x385dc"
+  },
+  {
+    "name": "mono_value_box",
+    "rva": 230904,
+    "rva_hex": "0x385f8"
+  },
+  {
+    "name": "mono_object_get_class",
+    "rva": 231135,
+    "rva_hex": "0x386df"
+  },
+  {
+    "name": "mono_object_unbox",
+    "rva": 231144,
+    "rva_hex": "0x386e8"
+  },
+  {
+    "name": "mono_string_to_utf8",
+    "rva": 231909,
+    "rva_hex": "0x389e5"
+  },
+  {
+    "name": "mono_raise_exception",
+    "rva": 232235,
+    "rva_hex": "0x38b2b"
+  },
+  {
+    "name": "mono_custom_attrs_free",
+    "rva": 244299,
+    "rva_hex": "0x3ba4b"
+  },
+  {
+    "name": "mono_assembly_get_object",
+    "rva": 266075,
+    "rva_hex": "0x40f5b"
+  },
+  {
+    "name": "mono_type_get_object",
+    "rva": 267750,
+    "rva_hex": "0x415e6"
+  },
+  {
+    "name": "mono_method_get_object",
+    "rva": 267963,
+    "rva_hex": "0x416bb"
+  },
+  {
+    "name": "mono_custom_attrs_from_method",
+    "rva": 278885,
+    "rva_hex": "0x44165"
+  },
+  {
+    "name": "mono_custom_attrs_from_class",
+    "rva": 278933,
+    "rva_hex": "0x44195"
+  },
+  {
+    "name": "mono_custom_attrs_from_field",
+    "rva": 279186,
+    "rva_hex": "0x44292"
+  },
+  {
+    "name": "mono_custom_attrs_has_attr",
+    "rva": 279486,
+    "rva_hex": "0x443be"
+  },
+  {
+    "name": "mono_custom_attrs_get_attr",
+    "rva": 279562,
+    "rva_hex": "0x4440a"
+  },
+  {
+    "name": "mono_activate_security_manager",
+    "rva": 295636,
+    "rva_hex": "0x482d4"
+  },
+  {
+    "name": "mono_thread_attach",
+    "rva": 312605,
+    "rva_hex": "0x4c51d"
+  },
+  {
+    "name": "mono_thread_detach",
+    "rva": 312878,
+    "rva_hex": "0x4c62e"
+  },
+  {
+    "name": "mono_thread_exit",
+    "rva": 312942,
+    "rva_hex": "0x4c66e"
+  },
+  {
+    "name": "mono_thread_current",
+    "rva": 314168,
+    "rva_hex": "0x4cb38"
+  },
+  {
+    "name": "mono_thread_push_appdomain_ref",
+    "rva": 317518,
+    "rva_hex": "0x4d84e"
+  },
+  {
+    "name": "mono_thread_pop_appdomain_ref",
+    "rva": 317570,
+    "rva_hex": "0x4d882"
+  },
+  {
+    "name": "mono_parse_default_optimizations",
+    "rva": 339660,
+    "rva_hex": "0x52ecc"
+  },
+  {
+    "name": "mono_jit_exec",
+    "rva": 339669,
+    "rva_hex": "0x52ed5"
+  },
+  {
+    "name": "mono_jit_init",
+    "rva": 339765,
+    "rva_hex": "0x52f35"
+  },
+  {
+    "name": "mono_jit_cleanup",
+    "rva": 339770,
+    "rva_hex": "0x52f3a"
+  },
+  {
+    "name": "SetNativeSigsegvHandlerWin",
+    "rva": 427993,
+    "rva_hex": "0x687d9"
+  },
+  {
+    "name": "mono_set_defaults",
+    "rva": 552703,
+    "rva_hex": "0x86eff"
+  },
+  {
+    "name": "unity_mono_redirect_output",
+    "rva": 602477,
+    "rva_hex": "0x9316d"
+  },
+  {
+    "name": "unity_mono_close_output",
+    "rva": 602747,
+    "rva_hex": "0x9327b"
+  },
+  {
+    "name": "g_free",
+    "rva": 605911,
+    "rva_hex": "0x93ed7"
+  },
+  {
+    "name": "g_mem_set_vtable",
+    "rva": 605967,
+    "rva_hex": "0x93f0f"
+  },
+  {
+    "name": "g_strdup",
+    "rva": 607622,
+    "rva_hex": "0x94586"
+  },
+  {
+    "name": "GC_free",
+    "rva": 660887,
+    "rva_hex": "0xa1597"
+  },
+  {
+    "name": "GC_malloc_uncollectable",
+    "rva": 680331,
+    "rva_hex": "0xa618b"
+  }
+]
