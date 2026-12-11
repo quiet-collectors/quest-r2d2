@@ -18,6 +18,8 @@ Build 03 reached the character-selection screen. The captured diagnostic ray at 
 
 The collider restoration and managed picker updates follow the observed selection miss. Reproduce collider settings with `tools/recovery/assets/legacy_colliders.py`; verify the isolated picker with `pwsh -File tools/recovery/scripts/check_picker.ps1`. Player 06 provided title and character-selection captures before the latest Alpha8 tint adjustment. Use `tools/acceptance-standalone` for two-session save and offline evidence. Optional diagnostic probes belong in separate scratch builds. [Collider records](../manifests/recovery/legacy-colliders.json) · [Player 06 capture](../evidence/2026-12-11/stage2-player/build06-character-selection.png)
 
+The editable source ZIP in the shared workspace, `outputs/Проект-Unity/QuestForR2D2-6000.3.30f1-source.zip`, was refreshed from the clean `4b55eb4` project. Its SHA-256 is `ee70d7926616fde80d0b15a90274e381186d082f305fe2cf8ae055c6b39150de`. The archive contains 33,756 distinct verified members, including the editor-generated player settings and package lock. For another refresh, pass this commit and digest to `tools/recovery/refresh_project_zip.py` and use a new receipt path. [Verified source archive](../evidence/2026-12-11/stage2-player/source-archive-4b55eb4.json)
+
 ## Installed host and game card
 
 The active game ID is `d66ca361-8381-2257-70e7-1157e1ef6bd2`. Flashpoint uses `game_data.id=158789` for the actual launch. The two launch fields select `FPSoftware/FlashpointSecurePlayer.exe` and template `quest_r2d2_fixed` with the original Launcher.html URL. The host lives in `D:/Flashpoint/FPSoftware/QuestR2D2`. Its fresh profile points at Flashpoint's loopback proxy on port 22500. Keep the existing profiles and PlayerPrefs.

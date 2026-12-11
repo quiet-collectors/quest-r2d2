@@ -41,9 +41,14 @@ def archive_members(archive):
     return by_name
 
 
-def refresh(repo, baseline, archive_path, baseline_sha, plan_only, report_path):
+def refresh(repo, baseline, archive_path, baseline_sha, plan_only, report_path, require_clean=False):
     if digest(archive_path) != baseline_sha.lower():
         raise ValueError('The destination ZIP differs from the verified baseline')
+    head = subprocess.check_output(['git', '-C', str(repo), 'rev-parse', 'HEAD']).decode().strip()
+    status_cmd = ['git', '-C', str(repo), 'status', '--porcelain', '-z', '--untracked-files=all', '--', PROJECT]
+    dirty = bool(subprocess.check_output(status_cmd))
+    if require_clean and dirty:
+        raise ValueError('Current project has uncommitted changes')
     baseline_paths = paths(repo, ['ls-tree', '-r', '-z', '--name-only', baseline])
     affected = paths(repo, ['diff', '-z', '--no-renames', '--name-only', baseline])
     affected.update(paths(repo, ['ls-files', '-z', '--others', '--exclude-standard']))
@@ -58,6 +63,7 @@ def refresh(repo, baseline, archive_path, baseline_sha, plan_only, report_path):
         if original.keys() != baseline_paths:
             raise ValueError('The verified baseline ZIP and commit differ in membership')
     report = {'baseline_commit': baseline, 'baseline_sha256': baseline_sha.lower(),
+              'target_head': head, 'target_project_clean': not dirty,
               'baseline_members': len(original), 'members': len(expected),
               'updated': {p: digest(project / p) for p in sorted(updated)}, 'removed': sorted(removed)}
     if plan_only:
@@ -94,6 +100,9 @@ def refresh(repo, baseline, archive_path, baseline_sha, plan_only, report_path):
                     raise ValueError(f'Replacement ZIP has different bytes for {name}')
         if digest(archive_path) != report['baseline_sha256']:
             raise ValueError('Destination changed during the refresh')
+        if require_clean and (subprocess.check_output(status_cmd) or
+                subprocess.check_output(['git', '-C', str(repo), 'rev-parse', 'HEAD']).decode().strip() != head):
+            raise ValueError('Target commit or project changed during the refresh')
         report['archive_sha256'] = digest(temporary)
         report['archive_bytes'] = temporary.stat().st_size
         report['verified_crc_and_sha256_members'] = len(member_sha)
@@ -117,7 +126,9 @@ if __name__ == '__main__':
     parser.add_argument('--baseline', required=True, help='commit whose project matched the existing ZIP')
     parser.add_argument('--expected-sha256', required=True)
     parser.add_argument('--plan', action='store_true', help='check and list changes; leave the archive untouched')
+    parser.add_argument('--require-clean', action='store_true', help='pin the source ZIP to the current project commit')
     parser.add_argument('--report', type=Path, help='write a new JSON receipt after a successful refresh')
     args = parser.parse_args()
-    result = refresh(args.repo.resolve(), args.baseline, args.archive, args.expected_sha256, args.plan, args.report)
+    result = refresh(args.repo.resolve(), args.baseline, args.archive, args.expected_sha256, args.plan, args.report,
+                     args.require_clean)
     print(json.dumps(result, ensure_ascii=True, indent=2))
