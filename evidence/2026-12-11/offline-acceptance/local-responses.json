@@ -1,0 +1,66 @@
+{
+  "loopback_endpoint": "127.0.0.1:22500",
+  "all_original_hashes_and_zip_members_match": true,
+  "responses": [
+    {
+      "time_utc": "2026-12-11T15:06:21.580865+00:00",
+      "name": "Launcher.html",
+      "status": 200,
+      "sha256": "424f0926eafecc2e22b68ceccaa0e8a477c4102d028cdf9bb7f9b47220f8b81c",
+      "size": 1036,
+      "expected_size": 1036,
+      "expected_sha256": "424f0926eafecc2e22b68ceccaa0e8a477c4102d028cdf9bb7f9b47220f8b81c",
+      "zipsvr_filename": "content/files.maskofdestiny.com/lego/gms/download/starwars/questforr2-d2.zip/questforr2-d2/launcher.html",
+      "original_matches": true,
+      "zip_member_matches": true
+    },
+    {
+      "time_utc": "2026-12-11T15:06:21.585997+00:00",
+      "name": "config.xml",
+      "status": 200,
+      "sha256": "747c66e2f6033ffbd995428148a63fd64197d02bfe8bc39fa231bbc1312ae418",
+      "size": 25202,
+      "expected_size": 25202,
+      "expected_sha256": "747c66e2f6033ffbd995428148a63fd64197d02bfe8bc39fa231bbc1312ae418",
+      "zipsvr_filename": "content/files.maskofdestiny.com/lego/gms/download/starwars/questforr2-d2.zip/questforr2-d2/config.xml",
+      "original_matches": true,
+      "zip_member_matches": true
+    },
+    {
+      "time_utc": "2026-12-11T15:06:21.589778+00:00",
+      "name": "trivia.xml",
+      "status": 200,
+      "sha256": "628ba2bbfbc75150b41b8db58d016e255f7fe31826f39465a3ed4967ae74620a",
+      "size": 10482,
+      "expected_size": 10482,
+      "expected_sha256": "628ba2bbfbc75150b41b8db58d016e255f7fe31826f39465a3ed4967ae74620a",
+      "zipsvr_filename": "content/files.maskofdestiny.com/lego/gms/download/starwars/questforr2-d2.zip/questforr2-d2/trivia.xml",
+      "original_matches": true,
+      "zip_member_matches": true
+    },
+    {
+      "time_utc": "2026-12-11T15:06:21.598601+00:00",
+      "name": "text.png",
+      "status": 200,
+      "sha256": "06796c7715216646c51455ca69a28257493bed9449dbe28ca49dc1f2b834ea28",
+      "size": 51728,
+      "expected_size": 51728,
+      "expected_sha256": "06796c7715216646c51455ca69a28257493bed9449dbe28ca49dc1f2b834ea28",
+      "zipsvr_filename": "content/files.maskofdestiny.com/lego/gms/download/starwars/questforr2-d2.zip/questforr2-d2/text.png",
+      "original_matches": true,
+      "zip_member_matches": true
+    },
+    {
+      "time_utc": "2026-12-11T15:06:21.645790+00:00",
+      "name": "LegoStarWars-QuestForR2D2-1.7.3c-en.unity3d",
+      "status": 200,
+      "sha256": "cb4157615a08588bb553348d3ab644fcd1df848fd10f965c2e650d99c1a50271",
+      "size": 12107567,
+      "expected_size": 12107567,
+      "expected_sha256": "cb4157615a08588bb553348d3ab644fcd1df848fd10f965c2e650d99c1a50271",
+      "zipsvr_filename": "content/files.maskofdestiny.com/lego/gms/download/starwars/questforr2-d2.zip/questforr2-d2/legostarwars-questforr2d2-1.7.3c-en.unity3d",
+      "original_matches": true,
+      "zip_member_matches": true
+    }
+  ]
+}

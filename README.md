@@ -1,8 +1,8 @@
 # LEGO Star Wars: The Quest for R2-D2 — restoration
 
-Status: the **installed Flashpoint graphics fix passed three independent cold starts**, including one after rollback and reinstallation from clean inputs. The original game opened the mission briefing and entered a controllable level with Anakin (mission 1) and Asajj (mission 2). A victory, the subsequent return to the lobby and play without an internet connection still need confirmation. No modern Windows build has been started.
+**Stage 1 accepted on 11 December 2026.** The installed Flashpoint game passed three independent cold starts, including one after rollback and reinstallation. The player then won mission 1 while disconnected, returned to the lobby and entered mission 2. The Unity log contains the victory, score, lobby load and second level start. [Acceptance evidence](evidence/2026-12-11/offline-acceptance/assessment.json)
 
-Stage 1 restores the original Unity Web Player game in Flashpoint. The reported failure occurs after clicking an available ship on the mission map, before the mission briefing and its Start button appear. Stage 2 begins only after Stage 1 is verified; it will recover an editable Unity project and a standalone Windows build with local saves.
+The original Flashpoint game is the reference for Stage 2, which recovers an editable Unity project and a standalone Windows build with local saves. Verification applies to the tested Windows machine and normal play of missions 1 and 2. Cross-session saves, other missions and additional modes remain unverified.
 
 Read `AGENTS.md`, `docs/STATUS.md` and `docs/SESSION_HANDOFF.md` before continuing. Original research is preserved under `evidence/original-handoff/`; statements there are historical observations or hypotheses, not current runtime verification.
 
@@ -18,6 +18,6 @@ The three supplied archives are preserved in `legacy/originals/` using Git LFS. 
 
 Work is saved directly to `main` in the private repository `quiet-collectors/quest-r2d2`. Ordinary commits and pushes are authorized; force pushes are forbidden. This checkout uses saved Git Credential Manager credentials for `quiet-collectors`; see `docs/ENVIRONMENT_AUTH.md`.
 
-## Required Stage 1 verification
+## Stage 1 acceptance criteria
 
 At least three independent cold starts must reach a controllable mission through character → lobby table → map → mission briefing → Start. Test both initially available missions and opposing-side characters where accessible, complete at least one mission and return to the lobby, and repeat without external internet. Confirm served bytes, loaded runtime and patch execution in each run, and reproduce the patch from clean originals. Disappearance of an HTTP 404 or one successful level load is insufficient.

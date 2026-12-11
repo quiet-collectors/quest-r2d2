@@ -1,6 +1,6 @@
 # Session handoff
 
-The game is installed in Flashpoint with its original game ZIP and Unity Web Player 2.x. Three independent cold starts reached the mission card and playable level. The remaining Stage 1 task is to verify a victory, return to the lobby and launch another mission during a disconnected session. Begin with `docs/STATUS.md`. Stage 2 starts after the Stage 1 criteria pass.
+Stage 1 is accepted. Three independent cold starts, clean reinstallation, both starting sides and an offline victory → lobby → second mission all passed on the user's Windows machine. Use the existing Flashpoint game as the playability reference while recovering the Unity project, standalone Windows build and local saves. Begin with [STATUS](STATUS.md).
 
 ## Current installation
 
@@ -30,16 +30,13 @@ All times below are Moscow local time on 2026-12-11. Each run's `runtime-check.j
 | C02 | Anakin, mission 1 | Ship at 15:15:19.910. Start at 15:15:29.870. Briefing, level, jump and pause observed. | `evidence/2026-12-11/cold-c02` |
 | C03 | Anakin, mission 1 | First cold run after clean reapplication. Ship at 15:24:09.395. Start at 15:25:54.669. Z jumped and P paused. Abandoning from pause returned to the map. | `evidence/2026-12-11/cold-c03` |
 
-C03's Unity log records `SceneMasterFG:ReturnToLobby()` under the pause-menu callback after **Abandon Mission → Yes**. From the map in the same session, Anakin selected mission 2 at 15:27:36.997 and pressed Start at 15:28:08.005. Its tutorial and level appeared, and pause responded. The game and Flashpoint were closed. The remaining run requires a post-victory return and another mission start while offline.
+C03's Unity log records `SceneMasterFG:ReturnToLobby()` under the pause-menu callback after **Abandon Mission → Yes**. From the map in the same session, Anakin selected mission 2 at 15:27:36.997 and pressed Start at 15:28:08.005. Its tutorial and level appeared, and pause responded. The game and Flashpoint were closed. The subsequent offline run completed the post-victory route.
 
-## Next session with the player
+## Offline session and Stage 2 handoff
 
-1. Close Flashpoint and all game windows, disconnect external network connections, then double-click `Start-Offline-Test.cmd` in the delivered `Проверка-игры` folder. Keep the capture window open.
-2. If the launcher opens Home, select the existing **The Quest for R2-D2** card and press **Play**. The kit requests this ordinary game entry through `flashpoint://run/d66ca361-8381-2257-70e7-1157e1ef6bd2`. C02 demonstrated the Home fallback.
-3. Choose **Continue without saving** and Anakin. At the lobby table, open the map, select mission 1, press **Start**, achieve victory and return to the lobby. Start another available mission and verify movement/jump. Preserve screenshots of victory and lobby if available.
-4. Close the game and Flashpoint. Wait for the collector, then reconnect. Record the character, missions, victory, lobby and second mission observations with the results directory. A failed step and its last successful predecessor are valuable observations.
+The player reported winning mission 1, entering mission 2 and closing with the red button while disconnected. Review `evidence/2026-12-11/offline-acceptance/assessment.json`. It identifies the six original files, all five verified ZIP responses, the original Unity runtime and the local D3D11 graphics path. The Unity log shows the first level, a win with score 12349, lobby loading from the win screen, and a different level starting in the same process. Three zero-physical-adapter samples accompany the player's offline report. The two retained IPv4 default routes leave external reachability unmeasured.
 
-The kit stores reports in `Результаты/<timestamp>` beside the launch script. Review `session.json`, `local-responses.json`, `game/capture.json`, the copied Unity log and module snapshot. Adapter and route counts support the player's account of the offline interval. The result requires both the observations and the technical evidence. Sources and packaging command are in `tools/acceptance/README.md`. The local capture window uses UTF-8 for paths with Cyrillic characters.
+Preserve the accepted Flashpoint deployment during Stage 2. Compare the modern candidate with original mission selection, briefing, controls, victory and return to lobby. Local saves across full restarts require a separate Stage 2 validation. The offline capture kit can be rebuilt from `tools/acceptance` for later comparisons.
 
 ## Diagnostic history
 

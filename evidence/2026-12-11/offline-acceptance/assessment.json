@@ -1,0 +1,92 @@
+{
+  "status": "STAGE_1_ACCEPTED",
+  "session": "20261211-180542-321744",
+  "timezone_for_display": "Europe/Moscow",
+  "started_utc": "2026-12-11T15:05:42.322048+00:00",
+  "ended_utc": "2026-12-11T15:14:22.128135+00:00",
+  "player_report": "The player reports playing offline, winning mission 1, entering mission 2 and closing the game using the red close button.",
+  "network_evidence": [
+    {
+      "phase": "before_launch",
+      "up_physical_adapter_count": 0,
+      "default_ipv4_route_count": 2,
+      "default_ipv6_route_count": 0
+    },
+    {
+      "phase": "host_observed",
+      "up_physical_adapter_count": 0,
+      "default_ipv4_route_count": 2,
+      "default_ipv6_route_count": 0
+    },
+    {
+      "phase": "capture_end",
+      "up_physical_adapter_count": 0,
+      "default_ipv4_route_count": 2,
+      "default_ipv6_route_count": 0
+    }
+  ],
+  "network_limit": "Adapter and routing samples corroborate the player report. Two IPv4 default routes persisted. No direct external connectivity probe or packet trace was taken.",
+  "pid": 15024,
+  "capture_stop_reason": "observed_game_closed",
+  "verified_sources": {
+    "game_zip_sha256": "a1e36ee241918a9fd69095d0dedfc250e2d06377ef00cb21973372e79146e0d6",
+    "original_http_payloads": {
+      "Launcher.html": "424f0926eafecc2e22b68ceccaa0e8a477c4102d028cdf9bb7f9b47220f8b81c",
+      "config.xml": "747c66e2f6033ffbd995428148a63fd64197d02bfe8bc39fa231bbc1312ae418",
+      "trivia.xml": "628ba2bbfbc75150b41b8db58d016e255f7fe31826f39465a3ed4967ae74620a",
+      "text.png": "06796c7715216646c51455ca69a28257493bed9449dbe28ca49dc1f2b834ea28",
+      "LegoStarWars-QuestForR2D2-1.7.3c-en.unity3d": "cb4157615a08588bb553348d3ab644fcd1df848fd10f965c2e650d99c1a50271"
+    },
+    "unity_webplayer_zip_members_matched": [
+      "npUnity3D32.dll",
+      "webplayer_win.dll",
+      "mono-1-vc.dll"
+    ],
+    "vendor_wrapper_sha256": "060cb161eb7a0c608a520185f0b334db325ad71d69016bc26060c9d5b9651f7d",
+    "d3d11_loaded": true,
+    "renderer": "Intel(R) Iris(R) Xe Graphics (dgVoodoo DX API Layer)"
+  },
+  "unity_log_marker_sequence": [
+    {
+      "line": 145,
+      "entry": "Load New Level: room_8_sp"
+    },
+    {
+      "line": 196,
+      "entry": "OnLevelStart"
+    },
+    {
+      "line": 645,
+      "entry": "SceneMasterFG:LoadMissionComplete()"
+    },
+    {
+      "line": 671,
+      "entry": "GetLevelTotalScore (level won)"
+    },
+    {
+      "line": 683,
+      "entry": "Score - Saved: 0 Recent: 12349"
+    },
+    {
+      "line": 736,
+      "entry": "SceneMasterFG:LoadLobby()"
+    },
+    {
+      "line": 775,
+      "entry": "Load New Level: room_4_sp"
+    },
+    {
+      "line": 813,
+      "entry": "OnLevelStart"
+    }
+  ],
+  "curated_original_files_sha256": {
+    "game/capture.json": "0d980db3d72c17c2c61eb1c9396f5937ed3cec879ba2bdcff4e82d1dc349a4fb",
+    "game/events.jsonl": "961be6383fcc990789ab6aae7f3c55d5f44462aefa31450ef5c4886e582e1e09",
+    "game/log_a6fc915e7c57a84ca5fd7b682eb23088.txt": "8546f8692746616882301c660c465acbc4fa8686ae9df95ad7bdec56ff825ccb",
+    "game/modules-15024.json": "51b052ef561913bbdcb87526ac6802265ea2424f50cf3ccd63c401f062483bd6",
+    "local-responses.json": "83d9d88b94842fa19784088fe6678c526c31117dc21392c58ba9548bf667cf37",
+    "session.json": "3e6c62c35ab1b4678698968ef9f3a51d07643bd7e8d98826a65f4a3d89dbb233"
+  },
+  "scope": "Continue-without-saving Flashpoint gameplay on this Windows machine, missions 1 and 2, both starting sides across C01–C03. Other content and cross-session saves remain unverified."
+}

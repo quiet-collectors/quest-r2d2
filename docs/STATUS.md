@@ -1,6 +1,6 @@
 # Status — 2026-12-11
 
-All three cold launches of the installed graphics repair passed ship selection → mission card → Start → playable level. Asajj entered mission 2 and Anakin entered mission 1. C03 succeeded after a live rollback and fresh reinstallation. Stage 1 still requires a recorded mission victory, return to the lobby after that victory and launch of another mission while disconnected from the Internet. Stage 2 awaits those results.
+**Stage 1 accepted on 11 December 2026.** All three cold launches of the installed graphics repair passed ship selection → mission card → Start → playable level. C01 covered Asajj/mission 2, C02 and C03 covered Anakin/mission 1, and C03 followed live rollback and clean reinstallation. In the final offline run the player won mission 1, returned to the lobby and entered mission 2. The original Flashpoint game now serves as the Stage 2 reference.
 
 ## Runtime observation: baseline B01
 
@@ -55,9 +55,9 @@ After C01 closed, the diagnostic template was archived at 15:12:51 MSK. The arch
 | C02 | Anakin, mission 1 | 15:15:19.910 | 15:15:29.870 | Briefing displayed, level loaded, jump and pause responded. |
 | C03 | Anakin, mission 1 | 15:24:09.395 | 15:25:54.669 | Briefing displayed after fresh installation. Z jumped and P opened pause. Leaving the mission from pause returned to the map. |
 
-Each `runtime-check.json` records the game's original ZIP, five ZIP-backed HTTP payloads, original loaded Unity modules, local wrapper hash and active D3D11 renderer. The plugin PIDs were 22388 in C02 and 3348 in C03. The `live` directories hold the Unity logs and module snapshots. Screenshots show the card, level and input response. The C03 `SceneMasterFG:ReturnToLobby()` call came from the pause menu. The remaining return-to-lobby criterion follows a mission victory. See `evidence/2026-12-11/cold-c02` and `evidence/2026-12-11/cold-c03`.
+Each `runtime-check.json` records the game's original ZIP, five ZIP-backed HTTP payloads, original loaded Unity modules, local wrapper hash and active D3D11 renderer. The plugin PIDs were 22388 in C02 and 3348 in C03. The `live` directories hold the Unity logs and module snapshots. Screenshots show the card, level and input response. The C03 `SceneMasterFG:ReturnToLobby()` call came from the pause menu. The final offline run below records the separate post-victory return. See `evidence/2026-12-11/cold-c02` and `evidence/2026-12-11/cold-c03`.
 
-In that same C03 session, after **Abandon Mission → Yes**, Anakin selected mission 2 at 15:27:36.997 and pressed Start at 15:28:08.005. Its tutorial and level appeared, and pause responded. This verifies a second mission launch after abandonment in an online session. Victory and the corresponding offline route remain pending. The game and Flashpoint were closed afterward.
+In that same C03 session, after **Abandon Mission → Yes**, Anakin selected mission 2 at 15:27:36.997 and pressed Start at 15:28:08.005. Its tutorial and level appeared, and pause responded. This verifies a second mission launch after abandonment in an online session. The later offline run completed the post-victory route. The game and Flashpoint were closed afterward.
 
 ## Live rollback and clean reapplication
 
@@ -71,8 +71,12 @@ At 15:44:43 MSK, `dgVoodooWatermark` in `[DirectX]` of the game host's `Browser/
 
 In the next launch, the bottom-right corner was clear on character selection, in the lobby and map, on the mission 1 briefing and in playable Anakin mission 1 after Start and Continue. The persistent installation check passed. The Unity log named the dgVoodoo renderer on Intel Iris Xe, and plugin PID 5256 loaded the pinned game-local D3D9 wrapper and D3D11. See `evidence/2026-12-11/watermark-off/runtime.json`.
 
-## Remaining acceptance run
+## Final offline acceptance
 
-Close the game and Flashpoint, disconnect external network connections and double-click `Start-Offline-Test.cmd` in the delivered `Проверка-игры` folder. If Flashpoint displays Home, select **The Quest for R2-D2** and press **Play**. Choose **Continue without saving**, play as Anakin, complete mission 1, return to the lobby and start another available mission. Record the second mission and its controls. Close the game and wait for the capture to finish before reconnecting. The kit writes the Unity log, modules, ZIP response hashes and adapter/route counts in `Результаты/<timestamp>`. Record the player's observation of the offline interval and victory along with those files. Kit sources and packaging instructions are in `tools/acceptance`.
+The complete kit session `20261211-180542-321744` ran from 18:05:42 to 18:14:22 MSK. The collector found zero active Flashpoint processes before launch, observed game host PID 15024, and stopped when the game closed. The player reports disconnecting from the internet, winning mission 1, entering mission 2 and closing the game with the red close button.
 
-Live tests covered normal play without saving in missions 1 and 2. All other missions, characters beyond Anakin and Asajj, other modes and cross-session progress remain untested.
+In the original Unity log, `room_8_sp` starts at line 145. `LoadMissionComplete()` at line 645 is followed by `GetLevelTotalScore (level won)` and score 12349. At line 736 the win-results screen calls `LoadLobby()`. `room_4_sp` loads at line 775 and `OnLevelStart` follows at line 813. The same session supplied all five original HTTP payloads from the ZIP through `127.0.0.1:22500`. The three loaded Unity DLLs match their bytes in the original runtime ZIP, and the app-local D3D9 wrapper matches the author's vendor archive. The Unity renderer string and module list confirm D3D11 through dgVoodoo.
+
+All three network samples registered zero active physical adapters and two IPv4 default routes. Those snapshots corroborate the player's report of disconnection. External reachability was not independently probed. The six original capture files are preserved byte-for-byte, with hashes and log line references in [the acceptance assessment](../evidence/2026-12-11/offline-acceptance/assessment.json).
+
+The accepted scope is ordinary Flashpoint play without saving on this Windows machine, through missions 1 and 2 and both starting sides across the cold tests. Other missions, characters beyond Anakin and Asajj, other modes and cross-session progress remain untested. The `getURLs` backend error persisted. A `WigDisabler` null reference during loading was nonfatal in this session.

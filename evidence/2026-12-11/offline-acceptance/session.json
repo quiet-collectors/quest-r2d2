@@ -1,0 +1,37 @@
+{
+  "started_utc": "2026-12-11T15:05:42.322048+00:00",
+  "cold_process_check": {
+    "active_flashpoint_processes": 0,
+    "matching_paths_unavailable": 0
+  },
+  "network": [
+    {
+      "captured_utc": "2026-12-11T15:05:42.322060+00:00",
+      "phase": "before_launch",
+      "up_physical_adapter_count": 0,
+      "default_ipv4_route_count": 2,
+      "default_ipv6_route_count": 0
+    },
+    {
+      "captured_utc": "2026-12-11T15:06:17.805491+00:00",
+      "phase": "host_observed",
+      "up_physical_adapter_count": 0,
+      "default_ipv4_route_count": 2,
+      "default_ipv6_route_count": 0
+    },
+    {
+      "captured_utc": "2026-12-11T15:14:19.831062+00:00",
+      "phase": "capture_end",
+      "up_physical_adapter_count": 0,
+      "default_ipv4_route_count": 2,
+      "default_ipv6_route_count": 0
+    }
+  ],
+  "launch_uri": "flashpoint://run/d66ca361-8381-2257-70e7-1157e1ef6bd2",
+  "local_http_verified": true,
+  "launch_requested_utc": "2026-12-11T15:05:43.763621+00:00",
+  "host_observed_utc": "2026-12-11T15:06:17.805466+00:00",
+  "http_attempts": 1,
+  "capture_stop_reason": "observed_game_closed",
+  "ended_utc": "2026-12-11T15:14:22.128135+00:00"
+}
