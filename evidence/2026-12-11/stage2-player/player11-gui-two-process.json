@@ -1,0 +1,41 @@
+{
+  "release": "Player 11, unmodified Windows x64 distribution, rendered D3D11",
+  "firstProcess": {
+    "character": "Anakin",
+    "mission": 1,
+    "victoryTrigger": "original WINNOW command",
+    "score": 1933,
+    "continued": [
+      "Next",
+      "Republic map",
+      "mission 2 briefing",
+      "Start"
+    ]
+  },
+  "secondProcess": {
+    "visibleMapScore": 1933,
+    "visibleMission1Best": 1933,
+    "visibleAchievement": "BRONZE MISSION ACHIEVEMENT",
+    "campaignBytesUnchanged": true,
+    "screenshot": "build11-anakin-cold-read-1933.png",
+    "screenshotSha256": "7860eb49a5972f0896002997f61c814280e855d015c18e7c877669068fbc3583",
+    "logExtract": "build11-anakin-run2.txt",
+    "logExtractSha256": "78445df8b931cad9102e74c78d8a3efca0b3d4ad8517cf9470b37edbed7c1a41"
+  },
+  "campaign": {
+    "snapshot": "build11-ui-test-campaign.xml",
+    "sha256": "f86dfe9aeca40a70ed5d52ce184bd1299321058133ed24d96e3a280b31543f13",
+    "retainedAsajjMission2Best": 60
+  },
+  "qaProfile": {
+    "campaignFilesBeforeTests": 0,
+    "campaignFilesAfterCleanup": 0,
+    "archivedTestFiles": {
+      "campaign.xml": "f86dfe9aeca40a70ed5d52ce184bd1299321058133ed24d96e3a280b31543f13",
+      "campaign.xml.bak": "5599b1547b07a8025a45cca4ae6935ac8b0ec47486693ef1376799d2a82ad5af",
+      "campaign.xml.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "openAcceptance": "Complete a normal objective without result commands while physically disconnected, relaunch while still disconnected and verify the saved result in the GUI.",
+  "networkSample": "One physical adapter was up and three Flashpoint ports listened. The sampled player had zero TCP connections."
+}
