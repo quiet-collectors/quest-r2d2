@@ -1,0 +1,53 @@
+    private IEnumerator InspectLobbyStrip()
+    {
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded += (scene, mode) =>
+        {
+            if (scene.name != "Lobby") return;
+            try
+            {
+                foreach (GameObject root in scene.GetRootGameObjects())
+                foreach (MeshFilter filter in root.GetComponentsInChildren<MeshFilter>(true))
+                {
+                    if (filter.gameObject.name != "floor_x2") continue;
+                    Mesh mesh = filter.sharedMesh;
+                    // The floor_x2 mesh from original level1/pathID 275 has 25 vertices
+                    // and a 68-index strip. Other floor variants use different counts.
+                    if (!mesh || mesh.vertexCount != 25 || mesh.subMeshCount != 1 || mesh.GetIndexCount(0) != 68) continue;
+                    int[] indices = mesh.GetTriangles(0);
+                    if (indices.Length <= (int)mesh.GetIndexCount(0))
+                        throw new System.Exception("Original strip did not expand in this Player.");
+                    var first = new MeshCombineUtility.MeshInstance { mesh = mesh, subMeshIndex = 0, transform = Matrix4x4.identity };
+                    var second = first;
+                    second.transform = Matrix4x4.Translate(new Vector3(3, 5, 7));
+                    Mesh result = MeshCombineUtility.Combine(new[] { first, second }, false);
+                    int[] actual = result.GetTriangles(0);
+                    if (actual.Length != indices.Length * 2 || result.vertexCount != 2 * mesh.vertexCount)
+                        throw new System.Exception("Unexpected combined mesh dimensions.");
+                    for (int i = 0; i < indices.Length; i++)
+                        if (actual[i] != indices[i] || actual[indices.Length + i] != indices[i] + mesh.vertexCount)
+                            throw new System.Exception("Combined triangle index differs from the original mesh.");
+                    Vector3[] source = mesh.vertices;
+                    Vector3[] positions = result.vertices;
+                    for (int i = 0; i < source.Length; i++)
+                        if (positions[i] != source[i] || positions[source.Length + i] != second.transform.MultiplyPoint(source[i]))
+                            throw new System.Exception("Combined vertex transform differs from its source.");
+                    // This probe opens Lobby directly for its loaded mesh, before
+                    // any gameplay Start callbacks or campaign data are initialized.
+                    foreach (GameObject sceneRoot in scene.GetRootGameObjects())
+                        sceneRoot.SetActive(false);
+                    Debug.Log("[Mesh probe] PASS object=" + filter.name + " sourceVertices=" + mesh.vertexCount +
+                              " packedIndices=" + mesh.GetIndexCount(0) + " triangleIndices=" + indices.Length +
+                              " combinedVertices=" + result.vertexCount + " combinedIndices=" + actual.Length);
+                    Application.Quit(0);
+                    return;
+                }
+                throw new System.Exception("Original lobby floor_x2 mesh not found.");
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogError("[Mesh probe] " + ex);
+                Application.Quit(2);
+            }
+        };
+        yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("Lobby");
+    }

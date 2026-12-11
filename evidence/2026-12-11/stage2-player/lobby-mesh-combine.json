@@ -1,0 +1,34 @@
+{
+  "baseline": {
+    "build": "Windows Player 09",
+    "scene": "Lobby",
+    "exception": "System.IndexOutOfRangeException",
+    "method": "MeshCombineUtility.Combine",
+    "reportedIL": "0x0188",
+    "storeIL": "0x0196 stelem.i4",
+    "path": ["Combiner.Start", "Combiner.Init", "Combiner.CalculateGrid", "CombinerUtility.Combine", "MeshCombineUtility.Combine"]
+  },
+  "original": {
+    "file": "level1",
+    "gameObject": "floor_x2",
+    "exampleGameObjectPathID": 3123,
+    "meshPathID": 275,
+    "meshName": "Custom Mesh",
+    "vertices": 25,
+    "packedStripIndices": 68,
+    "triangles": 32,
+    "indexBufferBytes": 136,
+    "indexBufferSha256": "694822b27b85a09711cfda7625c0109015b6f69d5816f5e18811aaeaa997cbf3"
+  },
+  "test": {
+    "mode": "A diagnostic copy of Windows Player 09 opened the actual Lobby scene in batchmode with the Null graphics device and checked the loaded floor_x2 mesh.",
+    "unity": "6000.3.30f1",
+    "inputA": "identity matrix",
+    "inputB": "translation by (3, 5, 7)",
+    "nativeGetIndexCount": 68,
+    "nativeGetTrianglesLength": 96,
+    "combinedVerticesVerified": 50,
+    "combinedIndicesVerified": 192,
+    "status": "PASS"
+  }
+}

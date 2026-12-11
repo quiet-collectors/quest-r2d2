@@ -1,0 +1,15 @@
+Initialize engine version: 6000.3.30f1 (2fdaaa454674)
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: Intel(R) Iris(R) Xe Graphics (ID=0xa7a0)
+Load Splash
+Get Grid Status
+IndexOutOfRangeException: Index was outside the bounds of the array.
+  at MeshCombineUtility.Combine (MeshCombineUtility+MeshInstance[] combines, System.Boolean generateStrips) [0x00188] in <9bfe759d785f48858772a8690273e7d2>:0 
+Instancing room scene: room_8_sp
+Load New Level: room_8_sp
+NullReferenceException: Object reference not set to an instance of an object
+SceneMasterFG:playerCharacterOnSpawnPoint(Transform)
+ScoreManager Reset
+OnLevelStart
+Input System module state changed to: ShutdownInProgress.
+Input System module state changed to: Shutdown.

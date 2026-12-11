@@ -13,16 +13,19 @@ public class MeshCombineUtility
 
 	public static Mesh Combine(MeshInstance[] combines, bool generateStrips)
 	{
-		// Imported submeshes in Unity 6 use triangle lists. Preserve the
-		// original transforms, channel defaults and vertex order.
+		// Legacy triangle strips expand to a different index count. Keep the
+		// exact triangle list returned by Unity for each selected submesh.
 		int vertexCount = 0;
 		int indexCount = 0;
-		foreach (MeshInstance item in combines)
+		var sourceTriangles = new int[combines.Length][];
+		for (int i = 0; i < combines.Length; i++)
 		{
+			MeshInstance item = combines[i];
 			if (!item.mesh)
 				continue;
 			vertexCount += item.mesh.vertexCount;
-			indexCount += (int)item.mesh.GetIndexCount(item.subMeshIndex);
+			sourceTriangles[i] = item.mesh.GetTriangles(item.subMeshIndex);
+			indexCount += sourceTriangles[i].Length;
 		}
 		var positions = new Vector3[vertexCount];
 		var normals = new Vector3[vertexCount];
@@ -33,8 +36,9 @@ public class MeshCombineUtility
 		var triangles = new int[indexCount];
 		int vertexOffset = 0;
 		int indexOffset = 0;
-		foreach (MeshInstance item in combines)
+		for (int i = 0; i < combines.Length; i++)
 		{
+			MeshInstance item = combines[i];
 			Mesh source = item.mesh;
 			if (!source)
 				continue;
@@ -52,7 +56,7 @@ public class MeshCombineUtility
 			Copy(count, source.uv2, uv2, ref offset);
 			offset = vertexOffset;
 			CopyColors(count, source.colors, colors, ref offset);
-			foreach (int index in source.GetTriangles(item.subMeshIndex))
+			foreach (int index in sourceTriangles[i])
 				triangles[indexOffset++] = index + vertexOffset;
 			vertexOffset += count;
 		}

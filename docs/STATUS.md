@@ -20,6 +20,8 @@ Player 07 advanced from character selection through the lobby map and mission ca
 
 The normal Player 09 GUI route reached mission 1 with Anakin. The player displayed the tutorial prompt and responded to walking, jumping and pause. The captured lobby run also exposed a separate mesh-combination error involving legacy triangle strips. Campaign victory, return to the lobby and progress after a full restart still require confirmation on the standalone release. [Playable mission](../evidence/2026-12-11/stage2-player/build09-playable-mission1.png) · [Jump](../evidence/2026-12-11/stage2-player/build09-jump.png) · [Pause](../evidence/2026-12-11/stage2-player/build09-pause.png)
 
+The Windows 10th build changes the lobby mesh combiner to size its triangle array from the actual expanded indices. An isolated Unity 6000.3.30f1 player combined two instances of the original `floor_x2` mesh and returned all 50 expected vertices and 192 indices. [Reproduction and corrected result](../evidence/2026-12-11/stage2-player/lobby-mesh-combine.json)
+
 ## Flashpoint baseline reproduction
 
 On the user's Windows machine, the original game was launched through Flashpoint 14.0.3 Infinity. Anakin → continue → lobby table → map → mission 1 ship reproduced the gray screen before the briefing or Start button.

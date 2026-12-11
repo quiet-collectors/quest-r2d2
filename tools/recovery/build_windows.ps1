@@ -1,12 +1,13 @@
 [CmdletBinding()]
 param(
     [string] $UnityEditor = "$env:ProgramFiles\Unity\Hub\Editor\6000.3.30f1\Editor\Unity.exe",
-    [string] $OutputDirectory
+    [string] $OutputDirectory,
+    [string] $ProjectPath
 )
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
-$project = Join-Path $root 'unity-project'
+$project = if ($ProjectPath) { (Resolve-Path -LiteralPath $ProjectPath).Path } else { Join-Path $root 'unity-project' }
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
 if (-not $OutputDirectory) { $OutputDirectory = Join-Path $root "work/build-$stamp" }
 $output = [IO.Path]::GetFullPath($OutputDirectory)
