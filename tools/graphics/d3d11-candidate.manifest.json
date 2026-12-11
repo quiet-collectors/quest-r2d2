@@ -5,21 +5,20 @@
   "dll_size_bytes": 482816,
   "dll_pe_machine": "0x014c (x86)",
   "original_config_sha256": "45cc0eb8e6ed4f067aca1b2e4ac1268dfbd164bbbd06d264c53e8a60642c4dbf",
-  "candidate_config_sha256": "0475551fd3dea34ace41bf445e116241fba471ee27b0f703ab13bf4b97a1f617",
-  "configuration_change": {
-    "section": "General",
-    "key": "OutputAPI",
-    "before": "bestavailable",
-    "after": "d3d11_fl11_0"
-  },
+  "candidate_config_sha256": "eb9e1d9e5c94404e77fc789a899ede0d02320bbc8ccc1b4c38c25d94505a7a30",
+  "candidate_config_size_bytes": 21964,
+  "historical_diagnostic_config_sha256": "0475551fd3dea34ace41bf445e116241fba471ee27b0f703ab13bf4b97a1f617",
+  "configuration_changes": [
+    {"section": "General", "key": "OutputAPI", "before": "bestavailable", "after": "d3d11_fl11_0"},
+    {"section": "DirectX", "key": "dgVoodooWatermark", "before": true, "after": false}
+  ],
   "unchanged_relevant_original_values": {
     "DirectX.DisableAndPassThru": false,
     "DirectX.AppControlledScreenMode": true,
     "DirectX.Resolution": "unforced",
     "DirectX.Filtering": "appdriven",
     "DirectX.Antialiasing": "appdriven",
-    "DirectX.dgVoodooWatermark": true,
     "DirectX.VRAM": 256
   },
-  "scope": "Prepared candidate only; not installed by repository agent; original archive CRC and GitHub digest verified."
+  "scope": "Fresh persistent game installs use the current candidate configuration. Historical diagnostic runs used the watermarked configuration."
 }

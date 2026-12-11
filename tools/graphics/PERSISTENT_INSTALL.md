@@ -39,6 +39,8 @@ are not overwritten. Repeating install with the same installed receipt checks
 the existing installation. A partial failed installation is recorded for
 inspection/rollback instead of silently overwritten.
 
+New installations use `work/graphics/d3d11-game/dgVoodoo.conf` with the DirectX watermark disabled. Its SHA-256 is `eb9e1d9e5c94404e77fc789a899ede0d02320bbc8ccc1b4c38c25d94505a7a30`. The earlier watermarked configuration had SHA-256 `0475551fd3dea34ace41bf445e116241fba471ee27b0f703ab13bf4b97a1f617`. The checker reads the `Browser/dgVoodoo.conf` entry in `immutable_files`, accepts either pinned digest, and compares it with the installed file. Historical installations can still be checked and rolled back with their own receipts. A new install requires the current configuration.
+
 The exact-row backup is mandatory. An optional full SQLite backup can be
 requested with `--database-backup '.\work\flashpoint-before-install.sqlite'`;
 this uses SQLite's backup API and refuses to overwrite an existing backup.

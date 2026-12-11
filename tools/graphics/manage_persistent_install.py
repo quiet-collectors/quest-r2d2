@@ -16,7 +16,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-from prepare_d3d11_candidate import CONFIG_SHA256, DLL_SHA256, ROOT
+from prepare_d3d11_candidate import CONFIG_SHA256, DIAGNOSTIC_CONFIG_SHA256, DLL_SHA256, PERSISTENT_CANDIDATE_DIR, ROOT
 from manage_game_launch import assert_closed
 
 GAME_ID = 'd66ca361-8381-2257-70e7-1157e1ef6bd2'
@@ -143,8 +143,11 @@ def verify_installed(receipt, fp, receipt_path, check_db=True):
     destination, template = receipt_targets(receipt, fp, receipt_path)
     verify_game_runtime(fp)
     expected = {'Browser/' + row['path']: row['sha256'] for row in source_manifest()['files']}
-    expected.update({'Browser/D3D9.dll': DLL_SHA256, 'Browser/dgVoodoo.conf': CONFIG_SHA256})
     owned = {row['path']: row['sha256'] for row in receipt['immutable_files']}
+    config_hash = owned.get('Browser/dgVoodoo.conf')
+    if config_hash not in (CONFIG_SHA256, DIAGNOSTIC_CONFIG_SHA256):
+        raise ValueError('Receipt contains an unrecognized dgVoodoo.conf hash')
+    expected.update({'Browser/D3D9.dll': DLL_SHA256, 'Browser/dgVoodoo.conf': config_hash})
     if len(owned) != len(receipt['immutable_files']) or set(owned) != set(expected) | {'Profile/user.js'}:
         raise ValueError('Receipt immutable file list differs from the intended host')
     if any(owned[key] != value for key, value in expected.items()):
@@ -164,7 +167,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--mode', required=True, choices=['install', 'check', 'rollback'])
     ap.add_argument('--flashpoint-root', type=Path, default=Path('D:/Flashpoint'))
-    ap.add_argument('--candidate-dir', type=Path, default=ROOT / 'work/graphics/d3d11-candidate')
+    ap.add_argument('--candidate-dir', type=Path, default=PERSISTENT_CANDIDATE_DIR)
     ap.add_argument('--receipt', required=True, type=Path)
     ap.add_argument('--database-backup', type=Path)
     args = ap.parse_args(); fp = args.flashpoint_root.resolve(); receipt_path = args.receipt.resolve()

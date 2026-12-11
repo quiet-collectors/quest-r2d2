@@ -16,6 +16,10 @@ python tools/graphics/manage_persistent_install.py --mode check --flashpoint-roo
 
 The previous `persistent-install/installation.json` is marked rolled back. It records the initial full database backup. The retired T03 diagnostic template is recorded in `persistent-install/retired-t03-template.json`. The original game archive and Unity runtime were hash-verified on each cold run.
 
+The requested display preference sets `[DirectX] dgVoodooWatermark=false` in the game host's `Browser/dgVoodoo.conf`. C01–C03 used the earlier configuration with the watermark enabled. The current installation receipt at the path above contains the new configuration hash. `evidence/2026-12-11/watermark-off/configuration.json` records both configuration hashes and the receipt hashes before and after the edit.
+
+The persistent check passed and visual inspection confirmed a clear bottom-right corner through character selection, lobby/map, briefing and playable Anakin mission 1. The game used the dgVoodoo D3D11 path in plugin PID 5256. See `evidence/2026-12-11/watermark-off/runtime.json`.
+
 ## Cold gameplay observations
 
 All times below are Moscow local time on 2026-12-11. Each run's `runtime-check.json` confirms the local D3D9 wrapper and D3D11 renderer, the original loaded Unity modules and five original payloads delivered from the mounted game ZIP.

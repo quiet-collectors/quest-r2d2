@@ -14,12 +14,12 @@ Prepare without network or installation:
 python .\tools\graphics\prepare_d3d11_candidate.py
 ```
 
-The two outputs under ignored `work/graphics/d3d11-candidate/` are:
+Fresh game installations read two prepared files from `work/graphics/d3d11-game/`.
 
 - `D3D9.dll`, the original `MS/x86/D3D9.dll`, PE machine `0x014c`, 482,816 bytes, SHA-256 `060cb161eb7a0c608a520185f0b334db325ad71d69016bc26060c9d5b9651f7d`.
-- `dgVoodoo.conf`, the original configuration with exactly one replacement: `[General] OutputAPI = bestavailable` becomes `OutputAPI = d3d11_fl11_0`. SHA-256 `0475551fd3dea34ace41bf445e116241fba471ee27b0f703ab13bf4b97a1f617`.
+- `dgVoodoo.conf` selects `[General] OutputAPI = d3d11_fl11_0` and `[DirectX] dgVoodooWatermark = false`. Its 21,964 bytes have SHA-256 `eb9e1d9e5c94404e77fc789a899ede0d02320bbc8ccc1b4c38c25d94505a7a30`.
 
-The original package explicitly lists `d3d11_fl11_0` as a supported value. It already has `[DirectX] DisableAndPassThru=false`, `AppControlledScreenMode=true`, `Resolution=unforced`, `Antialiasing=appdriven` and `dgVoodooWatermark=true`. Those values and its default VRAM=256 remain unchanged. Do not copy unrelated internet configuration recipes into the controlled comparison.
+The original package lists `d3d11_fl11_0` as a supported value. The diagnostic T03/T04 host and initial persistent installation used the same output API with the vendor's visible watermark. To reproduce that earlier configuration, pass `--diagnostic-watermark` to the preparation script. It writes `work/graphics/d3d11-candidate/` and checks configuration SHA-256 `0475551fd3dea34ace41bf445e116241fba471ee27b0f703ab13bf4b97a1f617`. Persistent installation checks use the exact configuration hash in the installation receipt and recognize both pinned versions.
 
 The preparation script checks archive/member hashes and refuses to replace an unknown existing output. It does not choose a host directory or install either output. This is intentionally a specific Quest for R2-D2 experiment, not a general wrapper bundled into Flashpoint.
 

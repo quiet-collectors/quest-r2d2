@@ -7,10 +7,10 @@ import json
 from pathlib import Path
 import stat
 
-from prepare_d3d11_candidate import ARCHIVE_SHA256, CONFIG_SHA256, DLL_SHA256, ROOT
+from prepare_d3d11_candidate import ARCHIVE_SHA256, DIAGNOSTIC_CONFIG_SHA256, DLL_SHA256, ROOT
 
 TASK_WORK = ROOT.parent.resolve()
-EXPECTED = {"D3D9.dll": DLL_SHA256, "dgVoodoo.conf": CONFIG_SHA256}
+EXPECTED = {"D3D9.dll": DLL_SHA256, "dgVoodoo.conf": DIAGNOSTIC_CONFIG_SHA256}
 
 
 def sha(path):

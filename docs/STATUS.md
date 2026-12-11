@@ -65,6 +65,12 @@ Between C02 and C03 the actual installation was rolled back. The original active
 
 **Current installation receipt:** `evidence/2026-12-11/persistent-reapply/installation.json`. Its adjacent `game-launch-row.json` owns the current row restoration. The older `persistent-install/installation.json` records the completed first rollback.
 
+## Watermark preference
+
+At 15:44:43 MSK, `dgVoodooWatermark` in `[DirectX]` of the game host's `Browser/dgVoodoo.conf` changed from `true` to `false`. Its new SHA-256 is `eb9e1d9e5c94404e77fc789a899ede0d02320bbc8ccc1b4c38c25d94505a7a30`. The C01–C03 records reflect the earlier configuration with the watermark enabled. The active installation receipt is `evidence/2026-12-11/persistent-reapply/installation.json`. The separate before/after record is `evidence/2026-12-11/watermark-off/configuration.json`.
+
+In the next launch, the bottom-right corner was clear on character selection, in the lobby and map, on the mission 1 briefing and in playable Anakin mission 1 after Start and Continue. The persistent installation check passed. The Unity log named the dgVoodoo renderer on Intel Iris Xe, and plugin PID 5256 loaded the pinned game-local D3D9 wrapper and D3D11. See `evidence/2026-12-11/watermark-off/runtime.json`.
+
 ## Remaining acceptance run
 
 Close the game and Flashpoint, disconnect external network connections and double-click `Start-Offline-Test.cmd` in the delivered `Проверка-игры` folder. If Flashpoint displays Home, select **The Quest for R2-D2** and press **Play**. Choose **Continue without saving**, play as Anakin, complete mission 1, return to the lobby and start another available mission. Record the second mission and its controls. Close the game and wait for the capture to finish before reconnecting. The kit writes the Unity log, modules, ZIP response hashes and adapter/route counts in `Результаты/<timestamp>`. Record the player's observation of the offline interval and victory along with those files. Kit sources and packaging instructions are in `tools/acceptance`.
