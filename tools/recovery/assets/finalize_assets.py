@@ -15,6 +15,8 @@ from unbound_components import preserve_unbound
 from retired_gui_layers import remove_gui_layers
 from readable_textures import enable_interference_pixels
 from texture_blocks import expand_unaligned_textures
+from legacy_clips import enable_legacy_clips
+from bitmap_fonts import restore_bitmap_fonts
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'particles'))
@@ -93,6 +95,8 @@ def finalize(export, project, report_dir, game, runtime):
     result.update(remove_gui_layers(recovered))
     result['cpu_readable_gui_textures'] = enable_interference_pixels(recovered)
     result['expanded_unaligned_bc_textures'] = expand_unaligned_textures(recovered)
+    result['legacy_animation_clips'] = enable_legacy_clips(export, recovered)
+    result['bitmap_fonts'] = restore_bitmap_fonts(project, game, runtime, report_dir)
     result['originally_unbound_components'] = preserve_unbound(game, export, report_dir)
     result['shader_queue_materials'] = restore_queues(recovered)
     for path in recovered.rglob('*.ogg.meta'):

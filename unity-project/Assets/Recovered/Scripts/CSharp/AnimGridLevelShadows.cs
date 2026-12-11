@@ -24,11 +24,11 @@ public class AnimGridLevelShadows : Tweenable
 
 	private bool tweening = true;
 
-	private GameObject[] ShadowGameObjects;
+	private MeshRenderer[] shadowRenderers;
 
 	private void Awake()
 	{
-		ShadowGameObjects = GameObject.FindGameObjectsWithTag("GridLevelShadows");
+		shadowRenderers = GetComponentsInChildren<MeshRenderer>(true);
 		t = new Tween(this);
 		startColor = (endColor = (currentColor = colorFrom));
 		t.duration = animDurationTo;
@@ -42,9 +42,9 @@ public class AnimGridLevelShadows : Tweenable
 		if (tweening)
 		{
 			currentColor = Color.Lerp(startColor, endColor, value);
-			for (int i = 0; i < 15; i++)
+			foreach (MeshRenderer shadow in shadowRenderers)
 			{
-				ShadowGameObjects[i].GetComponent<Renderer>().material.color = currentColor;
+				shadow.material.color = currentColor;
 			}
 		}
 	}

@@ -47,7 +47,7 @@ public class GuiTooltip : GuiObjectContainer
 	private int getTextHeight()
 	{
 		GUIStyle gUIStyle = ((!(TextObject.GUISkin == null)) ? TextObject.GUISkin.GetStyle("Label") : TextObject.GUIStyle);
-		Vector2 vector = gUIStyle.CalcSize(new GUIContent(TextObject.text));
+		Vector2 vector = QuestBitmapText.Size(gUIStyle, TextObject.GUISkin, TextObject.text);
 		int num = (int)Mathf.Ceil(vector.x / TextObject.finalRect.width);
 		return (int)((float)num * vector.y);
 	}

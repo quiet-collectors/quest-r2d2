@@ -12,6 +12,8 @@ The first licensed Win64 player build stopped when Unity loaded a retired native
 
 The licensed editor produced the first Windows x64 Mono player (`standalone-test-03`) and exited with code 0. On Intel Iris Xe using Direct3D 11, the running game displayed its original title logo and the opening scroll after a click. Its own log recorded `Load Splash` and `Get Grid Status`. This run also reported missing bitmap-font faces and exceptions in two animation scripts. The source now provides CPU-readable pixels for the interference tile and converts 76 legacy block-compressed textures, verifying all 96 mip levels. Mission play and campaign reload remain open at this checkpoint. [First player startup](../evidence/2026-12-11/stage2-editor/first-player-startup.json)
 
+A subsequent standalone run reached the character-selection screen. A diagnostic ray aimed at Anakin returned no hit, so character selection and entry into the lobby still require verification. The source now renders the 17 original bitmap-font atlases with their 4,392 glyph metrics and 1,458 kerning pairs, sets the legacy animation flag on 100 clips and resolves selection shadows through their local renderers. These changes passed the source and compile checks. [Character-selection capture](../evidence/2026-12-11/stage2-player/build03-character-selection.png) · [Font recovery](BITMAP_FONTS.md)
+
 ## Flashpoint baseline reproduction
 
 On the user's Windows machine, the original game was launched through Flashpoint 14.0.3 Infinity. Anakin → continue → lobby table → map → mission 1 ship reproduced the gray screen before the briefing or Start button.

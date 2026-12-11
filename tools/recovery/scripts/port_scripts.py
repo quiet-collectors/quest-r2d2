@@ -26,6 +26,21 @@ def normalize_source(name, source):
                                 "pos = new Vector3(x, y, z);")
     if name == "GuiObject":
         source = source.replace("public Vector2 pivot = pivot;", "public Vector2 pivot;")
+    if name == "AnimGridLevelShadows":
+        source = source.replace("GameObject[] ShadowGameObjects", "MeshRenderer[] shadowRenderers")
+        source = source.replace('ShadowGameObjects = GameObject.FindGameObjectsWithTag("GridLevelShadows");',
+                                'shadowRenderers = GetComponentsInChildren<MeshRenderer>(true);')
+        source = source.replace("for (int i = 0; i < 15; i++)", "foreach (MeshRenderer shadow in shadowRenderers)")
+        source = source.replace("ShadowGameObjects[i].renderer.material.color", "shadow.material.color")
+    if name in ("GuiLabel", "GuiButton", "GuiBox", "GuiTextField"):
+        source = re.sub(r'GUI\.(Label|Button|Box)\((\w+), text, style\)',
+                        r'QuestBitmapText.\1(\2, text, style, GUISkin)', source)
+        source = source.replace("GUI.TextField(finalRect, text, style)",
+                                "QuestBitmapText.TextField(finalRect, text, 0, style, GUISkin)")
+        source = source.replace("GUI.TextField(finalRect, text, MaxLength, style)",
+                                "QuestBitmapText.TextField(finalRect, text, MaxLength, style, GUISkin)")
+    source = re.sub(r'(gUIStyle2?)\.CalcSize\(new GUIContent\((TextObject|CharacterName|obj)\.text\)\)',
+                    r'QuestBitmapText.Size(\1, \2.GUISkin, \2.text)', source)
     if name == "GuiDropDown":
         source = source.replace("\t\tbase.Start();", "\t\tif (!Application.isPlaying) return;\n\t\tbase.Start();")
     if name == "GuiTileableTexture":

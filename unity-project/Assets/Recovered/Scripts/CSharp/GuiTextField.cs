@@ -56,7 +56,7 @@ public class GuiTextField : GuiObjectInteractive
 		{
 			tempDropShadowColor = base.Parent.finalColor * DropShadowColor;
 			GUI.color = tempDropShadowColor;
-			GUI.Label(DropShadowRect, text, style);
+			QuestBitmapText.Label(DropShadowRect, text, style, GUISkin);
 			GUI.color = finalColor;
 		}
 		if (MaxLength == 0)
@@ -65,24 +65,24 @@ public class GuiTextField : GuiObjectInteractive
 			{
 				if (!PasswordField)
 				{
-					GUI.TextField(finalRect, text, style);
+					QuestBitmapText.TextField(finalRect, text, 0, style, GUISkin);
 				}
 			}
 			else if (!PasswordField)
 			{
-				text = GUI.TextField(finalRect, text, style);
+				text = QuestBitmapText.TextField(finalRect, text, 0, style, GUISkin);
 			}
 		}
 		else if (!Editable)
 		{
 			if (!PasswordField)
 			{
-				GUI.TextField(finalRect, text, MaxLength, style);
+				QuestBitmapText.TextField(finalRect, text, MaxLength, style, GUISkin);
 			}
 		}
 		else if (!PasswordField)
 		{
-			text = GUI.TextField(finalRect, text, MaxLength, style);
+			text = QuestBitmapText.TextField(finalRect, text, MaxLength, style, GUISkin);
 		}
 	}
 }

@@ -21,7 +21,7 @@ public class GuiLevelTip : GuiObjectContainer
 	private int getTextWidth()
 	{
 		GUIStyle gUIStyle = ((!(TextObject.GUISkin == null)) ? TextObject.GUISkin.GetStyle("Label") : TextObject.GUIStyle);
-		return (int)gUIStyle.CalcSize(new GUIContent(TextObject.text)).x;
+		return (int)QuestBitmapText.Size(gUIStyle, TextObject.GUISkin, TextObject.text).x;
 	}
 
 	private void setWidth()

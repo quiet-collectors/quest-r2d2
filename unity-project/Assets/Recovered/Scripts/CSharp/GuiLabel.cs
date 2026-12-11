@@ -49,9 +49,9 @@ public class GuiLabel : GuiObject
 		{
 			tempDropShadowColor = base.Parent.finalColor * DropShadowColor;
 			GUI.color = tempDropShadowColor;
-			GUI.Label(DropShadowRect, text, style);
+			QuestBitmapText.Label(DropShadowRect, text, style, GUISkin);
 			GUI.color = finalColor;
 		}
-		GUI.Label(finalRect, text, style);
+		QuestBitmapText.Label(finalRect, text, style, GUISkin);
 	}
 }

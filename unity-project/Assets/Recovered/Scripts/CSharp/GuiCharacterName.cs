@@ -94,9 +94,9 @@ public class GuiCharacterName : GuiObjectContainer
 	private int getTextWidth()
 	{
 		GUIStyle gUIStyle = ((!(TextObject.GUISkin == null)) ? TextObject.GUISkin.GetStyle("Label") : TextObject.GUIStyle);
-		Vector2 vector = gUIStyle.CalcSize(new GUIContent(TextObject.text));
+		Vector2 vector = QuestBitmapText.Size(gUIStyle, TextObject.GUISkin, TextObject.text);
 		GUIStyle gUIStyle2 = ((!(TextObject.GUISkin == null)) ? CharacterName.GUISkin.GetStyle("Label") : CharacterName.GUIStyle);
-		Vector2 vector2 = gUIStyle2.CalcSize(new GUIContent(CharacterName.text));
+		Vector2 vector2 = QuestBitmapText.Size(gUIStyle2, CharacterName.GUISkin, CharacterName.text);
 		if (vector2.x > vector.x)
 		{
 			return (int)vector2.x;

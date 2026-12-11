@@ -14,7 +14,7 @@ public class GuiBox : GuiObject
 		GUIStyle style = ((!(GUISkin == null)) ? GUISkin.GetStyle("Box") : GUIStyle);
 		if (visible)
 		{
-			GUI.Box(finalRect, text, style);
+			QuestBitmapText.Box(finalRect, text, style, GUISkin);
 		}
 	}
 }

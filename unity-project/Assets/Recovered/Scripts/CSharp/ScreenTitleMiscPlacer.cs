@@ -16,7 +16,7 @@ public class ScreenTitleMiscPlacer : MonoBehaviour
 		if (obj.Parent != null)
 		{
 			GUIStyle gUIStyle = ((!(obj.GUISkin == null)) ? obj.GUISkin.GetStyle("Label") : obj.GUIStyle);
-			Vector2 vector = gUIStyle.CalcSize(new GUIContent(obj.text));
+			Vector2 vector = QuestBitmapText.Size(gUIStyle, obj.GUISkin, obj.text);
 			obj.Parent.width = (int)vector.x + parentMarginX;
 		}
 	}

@@ -14,7 +14,7 @@ public class GuiButton : GuiObject
 		GUIStyle style = ((!(GUISkin == null)) ? GUISkin.GetStyle("Button") : GUIStyle);
 		if (visible)
 		{
-			GUI.Button(finalRect, text, style);
+			QuestBitmapText.Button(finalRect, text, style, GUISkin);
 		}
 	}
 }
