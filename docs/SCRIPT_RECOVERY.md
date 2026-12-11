@@ -29,7 +29,7 @@ python tools/recovery/scripts/port_scripts.py --out work/unity6-script-check
 
 The same generator produced `unity-project/Assets/Recovered/Scripts`. Its source is the hashed legacy snapshot. It first applies the local campaign and file-loading adapter in `tools/recovery/offline`, then updates Unity APIs. The two original assemblies both declare FPSWalker and SmoothFollow. A separate assembly definition isolates the six UnityScript classes under their original assembly name. The C# gameplay classes compile with the project's Windows file, persistence and particle adapters.
 
-The MonoScript GUID is the lowercase hexadecimal MD5 of the UTF-8 bytes of `quest-r2d2:script:<original DLL filename>:<class name>`. The scene exporter writes those GUIDs into the recovered component references. The port contains 449 C# files and six UnityScript-derived C# files. It also generates nine embedded image-effect shaders as Resources assets.
+The MonoScript GUID is the lowercase hexadecimal MD5 of the UTF-8 bytes of `quest-r2d2:script:<original DLL filename>:<class name>`. The scene exporter writes those GUIDs into the recovered component references. The port contains 449 C# files and six UnityScript-derived C# files. It also generates nine embedded image-effect shaders and one reconstructed camera transition shader as Resources assets. See `docs/SHADER_RECOVERY.md`.
 
 | Original API or compiler pattern | Port implementation |
 |---|---|
@@ -41,6 +41,7 @@ The MonoScript GUID is the lowercase hexadecimal MD5 of the UTF-8 bytes of `ques
 | Original ParticleEmitter references and calls | Serialized QuestLegacyEmitter adapter with the original emit property and Emit method. |
 | Web Player scene stream progress, LoadLevel and loadedLevelName | Availability of bundled build scenes, SceneManager.LoadScene and active scene name. The original transition state machine still selects scenes. |
 | Strings data component | The legacy class had System.Object as base, static methods and zero instance fields. Five serialized MonoBehaviours referenced it. The port makes the class an attachable MonoBehaviour and preserves its static lookup table. |
+| SoundList's R-key development command | The optional soundlist.xml is opened only when present. The 103 authored sound settings remain available in the standalone install. |
 
 To check the generated code without starting Unity, use the actual editor's UnityEngine module directory, the .NET Standard 2.1 reference assemblies, and the .NET SDK Roslyn compiler. The check emits separate assemblies, SARIF diagnostics and logs into a new local directory. Replace the three paths below with those on the build machine.
 
@@ -48,4 +49,4 @@ To check the generated code without starting Unity, use the actual editor's Unit
 python tools/recovery/scripts/check_unity_compile.py --scripts unity-project/Assets/Recovered/Scripts --unity-refs 'C:\Unity\6000.3.30f1\Editor\Data\Managed\UnityEngine' --editor-refs 'C:\Unity\6000.3.30f1\Editor\Data\Managed' --framework-refs 'C:\refs\netstandard2.1' --csc 'C:\Program Files\dotnet\sdk\10.0.405\Roslyn\bincore\csc.dll' --out work/verify-game-scripts
 ```
 
-An independent clean run reproduced all 460 raw files and all 930 generated script, shader, assembly-definition and metadata files. Roslyn compiled the 6 UnityScript-derived source files, 452 main-assembly sources and 1 editor build script against the official Windows editor modules with zero errors. Warnings and tool hashes are recorded in `evidence/2026-12-11/stage2-script-recovery/validation.json`. The Unity Editor imports scenes, validates serialized component references, compiles shaders for the Windows target and builds the player. The resulting executable still needs a gameplay run for rendering, input, mission transitions and save/load verification.
+An independent clean run reproduced all 460 raw files and all 932 generated script, shader, assembly-definition and metadata files. Roslyn compiled the 6 UnityScript-derived source files, 452 main-assembly sources and 1 editor build script against the official Windows editor modules with zero errors. Warnings and tool hashes are recorded in `evidence/2026-12-11/stage2-script-recovery/validation.json`. The Unity Editor imports scenes, validates serialized component references, compiles shaders for the Windows target and builds the player. The resulting executable still needs a gameplay run for rendering, input, mission transitions and save/load verification.

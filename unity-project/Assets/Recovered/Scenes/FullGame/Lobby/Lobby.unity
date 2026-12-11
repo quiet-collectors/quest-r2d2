@@ -22557,7 +22557,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2271}
   - component: {fileID: 2276}
-  - component: {fileID: 2275}
   - component: {fileID: 2274}
   - component: {fileID: 2273}
   m_Layer: 0
@@ -22573,10 +22572,6 @@ AudioListener:
   m_Enabled: 1
 --- !u!124 &2274
 FlareLayer:
-  m_GameObject: {fileID: 2272}
-  m_Enabled: 1
---- !u!92 &2275
-GUILayer:
   m_GameObject: {fileID: 2272}
   m_Enabled: 1
 --- !u!20 &2276

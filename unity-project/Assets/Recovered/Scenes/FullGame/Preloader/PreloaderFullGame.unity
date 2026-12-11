@@ -870,10 +870,6 @@ Camera:
   m_OcclusionCulling: 0
   m_StereoConvergence: 0
   m_StereoSeparation: 0
---- !u!92 &74
-GUILayer:
-  m_GameObject: {fileID: 77}
-  m_Enabled: 1
 --- !u!124 &75
 FlareLayer:
   m_GameObject: {fileID: 77}
@@ -888,7 +884,6 @@ GameObject:
   m_Component:
   - component: {fileID: 105}
   - component: {fileID: 73}
-  - component: {fileID: 74}
   - component: {fileID: 75}
   - component: {fileID: 76}
   m_Layer: 0
@@ -1332,7 +1327,6 @@ GameObject:
   - component: {fileID: 113}
   - component: {fileID: 112}
   - component: {fileID: 111}
-  - component: {fileID: 110}
   - component: {fileID: 109}
   - component: {fileID: 169}
   - component: {fileID: 172}
@@ -1347,10 +1341,6 @@ GameObject:
 AudioListener:
   m_GameObject: {fileID: 108}
   m_Enabled: 0
---- !u!92 &110
-GUILayer:
-  m_GameObject: {fileID: 108}
-  m_Enabled: 1
 --- !u!124 &111
 FlareLayer:
   m_GameObject: {fileID: 108}

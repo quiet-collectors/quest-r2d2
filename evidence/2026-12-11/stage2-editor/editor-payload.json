@@ -1,0 +1,25 @@
+{
+  "installer_sha256": "9e41080552187a8d3cc4534e00b7df1b008c5a081b0f011f596a4ae0054d3b4a",
+  "nsis_reader_sha256": "a1f93abead5a80405ca979c622b6b8214c6d581d7e1fb11bbfffdfee2bbd4d99",
+  "expected_editor_files": 50269,
+  "present_editor_files": 50269,
+  "managed_assemblies_and_metadata_compared": 296,
+  "selected_editor_payloads_compared_to_installer": {
+    "Editor/Unity.dll": "b8b3680a42a4cb16642e30ba17e7c947687c349a4c7a61b88a8fd36d79c1e29e",
+    "Editor/Unity.exe": "677c1ecf8be2ddad2788b6c2ec6abdd3d76c87de21f3da7b0a632e009a61584e",
+    "Editor/Data/Managed/UnityEngine/UnityEngine.CoreModule.dll": "7ed1bac459714b2c8c47225b022a091acfde1fd4e87f0ccba2fa2c9d7d188376",
+    "Editor/Data/Resources/unity default resources": "a3c7b03555d8d770afb31b8a682cd97b8ba22261f9c4887e1f6048a6cc3ae1d0",
+    "Editor/Data/Resources/PackageManager/Editor/manifest.json": "572976e584b0fff71c6f9c1de3cbeb9ebd5ea3b9e52e73996dec4aa1720817f5",
+    "Editor/Data/Resources/PackageManager/Server/UnityPackageManager.exe": "f7945ecbb312f2294bd42295b66487e0a2ad1c279afe9a77f4b14481da8d72ae",
+    "Editor/Data/Tools/UnityShaderCompiler.exe": "3e77b934ee89fbba3452535ccf79455356dc2fee35c25776e786cd914fd62c53",
+    "Editor/Data/Tools/BuildPipeline/bee_backend.exe": "3b2a7eebe5b73b0ebd56ed7b343829ff0b2ebc6aac6810d87d7198ab0b2ec405",
+    "Editor/Data/netcorerun/netcorerun.exe": "d4f76464d34da3c5ebbbf4b31a3e52ab17cba410d072d65d8fa17fe4354f3bfa",
+    "Editor/Data/PlaybackEngines/windowsstandalonesupport/Variations/win32_player_development_mono/Data/Resources/unity default resources": "32b58bdb9cf090212b46a8ca7436dcdae89e4ef43e9d55a835233c21d1347734",
+    "Editor/Data/PlaybackEngines/windowsstandalonesupport/Variations/win32_player_nondevelopment_mono/Data/Resources/unity default resources": "32b58bdb9cf090212b46a8ca7436dcdae89e4ef43e9d55a835233c21d1347734",
+    "Editor/Data/PlaybackEngines/windowsstandalonesupport/Variations/win64_player_development_mono/Data/Resources/unity default resources": "32b58bdb9cf090212b46a8ca7436dcdae89e4ef43e9d55a835233c21d1347734",
+    "Editor/Data/PlaybackEngines/windowsstandalonesupport/Variations/win64_player_nondevelopment_mono/Data/Resources/unity default resources": "32b58bdb9cf090212b46a8ca7436dcdae89e4ef43e9d55a835233c21d1347734",
+    "Editor/Data/PlaybackEngines/windowsstandalonesupport/Variations/win_arm64_player_development_mono/Data/Resources/unity default resources": "32b58bdb9cf090212b46a8ca7436dcdae89e4ef43e9d55a835233c21d1347734",
+    "Editor/Data/PlaybackEngines/windowsstandalonesupport/Variations/win_arm64_player_nondevelopment_mono/Data/Resources/unity default resources": "32b58bdb9cf090212b46a8ca7436dcdae89e4ef43e9d55a835233c21d1347734",
+    "Editor/Data/PlaybackEngines/windowsstandalonesupport/Variations/win64_player_nondevelopment_mono/UnityPlayer.dll": "b734a6782a712da6a526084524ed932fd025c59bb752acdbc90bf06ca4f160c5"
+  }
+}

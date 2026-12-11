@@ -1,0 +1,21 @@
+{
+  "editor": "6000.3.30f1",
+  "revision": "2fdaaa454674",
+  "platform": "Windows x64",
+  "target": "Win64",
+  "license": "The official licensing client reported Unity Personal and editor/headless grants. The editor resolved the entitlement in the batch log.",
+  "attempts": [
+    {
+      "project": "empty scratch project with the port's package manifest",
+      "result": "exit 1 before loading project packages",
+      "diagnostic": "PackageManager/Editor/manifest.json missing from an incomplete editor extraction",
+      "resolution": "Restored the original package-manager files. The next editor run registered the specified packages."
+    },
+    {
+      "project": "scratch project, then isolated copy of the recovered game",
+      "result": "exit 1 at script compilation",
+      "diagnostic": "Bee could not start Editor/Data/netcorerun/netcorerun.exe, code 123",
+      "resolution": "Extracted the original executable and its supporting runtime from the signed installer. The executable SHA-256 is d4f76464d34da3c5ebbbf4b31a3e52ab17cba410d072d65d8fa17fe4354f3bfa."
+    }
+  ]
+}

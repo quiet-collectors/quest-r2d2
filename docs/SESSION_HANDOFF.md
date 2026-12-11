@@ -2,7 +2,17 @@
 
 Stage 1 is accepted. Three independent cold starts, clean reinstallation, both starting sides and an offline victory → lobby → second mission all passed on the user's Windows machine. Use the existing Flashpoint game as the playability reference while recovering the Unity project, standalone Windows build and local saves. Begin with [STATUS](STATUS.md).
 
-## Current installation
+## Modern Windows project
+
+The stage 2 checkout is `unity-project`, targeting Unity 6000.3.30f1 revision `2fdaaa454674`. The modern Windows build command and player acceptance route are in [MODERN_WINDOWS](MODERN_WINDOWS.md). The editor and Windows Mono player modules have been obtained from the archive digest in `manifests/recovery/editor.json`. The current user's official licensing client lists Unity Personal and editor/headless entitlements. Real player verification requires the executable, surrounding data and a win followed by a full restart and campaign reload.
+
+## Windows build workspace
+
+The local editor is `../unity-editor/unpacked/Editor/Unity.exe` relative to this checkout. `../player-import-data` is the isolated Editor import copy. The first Windows build attempt with the full compiler runtime logs to `work/editor-build-20261211-191534-248.log`. Its target is `../standalone-test-01`. The real editor compiled and loaded the UnityScript, main game and Editor assemblies. For import errors use the Unity log and the exact asset path. The earlier attempts and editor archive checks are recorded in `evidence/2026-12-11/stage2-editor`. Compare game acceptance to `bcba129` and the managed-code checkpoint `960c5b5`.
+
+The asset checkpoint is `4f62bb8`. The next scene repair removes six class-92 camera components when regenerating the preloader, splash, lobby, mission-complete and game-over scenes. The editor payload audit found all 50,269 expected files, compared all 296 managed files with a second extraction and checked key executables against the signed installer. The extractor and its receipt are in `tools/recovery/editor` and `evidence/2026-12-11/stage2-editor/editor-payload.json`. Build attempts following the scene repair should also check CPU readability of `screen_interference`.
+
+## Installed host and game card
 
 The active game ID is `d66ca361-8381-2257-70e7-1157e1ef6bd2`. Flashpoint uses `game_data.id=158789` for the actual launch. The two launch fields select `FPSoftware/FlashpointSecurePlayer.exe` and template `quest_r2d2_fixed` with the original Launcher.html URL. The host lives in `D:/Flashpoint/FPSoftware/QuestR2D2`. Its fresh profile points at Flashpoint's loopback proxy on port 22500. Keep the existing profiles and PlayerPrefs.
 

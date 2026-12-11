@@ -12,6 +12,7 @@ from prefab_ids import GUID, normalize, original_ids
 from material_queues import restore_queues
 from projectors import restore_projectors
 from unbound_components import preserve_unbound
+from retired_gui_layers import remove_gui_layers
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'particles'))
@@ -87,6 +88,7 @@ def finalize(export, project, report_dir, game, runtime):
     projectors = restore_projectors(game, export, recovered)
     (report_dir / 'projectors.json').write_text(json.dumps(projectors, indent=2) + '\n', encoding='utf-8')
     result.update(projectors)
+    result.update(remove_gui_layers(recovered))
     result['originally_unbound_components'] = preserve_unbound(game, export, report_dir)
     result['shader_queue_materials'] = restore_queues(recovered)
     for path in recovered.rglob('*.ogg.meta'):

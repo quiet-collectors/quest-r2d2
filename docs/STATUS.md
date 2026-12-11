@@ -2,7 +2,15 @@
 
 **Stage 1 accepted on 11 December 2026.** All three cold launches of the installed graphics repair passed ship selection → mission card → Start → playable level. C01 covered Asajj/mission 2, C02 and C03 covered Anakin/mission 1, and C03 followed live rollback and clean reinstallation. In the final offline run the player won mission 1, returned to the lobby and entered mission 2. The original Flashpoint game now serves as the Stage 2 reference.
 
-## Runtime observation: baseline B01
+## Modern Windows port
+
+The modern Windows port has recovered its 27-scene build list, 84 decodable audio clips and gameplay code. Compiling the two runtime assemblies and the build script against the official Unity 6000.3.30f1 libraries succeeded. Local profile and callback tests persisted progress across processes. Results for stage 2 are recorded in [the Windows project notes](MODERN_WINDOWS.md).
+
+The complete editable scene and resource set, the conversion tools and static checks were published to `main` in `4f62bb8`. A separate remote lookup confirmed the full commit. On the user's machine the licensed Unity Editor subsequently compiled and loaded the game, UnityScript-derived and editor assemblies. The asset audit resolved 1,012,737 local and cross-file references. The 196 originally unbound script components are listed in the [recovery manifest](../manifests/recovery/original-unbound-components.json).
+
+The first licensed Win64 player build stopped when Unity loaded a retired native `GUILayer` from the preloader scene. The recovery step removed six such camera components and their six local references across five scenes. The next build passed the preloader, splash and lobby scene loading and reported a texture-read error in `screen_interference`. The updated static audit resolved 815,960 local references and 196,765 external references. The game and runtime verification logs belong to the subsequent player tests.
+
+## Flashpoint baseline reproduction
 
 On the user's Windows machine, the original game was launched through Flashpoint 14.0.3 Infinity. Anakin → continue → lobby table → map → mission 1 ship reproduced the gray screen before the briefing or Start button.
 
