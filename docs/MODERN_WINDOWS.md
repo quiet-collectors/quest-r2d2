@@ -24,6 +24,23 @@ On Windows, use an activated Unity 6000.3.30f1 editor with Windows standalone bu
 
 The command uses a new directory under `work` for each output and retains its batch log as `work/editor-build-*.log`. The build starts at the game's original preloader and fixes the initial window to 750 × 500. Distribute the complete generated directory together, including `QuestForR2D2.exe`, `QuestForR2D2_Data`, `UnityPlayer.dll` and the Mono runtime. The player runs without the editor.
 
+## Build from the source ZIP
+
+Unity 6000.3.30f1 built this ZIP after importing all 16,505 assets in a fresh project without a pre-existing cache. Of the 214 files in the new player, 211 matched the release byte-for-byte, including the executable and all 27 packed scenes. In the other three files, `boot.config` had a new build GUID and the two gameplay assemblies had different file hashes. Their API and IL fingerprints matched under the comparison scope in the receipt. The packed scenes retained all 4,130 original named tags. [Clean build receipt](../evidence/2026-12-11/clean-source-zip/verified.json) · [Editor log excerpt](../evidence/2026-12-11/clean-source-zip/editor-summary.log)
+
+Extract the archive into a writable directory. Its project root is the `QuestForR2D2` folder containing `Assets`, `Packages` and `ProjectSettings`. From the Git checkout, the same wrapper accepts an extracted project:
+
+```powershell
+./tools/recovery/build_windows.ps1 -ProjectPath 'C:\Projects\QuestForR2D2'
+```
+
+With just the extracted source and an activated Unity 6000.3.30f1 editor with Windows build support, the following PowerShell command calls the build method included in the ZIP. Replace the sample paths and choose a new output directory. The log parent directory must exist.
+
+```powershell
+$editor = "$env:ProgramFiles\Unity\Hub\Editor\6000.3.30f1\Editor\Unity.exe"
+& $editor -batchmode -nographics -quit -projectPath 'C:\Projects\QuestForR2D2' -buildTarget Win64 -executeMethod QuestR2D2.EditorTools.QuestWindowsBuild.Build -questOutput 'C:\Projects\Player11-build' -logFile 'C:\Projects\Player11-build.log'
+```
+
 ## Verify the player
 
 The preceding Player 10 GUI run on Intel Iris Xe reached Asajj's mission 2 loss screen and displayed a best score of 60 on the mission card after a full restart. Player 11's separate instrumented Windows test drove Anakin's real mission 1 objective, advanced through the victory screen's Next action, reached the lobby grid and reloaded score 1,944 and the win flag in a second process. That test used a private profile and no rendered graphics. [Cold GUI read](../evidence/2026-12-11/stage2-player/build10-asajj-cold-read-60.png) · [Player 11 diagnostic results and limits](../evidence/2026-12-11/stage2-player/player11-objective-save-reload/receipt.json)

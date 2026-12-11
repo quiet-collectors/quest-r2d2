@@ -1,0 +1,127 @@
+{
+  "clean_archive": {
+    "source_commit": "700177fb93a4ed61f6e5ce2db12c4c56088d2fc6",
+    "archive_sha256": "380d5571a88fbf7b3d857a5fdad3b7f8f8284ad598bf480770e9514cb8486dcc",
+    "files": 33773,
+    "full_byte_compare": true,
+    "final_delta_members": [
+      "Assets/Recovered/Scripts.meta",
+      "Assets/Recovered/Scripts/CSharp.meta",
+      "Assets/Recovered/Scripts/CSharp/Resources.meta",
+      "Assets/Recovered/Scripts/CSharp/Resources/QuestImageEffects.meta",
+      "Assets/Recovered/Scripts/UnityScript.meta",
+      "ProjectSettings/AudioManager.asset",
+      "ProjectSettings/ClusterInputManager.asset",
+      "ProjectSettings/EditorSettings.asset",
+      "ProjectSettings/GraphicsSettings.asset",
+      "ProjectSettings/MemorySettings.asset",
+      "ProjectSettings/MultiplayerManager.asset",
+      "ProjectSettings/NavMeshAreas.asset",
+      "ProjectSettings/Physics2DSettings.asset",
+      "ProjectSettings/PresetManager.asset",
+      "ProjectSettings/UnityConnectSettings.asset",
+      "ProjectSettings/VFXManager.asset",
+      "ProjectSettings/VersionControlSettings.asset"
+    ],
+    "previously_present_cache_directories": [],
+    "build_script_sha256": "e2deb88cd226eaacea6ee1f37f19b4ac25f7efe1b2ed804325618b8ee2e8bb72"
+  },
+  "editor_log": "editor-build-20261211-211004-287.log",
+  "editor_success_marker": true,
+  "strict_mode_build": true,
+  "scenes_packed": 27,
+  "scenes_byte_identical": 27,
+  "emitted_file_count": 214,
+  "identical_file_count": 211,
+  "user_windows_zip_sha256": "3c2b3b2009084d2d77de2aff536c7d2ca475b5a2b50812a0f367f10452b329d2",
+  "baseline_build_payload_matches_windows_zip": true,
+  "extra_kit_members_in_windows_zip": [
+    "Acceptance/Profile.ps1",
+    "Acceptance/README.md",
+    "Acceptance/Run-Standalone.ps1",
+    "Acceptance/Start.cmd"
+  ],
+  "differences": {
+    "QuestForR2D2_Data/Managed/Assembly-CSharp.dll": {
+      "clean": "f6c8b2b57c95faab6187858056098718469b1b25e190cc6d5484afe2e1edd609",
+      "baseline": "945add94a131efdacfe89e63ae5c0e3e2d427833abdf8b0bf288701286b4ec5b"
+    },
+    "QuestForR2D2_Data/Managed/eba9dc3acbb3a431f86d8b60d20f4fca.dll": {
+      "clean": "b7c15727b64ce4a66ac384d15ddf4c93f620eba2ff99facfef523005a024696a",
+      "baseline": "0d1d3d262a0b115c04e7ccb81cf9763b71cb4fede5f8c6cb054fbc872a1b7090"
+    },
+    "QuestForR2D2_Data/boot.config": {
+      "clean": "74ffc752ff8bc759a4efc7433f16e0aebe3a584d72910ad4c58033a75e9abbff",
+      "baseline": "56adbd16270beed2a933437c449dd20ab17734675ab2765dc198a548e0cd49a4"
+    }
+  },
+  "only_clean": [],
+  "only_baseline": [],
+  "exe": {
+    "clean": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+    "baseline": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1"
+  },
+  "gameplay_assemblies": {
+    "QuestForR2D2_Data/Managed/Assembly-CSharp.dll": {
+      "clean": "f6c8b2b57c95faab6187858056098718469b1b25e190cc6d5484afe2e1edd609",
+      "baseline": "945add94a131efdacfe89e63ae5c0e3e2d427833abdf8b0bf288701286b4ec5b"
+    },
+    "QuestForR2D2_Data/Managed/eba9dc3acbb3a431f86d8b60d20f4fca.dll": {
+      "clean": "b7c15727b64ce4a66ac384d15ddf4c93f620eba2ff99facfef523005a024696a",
+      "baseline": "0d1d3d262a0b115c04e7ccb81cf9763b71cb4fede5f8c6cb054fbc872a1b7090"
+    }
+  },
+  "post_import_source_changes": [],
+  "post_import_source_added": [
+    "ProjectSettings/PackageManager.policy"
+  ],
+  "post_import_source_removed": [],
+  "editor": {
+    "version": "6000.3.30f1",
+    "exitCode": 0,
+    "scriptExitCode": 0,
+    "batchmode": true,
+    "nographics": true,
+    "initialRefreshSeconds": 344.475,
+    "imports": {
+      "total": 16505,
+      "actual": 16505,
+      "localCache": 0,
+      "cacheServer": 0
+    },
+    "scenesOpened": 27,
+    "logSHA256": "27e5260f532a936c1c0be1dbb5590437e21f3e55323b1fabce3d145f28806005"
+  },
+  "bootConfigDifference": "build-guid only",
+  "semanticCheck": {
+    "Assembly-CSharp": {
+      "APIandILsha256": "762f55bee9debfcbc6d193824fb70794c85a67de57fd26114689cd8162e22fd1",
+      "same": true,
+      "records": {
+        "ref": 13,
+        "type": 515,
+        "field": 4099,
+        "method": 3001,
+        "interface": 35
+      }
+    },
+    "eba9dc3acbb3a431f86d8b60d20f4fca": {
+      "APIandILsha256": "fbc8c1fa8f89042b980dd083bfd8ca91e528247bdbd7308de7f98723880e4557",
+      "same": true,
+      "records": {
+        "ref": 4,
+        "type": 8,
+        "field": 37,
+        "method": 30,
+        "interface": 3
+      }
+    }
+  },
+  "semanticCheckScope": "Mono.Cecil assembly references, type and interface names, method signatures and flags, field signatures/flags/constants/initial bytes, IL opcodes and symbolic operands, locals and exception regions. PE timestamps, paths, PDB metadata and custom attributes are outside this comparison.",
+  "tagAudit": {
+    "matched": true,
+    "scenes": 27,
+    "sourceTagged": 4130,
+    "playerTagged": 4130
+  }
+}

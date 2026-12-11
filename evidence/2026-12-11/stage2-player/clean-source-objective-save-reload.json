@@ -1,0 +1,67 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "f6c8b2b57c95faab6187858056098718469b1b25e190cc6d5484afe2e1edd609",
+  "original_globalgamemanagers_sha256": "6fc7c0269ac8a258aa8393ff3bfa91fb77a5ab4846d2fdc4a07c11d0a79f5338",
+  "diagnostic_assembly_sha256": "0de07eb250eb5b5b6b0f95e8e90efea67bf5589c9ca54f2bf265e715d88676dd",
+  "profile_product": "QuestTest04f8e73b2e",
+  "verify_next": true,
+  "executions": [
+    {
+      "mode": "win",
+      "exit": 0,
+      "observations": [
+        "[CampaignTest] isolatedProduct=QuestTest04f8e73b2e mode=win",
+        "[CampaignTest] splash loaded, advance to lobby",
+        "[CampaignTest] backendLoad=DONE_OK",
+        "[CampaignTest] read won=False score=0 m1=AVAILABLE m2=AVAILABLE m3=LOCKED",
+        "[CampaignTest] dispatched authored Tutorial Continue button MouseUp",
+        "[CampaignTest] gameplay inputLocked=False timeScale=1",
+        "[CampaignTest] real room=room_8_sp player=Anakin objective=objective_2_destroy authoredParts=5 hp=250",
+        "[CampaignTest] real objectiveComplete=True",
+        "[CampaignTest] simulated player entrance into Teleport missionComplete=True",
+        "[CampaignTest] real win screen=GUIResults score=1944 won=True filePresent=True",
+        "[CampaignTest] results Next visible=true enabled=true total=1944",
+        "[CampaignTest] Next returned to scene=Lobby section=GRID",
+        "[CampaignTest] PASS win"
+      ],
+      "exception_first_frames": [
+        "at WigDisabler.checkTexture ()"
+      ]
+    },
+    {
+      "mode": "reload",
+      "exit": 0,
+      "observations": [
+        "[CampaignTest] isolatedProduct=QuestTest04f8e73b2e mode=reload",
+        "[CampaignTest] splash loaded, advance to lobby",
+        "[CampaignTest] backendLoad=DONE_OK",
+        "[CampaignTest] read won=True score=1944 m1=AVAILABLE m2=AVAILABLE m3=LOCKED",
+        "[CampaignTest] PASS reload"
+      ],
+      "exception_first_frames": []
+    }
+  ],
+  "identical_profile_bytes": true,
+  "profile_sha256": "a465c6d28d91fb39828d6656cdbc85ec9860e559361978164825d85092d84458",
+  "anakin_mission_1": {
+    "id": "0",
+    "won": "1",
+    "scr": "1944",
+    "bt": "0",
+    "ic": "0",
+    "ek": "0"
+  },
+  "source_archive_sha256": "380d5571a88fbf7b3d857a5fdad3b7f8f8284ad598bf480770e9514cb8486dcc",
+  "source_archive_project_commit": "700177fb93a4ed61f6e5ce2db12c4c56088d2fc6",
+  "player": "Fresh standalone Windows build from extracted canonical project ZIP; its own newly generated Bee compiler response.",
+  "diagnostic_scope": "Two headless processes in a new product namespace. Authored target damage and exit collision simulated. Original win/score/Next/Lobby/BackEnd and LocalLow persistence ran. Visual rendering, manual traversal and physical key input are outside this run.",
+  "previous_release_comparison": {
+    "fixture": "player11-objective-save-reload/receipt.json",
+    "identical_campaign_sha256": true,
+    "identical_mission_record": true
+  },
+  "original_diagnostic_log_sha256": {
+    "win.log": "88f94de70d939dbb6be92f684416e00bda25b3aa028a1afdbebcdd60e2be287e",
+    "reload.log": "79353b8b366efc9022f0d9392779b24765886ac0145d1952435642ee5e7d3934"
+  }
+}
