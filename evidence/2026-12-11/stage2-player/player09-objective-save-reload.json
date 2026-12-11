@@ -1,0 +1,52 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "diagnostic_assembly_sha256": "5df6dae405fa91896ff390af593b2abdd1e7874eb84563d3eea4d6e4134dc910",
+  "profile_product": "QuestTestdc5206da2d",
+  "executions": [
+    {
+      "mode": "win",
+      "exit": 0,
+      "observations": [
+        "[CampaignTest] isolatedProduct=QuestTestdc5206da2d mode=win",
+        "[CampaignTest] splash loaded, advance to lobby",
+        "[CampaignTest] backendLoad=DONE_OK",
+        "[CampaignTest] read won=False score=0 m1=AVAILABLE m2=AVAILABLE m3=LOCKED",
+        "[CampaignTest] dispatched authored Tutorial Continue button MouseUp",
+        "[CampaignTest] gameplay inputLocked=False timeScale=1",
+        "[CampaignTest] real room=room_8_sp player=Anakin objective=objective_2_destroy authoredParts=5 hp=250",
+        "[CampaignTest] real objectiveComplete=True",
+        "[CampaignTest] simulated player entrance into Teleport missionComplete=True",
+        "[CampaignTest] real win screen=GUIResults score=1944 won=True filePresent=True",
+        "[CampaignTest] PASS win"
+      ]
+    },
+    {
+      "mode": "reload",
+      "exit": 0,
+      "observations": [
+        "[CampaignTest] isolatedProduct=QuestTestdc5206da2d mode=reload",
+        "[CampaignTest] splash loaded, advance to lobby",
+        "[CampaignTest] backendLoad=DONE_OK",
+        "[CampaignTest] read won=True score=1944 m1=AVAILABLE m2=AVAILABLE m3=LOCKED",
+        "[CampaignTest] PASS reload"
+      ]
+    }
+  ],
+  "identical_profile_bytes": true,
+  "profile_sha256": "a465c6d28d91fb39828d6656cdbc85ec9860e559361978164825d85092d84458",
+  "anakin_mission_1": {
+    "id": "0",
+    "won": "1",
+    "scr": "1944",
+    "bt": "0",
+    "ic": "0",
+    "ek": "0"
+  },
+  "original_game_assembly_sha256": "b7e9268a7efdba65e84c6576366849bf23d07c3fd2434805032bb1cab2c50b32",
+  "original_globalgamemanagers_sha256": "6fc7c0269ac8a258aa8393ff3bfa91fb77a5ab4846d2fdc4a07c11d0a79f5338",
+  "scope": "Isolated copy of Windows Player 09 with a diagnostic Mono assembly. The test drives authored breakable panel damage and supplies the real player collider to the authored exit. The room, score computation, result screen, BackEnd, file write and second-process read are real. Null graphics, no manual swordplay, simulation of menu inputs.",
+  "other_observations": [
+    "Original WigDisabler.checkTexture null reference on character activation also occurred in the Flashpoint reference.",
+    "A preceding sandboxed run reached the results but could not write to its isolated LocalLow product directory. The authorized run used a separate fresh test product."
+  ]
+}

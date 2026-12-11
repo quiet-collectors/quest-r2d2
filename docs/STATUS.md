@@ -22,6 +22,8 @@ The normal Player 09 GUI route reached mission 1 with Anakin. The player display
 
 Player 10 changes the lobby mesh combiner to size its triangle array from the actual expanded indices. An isolated Unity 6000.3.30f1 player combined two instances of the original `floor_x2` mesh and returned all 50 expected vertices and 192 indices. The Windows ZIP includes the four acceptance-kit files and the 214 files from the clean Win64 build. [Reproduction and corrected result](../evidence/2026-12-11/stage2-player/lobby-mesh-combine.json) · [Windows candidate](../releases/windows/README.md)
 
+Player 10 verified a real two-process score save for Asajj on mission 2. She collected four crystals on the HUD. The game's own `LOSENOW` ended the attempt with Mission Failed and score 60. After returning to the lobby, closing the process and relaunching, the mission card displayed “YOUR BEST SCORE 60”. The byte-identical XML records character ID 2, level ID 1, `won=0`, `scr=60` and `ic=2`. A separate instrumented Unity player persisted and reloaded an Anakin mission 1 win with score 1,944. Its synthetic inputs and limitations are recorded with that test. [Result](../evidence/2026-12-11/stage2-player/build10-asajj-result-60.png) · [Cold score read](../evidence/2026-12-11/stage2-player/build10-asajj-cold-read-60.png) · [Instrumented win](../evidence/2026-12-11/stage2-player/player09-objective-save-reload.json)
+
 ## Flashpoint baseline reproduction
 
 On the user's Windows machine, the original game was launched through Flashpoint 14.0.3 Infinity. Anakin → continue → lobby table → map → mission 1 ship reproduced the gray screen before the briefing or Start button.

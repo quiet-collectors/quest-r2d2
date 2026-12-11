@@ -1,0 +1,103 @@
+    // Test driver compiled only into the isolated executable's game assembly.
+    // SceneMasterFG, the objective, exit, win UI and BackEnd keep their normal methods.
+    private IEnumerator CampaignProbe()
+    {
+        string mode = System.Environment.GetEnvironmentVariable("QUEST_TEST_MODE");
+        string expected = System.Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        string scratch = System.Environment.GetEnvironmentVariable("QUEST_TEST_RESULTS");
+        string profile = System.IO.Path.Combine(Application.persistentDataPath, "campaign.xml");
+        if (Application.productName != expected || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != expected)
+            throw new Exception("Test profile isolation failed");
+        Debug.Log("[CampaignTest] isolatedProduct=" + Application.productName + " mode=" + mode);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash)
+            yield return null;
+        Debug.Log("[CampaignTest] splash loaded, advance to lobby");
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        var backend = GameObject.Find("BackEnd").GetComponent<BackEnd>();
+        bool loaded = false;
+        backend.Load((state, message) => { loaded = state == CommResult.DONE_OK; Debug.Log("[CampaignTest] backendLoad=" + state); });
+        while (!loaded) yield return null;
+        // Let the lobby's own creation and menu tween callbacks finish.
+        yield return new WaitForSecondsRealtime(4f);
+        PlayerSession.selectedCharacter = 1;
+        var level = PlayerSession.characterPrg[1].levelProgress[0];
+        Debug.Log("[CampaignTest] read won=" + level.won + " score=" + level.levelScore + " m1=" + LevelUnLockRules.GetLevelStatus(1)
+            + " m2=" + LevelUnLockRules.GetLevelStatus(2) + " m3=" + LevelUnLockRules.GetLevelStatus(3));
+        if (mode == "reload")
+        {
+            if (!level.won || level.levelScore <= 0) throw new Exception("Previous mission did not survive process exit.");
+            System.IO.File.Copy(profile, System.IO.Path.Combine(scratch, "after-reload.xml"), true);
+            Debug.Log("[CampaignTest] PASS reload");
+            Application.Quit();
+            yield break;
+        }
+        if (level.won || level.levelScore != 0 || System.IO.File.Exists(profile)) throw new Exception("Expected a fresh profile");
+        ShowLoadLevelPreloader(0);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "room_8_sp" || !_player) yield return null;
+        yield return null;
+        if (GuiTutorial.instance && GuiTutorial.instance.visible)
+        {
+            GuiTutorial.instance.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+            Debug.Log("[CampaignTest] dispatched authored Tutorial Continue button MouseUp");
+        }
+        float unlockStart = Time.realtimeSinceStartup;
+        while (_player.GetComponent<PlayerStateMaster>().inputLocked && Time.realtimeSinceStartup - unlockStart < 15f)
+            yield return null;
+        Debug.Log("[CampaignTest] gameplay inputLocked=" + _player.GetComponent<PlayerStateMaster>().inputLocked +
+            " timeScale=" + Time.timeScale);
+        ObjDestroyMultiple objective = UnityEngine.Object.FindFirstObjectByType<ObjDestroyMultiple>();
+        if (!objective || objective.gameObject.name != "objective_2_destroy") throw new Exception("Authored mission target missing.");
+        Debug.Log("[CampaignTest] real room=" + objective.gameObject.scene.name + " player=" + _player.name + " objective=" + objective.name +
+            " authoredParts=" + objective.parts.Length + " hp=" + objective.initialLifeEnery);
+        // Simulate damage at the breakable panels' public game entry point.
+        // Travel, aiming, attacks by enemies and manual sword input are not simulated.
+        for (int i = 0; i < objective.parts.Length && !objective.IsObjectiveDone(); i++)
+        {
+            var part = objective.parts[i].GetComponent<ObjDestroyBreakablePart>();
+            if (part != null) part.HitObject((float)objective.initialLifeEnery / objective.parts.Length + 1);
+            yield return new WaitForSecondsRealtime(.4f);
+        }
+        if (!objective.IsObjectiveDone()) throw new Exception("Actual objective did not complete.");
+        Debug.Log("[CampaignTest] real objectiveComplete=" + LevelData.objectiveComplete);
+        var exit = UnityEngine.Object.FindFirstObjectByType<TeleportToNextRoom>();
+        if (!exit || !SceneMasterFG.IsFinalRoom()) throw new Exception("Expected first mission exit trigger.");
+        // Submit the same collision message delivered when the player enters this authored trigger.
+        exit.SendMessage("OnTriggerEnter", _player.GetComponent<CharacterController>(), SendMessageOptions.RequireReceiver);
+        Debug.Log("[CampaignTest] simulated player entrance into " + exit.name + " missionComplete=" + LevelData.missionComplete);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != missionComplete) yield return null;
+        while (!GuiResultsWinManager.instance || !System.IO.File.Exists(profile)) yield return null;
+        Debug.Log("[CampaignTest] real win screen=" + GuiResultsWinManager.instance.name + " score=" + level.levelScore
+            + " won=" + level.won + " filePresent=" + System.IO.File.Exists(profile));
+        if (!level.won || level.levelScore <= 0) throw new Exception("Results screen did not commit victory.");
+        System.IO.File.Copy(profile, System.IO.Path.Combine(scratch, "after-win.xml"), true);
+        if (System.Environment.GetEnvironmentVariable("QUEST_TEST_NEXT") == "1")
+        {
+            // Let the original delayed score/life/crystal/time/total animations
+            // run, then use the same event as the Next control receives on release.
+            yield return new WaitForSecondsRealtime(6f);
+            var results = GuiResultsWinManager.instance;
+            float waitStart = Time.realtimeSinceStartup;
+            while ((!results.NextButton.visible || !results.NextButton.MouseEnabled) &&
+                   Time.realtimeSinceStartup - waitStart < 4f) yield return null;
+            if (!results.NextButton.visible || !results.NextButton.MouseEnabled ||
+                results.TotalScoreLabel.text != level.levelScore.ToString())
+                throw new Exception("Expected the enabled Next control and the saved score on the results screen.");
+            Debug.Log("[CampaignTest] results Next visible=true enabled=true total=" + results.TotalScoreLabel.text);
+            results.NextButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+            yield return new WaitForSecondsRealtime(3f);
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == missionComplete && results &&
+                results.UpgradesPanelAnim.GetComponent<GuiObject>().visible && results.NextButton.MouseEnabled)
+            {
+                results.NextButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+                Debug.Log("[CampaignTest] dispatched Next on results follow-up panel");
+            }
+            while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+            yield return null;
+            Debug.Log("[CampaignTest] Next returned to scene=" + lobby + " section=" + GetLobbyStartSection());
+            if (GetLobbyStartSection() != StartLobbyOn.GRID) throw new Exception("Expected game lobby grid after results.");
+        }
+        Debug.Log("[CampaignTest] PASS win");
+        Application.Quit();
+    }
