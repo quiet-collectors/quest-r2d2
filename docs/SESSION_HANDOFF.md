@@ -22,6 +22,8 @@ The editable source ZIP in the shared workspace, `outputs/Проект-Unity/Que
 
 Player 07 opened the mission briefing and accepted Start. Room initialization then failed when the packed tag table identified the room root as NPC. The tag-slot conversion reproduces the source tag identities on every one of the 4,130 tagged objects in Player 09. Use the clean Player 09 Windows candidate for the next gameplay check. The packed-scene comparator can replay the tag verification. [Packed-tag audit](../evidence/2026-12-11/stage2-player/build09-packed-tags.json)
 
+Player 09 reached normal Anakin mission 1 movement, jump and pause. A later source ZIP refresh included the corrected tag table from `2f4a9db` and produced SHA-256 `3851c5b9247fae76194adaa0212e8e3d2e23120fa0a494bee6ccfde47721bf0c` across 33,756 verified members. This commit and digest are the baseline for refreshing the archive after the lobby mesh-combiner fix. [Player 09 source receipt](../evidence/2026-12-11/stage2-player/source-archive-2f4a9db.json)
+
 ## Installed host and game card
 
 The active game ID is `d66ca361-8381-2257-70e7-1157e1ef6bd2`. Flashpoint uses `game_data.id=158789` for the actual launch. The two launch fields select `FPSoftware/FlashpointSecurePlayer.exe` and template `quest_r2d2_fixed` with the original Launcher.html URL. The host lives in `D:/Flashpoint/FPSoftware/QuestR2D2`. Its fresh profile points at Flashpoint's loopback proxy on port 22500. Keep the existing profiles and PlayerPrefs.

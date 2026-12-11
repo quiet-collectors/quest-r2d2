@@ -18,6 +18,8 @@ A scene comparison with original serialized data identified 17,713 colliders dis
 
 Player 07 advanced from character selection through the lobby map and mission card to Start. Its packed scenes had reassigned all 4,130 originally named tags. The first room appeared as NPC and the room bootstrap expected RoomRoot. The tag converter now removes five empty slots before Unity repacks the project. Player 09 matches all 4,130 source assignments across 27 packed scenes, including RoomRoot on the first room. Gameplay acceptance of this Windows candidate is still in progress. [Player 07 comparison](../evidence/2026-12-11/stage2-player/build07-packed-tags.json) · [Player 09 comparison](../evidence/2026-12-11/stage2-player/build09-packed-tags.json)
 
+The normal Player 09 GUI route reached mission 1 with Anakin. The player displayed the tutorial prompt and responded to walking, jumping and pause. The captured lobby run also exposed a separate mesh-combination error involving legacy triangle strips. Campaign victory, return to the lobby and progress after a full restart still require confirmation on the standalone release. [Playable mission](../evidence/2026-12-11/stage2-player/build09-playable-mission1.png) · [Jump](../evidence/2026-12-11/stage2-player/build09-jump.png) · [Pause](../evidence/2026-12-11/stage2-player/build09-pause.png)
+
 ## Flashpoint baseline reproduction
 
 On the user's Windows machine, the original game was launched through Flashpoint 14.0.3 Infinity. Anakin → continue → lobby table → map → mission 1 ship reproduced the gray screen before the briefing or Start button.
