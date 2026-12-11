@@ -262,32 +262,13 @@ public class PlayerStateMaster : MonoBehaviour, IDamageable
 		}
 		currentState.FixedUpdate();
 		RefreshStates();
-		float num = CombatHandler.instance.activeEnemies.Count;
-		if (num > 0f)
+		bool fighting = CombatHandler.instance.activeEnemies.Count > 0;
+		if (fighting && !engageCombat && !SoundManager.IsPlayingMusic(SndId.SND_MUSIC_COMBAT_V3LM))
 		{
-			if (!engageCombat && Time.realtimeSinceStartup - _lastEngageCombatSoundPlayed >= 30f)
-			{
-				if (!SoundManager.IsPlayingMusic())
-				{
-					SoundManager.PlayMusic(SndId.SND_MUSIC_COMBAT_V3LM, fadeOutCurrent: true);
-				}
-				else
-				{
-					SoundManager.FadeOutMusic(1f, startMusicCombat);
-				}
-				_lastEngageCombatSoundPlayed = Time.realtimeSinceStartup;
-				engageCombat = true;
-			}
+			SoundManager.PlayMusic(SndId.SND_MUSIC_COMBAT_V3LM, fadeOutCurrent: true);
+			_lastEngageCombatSoundPlayed = Time.realtimeSinceStartup;
 		}
-		else if (engageCombat)
-		{
-			engageCombat = false;
-		}
-	}
-
-	private void startMusicCombat()
-	{
-		SoundManager.PlayMusic(SndId.SND_MUSIC_COMBAT_V3LM, fadeOutCurrent: true);
+		engageCombat = fighting;
 	}
 
 	public void Update()
@@ -299,7 +280,7 @@ public class PlayerStateMaster : MonoBehaviour, IDamageable
 		currentState.Update();
 		ScoreManager.UpdateTimer();
 		_triggerMusicAccumTime += Time.deltaTime;
-		if (!(_triggerMusicAccumTime > _nextMusicInterval))
+		if (engageCombat || _triggerMusicAccumTime <= _nextMusicInterval)
 		{
 			return;
 		}

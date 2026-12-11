@@ -26,6 +26,30 @@ def normalize_source(name, source):
                                 "pos = new Vector3(x, y, z);")
     if name == "GuiObject":
         source = source.replace("public Vector2 pivot = pivot;", "public Vector2 pivot;")
+    if name == "PlayerStateMaster":
+        begin = source.index("\t\tfloat num = CombatHandler.instance.activeEnemies.Count;")
+        end = source.index("\n\tpublic void Update()", begin)
+        source = source[:begin] + """		bool fighting = CombatHandler.instance.activeEnemies.Count > 0;
+		if (fighting && !engageCombat && !SoundManager.IsPlayingMusic(SndId.SND_MUSIC_COMBAT_V3LM))
+		{
+			SoundManager.PlayMusic(SndId.SND_MUSIC_COMBAT_V3LM, fadeOutCurrent: true);
+			_lastEngageCombatSoundPlayed = Time.realtimeSinceStartup;
+		}
+		engageCombat = fighting;
+	}
+""" + source[end:]
+        # Exploration is an idle cue. A fight keeps the authored one-shot
+        # battle theme; brief changes in the active enemies do not restart it.
+        source = source.replace("if (!(_triggerMusicAccumTime > _nextMusicInterval))",
+                                "if (engageCombat || _triggerMusicAccumTime <= _nextMusicInterval)")
+    if name == "SoundManager":
+        before = "\tpublic static bool IsPlayingMusic()"
+        source = source.replace(before, """	public static bool IsPlayingMusic(SndId sound)
+	{
+		return _music && _music.isPlaying && _currentMusicSndProp != null && _currentMusicSndProp.id == sound;
+	}
+
+""" + before)
     if name == "Picker3D":
         # A complete click can occur in one frame. The picker exposes one event
         # per frame and all three menu consumers select on the release.
@@ -184,6 +208,13 @@ def normalize_source(name, source):
         begin = source.index("\tpublic static Mesh Combine(")
         end = source.index("\tprivate static void Copy(", begin)
         source = source[:begin] + (HERE / "mesh_combine_method.cs.txt").read_text(encoding="utf-8") + "\n" + source[end:]
+    if name == "WigDisabler":
+        # Unity calls OnEnable before Start on the newly activated hair object.
+        lookup = "\t\t_mr = base.gameObject.GetComponent(typeof(MeshRenderer)) as MeshRenderer;\n"
+        if source.count(lookup) != 1:
+            raise ValueError("Unexpected hair renderer initialization")
+        source = source.replace(lookup, "").replace("Object.DontDestroyOnLoad(this);",
+            "_mr = GetComponent<MeshRenderer>();\n\t\tObject.DontDestroyOnLoad(this);")
     if name == "GuiResultsWinManager":
         call = "SoundManager.PlaySound(Camera.current.transform.position, "
         if source.count(call) != 5:

@@ -242,6 +242,11 @@ public class SoundManager : MonoBehaviour
 		}
 	}
 
+	public static bool IsPlayingMusic(SndId sound)
+	{
+		return _music && _music.isPlaying && _currentMusicSndProp != null && _currentMusicSndProp.id == sound;
+	}
+
 	public static bool IsPlayingMusic()
 	{
 		return _music.isPlaying;

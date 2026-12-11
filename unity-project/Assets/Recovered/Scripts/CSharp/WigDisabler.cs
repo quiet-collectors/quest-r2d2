@@ -12,13 +12,13 @@ public class WigDisabler : MonoBehaviour
 
 	private void Awake()
 	{
+		_mr = GetComponent<MeshRenderer>();
 		Object.DontDestroyOnLoad(this);
 	}
 
 	private void Start()
 	{
 		_player = GameObject.FindGameObjectWithTag("Player");
-		_mr = base.gameObject.GetComponent(typeof(MeshRenderer)) as MeshRenderer;
 	}
 
 	private void OnEnable()

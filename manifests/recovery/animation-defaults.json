@@ -1,0 +1,491 @@
+{
+  "originalBundleSha256": "cb4157615a08588bb553348d3ab644fcd1df848fd10f965c2e650d99c1a50271",
+  "totalComponents": 2990,
+  "nonNullDefaults": 1386,
+  "signatureCount": 22,
+  "files": {
+    "PrefabInstance/Anakin.prefab": 1,
+    "PrefabInstance/Asajj.prefab": 1,
+    "PrefabInstance/Battle Droid Blue.prefab": 1,
+    "PrefabInstance/Dooku.prefab": 1,
+    "PrefabInstance/explosion_generic.prefab": 1,
+    "PrefabInstance/ObiWan.prefab": 1,
+    "PrefabInstance/Trooper Gunner Ally.prefab": 1,
+    "PrefabInstance/Trooper Gunner.prefab": 1,
+    "Scenes/FullGame/LevelsClean/room_10_sp.unity": 78,
+    "Scenes/FullGame/LevelsClean/room_12_pl.unity": 103,
+    "Scenes/FullGame/LevelsClean/room_13_pl.unity": 93,
+    "Scenes/FullGame/LevelsClean/room_14_pl.unity": 105,
+    "Scenes/FullGame/LevelsClean/room_15_pl.unity": 91,
+    "Scenes/FullGame/LevelsClean/room_16_pl.unity": 118,
+    "Scenes/FullGame/LevelsClean/room_17_pl.unity": 125,
+    "Scenes/FullGame/LevelsClean/room_19_pl.unity": 2,
+    "Scenes/FullGame/LevelsClean/room_1_sp.unity": 32,
+    "Scenes/FullGame/LevelsClean/room_2_sp.unity": 94,
+    "Scenes/FullGame/LevelsClean/room_5_sp.unity": 114,
+    "Scenes/FullGame/LevelsClean/room_6_sp.unity": 81,
+    "Scenes/FullGame/LevelsClean/room_7_sp.unity": 93,
+    "Scenes/FullGame/LevelsClean/room_8_sp.unity": 117,
+    "Scenes/FullGame/LevelsClean/room_9_sp.unity": 123,
+    "Scenes/FullGame/Lobby/Lobby.unity": 5,
+    "Scenes/FullGame/Splash/SplashFullGame.unity": 4
+  },
+  "orderedClipLists": [
+    {
+      "clipGuids": [],
+      "defaultGuid": null,
+      "count": 1604,
+      "owners": null
+    },
+    {
+      "clipGuids": [
+        "0540b9806fc12a439f36d6d78feba854"
+      ],
+      "defaultGuid": "0540b9806fc12a439f36d6d78feba854",
+      "count": 2,
+      "owners": {
+        "objective_1_build": 2
+      }
+    },
+    {
+      "clipGuids": [
+        "056a7b2daa6fc8d583e9e2e7cc350d5d"
+      ],
+      "defaultGuid": "056a7b2daa6fc8d583e9e2e7cc350d5d",
+      "count": 25,
+      "owners": {
+        "scanner_device_fxs_on": 25
+      }
+    },
+    {
+      "clipGuids": [
+        "0f6fd1356079a7f5648f4bf3f9c1349d"
+      ],
+      "defaultGuid": "0f6fd1356079a7f5648f4bf3f9c1349d",
+      "count": 4,
+      "owners": {
+        "holographic_r2d2": 4
+      }
+    },
+    {
+      "clipGuids": [
+        "33b6e4a57b9598fb0bd0de818a0d8060",
+        "a6777c8d526cf00d7abb03e1c339a73f",
+        "71ccdf7f39eb9a7be899b7571b5d5cfa",
+        "55c51bc279ff2cc54f05986a967cdad9",
+        "fac6ff1d6fa1257aeac78ed1bb13e79b",
+        "5b11d4dacb5536553b5cd10e28ef0f16",
+        "47b51594d7d96cc0f9a17ae71d97bd9b",
+        "fa773917e9824339209dccaf3cb3028a",
+        "4c04b5951dab97dc78777e28c38c25cc",
+        "9a9ad3b93ae6256f193b6dd034408fdb"
+      ],
+      "defaultGuid": "33b6e4a57b9598fb0bd0de818a0d8060",
+      "count": 604,
+      "owners": {
+        "droid01": 604
+      }
+    },
+    {
+      "clipGuids": [
+        "3c79f095fdb34f3bbf84ab3a60802fc8",
+        "08f545f080305f24714f621b96370acf",
+        "eb002509c07f85fbfcb351a299d57529",
+        "62738f21d86bc6956efcf14f52ed2c3b",
+        "d2310d9eff19607cce9d02cea211e1bc",
+        "9d9067a4bf768eda73c5bc7d407025ca",
+        "9cb6f6664daded712f4e2a247bdb3874",
+        "ac16da929c2de774df2666d111792d7d",
+        "6771b1d000c730f85aa654163100703b",
+        "45f3948a8ca9038ce31b22a9d96ca660"
+      ],
+      "defaultGuid": "3c79f095fdb34f3bbf84ab3a60802fc8",
+      "count": 13,
+      "owners": {
+        "superBattleDroid": 13
+      }
+    },
+    {
+      "clipGuids": [
+        "4cbb6e33873f98af55a0160fe827e8e3"
+      ],
+      "defaultGuid": "4cbb6e33873f98af55a0160fe827e8e3",
+      "count": 1,
+      "owners": {
+        "objective_3_build": 1
+      }
+    },
+    {
+      "clipGuids": [
+        "77bdd0b083dd19eb6050f44ce8e5cfc4",
+        "a9bc5fc88c3dee64aaec6d2b4a0aaaaa",
+        "58779c83c527b29a8d48e5659855948d",
+        "23eba0d993ecbae61412289951769a1f",
+        "c69703a8b071d2ec8faca05899a52657",
+        "9c47152437360b23b2f19d9097dc396c",
+        "ec330ece1ce77c46474fbc3f8b0a7006",
+        "2f65f46ca4bc721318444196b5144a25",
+        "ad1d78104a0ddf7f4dea7c759794fc30",
+        "cd93720a8cae0e09ef7ccadf4041fdf5",
+        "ac95cb1338cfb480e4624abc4659d81e",
+        "24166c0bba77c6a77dd6a39e0fbef156",
+        "2fce660d3bbd171e38b8ab69a1f260ca",
+        "0b180b5eb51fd8aec27ed10fbb5f1a95",
+        "2fb94d6b8571c5dcb2474af132b3f997",
+        "65d33e1cec6b075068054ae51bce4003",
+        "d59aa925ee50b41f91c94bbe3578be82",
+        "08a2d99e22ae26ed9c1a7737a2de772e",
+        "40334b257fae2abfe9ab2b5843ba8936",
+        "12bb6572c797b0d38b460544b64185d4",
+        "c206f4179114841717ee88b04d5e8b66",
+        "62cdafeaa4ed3fffcd5006d8f9a00d15",
+        "c2e221ade58c9897b27ce32dbdfcffe7",
+        "d2f3785ef09c5b55bd50f1994d3c802a",
+        "67a3ea7c377e70633cad4347f1139369",
+        "736151deb5fd49aa9724dd5eaf2f18bc",
+        "a3f43f438e70295a4278f558f8d9ca3a",
+        "4a71bf3b7525e1af4608637a25bd6739",
+        "4f8155e8cbd2ee1d86832ebfe12bf963",
+        "6cc98b302f3352688ccad801ba6bfc7c",
+        "b1eae60d61b8d2efc6857f3669ac935f",
+        "ab9b4a0133fd4d8c0743665d4c7ad159",
+        "0c44037cf17dd03eb8ad5c55a4125889",
+        "e5313fb31300410437751fb90600d1b1",
+        "2e7ef7823f3692c9c59ed9c3f4180883",
+        "6c9e4ef3b85d3c995896bf88c7e9be49",
+        "002269c221c618e57e6801b3f1b4aeeb",
+        "28a649460ef263eaf5c9cf7045c32e8a",
+        "2bd83ef211160c37c32852c3091e95cf",
+        "7ad04c3dfe4c384ee7975a008eaa26c9",
+        "a5c578c02c006d60a209a7e7329d678d",
+        "0c8fbc488e63129926c1fb3366919418",
+        "5f6c76d34155e3c67bebf3e60bd8b6e3",
+        "92616100d6e4173fad0fbe64c7c465be",
+        "03b4761d1953ca35920d9bd344acc584",
+        "931832b8d103c7d558b1144f502746bc",
+        "db690bc8acbb66b8fbdb786b8e39535d",
+        "a995af0ecd15e87ca21c405358f40053",
+        "bcac68b0921126c5cda686a74b4d5c05",
+        "b76c0b816d10a8ca8d126c70277986a8",
+        "8adac70dc4a17f742fa2ded99f412cf7"
+      ],
+      "defaultGuid": "77bdd0b083dd19eb6050f44ce8e5cfc4",
+      "count": 4,
+      "owners": {
+        "miniFig": 4
+      }
+    },
+    {
+      "clipGuids": [
+        "77bdd0b083dd19eb6050f44ce8e5cfc4",
+        "a9bc5fc88c3dee64aaec6d2b4a0aaaaa",
+        "58779c83c527b29a8d48e5659855948d",
+        "23eba0d993ecbae61412289951769a1f",
+        "c69703a8b071d2ec8faca05899a52657",
+        "9c47152437360b23b2f19d9097dc396c",
+        "ec330ece1ce77c46474fbc3f8b0a7006",
+        "2f65f46ca4bc721318444196b5144a25",
+        "ad1d78104a0ddf7f4dea7c759794fc30",
+        "cd93720a8cae0e09ef7ccadf4041fdf5",
+        "ac95cb1338cfb480e4624abc4659d81e",
+        "24166c0bba77c6a77dd6a39e0fbef156",
+        "2fce660d3bbd171e38b8ab69a1f260ca",
+        "0b180b5eb51fd8aec27ed10fbb5f1a95",
+        "2fb94d6b8571c5dcb2474af132b3f997",
+        "65d33e1cec6b075068054ae51bce4003",
+        "d59aa925ee50b41f91c94bbe3578be82",
+        "08a2d99e22ae26ed9c1a7737a2de772e",
+        "40334b257fae2abfe9ab2b5843ba8936",
+        "12bb6572c797b0d38b460544b64185d4",
+        "c206f4179114841717ee88b04d5e8b66",
+        "62cdafeaa4ed3fffcd5006d8f9a00d15",
+        "c2e221ade58c9897b27ce32dbdfcffe7",
+        "d2f3785ef09c5b55bd50f1994d3c802a",
+        "67a3ea7c377e70633cad4347f1139369",
+        "736151deb5fd49aa9724dd5eaf2f18bc",
+        "a3f43f438e70295a4278f558f8d9ca3a",
+        "4a71bf3b7525e1af4608637a25bd6739",
+        "4f8155e8cbd2ee1d86832ebfe12bf963",
+        "6cc98b302f3352688ccad801ba6bfc7c",
+        "b1eae60d61b8d2efc6857f3669ac935f",
+        "ab9b4a0133fd4d8c0743665d4c7ad159",
+        "0c44037cf17dd03eb8ad5c55a4125889",
+        "e5313fb31300410437751fb90600d1b1",
+        "2e7ef7823f3692c9c59ed9c3f4180883",
+        "6c9e4ef3b85d3c995896bf88c7e9be49",
+        "002269c221c618e57e6801b3f1b4aeeb",
+        "28a649460ef263eaf5c9cf7045c32e8a",
+        "2bd83ef211160c37c32852c3091e95cf",
+        "7ad04c3dfe4c384ee7975a008eaa26c9",
+        "a5c578c02c006d60a209a7e7329d678d",
+        "0c8fbc488e63129926c1fb3366919418",
+        "5f6c76d34155e3c67bebf3e60bd8b6e3",
+        "92616100d6e4173fad0fbe64c7c465be",
+        "03b4761d1953ca35920d9bd344acc584",
+        "931832b8d103c7d558b1144f502746bc",
+        "db690bc8acbb66b8fbdb786b8e39535d",
+        "a995af0ecd15e87ca21c405358f40053",
+        "bcac68b0921126c5cda686a74b4d5c05",
+        "b76c0b816d10a8ca8d126c70277986a8",
+        "8adac70dc4a17f742fa2ded99f412cf7",
+        "5e0a3371bc16e6228b558b2a47be4d56"
+      ],
+      "defaultGuid": "5e0a3371bc16e6228b558b2a47be4d56",
+      "count": 1,
+      "owners": {
+        "miniFig": 1
+      }
+    },
+    {
+      "clipGuids": [
+        "77bdd0b083dd19eb6050f44ce8e5cfc4",
+        "a9bc5fc88c3dee64aaec6d2b4a0aaaaa",
+        "58779c83c527b29a8d48e5659855948d",
+        "23eba0d993ecbae61412289951769a1f",
+        "c69703a8b071d2ec8faca05899a52657",
+        "9c47152437360b23b2f19d9097dc396c",
+        "ec330ece1ce77c46474fbc3f8b0a7006",
+        "2f65f46ca4bc721318444196b5144a25",
+        "ad1d78104a0ddf7f4dea7c759794fc30",
+        "cd93720a8cae0e09ef7ccadf4041fdf5",
+        "ac95cb1338cfb480e4624abc4659d81e",
+        "24166c0bba77c6a77dd6a39e0fbef156",
+        "2fce660d3bbd171e38b8ab69a1f260ca",
+        "0b180b5eb51fd8aec27ed10fbb5f1a95",
+        "2fb94d6b8571c5dcb2474af132b3f997",
+        "65d33e1cec6b075068054ae51bce4003",
+        "d59aa925ee50b41f91c94bbe3578be82",
+        "08a2d99e22ae26ed9c1a7737a2de772e",
+        "40334b257fae2abfe9ab2b5843ba8936",
+        "12bb6572c797b0d38b460544b64185d4",
+        "c206f4179114841717ee88b04d5e8b66",
+        "62cdafeaa4ed3fffcd5006d8f9a00d15",
+        "c2e221ade58c9897b27ce32dbdfcffe7",
+        "d2f3785ef09c5b55bd50f1994d3c802a",
+        "67a3ea7c377e70633cad4347f1139369",
+        "736151deb5fd49aa9724dd5eaf2f18bc",
+        "a3f43f438e70295a4278f558f8d9ca3a",
+        "4a71bf3b7525e1af4608637a25bd6739",
+        "ff6f22400c0808751b4a057775897d6f",
+        "6cc98b302f3352688ccad801ba6bfc7c",
+        "b1eae60d61b8d2efc6857f3669ac935f",
+        "ab9b4a0133fd4d8c0743665d4c7ad159",
+        "0c44037cf17dd03eb8ad5c55a4125889",
+        "e5313fb31300410437751fb90600d1b1",
+        "2e7ef7823f3692c9c59ed9c3f4180883",
+        "6c9e4ef3b85d3c995896bf88c7e9be49",
+        "002269c221c618e57e6801b3f1b4aeeb",
+        "28a649460ef263eaf5c9cf7045c32e8a",
+        "2bd83ef211160c37c32852c3091e95cf",
+        "7ad04c3dfe4c384ee7975a008eaa26c9",
+        "a5c578c02c006d60a209a7e7329d678d",
+        "0c8fbc488e63129926c1fb3366919418",
+        "5f6c76d34155e3c67bebf3e60bd8b6e3",
+        "92616100d6e4173fad0fbe64c7c465be",
+        "03b4761d1953ca35920d9bd344acc584",
+        "931832b8d103c7d558b1144f502746bc",
+        "db690bc8acbb66b8fbdb786b8e39535d",
+        "a995af0ecd15e87ca21c405358f40053",
+        "bcac68b0921126c5cda686a74b4d5c05",
+        "b76c0b816d10a8ca8d126c70277986a8",
+        "8adac70dc4a17f742fa2ded99f412cf7"
+      ],
+      "defaultGuid": "77bdd0b083dd19eb6050f44ce8e5cfc4",
+      "count": 5,
+      "owners": {
+        "miniFig": 5
+      }
+    },
+    {
+      "clipGuids": [
+        "77bdd0b083dd19eb6050f44ce8e5cfc4",
+        "a9bc5fc88c3dee64aaec6d2b4a0aaaaa",
+        "58779c83c527b29a8d48e5659855948d",
+        "23eba0d993ecbae61412289951769a1f",
+        "c69703a8b071d2ec8faca05899a52657",
+        "9c47152437360b23b2f19d9097dc396c",
+        "ec330ece1ce77c46474fbc3f8b0a7006",
+        "2f65f46ca4bc721318444196b5144a25",
+        "ad1d78104a0ddf7f4dea7c759794fc30",
+        "cd93720a8cae0e09ef7ccadf4041fdf5",
+        "ac95cb1338cfb480e4624abc4659d81e",
+        "24166c0bba77c6a77dd6a39e0fbef156",
+        "2fce660d3bbd171e38b8ab69a1f260ca",
+        "0b180b5eb51fd8aec27ed10fbb5f1a95",
+        "2fb94d6b8571c5dcb2474af132b3f997",
+        "65d33e1cec6b075068054ae51bce4003",
+        "d59aa925ee50b41f91c94bbe3578be82",
+        "08a2d99e22ae26ed9c1a7737a2de772e",
+        "40334b257fae2abfe9ab2b5843ba8936",
+        "12bb6572c797b0d38b460544b64185d4",
+        "c206f4179114841717ee88b04d5e8b66",
+        "62cdafeaa4ed3fffcd5006d8f9a00d15",
+        "c2e221ade58c9897b27ce32dbdfcffe7",
+        "d2f3785ef09c5b55bd50f1994d3c802a",
+        "67a3ea7c377e70633cad4347f1139369",
+        "736151deb5fd49aa9724dd5eaf2f18bc",
+        "a3f43f438e70295a4278f558f8d9ca3a",
+        "4a71bf3b7525e1af4608637a25bd6739",
+        "ff6f22400c0808751b4a057775897d6f",
+        "6cc98b302f3352688ccad801ba6bfc7c",
+        "b1eae60d61b8d2efc6857f3669ac935f",
+        "ab9b4a0133fd4d8c0743665d4c7ad159",
+        "0c44037cf17dd03eb8ad5c55a4125889",
+        "e5313fb31300410437751fb90600d1b1",
+        "2e7ef7823f3692c9c59ed9c3f4180883",
+        "6c9e4ef3b85d3c995896bf88c7e9be49",
+        "002269c221c618e57e6801b3f1b4aeeb",
+        "28a649460ef263eaf5c9cf7045c32e8a",
+        "2bd83ef211160c37c32852c3091e95cf",
+        "7ad04c3dfe4c384ee7975a008eaa26c9",
+        "a5c578c02c006d60a209a7e7329d678d",
+        "0c8fbc488e63129926c1fb3366919418",
+        "5f6c76d34155e3c67bebf3e60bd8b6e3",
+        "92616100d6e4173fad0fbe64c7c465be",
+        "03b4761d1953ca35920d9bd344acc584",
+        "931832b8d103c7d558b1144f502746bc",
+        "db690bc8acbb66b8fbdb786b8e39535d",
+        "a995af0ecd15e87ca21c405358f40053",
+        "bcac68b0921126c5cda686a74b4d5c05",
+        "b76c0b816d10a8ca8d126c70277986a8",
+        "8adac70dc4a17f742fa2ded99f412cf7",
+        "5e0a3371bc16e6228b558b2a47be4d56"
+      ],
+      "defaultGuid": "5e0a3371bc16e6228b558b2a47be4d56",
+      "count": 3,
+      "owners": {
+        "miniFig": 3
+      }
+    },
+    {
+      "clipGuids": [
+        "80deeafeb2e7d824a9f57f60b5b48c4f",
+        "0b3546af1a3686840ad049a78f8cbabc"
+      ],
+      "defaultGuid": "80deeafeb2e7d824a9f57f60b5b48c4f",
+      "count": 22,
+      "owners": {
+        "fl_weapon": 22
+      }
+    },
+    {
+      "clipGuids": [
+        "8c6d76c85d7e6cf6e19027962746ce06"
+      ],
+      "defaultGuid": "8c6d76c85d7e6cf6e19027962746ce06",
+      "count": 1,
+      "owners": {
+        "objective_2_build": 1
+      }
+    },
+    {
+      "clipGuids": [
+        "8ce4cdafcacb4f00cddcb23cd9375415"
+      ],
+      "defaultGuid": "8ce4cdafcacb4f00cddcb23cd9375415",
+      "count": 1,
+      "owners": {
+        "explosion_generic": 1
+      }
+    },
+    {
+      "clipGuids": [
+        "9fe7dceb33123ed336f947459f895991"
+      ],
+      "defaultGuid": "9fe7dceb33123ed336f947459f895991",
+      "count": 3,
+      "owners": {
+        "objective_4_build": 3
+      }
+    },
+    {
+      "clipGuids": [
+        "9ff48d8142ada16e85564595e0e87fb0"
+      ],
+      "defaultGuid": "9ff48d8142ada16e85564595e0e87fb0",
+      "count": 1,
+      "owners": {
+        "obj_ship8036": 1
+      }
+    },
+    {
+      "clipGuids": [
+        "b77c049a841c8c59693ac2414893eec3",
+        "1b9bad1d46fba9948bc45b7ec37be41d",
+        "6429e0fa1eaf5eb3c71a4f7f6ff8b8af",
+        "83bb35e1dbeac1c0ca697037f5fae194",
+        "fcd5491f5b94ad406ae2e49750bbcdf8",
+        "0a4c7a540c829f7b949ac8925980792e",
+        "5066611eeebd3bc822b276af3bd364a9",
+        "e8735645636136c1ddeb9b612c9550d9",
+        "fcd5491f5b94ad406ae2e49750bbcdf8",
+        "8798f8d5d320d1381f7b4aba191f3fb0",
+        "983311dea249456bec49d656f0ebb6d7"
+      ],
+      "defaultGuid": "83bb35e1dbeac1c0ca697037f5fae194",
+      "count": 13,
+      "owners": {
+        "miniFig": 13
+      }
+    },
+    {
+      "clipGuids": [
+        "b77c049a841c8c59693ac2414893eec3",
+        "1b9bad1d46fba9948bc45b7ec37be41d",
+        "6429e0fa1eaf5eb3c71a4f7f6ff8b8af",
+        "83bb35e1dbeac1c0ca697037f5fae194",
+        "fcd5491f5b94ad406ae2e49750bbcdf8",
+        "0a4c7a540c829f7b949ac8925980792e",
+        "d7f02e2db10d824e839f658ab22157cd",
+        "774f1b11f0329781134f55273906d23e",
+        "fcd5491f5b94ad406ae2e49750bbcdf8",
+        "0289d95412381c8282cf72b4fc6e885d"
+      ],
+      "defaultGuid": "83bb35e1dbeac1c0ca697037f5fae194",
+      "count": 614,
+      "owners": {
+        "miniFig": 614
+      }
+    },
+    {
+      "clipGuids": [
+        "cd351cef99f647098deab6e879b249d4"
+      ],
+      "defaultGuid": "cd351cef99f647098deab6e879b249d4",
+      "count": 1,
+      "owners": {
+        "obj_ship7676": 1
+      }
+    },
+    {
+      "clipGuids": [
+        "dbaa45e5f8d02b1969a94b6b5aa47cd5"
+      ],
+      "defaultGuid": "dbaa45e5f8d02b1969a94b6b5aa47cd5",
+      "count": 18,
+      "owners": {
+        "ant_sign": 18
+      }
+    },
+    {
+      "clipGuids": [
+        "e253386a218d92091f0e5d6cb7925124"
+      ],
+      "defaultGuid": "e253386a218d92091f0e5d6cb7925124",
+      "count": 25,
+      "owners": {
+        "cross": 25
+      }
+    },
+    {
+      "clipGuids": [
+        "fc99e19e40ff29c1c35ab1171b3ab8da"
+      ],
+      "defaultGuid": "fc99e19e40ff29c1c35ab1171b3ab8da",
+      "count": 25,
+      "owners": {
+        "scanner_device": 25
+      }
+    }
+  ]
+}

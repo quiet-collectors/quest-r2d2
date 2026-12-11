@@ -15,7 +15,9 @@ from unbound_components import preserve_unbound
 from retired_gui_layers import remove_gui_layers
 from readable_textures import enable_interference_pixels
 from texture_blocks import expand_unaligned_textures
+from texture_wrap import restore_texture_wrap
 from legacy_clips import enable_legacy_clips
+from animation_defaults import restore_animation_defaults
 from bitmap_fonts import restore_bitmap_fonts
 from legacy_colliders import restore_colliders
 
@@ -96,7 +98,9 @@ def finalize(export, project, report_dir, game, runtime):
     result.update(remove_gui_layers(recovered))
     result['cpu_readable_gui_textures'] = enable_interference_pixels(recovered)
     result['expanded_unaligned_bc_textures'] = expand_unaligned_textures(recovered)
+    result['texture_wrap_settings'] = restore_texture_wrap(game, recovered, report_dir)
     result['legacy_animation_clips'] = enable_legacy_clips(export, recovered)
+    result['animation_defaults'] = restore_animation_defaults(game, recovered, report_dir)
     result['bitmap_fonts'] = restore_bitmap_fonts(project, game, runtime, report_dir)
     result['legacy_colliders'] = restore_colliders(game, recovered, report_dir)
     result['originally_unbound_components'] = preserve_unbound(game, export, report_dir)
