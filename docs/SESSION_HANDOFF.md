@@ -24,6 +24,8 @@ Player 07 opened the mission briefing and accepted Start. Room initialization th
 
 Player 09 reached normal Anakin mission 1 movement, jump and pause. A later source ZIP refresh included the corrected tag table from `2f4a9db` and produced SHA-256 `3851c5b9247fae76194adaa0212e8e3d2e23120fa0a494bee6ccfde47721bf0c` across 33,756 verified members. This commit and digest are the baseline for refreshing the archive after the lobby mesh-combiner fix. [Player 09 source receipt](../evidence/2026-12-11/stage2-player/source-archive-2f4a9db.json)
 
+The Player 10 candidate is `releases/windows/QuestForR2D2-Windows-x64.zip` in Git LFS. Its SHA-256 is `3a8fc28771588fefd1016fe8cafa4759480396d79422fce6c2105b71c2c415ee`; the same local file is available under `outputs/Windows/`. The workspace source ZIP now represents project commit `9fca2c1` with SHA-256 `f22b54d7a7df1aa3dd4fa0120e6239996ef2f839702d50b2fa57c02adf6bb400`. All 33,756 source members passed CRC and SHA-256 checks after updating the mesh combiner. [Player contents](../evidence/2026-12-11/stage2-player/player10-distribution.json) · [Source archive receipt](../evidence/2026-12-11/stage2-player/source-archive-9fca2c1.json)
+
 ## Installed host and game card
 
 The active game ID is `d66ca361-8381-2257-70e7-1157e1ef6bd2`. Flashpoint uses `game_data.id=158789` for the actual launch. The two launch fields select `FPSoftware/FlashpointSecurePlayer.exe` and template `quest_r2d2_fixed` with the original Launcher.html URL. The host lives in `D:/Flashpoint/FPSoftware/QuestR2D2`. Its fresh profile points at Flashpoint's loopback proxy on port 22500. Keep the existing profiles and PlayerPrefs.
