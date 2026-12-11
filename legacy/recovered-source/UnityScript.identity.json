@@ -1,0 +1,291 @@
+{
+  "file": "Assembly - UnityScript.dll",
+  "assembly": "eba9dc3acbb3a431f86d8b60d20f4fca, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "module": "eba9dc3acbb3a431f86d8b60d20f4fca",
+  "mvid": "aa691812-390c-40ed-bc84-28d152ac2950",
+  "references": [
+    "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "Boo.Lang, Version=2.0.0.0, Culture=neutral, PublicKeyToken=32c39770e9a21a67"
+  ],
+  "unity_member_references": [
+    "System.Boolean UnityEngine.Input::GetButton(System.String)",
+    "System.Boolean UnityEngine.Input::GetMouseButton(System.Int32)",
+    "System.Boolean UnityEngine.Input::GetMouseButtonDown(System.Int32)",
+    "System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)",
+    "System.Boolean UnityEngine.Physics::Raycast(UnityEngine.Ray,UnityEngine.RaycastHit&,System.Single)",
+    "System.Boolean UnityEngine.Rigidbody::get_isKinematic()",
+    "System.Single UnityEngine.Input::GetAxis(System.String)",
+    "System.Single UnityEngine.Mathf::Clamp(System.Single,System.Single,System.Single)",
+    "System.Single UnityEngine.Mathf::Lerp(System.Single,System.Single,System.Single)",
+    "System.Single UnityEngine.Mathf::LerpAngle(System.Single,System.Single,System.Single)",
+    "System.Single UnityEngine.RaycastHit::get_distance()",
+    "System.Single UnityEngine.Rigidbody::get_angularDrag()",
+    "System.Single UnityEngine.Rigidbody::get_drag()",
+    "System.Single UnityEngine.Time::get_deltaTime()",
+    "System.Single UnityEngine.Vector3::x",
+    "System.Single UnityEngine.Vector3::y",
+    "System.Void UnityEngine.AddComponentMenu::.ctor(System.String)",
+    "System.Void UnityEngine.GameObject::.ctor(System.String)",
+    "System.Void UnityEngine.Joint::set_anchor(UnityEngine.Vector3)",
+    "System.Void UnityEngine.Joint::set_connectedBody(UnityEngine.Rigidbody)",
+    "System.Void UnityEngine.MonoBehaviour::.ctor()",
+    "System.Void UnityEngine.MonoBehaviour::Invoke(System.String,System.Single)",
+    "System.Void UnityEngine.Object::DestroyObject(UnityEngine.Object)",
+    "System.Void UnityEngine.RequireComponent::.ctor(System.Type)",
+    "System.Void UnityEngine.Rigidbody::set_angularDrag(System.Single)",
+    "System.Void UnityEngine.Rigidbody::set_drag(System.Single)",
+    "System.Void UnityEngine.Rigidbody::set_freezeRotation(System.Boolean)",
+    "System.Void UnityEngine.SpringJoint::set_damper(System.Single)",
+    "System.Void UnityEngine.SpringJoint::set_maxDistance(System.Single)",
+    "System.Void UnityEngine.SpringJoint::set_spring(System.Single)",
+    "System.Void UnityEngine.Transform::DetachChildren()",
+    "System.Void UnityEngine.Transform::LookAt(UnityEngine.Transform)",
+    "System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)",
+    "System.Void UnityEngine.Transform::set_rotation(UnityEngine.Quaternion)",
+    "System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)",
+    "UnityEngine.Camera UnityEngine.Camera::get_main()",
+    "UnityEngine.Camera UnityEngine.Component::get_camera()",
+    "UnityEngine.CollisionFlags UnityEngine.CharacterController::Move(UnityEngine.Vector3)",
+    "UnityEngine.Component UnityEngine.Component::GetComponent(System.Type)",
+    "UnityEngine.Component UnityEngine.GameObject::AddComponent(System.String)",
+    "UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.String,System.Object)",
+    "UnityEngine.GameObject UnityEngine.Component::get_gameObject()",
+    "UnityEngine.Quaternion UnityEngine.Quaternion::Euler(System.Single,System.Single,System.Single)",
+    "UnityEngine.Quaternion UnityEngine.Quaternion::LookRotation(UnityEngine.Vector3)",
+    "UnityEngine.Quaternion UnityEngine.Quaternion::Slerp(UnityEngine.Quaternion,UnityEngine.Quaternion,System.Single)",
+    "UnityEngine.Quaternion UnityEngine.Transform::get_rotation()",
+    "UnityEngine.Ray UnityEngine.Camera::ScreenPointToRay(UnityEngine.Vector3)",
+    "UnityEngine.Rigidbody UnityEngine.Component::get_rigidbody()",
+    "UnityEngine.Rigidbody UnityEngine.Joint::get_connectedBody()",
+    "UnityEngine.Rigidbody UnityEngine.RaycastHit::get_rigidbody()",
+    "UnityEngine.Transform UnityEngine.Component::get_transform()",
+    "UnityEngine.Vector3 UnityEngine.Input::get_mousePosition()",
+    "UnityEngine.Vector3 UnityEngine.Quaternion::op_Multiply(UnityEngine.Quaternion,UnityEngine.Vector3)",
+    "UnityEngine.Vector3 UnityEngine.Ray::GetPoint(System.Single)",
+    "UnityEngine.Vector3 UnityEngine.RaycastHit::get_point()",
+    "UnityEngine.Vector3 UnityEngine.Rigidbody::get_centerOfMass()",
+    "UnityEngine.Vector3 UnityEngine.Transform::InverseTransformPoint(UnityEngine.Vector3)",
+    "UnityEngine.Vector3 UnityEngine.Transform::TransformDirection(UnityEngine.Vector3)",
+    "UnityEngine.Vector3 UnityEngine.Transform::get_eulerAngles()",
+    "UnityEngine.Vector3 UnityEngine.Transform::get_position()",
+    "UnityEngine.Vector3 UnityEngine.Vector3::get_forward()",
+    "UnityEngine.Vector3 UnityEngine.Vector3::get_zero()",
+    "UnityEngine.Vector3 UnityEngine.Vector3::op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)",
+    "UnityEngine.Vector3 UnityEngine.Vector3::op_Multiply(UnityEngine.Vector3,System.Single)",
+    "UnityEngine.Vector3 UnityEngine.Vector3::op_Subtraction(UnityEngine.Vector3,UnityEngine.Vector3)"
+  ],
+  "types": [
+    {
+      "token": "0x02000002",
+      "name": "MouseOrbit",
+      "ns": "",
+      "full_name": "MouseOrbit",
+      "declaring_type": null,
+      "source_type": "MouseOrbit",
+      "base_type": "UnityEngine.MonoBehaviour",
+      "methods": 5,
+      "serialized_field_candidates": [
+        {
+          "name": "target",
+          "type": "UnityEngine.Transform"
+        },
+        {
+          "name": "distance",
+          "type": "System.Single"
+        },
+        {
+          "name": "xSpeed",
+          "type": "System.Single"
+        },
+        {
+          "name": "ySpeed",
+          "type": "System.Single"
+        },
+        {
+          "name": "yMinLimit",
+          "type": "System.Int32"
+        },
+        {
+          "name": "yMaxLimit",
+          "type": "System.Int32"
+        }
+      ],
+      "source_file": "MouseOrbit.cs"
+    },
+    {
+      "token": "0x02000003",
+      "name": "SmoothFollow",
+      "ns": "",
+      "full_name": "SmoothFollow",
+      "declaring_type": null,
+      "source_type": "SmoothFollow",
+      "base_type": "UnityEngine.MonoBehaviour",
+      "methods": 3,
+      "serialized_field_candidates": [
+        {
+          "name": "target",
+          "type": "UnityEngine.Transform"
+        },
+        {
+          "name": "distance",
+          "type": "System.Single"
+        },
+        {
+          "name": "height",
+          "type": "System.Single"
+        },
+        {
+          "name": "heightDamping",
+          "type": "System.Single"
+        },
+        {
+          "name": "rotationDamping",
+          "type": "System.Single"
+        }
+      ],
+      "source_file": "SmoothFollow.cs"
+    },
+    {
+      "token": "0x02000004",
+      "name": "SmoothLookAt",
+      "ns": "",
+      "full_name": "SmoothLookAt",
+      "declaring_type": null,
+      "source_type": "SmoothLookAt",
+      "base_type": "UnityEngine.MonoBehaviour",
+      "methods": 4,
+      "serialized_field_candidates": [
+        {
+          "name": "target",
+          "type": "UnityEngine.Transform"
+        },
+        {
+          "name": "damping",
+          "type": "System.Single"
+        },
+        {
+          "name": "smooth",
+          "type": "System.Boolean"
+        }
+      ],
+      "source_file": "SmoothLookAt.cs"
+    },
+    {
+      "token": "0x02000005",
+      "name": "DragRigidbody",
+      "ns": "",
+      "full_name": "DragRigidbody",
+      "declaring_type": null,
+      "source_type": "DragRigidbody",
+      "base_type": "UnityEngine.MonoBehaviour",
+      "methods": 5,
+      "serialized_field_candidates": [
+        {
+          "name": "spring",
+          "type": "System.Single"
+        },
+        {
+          "name": "damper",
+          "type": "System.Single"
+        },
+        {
+          "name": "drag",
+          "type": "System.Single"
+        },
+        {
+          "name": "angularDrag",
+          "type": "System.Single"
+        },
+        {
+          "name": "distance",
+          "type": "System.Single"
+        },
+        {
+          "name": "attachToCenterOfMass",
+          "type": "System.Boolean"
+        }
+      ],
+      "source_file": "DragRigidbody.cs"
+    },
+    {
+      "token": "0x02000006",
+      "name": "DragObject$1",
+      "ns": "",
+      "full_name": "DragRigidbody/DragObject$1",
+      "declaring_type": "DragRigidbody",
+      "source_type": "DragRigidbody",
+      "base_type": "Boo.Lang.GenericGenerator`1<System.Object>",
+      "methods": 2,
+      "serialized_field_candidates": [],
+      "source_file": "DragRigidbody.cs"
+    },
+    {
+      "token": "0x02000007",
+      "name": "$",
+      "ns": "",
+      "full_name": "DragRigidbody/DragObject$1/$",
+      "declaring_type": "DragRigidbody/DragObject$1",
+      "source_type": "DragRigidbody",
+      "base_type": "Boo.Lang.GenericGeneratorEnumerator`1<System.Object>",
+      "methods": 2,
+      "serialized_field_candidates": [],
+      "source_file": "DragRigidbody.cs"
+    },
+    {
+      "token": "0x02000008",
+      "name": "FPSWalker",
+      "ns": "",
+      "full_name": "FPSWalker",
+      "declaring_type": null,
+      "source_type": "FPSWalker",
+      "base_type": "UnityEngine.MonoBehaviour",
+      "methods": 3,
+      "serialized_field_candidates": [
+        {
+          "name": "speed",
+          "type": "System.Single"
+        },
+        {
+          "name": "jumpSpeed",
+          "type": "System.Single"
+        },
+        {
+          "name": "gravity",
+          "type": "System.Single"
+        }
+      ],
+      "source_file": "FPSWalker.cs"
+    },
+    {
+      "token": "0x02000009",
+      "name": "TimedObjectDestructor",
+      "ns": "",
+      "full_name": "TimedObjectDestructor",
+      "declaring_type": null,
+      "source_type": "TimedObjectDestructor",
+      "base_type": "UnityEngine.MonoBehaviour",
+      "methods": 4,
+      "serialized_field_candidates": [
+        {
+          "name": "timeOut",
+          "type": "System.Single"
+        },
+        {
+          "name": "detachChildren",
+          "type": "System.Boolean"
+        }
+      ],
+      "source_file": "TimedObjectDestructor.cs"
+    }
+  ],
+  "source_sha256_lf": {
+    "DragRigidbody.cs": "a15395b126ec71e4e002d6d9931077b0ea5e4c07a6b892f1943d5759126c14dd",
+    "FPSWalker.cs": "a8ea34e5c9b180e1cdeb9cd4a5f05a1ce26afbed4e0979959871633e3e1128dc",
+    "MouseOrbit.cs": "ea57e638b5ee6346a7619e632adc3a2984e857384848299d67a3bacd08343448",
+    "Properties/AssemblyInfo.cs": "d22a60bf5ec1732d361798e77474f1fe3a190c6d75fbf587c6ca31b6c1bad488",
+    "SmoothFollow.cs": "e514494b16e5c1ea709b81ce6b9850a4692eb36b907a89fa93d7882bf082574f",
+    "SmoothLookAt.cs": "9f825c96a73d0fceed27eb911646a04c088c023d09058f0d4e3d484bfe7d3c0d",
+    "TimedObjectDestructor.cs": "c4e111e30e954af39002c25fc916b279aef60dcfa5dc4c94e6486fd5180b4271"
+  }
+}

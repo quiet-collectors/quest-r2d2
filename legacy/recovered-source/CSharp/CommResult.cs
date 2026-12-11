@@ -1,0 +1,8 @@
+public enum CommResult
+{
+	DONE_OK,
+	DONE_TIMEOUT,
+	DONE_ERROR,
+	DONE_NOT_LOGGED,
+	IN_PROGRESS
+}

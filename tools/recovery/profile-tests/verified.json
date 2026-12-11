@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "finished_utc": "2026-12-11T15:26:09.186533+00:00",
+  "host": "Windows .NET Framework x86 console",
+  "assembly_name": "c7123d452d066408a96ee4bbe9d233ae",
+  "game_archive_sha256": "a1e36ee241918a9fd69095d0dedfc250e2d06377ef00cb21973372e79146e0d6",
+  "game_assembly_sha256": "65dd546e2f7b6c50818484b9e285c184a7223824dc5023949402a142c8ea196d",
+  "campaign_store_source_sha256": "7552903e561fba34833b905a7da20bb49c51f094d5c7c274a5f64851461076ea",
+  "processes": [
+    {
+      "phase": "seed",
+      "pid": 9268
+    },
+    {
+      "phase": "advance",
+      "pid": 15348
+    },
+    {
+      "phase": "verify-primary",
+      "pid": 3460
+    },
+    {
+      "phase": "recover",
+      "pid": 18936
+    },
+    {
+      "phase": "verify-repair",
+      "pid": 11188
+    },
+    {
+      "phase": "refuse-corruption",
+      "pid": 24520
+    }
+  ],
+  "original_campaign_roundtrip": "4 characters, 15 slots each, mission wins, scores, brick, counters, all upgrade types",
+  "original_unlock_rule": "mission 3 becomes available when missions 1 and 2 have been won",
+  "backup_recovery": "generation 1 restored, damaged primary and good backup retained, generation 2 re-saved and reloaded",
+  "both_invalid": "Load and Save refused, both files retained byte-for-byte",
+  "generation_one_sha256": "48d0e03462d40a91fcc49a08cfa1a16e6fa5d853895204480e3ba636dffa3ffd",
+  "generation_two_sha256": "f9a21c399db26ee4fa7c92142e1deb5ef12f5c94bff624e279b5067077a926c5",
+  "scope": "Original campaign serialization and local file persistence. Synthetic gameplay state. No Unity scene, victory callback or standalone player ran."
+}

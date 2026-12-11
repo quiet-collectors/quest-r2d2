@@ -1,0 +1,85 @@
+{
+  "bundle_sha256": "cb4157615a08588bb553348d3ab644fcd1df848fd10f965c2e650d99c1a50271",
+  "decompiler": "ilspycmd 9.1.0.7988",
+  "nuget_package_sha512_base64": "Uq8QWnPLyhif4Qr3TzbUpwl2GHmwKpbJoIS6Q71wtF8cTyLZ6zJ4ZDlQQrlHzOzBvJ8MRQQbzvJzK+ePtBzkgQ==",
+  "language_version": "CSharp7_3",
+  "references": {
+    "Assembly - CSharp.dll": {
+      "origin": "Assembly - CSharp.dll",
+      "container": "game",
+      "sha256": "65dd546e2f7b6c50818484b9e285c184a7223824dc5023949402a142c8ea196d"
+    },
+    "Assembly - UnityScript.dll": {
+      "origin": "Assembly - UnityScript.dll",
+      "container": "game",
+      "sha256": "35925e2679d95728d5de3f4835195963ddcbd8e5a067a1c166bddb4236feee58"
+    },
+    "Boo.Lang.dll": {
+      "origin": "UnityWebPlayer/Unity3d2.x/player/2.x.x/Data/lib/Boo.Lang.dll",
+      "container": "runtime",
+      "sha256": "439bd9c9cebba28f201bc8c6b9c7673ee8ab66b4bbc5b104921c7870953f2caa"
+    },
+    "Mono.Security.dll": {
+      "origin": "Mono.Security.dll",
+      "container": "game",
+      "sha256": "995f3d33018a7888d5a0b6520f1b7f6f2ce084fc062a0fb76c5be428d6456baf"
+    },
+    "System.Configuration.dll": {
+      "origin": "System.Configuration.dll",
+      "container": "game",
+      "sha256": "6d01682332500af4bda03d5e8092adb1dd032123b8e8b4674e53eff6078e360a"
+    },
+    "System.Security.dll": {
+      "origin": "System.Security.dll",
+      "container": "game",
+      "sha256": "6aeb05bdd4f6b048329ae770488ea8b5c8439bfa80c1edc752420fa4c8a809df"
+    },
+    "System.Xml.dll": {
+      "origin": "System.Xml.dll",
+      "container": "game",
+      "sha256": "52c099c899d86777db1ba2d06a98c52eae49630c25828ba352bf1c065bd8afea"
+    },
+    "System.dll": {
+      "origin": "System.dll",
+      "container": "game",
+      "sha256": "853c74b466600729289dddf571598624e665dbd57646e0daaa05dbb7a2092e17"
+    },
+    "UnityEngine.dll": {
+      "origin": "UnityWebPlayer/Unity3d2.x/player/2.x.x/Data/lib/UnityEngine.dll",
+      "container": "runtime",
+      "sha256": "08f01b59ab2d2d6fa2cd444476cb4900656847f9f948d698bcfabcd20c892df5"
+    },
+    "UnityScript.Lang.dll": {
+      "origin": "UnityWebPlayer/Unity3d2.x/player/2.x.x/Data/lib/UnityScript.Lang.dll",
+      "container": "runtime",
+      "sha256": "bada06024280ba4dac926798b1ed8cc28149d70bd7d425d0a723dbf786da82b8"
+    },
+    "mscorlib.dll": {
+      "origin": "UnityWebPlayer/Unity3d2.x/mono/2.x.x/Data/lib/mscorlib.dll",
+      "container": "runtime",
+      "sha256": "77ce1ec78326c167b8630f693e0f8e5e66fd943110a74ee7f656ac44a0f45b2f"
+    }
+  },
+  "assemblies": {
+    "CSharp": {
+      "input": "Assembly - CSharp.dll",
+      "sha256": "65dd546e2f7b6c50818484b9e285c184a7223824dc5023949402a142c8ea196d",
+      "assembly_identity": "c7123d452d066408a96ee4bbe9d233ae, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "701a3787-e502-46b4-b90f-e38c5f9edba1",
+      "top_level_types": 451,
+      "type_definitions_including_nested": 500,
+      "method_definitions": 2952,
+      "source_files_including_assembly_metadata": 450
+    },
+    "UnityScript": {
+      "input": "Assembly - UnityScript.dll",
+      "sha256": "35925e2679d95728d5de3f4835195963ddcbd8e5a067a1c166bddb4236feee58",
+      "assembly_identity": "eba9dc3acbb3a431f86d8b60d20f4fca, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "aa691812-390c-40ed-bc84-28d152ac2950",
+      "top_level_types": 6,
+      "type_definitions_including_nested": 8,
+      "method_definitions": 28,
+      "source_files_including_assembly_metadata": 7
+    }
+  }
+}
