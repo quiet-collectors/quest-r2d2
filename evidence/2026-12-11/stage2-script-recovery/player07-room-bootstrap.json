@@ -1,0 +1,514 @@
+{
+  "player": "Windows player 07",
+  "log_evidence": [
+    "Load New Level: room_8_sp",
+    "_room8/colums_simplev2/colums_simple01 native collider warnings before bootstrap",
+    "[ERROR] Cannot find the room root tag",
+    "[ERROR] Cannot Find Spawn Point",
+    "SmoothFollow.LocateCamera: target null reached from SceneMasterFG.roomSceneGoActive"
+  ],
+  "scene_audit": "22 active top-level authored RoomRoot objects with SideActivator. Each of the 86 referenced branches has exactly one authored spawn for its side.",
+  "script_change": "No changes to room initialization. Next isolated build changes TagManager.",
+  "rooms": {
+    "room_10_sp": [
+      {
+        "gameobject": 5074,
+        "name": "_room10",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:17939": [
+            19110
+          ],
+          "separatist:11402": [
+            16706
+          ]
+        }
+      }
+    ],
+    "room_11_sp": [
+      {
+        "gameobject": 2448,
+        "name": "_room11",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:2144": [
+            2151
+          ],
+          "republic:4423": [
+            4416
+          ],
+          "separatist:3064": [
+            3071
+          ],
+          "separatist:6005": [
+            5961
+          ]
+        }
+      }
+    ],
+    "room_12_pl": [
+      {
+        "gameobject": 17952,
+        "name": "_room12",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:4953": [
+            4349
+          ],
+          "republic:14810": [
+            4943
+          ],
+          "separatist:8506": [
+            2901
+          ],
+          "separatist:8214": [
+            10159
+          ]
+        }
+      }
+    ],
+    "room_13_pl": [
+      {
+        "gameobject": 6045,
+        "name": "_room13",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:2558": [
+            4262
+          ],
+          "republic:2557": [
+            13070
+          ],
+          "separatist:15425": [
+            10017
+          ],
+          "separatist:15426": [
+            12930
+          ]
+        }
+      }
+    ],
+    "room_14_pl": [
+      {
+        "gameobject": 6434,
+        "name": "_room14",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:1890": [
+            4244
+          ],
+          "republic:1902": [
+            14466
+          ],
+          "separatist:17032": [
+            11489
+          ],
+          "separatist:17030": [
+            13914
+          ]
+        }
+      }
+    ],
+    "room_15_pl": [
+      {
+        "gameobject": 2812,
+        "name": "_room15",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:5749": [
+            4466
+          ],
+          "republic:1709": [
+            3343
+          ],
+          "separatist:7764": [
+            6926
+          ],
+          "separatist:10573": [
+            10162
+          ]
+        }
+      }
+    ],
+    "room_16_pl": [
+      {
+        "gameobject": 6858,
+        "name": "_room16",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:1803": [
+            4575
+          ],
+          "republic:1804": [
+            15331
+          ],
+          "separatist:17315": [
+            12243
+          ],
+          "separatist:17314": [
+            14355
+          ]
+        }
+      }
+    ],
+    "room_17_pl": [
+      {
+        "gameobject": 7528,
+        "name": "_room17",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:8702": [
+            2909
+          ],
+          "republic:8703": [
+            17739
+          ],
+          "separatist:17041": [
+            19586
+          ],
+          "separatist:17042": [
+            16159
+          ]
+        }
+      }
+    ],
+    "room_18_pl": [
+      {
+        "gameobject": 2088,
+        "name": "_room18",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:997": [
+            974
+          ],
+          "republic:998": [
+            1982
+          ],
+          "republic:999": [
+            6853
+          ],
+          "separatist:7851": [
+            7985
+          ],
+          "separatist:7849": [
+            4814
+          ],
+          "separatist:7847": [
+            6601
+          ]
+        }
+      }
+    ],
+    "room_19_pl": [
+      {
+        "gameobject": 2877,
+        "name": "_room19",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:6094": [
+            6118
+          ],
+          "republic:3031": [
+            3040
+          ],
+          "republic:6093": [
+            6519
+          ],
+          "separatist:6413": [
+            6402
+          ],
+          "separatist:6412": [
+            5739
+          ],
+          "separatist:6411": [
+            5969
+          ]
+        }
+      }
+    ],
+    "room_1_sp": [
+      {
+        "gameobject": 3827,
+        "name": "_room1",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:10370": [
+            6361
+          ],
+          "separatist:6219": [
+            8159
+          ]
+        }
+      }
+    ],
+    "room_20_pl": [
+      {
+        "gameobject": 2254,
+        "name": "_room20",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:3565": [
+            3573
+          ],
+          "republic:3566": [
+            4701
+          ],
+          "separatist:4801": [
+            4809
+          ],
+          "separatist:4802": [
+            4325
+          ]
+        }
+      }
+    ],
+    "room_21_pl": [
+      {
+        "gameobject": 1715,
+        "name": "_room21",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:3469": [
+            3479
+          ],
+          "republic:3470": [
+            3247
+          ],
+          "separatist:3562": [
+            3526
+          ],
+          "separatist:3561": [
+            4367
+          ]
+        }
+      }
+    ],
+    "room_23_sp": [
+      {
+        "gameobject": 2583,
+        "name": "_room23",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:3932": [
+            3940
+          ],
+          "republic:3933": [
+            5226
+          ],
+          "separatist:5432": [
+            5440
+          ],
+          "separatist:5433": [
+            5011
+          ]
+        }
+      }
+    ],
+    "room_2_sp": [
+      {
+        "gameobject": 5880,
+        "name": "_room2",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:1912": [
+            3698
+          ],
+          "republic:1913": [
+            12894
+          ],
+          "separatist:15553": [
+            9771
+          ],
+          "separatist:15551": [
+            12333
+          ]
+        }
+      }
+    ],
+    "room_3_sp": [
+      {
+        "gameobject": 1572,
+        "name": "_room3",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:1662": [
+            1630
+          ],
+          "republic:1764": [
+            1771
+          ],
+          "separatist:1422": [
+            1430
+          ],
+          "separatist:1938": [
+            1946
+          ]
+        }
+      }
+    ],
+    "room_4_sp": [
+      {
+        "gameobject": 1332,
+        "name": "_room4",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:3747": [
+            3730
+          ],
+          "republic:3748": [
+            4968
+          ],
+          "separatist:5156": [
+            5179
+          ],
+          "separatist:5157": [
+            4568
+          ]
+        }
+      }
+    ],
+    "room_5_sp": [
+      {
+        "gameobject": 17096,
+        "name": "_room5",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:5681": [
+            17838
+          ],
+          "republic:7989": [
+            7284
+          ],
+          "separatist:2526": [
+            5054
+          ],
+          "separatist:11624": [
+            9686
+          ]
+        }
+      }
+    ],
+    "room_6_sp": [
+      {
+        "gameobject": 13058,
+        "name": "_room6",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:10850": [
+            1541
+          ],
+          "republic:760": [
+            2883
+          ],
+          "separatist:5183": [
+            4635
+          ],
+          "separatist:7505": [
+            1400
+          ]
+        }
+      }
+    ],
+    "room_7_sp": [
+      {
+        "gameobject": 6090,
+        "name": "_room7",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:8702": [
+            11912
+          ],
+          "separatist:11152": [
+            1218
+          ]
+        }
+      }
+    ],
+    "room_8_sp": [
+      {
+        "gameobject": 8904,
+        "name": "_room8",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:5456": [
+            5037
+          ],
+          "republic:5458": [
+            20210
+          ],
+          "separatist:23905": [
+            15425
+          ],
+          "separatist:23889": [
+            18432
+          ]
+        }
+      }
+    ],
+    "room_9_sp": [
+      {
+        "gameobject": 8351,
+        "name": "_room9",
+        "parent": 0,
+        "tag": "RoomRoot",
+        "active": "1",
+        "spawns": {
+          "republic:1268": [
+            3701
+          ],
+          "republic:1266": [
+            19001
+          ],
+          "separatist:21373": [
+            14724
+          ],
+          "separatist:22685": [
+            17510
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+[Room probe] scene=room_8_sp loaded=True
+[Room probe] root=_room8 tag=NPC active=True SideActivator=True
+[Room probe] root=_room8Sep_Level_1 tag=Untagged active=False SideActivator=False
+[Room probe] spawn=EntitySpawnPointSeparatist active=False tag=Untagged root=_room8Sep_Level_1
+[Room probe] root=Managers tag=GridLevelShadows active=True SideActivator=False
+[Room probe] root=Root Checkpoint tag=Untagged active=True SideActivator=False
+[Room probe] root=LevelParameters tag=Untagged active=True SideActivator=False
+[Room probe] root=RoomManagers tag=Objective active=True SideActivator=False
+[Room probe] root=_room8Sep_Level_8 tag=Untagged active=False SideActivator=False
+[Room probe] spawn=EntitySpawnPointSeparatist active=False tag=Untagged root=_room8Sep_Level_8
+[Room probe] root=_room8Rep_Level_1 tag=Untagged active=False SideActivator=False
+[Room probe] spawn=EntitySpawnPointRepublic active=False tag=Untagged root=_room8Rep_Level_1
+[Room probe] root=_room8Rep_Level_8 tag=Untagged active=False SideActivator=False
+[Room probe] spawn=EntitySpawnPointRepublic active=False tag=Untagged root=_room8Rep_Level_8
+[Room probe] root=sparks(Clone) tag=Untagged active=False SideActivator=False
+[Room probe] root=sparks(Clone) tag=Untagged active=False SideActivator=False
+[Room probe] root=sparks(Clone) tag=Untagged active=False SideActivator=False
+[Room probe] root=sparks(Clone) tag=Untagged active=False SideActivator=False
+[Room probe] root=sparks(Clone) tag=Untagged active=False SideActivator=False
+[Room probe] root=smoke(Clone) tag=Untagged active=False SideActivator=False
+[Room probe] root=smoke(Clone) tag=Untagged active=False SideActivator=False
+[Room probe] root=smoke(Clone) tag=Untagged active=False SideActivator=False
+[Room probe] root=smoke(Clone) tag=Untagged active=False SideActivator=False
+[Room probe] root=smoke(Clone) tag=Untagged active=False SideActivator=False
+[Room probe] find=RoomRoot count=0
+[Room probe] find=RoomManagers count=0
+[Room probe] find=LevelManagers count=1
+[Room probe] find=Player count=0
+[Room probe] find=SceneTemplate count=0

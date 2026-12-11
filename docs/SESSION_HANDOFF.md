@@ -20,6 +20,8 @@ The collider restoration and managed picker updates follow the observed selectio
 
 The editable source ZIP in the shared workspace, `outputs/Проект-Unity/QuestForR2D2-6000.3.30f1-source.zip`, was refreshed from the clean `4b55eb4` project. Its SHA-256 is `ee70d7926616fde80d0b15a90274e381186d082f305fe2cf8ae055c6b39150de`. The archive contains 33,756 distinct verified members, including the editor-generated player settings and package lock. For another refresh, pass this commit and digest to `tools/recovery/refresh_project_zip.py` and use a new receipt path. [Verified source archive](../evidence/2026-12-11/stage2-player/source-archive-4b55eb4.json)
 
+Player 07 opened the mission briefing and accepted Start. Room initialization then failed when the packed tag table identified the room root as NPC. The tag-slot conversion reproduces the source tag identities on every one of the 4,130 tagged objects in Player 09. Use the clean Player 09 Windows candidate for the next gameplay check. The packed-scene comparator can replay the tag verification. [Packed-tag audit](../evidence/2026-12-11/stage2-player/build09-packed-tags.json)
+
 ## Installed host and game card
 
 The active game ID is `d66ca361-8381-2257-70e7-1157e1ef6bd2`. Flashpoint uses `game_data.id=158789` for the actual launch. The two launch fields select `FPSoftware/FlashpointSecurePlayer.exe` and template `quest_r2d2_fixed` with the original Launcher.html URL. The host lives in `D:/Flashpoint/FPSoftware/QuestR2D2`. Its fresh profile points at Flashpoint's loopback proxy on port 22500. Keep the existing profiles and PlayerPrefs.

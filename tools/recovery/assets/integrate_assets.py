@@ -14,6 +14,7 @@ sys.path.insert(0, str(HERE.parent / 'audio'))
 sys.path.insert(0, str(HERE.parent / 'shaders'))
 from restore_audio import restore_audio
 from port_shaders import port
+from tag_slots import compact_tags
 
 GUID = re.compile(rb'guid: ([0-9a-f]{32})')
 DOCUMENT = re.compile(rb'^--- !u!(\d+) &([-\d]+)', re.M)
@@ -147,6 +148,8 @@ def integrate(export, project, report_dir):
                 build_order.append(name)
             if len(build_order) != 27:
                 raise ValueError(f'Expected 27 actual build scenes, found {len(build_order)}')
+        if source_name == 'TagManager.asset':
+            data = compact_tags(data)
         save_fresh(project / 'ProjectSettings' / target_name, data)
     unresolved = {g.decode(): n for g, n in sorted(refs.items())
                   if g not in output_guids and g not in mapping.values() and g.strip(b'0') not in (b'f', b'e', b'')}

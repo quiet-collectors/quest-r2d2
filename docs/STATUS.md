@@ -16,6 +16,8 @@ A subsequent standalone run reached the character-selection screen. A diagnostic
 
 A scene comparison with original serialized data identified 17,713 colliders disabled by the exporter. The converter restores 6,068 mesh, 11,626 box and 19 sphere collider records across 33 scenes and prefabs. A controlled seven-frame picker test verifies press, drag and release handling, including press and release in the same frame and a release on a miss. The source also tints bitmap text using the recovered Alpha8 pixels. The standalone acceptance kit records a pair of real player processes, logs and before/after profile snapshots. [Collider manifest](../manifests/recovery/legacy-colliders.json) · [Atlas verification](BITMAP_FONTS.md) · [Two-session test](../tools/acceptance-standalone/README.md)
 
+Player 07 advanced from character selection through the lobby map and mission card to Start. Its packed scenes had reassigned all 4,130 originally named tags. The first room appeared as NPC and the room bootstrap expected RoomRoot. The tag converter now removes five empty slots before Unity repacks the project. Player 09 matches all 4,130 source assignments across 27 packed scenes, including RoomRoot on the first room. Gameplay acceptance of this Windows candidate is still in progress. [Player 07 comparison](../evidence/2026-12-11/stage2-player/build07-packed-tags.json) · [Player 09 comparison](../evidence/2026-12-11/stage2-player/build09-packed-tags.json)
+
 ## Flashpoint baseline reproduction
 
 On the user's Windows machine, the original game was launched through Flashpoint 14.0.3 Infinity. Anakin → continue → lobby table → map → mission 1 ship reproduced the gray screen before the briefing or Start button.
