@@ -29,7 +29,7 @@ def prepare(assets):
             path = directory / name
             before = path.read_text(encoding="utf-8-sig")
             variant = row["implementation"]
-            previous_generated = None
+            previous_generated = []
             if variant == "official-builtin" or name == "Camera-DepthTexture.shader":
                 member = row.get("source_in_package", "DefaultResourcesExtra/Internal-DepthNormalsTexture.shader")
                 source = release.read(member).decode("utf-8-sig").replace("\r\n", "\n")
@@ -45,12 +45,18 @@ def prepare(assets):
                     # DOUBLE emits the original _MainTex RGB, independently
                     # of the diffuse tint. The sole game material for this
                     # shader (projector-grid) has black diffuse and full alpha.
-                    previous_generated = after
+                    previous_generated.append(after)
                     old = "o.Emission = c.rgb * tex2D(_Illum, IN.uv_Illum).a;"
                     if after.count(old) != 1 or after.count('_Illum') != 5:
                         raise ValueError("Unexpected self-illumination shader layout")
                     after = after.replace(old, "o.Emission = tex.rgb * tex2D(_Illum, IN.uv_Illum).a;")
                     after = after.replace('_Illum', '_BumpMap')
+                    previous_generated.append(after)
+                    insertion = "    LOD 200\n"
+                    if after.count(insertion) != 1:
+                        raise ValueError("Unexpected self-illumination shader LOD")
+                    vertex_pass = (HERE / "Illumin-Diffuse-VertexPass.txt").read_text(encoding="utf-8")
+                    after = after.replace(insertion, insertion + vertex_pass + "\n")
                 if name == "Camera-DepthTexture.shader":
                     # The game's D3D9 replacement writes view-space depth/far
                     # to every output channel. Use the modern foliage variants
@@ -66,7 +72,7 @@ def prepare(assets):
             else:
                 raise ValueError(f"Unknown shader variant {variant}")
             original_hash = sha256(before.encode()).hexdigest()
-            if (original_hash != row["source_sha256_lf"] and before != previous_generated
+            if (original_hash != row["source_sha256_lf"] and before not in previous_generated
                     and (before != after or variant == "original-fixed-function")):
                 raise ValueError(f"Unexpected shader contents for {path.name}")
             if before != after:

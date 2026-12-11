@@ -1,0 +1,32 @@
+    // The authored Lobby map camera requests VertexLit. Surface shaders
+    // generate Forward and Deferred passes but no pass for this light mode.
+    Pass {
+        Name "PROJECTOR_VERTEX"
+        Tags { "LightMode" = "Vertex" }
+        CGPROGRAM
+        #pragma vertex vert
+        #pragma fragment frag
+        #include "UnityCG.cginc"
+
+        sampler2D _MainTex, _BumpMap;
+        float4 _MainTex_ST, _BumpMap_ST;
+        fixed4 _Color;
+
+        struct board_v2f {
+            float4 position : SV_POSITION;
+            float2 uv : TEXCOORD0;
+            float2 maskUV : TEXCOORD1;
+        };
+        board_v2f vert(appdata_base input) {
+            board_v2f output;
+            output.position = UnityObjectToClipPos(input.vertex);
+            output.uv = TRANSFORM_TEX(input.texcoord, _MainTex);
+            output.maskUV = TRANSFORM_TEX(input.texcoord, _BumpMap);
+            return output;
+        }
+        fixed4 frag(board_v2f input) : SV_Target {
+            fixed4 grid = tex2D(_MainTex, input.uv);
+            return fixed4(grid.rgb * tex2D(_BumpMap, input.maskUV).a, grid.a * _Color.a);
+        }
+        ENDCG
+    }

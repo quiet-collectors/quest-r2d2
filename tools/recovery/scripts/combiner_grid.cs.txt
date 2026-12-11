@@ -1,0 +1,62 @@
+	private static Vector3Int CellAt(Vector3 position, Vector3 origin, Vector3 cellSize)
+	{
+		Vector3 delta = position - origin;
+		return new Vector3Int(Mathf.FloorToInt(delta.x / cellSize.x),
+			Mathf.FloorToInt(delta.y / cellSize.y), Mathf.FloorToInt(delta.z / cellSize.z));
+	}
+
+	private Vector3[] CalculateMinMax(GameObject[] objects, int pos)
+	{
+		Vector3 min = objects[0].transform.position;
+		Vector3 max = min;
+		for (int i = 1; i < objects.Length; i++)
+		{
+			Vector3 point = objects[i].transform.position;
+			min = Vector3.Min(min, point);
+			max = Vector3.Max(max, point);
+		}
+		Vector3 offset = gridOffsets[pos];
+		Vector3 origin = min - new Vector3(Mathf.Abs(offset.x), Mathf.Abs(offset.y), Mathf.Abs(offset.z));
+		return new[] { origin, max };
+	}
+
+	public int[] GetGridSize(int pos)
+	{
+		Vector3[] bounds = GetMinMax(pos);
+		// The maximum is itself an object position and belongs to a cell,
+		// including when all objects share a coordinate or lie on a boundary.
+		Vector3Int size = CellAt(bounds[1], bounds[0], gridSizes[pos]) + Vector3Int.one;
+		return new[] { size.x, size.y, size.z, checked(size.x * size.y * size.z) };
+	}
+
+	private void CalculateGrid(int pos)
+	{
+		GameObject[] objects = gameObjects[pos];
+		Vector3[] bounds = CalculateMinMax(objects, pos);
+		gridsMinMax.Add(bounds);
+		int[] size = GetGridSize(pos);
+		int width = size[0], depth = size[2];
+		int plane = width * depth;
+		Vector3 origin = bounds[0], cellSize = gridSizes[pos];
+		var cells = grids[pos] = new List<GameObject>[size[3]];
+		foreach (GameObject item in objects)
+		{
+			Vector3Int cell = CellAt(item.transform.position, origin, cellSize);
+			int index = cell.x + cell.z * width + cell.y * plane;
+			if (cells[index] == null) cells[index] = new List<GameObject>();
+			cells[index].Add(item);
+		}
+		if (isEditor) return;
+		for (int index = 0; index < cells.Length; index++)
+		{
+			List<GameObject> members = cells[index];
+			if (members == null) continue;
+			var group = new GameObject(tagsToProcess[pos] + "_" + index);
+			group.transform.SetParent(ParentObject.transform, true);
+			var cell = new Vector3(index % width, index / plane, index / width % depth);
+			group.transform.position = origin + Vector3.Scale(cell, cellSize);
+			foreach (GameObject item in members)
+				item.transform.SetParent(group.transform, true);
+			if (members.Count > 1) CombinerUtility.Combine(group);
+		}
+	}

@@ -208,6 +208,12 @@ def normalize_source(name, source):
         begin = source.index("\tpublic static Mesh Combine(")
         end = source.index("\tprivate static void Copy(", begin)
         source = source[:begin] + (HERE / "mesh_combine_method.cs.txt").read_text(encoding="utf-8") + "\n" + source[end:]
+    if name == "Combiner":
+        begin = source.index("\tprivate void CalculateGrid(int pos)")
+        public_methods = source[source.index("\tpublic void Rebuild()", begin):source.index("\tpublic int[] GetGridSize(int pos)", begin)]
+        end = source.index("\tpublic GameObject[] GetGameObjectsByPos(int pos)", begin)
+        grid = (HERE / "combiner_grid.cs.txt").read_text(encoding="utf-8")
+        source = source[:begin] + grid + "\n" + public_methods + source[end:]
     if name == "WigDisabler":
         # Unity calls OnEnable before Start on the newly activated hair object.
         lookup = "\t\t_mr = base.gameObject.GetComponent(typeof(MeshRenderer)) as MeshRenderer;\n"

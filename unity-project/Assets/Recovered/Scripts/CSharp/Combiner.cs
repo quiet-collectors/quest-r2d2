@@ -84,73 +84,67 @@ public class Combiner : MonoBehaviour
 		}
 	}
 
-	private void CalculateGrid(int pos)
+	private static Vector3Int CellAt(Vector3 position, Vector3 origin, Vector3 cellSize)
 	{
-		GameObject[] array = gameObjects[pos];
-		gridsMinMax.Add(CalculateMinMax(array, pos));
-		Vector3[] minMax = GetMinMax(pos);
-		int[] gridSize = GetGridSize(pos);
-		int num = gridSize[0];
-		int num2 = gridSize[2];
-		int num3 = gridSize[3];
-		grids[pos] = new List<GameObject>[num3];
-		for (int i = 0; i < array.Length; i++)
-		{
-			Vector3 vector = array[i].transform.position - minMax[0];
-			int num4 = (int)Mathf.Floor(vector.x / gridSizes[pos].x);
-			int num5 = (int)Mathf.Floor(vector.y / gridSizes[pos].y);
-			int num6 = (int)Mathf.Floor(vector.z / gridSizes[pos].z);
-			if (grids[pos][num4 + num5 * num2 + num6 * num] == null)
-			{
-				grids[pos][num4 + num5 * num2 + num6 * num] = new List<GameObject>();
-			}
-			grids[pos][num4 + num5 * num2 + num6 * num].Add(array[i]);
-		}
-		for (int j = 0; j < grids[pos].Length; j++)
-		{
-			if (grids[pos][j] == null || grids[pos][j].Count <= 0)
-			{
-				continue;
-			}
-			Vector3 vector2 = grids[pos][j][0].transform.position - minMax[0];
-			if (!isEditor)
-			{
-				GameObject gameObject = new GameObject();
-				gameObject.transform.parent = ParentObject.transform;
-				gameObject.name = tagsToProcess[pos] + "_" + j;
-				Transform obj = gameObject.transform;
-				Vector3 position = new Vector3(minMax[0].x + Mathf.Floor(vector2.x / gridSizes[pos].x) * gridSizes[pos].x, minMax[0].y + Mathf.Floor(vector2.y / gridSizes[pos].y) * gridSizes[pos].y, minMax[0].z + Mathf.Floor(vector2.z / gridSizes[pos].z) * gridSizes[pos].z);
-				obj.position = position;
-				for (int k = 0; k < grids[pos][j].Count; k++)
-				{
-					grids[pos][j][k].transform.parent = gameObject.transform;
-				}
-				if (grids[pos][j].Count > 1)
-				{
-					CombinerUtility.Combine(gameObject);
-				}
-			}
-		}
+		Vector3 delta = position - origin;
+		return new Vector3Int(Mathf.FloorToInt(delta.x / cellSize.x),
+			Mathf.FloorToInt(delta.y / cellSize.y), Mathf.FloorToInt(delta.z / cellSize.z));
 	}
 
-	private Vector3[] CalculateMinMax(GameObject[] gos, int pos)
+	private Vector3[] CalculateMinMax(GameObject[] objects, int pos)
 	{
-		if (gos == null || gos.Length == 0)
+		Vector3 min = objects[0].transform.position;
+		Vector3 max = min;
+		for (int i = 1; i < objects.Length; i++)
 		{
-			return null;
+			Vector3 point = objects[i].transform.position;
+			min = Vector3.Min(min, point);
+			max = Vector3.Max(max, point);
 		}
-		Vector3 vector = new Vector3(gos[0].transform.position.x, gos[0].transform.position.y, gos[0].transform.position.z);
-		Vector3 vector2 = new Vector3(gos[0].transform.position.x - Mathf.Abs(gridOffsets[pos].x), gos[0].transform.position.y - Mathf.Abs(gridOffsets[pos].y), gos[0].transform.position.z - Mathf.Abs(gridOffsets[pos].z));
-		for (int i = 1; i < gos.Length; i++)
+		Vector3 offset = gridOffsets[pos];
+		Vector3 origin = min - new Vector3(Mathf.Abs(offset.x), Mathf.Abs(offset.y), Mathf.Abs(offset.z));
+		return new[] { origin, max };
+	}
+
+	public int[] GetGridSize(int pos)
+	{
+		Vector3[] bounds = GetMinMax(pos);
+		// The maximum is itself an object position and belongs to a cell,
+		// including when all objects share a coordinate or lie on a boundary.
+		Vector3Int size = CellAt(bounds[1], bounds[0], gridSizes[pos]) + Vector3Int.one;
+		return new[] { size.x, size.y, size.z, checked(size.x * size.y * size.z) };
+	}
+
+	private void CalculateGrid(int pos)
+	{
+		GameObject[] objects = gameObjects[pos];
+		Vector3[] bounds = CalculateMinMax(objects, pos);
+		gridsMinMax.Add(bounds);
+		int[] size = GetGridSize(pos);
+		int width = size[0], depth = size[2];
+		int plane = width * depth;
+		Vector3 origin = bounds[0], cellSize = gridSizes[pos];
+		var cells = grids[pos] = new List<GameObject>[size[3]];
+		foreach (GameObject item in objects)
 		{
-			vector2.x = Mathf.Max(vector2.x, gos[i].transform.position.x);
-			vector2.y = Mathf.Max(vector2.y, gos[i].transform.position.y);
-			vector2.z = Mathf.Max(vector2.z, gos[i].transform.position.z);
-			vector.x = Mathf.Min(vector.x, gos[i].transform.position.x - Mathf.Abs(gridOffsets[pos].x));
-			vector.y = Mathf.Min(vector.y, gos[i].transform.position.y - Mathf.Abs(gridOffsets[pos].y));
-			vector.z = Mathf.Min(vector.z, gos[i].transform.position.z - Mathf.Abs(gridOffsets[pos].z));
+			Vector3Int cell = CellAt(item.transform.position, origin, cellSize);
+			int index = cell.x + cell.z * width + cell.y * plane;
+			if (cells[index] == null) cells[index] = new List<GameObject>();
+			cells[index].Add(item);
 		}
-		return new Vector3[2] { vector, vector2 };
+		if (isEditor) return;
+		for (int index = 0; index < cells.Length; index++)
+		{
+			List<GameObject> members = cells[index];
+			if (members == null) continue;
+			var group = new GameObject(tagsToProcess[pos] + "_" + index);
+			group.transform.SetParent(ParentObject.transform, true);
+			var cell = new Vector3(index % width, index / plane, index / width % depth);
+			group.transform.position = origin + Vector3.Scale(cell, cellSize);
+			foreach (GameObject item in members)
+				item.transform.SetParent(group.transform, true);
+			if (members.Count > 1) CombinerUtility.Combine(group);
+		}
 	}
 
 	public void Rebuild()
@@ -161,22 +155,6 @@ public class Combiner : MonoBehaviour
 	public Vector3[] GetMinMax(int pos)
 	{
 		return gridsMinMax[pos];
-	}
-
-	public int[] GetGridSize(int pos)
-	{
-		Vector3[] minMax = GetMinMax(pos);
-		Vector3 vector = minMax[1] - minMax[0];
-		int num = (int)Mathf.Ceil(vector.x / gridSizes[pos].x);
-		int num2 = (int)Mathf.Ceil(vector.y / gridSizes[pos].y);
-		int num3 = (int)Mathf.Ceil(vector.z / gridSizes[pos].z);
-		return new int[4]
-		{
-			num,
-			num2,
-			num3,
-			num * num2 * num3
-		};
 	}
 
 	public GameObject[] GetGameObjectsByPos(int pos)
