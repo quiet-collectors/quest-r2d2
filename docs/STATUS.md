@@ -1,5 +1,9 @@
 # Status — 2026-12-11
 
+## Windows and Flashpoint installers
+
+[Release r14](https://github.com/quiet-collectors/quest-r2d2/releases/tag/r14) pairs the in-development Windows Player 14 with a separate Flashpoint Infinity 14.0.3 installer. Both downloaded assets matched their tested SHA-256 values. The Windows installation matched all 218 portable files. A second run verified them and a different existing copy was preserved. The Flashpoint installer passed install, repeat install and restore in isolated databases for a downloaded and an uncached game. It refused a custom command. These tests cover installation on the test PC. The gameplay runs below cover the original repair and Player 14 separately. [Setup verification](../evidence/2026-12-11/installers/verification.json)
+
 **Stage 1 accepted on 11 December 2026.** All three cold launches of the installed graphics repair passed ship selection → mission card → Start → playable level. C01 covered Asajj/mission 2, C02 and C03 covered Anakin/mission 1, and C03 followed live rollback and clean reinstallation. In the final offline run the player won mission 1, returned to the lobby and entered mission 2. The original Flashpoint game now serves as the Stage 2 reference.
 
 ## Modern Windows port

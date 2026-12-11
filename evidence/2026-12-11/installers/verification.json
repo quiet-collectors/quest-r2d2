@@ -1,0 +1,92 @@
+{
+  "release": "r14",
+  "date": "2026-12-11",
+  "scope": "Windows x64. Both installers ran side by side with their command-line install handlers in isolated paths. Flashpoint cases use real 14.0.3 Infinity components and small synthetic databases. SHA-256 verified on both release assets downloaded from GitHub. See the gameplay records for separate live playthroughs.",
+  "tests": {
+    "windows": {
+      "file": "QuestForR2D2-Windows-Setup.exe",
+      "bytes": 84743168,
+      "github_readback_sha256": "58607e19541748e5db9f803605a81289849941f87a2d9f16f4149c7baba47275",
+      "checks": {
+        "setup_sha256": "58607e19541748e5db9f803605a81289849941f87a2d9f16f4149c7baba47275",
+        "embedded_zip_sha256": "6076a4bf7c907347dc4baed89ac896b8f7f36c20f300d9d0ccea7c8ce88468ca",
+        "verified_files": 218,
+        "launch_path": "QuestForR2D2/QuestForR2D2.exe",
+        "installation_in_unicode_path": true,
+        "second_install_exact_match": true,
+        "different_installation_preserved": true,
+        "scope": "Same executable install handler invoked with --install, on isolated Windows folders. Game execution checks are recorded for the identical Player 14 distribution."
+      }
+    },
+    "flashpoint": {
+      "file": "QuestForR2D2-Flashpoint-Setup.exe",
+      "bytes": 23626752,
+      "github_readback_sha256": "72ab9f2d89f3d0f71b0beaef7739d2302fc7287b2413efed19ef37e7e6117af2",
+      "checks": {
+        "status": "passed",
+        "cases": {
+          "pending": {
+            "local_pack_id": 158842,
+            "calls": [
+              {
+                "action": "install",
+                "exit": 0
+              },
+              {
+                "action": "install",
+                "exit": 0
+              },
+              {
+                "action": "rollback",
+                "exit": 0
+              }
+            ],
+            "installed_bundle_verified": true,
+            "second_install_preserved_profile": true,
+            "original_database_restored": true,
+            "unrelated_data_preserved": true,
+            "archived_profile_verified": true,
+            "game_zip": "embedded archive installed, then archived",
+            "status": "passed"
+          },
+          "downloaded": {
+            "local_pack_id": 158789,
+            "calls": [
+              {
+                "action": "install",
+                "exit": 0
+              },
+              {
+                "action": "install",
+                "exit": 0
+              },
+              {
+                "action": "rollback",
+                "exit": 0
+              }
+            ],
+            "installed_bundle_verified": true,
+            "second_install_preserved_profile": true,
+            "original_database_restored": true,
+            "unrelated_data_preserved": true,
+            "archived_profile_verified": true,
+            "game_zip": "pre-existing archive retained",
+            "status": "passed"
+          },
+          "unknown": {
+            "local_pack_id": 158842,
+            "calls": [
+              {
+                "action": "install",
+                "exit": 1
+              }
+            ],
+            "rejected_without_changing_game": true,
+            "status": "passed"
+          }
+        },
+        "setup_sha256": "72ab9f2d89f3d0f71b0beaef7739d2302fc7287b2413efed19ef37e7e6117af2"
+      }
+    }
+  }
+}

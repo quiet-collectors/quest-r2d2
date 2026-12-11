@@ -1,5 +1,9 @@
 # Persistent launch for this game only
 
+For the downloadable setup program, follow the [player guide](../../README.md#flashpoint-setup).
+Use its **Restore** button for installations created there. The commands below
+describe the earlier external-receipt workflow on a pre-downloaded installation.
+
 This installs the tested graphics-path candidate; it does not by itself satisfy
 the gameplay acceptance criteria. The real game card keeps its existing ID,
 Data Pack, original Launcher URL and original GameZIP bytes.
@@ -14,7 +18,7 @@ The installer creates:
   an absolute-path host command, original Unity 2.x plugin path and the same
   temporary registry selection as the original SecurePlayer template.
 
-The row helper changes only `game_data.id=158789` for game
+On the reference PC the row helper changes only `game_data.id=158789` for game
 `d66ca361-8381-2257-70e7-1157e1ef6bd2`: `applicationPath` becomes
 `FPSoftware\FlashpointSecurePlayer.exe`; `launchCommand` becomes
 `quest_r2d2_fixed http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html`.

@@ -1,5 +1,13 @@
 # Session handoff
 
+## Distribution
+
+Use the [private release page](https://github.com/quiet-collectors/quest-r2d2/releases/latest) for players with repository access. The two r14 installers and the updated English [installation guide](../README.md) cover Windows x64 Player 14 and the original Unity Web Player game in Flashpoint Infinity 14.0.3. See [packaging commands](../tools/release/README.md), [release copy](../releases/r14.md) and [installer checks and hashes](../evidence/2026-12-11/installers/verification.json). Next portability check is a second PC with a clean Infinity 14.0.3 catalog.
+
+The original live installation passed a read-only check after the row helpers changed. Keep using `evidence/2026-12-11/persistent-reapply/installation.json` there. GUI installations use `FPSoftware/QuestR2D2-install` under the selected root. The installer verifies the active pack by UUID and original metadata across different local database IDs and refuses unrelated existing hosts.
+
+## Gameplay reference
+
 Stage 1 is accepted. Three independent cold starts, clean reinstallation, both starting sides and an offline victory → lobby → second mission all passed on the user's Windows machine. Use the existing Flashpoint game as the playability reference while recovering the Unity project, standalone Windows build and local saves. Begin with [STATUS](STATUS.md).
 
 ## Modern Windows project

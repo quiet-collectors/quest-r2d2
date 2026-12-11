@@ -12,12 +12,11 @@ from pathlib import Path
 import shutil
 import sqlite3
 import stat
-import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
 from prepare_d3d11_candidate import CONFIG_SHA256, DIAGNOSTIC_CONFIG_SHA256, DLL_SHA256, PERSISTENT_CANDIDATE_DIR, ROOT
-from manage_game_launch import assert_closed
+from manage_game_launch import assert_closed, run as run_game_launch, write_json
 
 GAME_ID = 'd66ca361-8381-2257-70e7-1157e1ef6bd2'
 PACK_NAME = GAME_ID + '-1711285296243.zip'
@@ -37,12 +36,7 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 def save(path, data):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + '.writing')
-    if temporary.exists():
-        raise ValueError(f'Unexpected interrupted metadata write: {temporary}')
-    temporary.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
-    temporary.replace(path)
+    write_json(path, data)
 
 def checked_child(path, root):
     path = path.absolute(); root = root.resolve()
@@ -66,7 +60,7 @@ def source_manifest():
             raise ValueError('Unsafe source manifest path')
     return m
 
-def verify_inputs(fp, candidate, browser_manifest):
+def verify_inputs(fp, candidate, browser_manifest, *, require_pack=True):
     source = fp / browser_manifest['source_relative']
     for row in browser_manifest['files']:
         path = checked_child(source / row['path'], source)
@@ -75,15 +69,15 @@ def verify_inputs(fp, candidate, browser_manifest):
     for name, digest in {'D3D9.dll': DLL_SHA256, 'dgVoodoo.conf': CONFIG_SHA256}.items():
         if not (candidate / name).is_file() or sha(candidate / name) != digest:
             raise ValueError(f'Unexpected graphics candidate: {candidate / name}')
-    verify_game_runtime(fp)
+    verify_game_runtime(fp, require_pack=require_pack)
     return source
 
-def verify_game_runtime(fp):
+def verify_game_runtime(fp, *, require_pack=True):
     secure_player = fp / 'FPSoftware/FlashpointSecurePlayer.exe'
     if not secure_player.is_file() or sha(secure_player) != SECURE_PLAYER_HASH:
         raise ValueError('SecurePlayer executable differs from the verified installation')
     pack = fp / 'Data/Games' / PACK_NAME
-    if not pack.is_file() or sha(pack) != PACK_HASH:
+    if require_pack and (not pack.is_file() or sha(pack) != PACK_HASH):
         raise ValueError('Original active GameZIP hash mismatch')
     runtime = fp / 'FPSoftware/BrowserPlugins/UnityWebPlayer/Unity3d2.x'
     for relative, digest in RUNTIME.items():
@@ -120,13 +114,7 @@ def write_profile(destination):
     return write_fresh_profile_preferences(profile, destination / 'Downloads')
 
 def call_db(mode, fp, receipt):
-    helper = Path(__file__).with_name('manage_game_launch.py')
-    if not helper.is_file(): raise ValueError('Row-specific database helper is missing')
-    command = [sys.executable, str(helper), mode, '--flashpoint', str(fp), '--receipt', str(receipt)]
-    result = subprocess.run(command, capture_output=True, text=True)
-    if result.stdout: print(result.stdout.strip())
-    if result.returncode:
-        raise ValueError(f'Database helper {mode} failed: {result.stderr.strip()}')
+    print(json.dumps(run_game_launch(mode, fp, receipt), indent=2))
 
 def receipt_targets(receipt, fp, receipt_path):
     destination = checked_child(fp / 'FPSoftware/QuestR2D2', fp)
@@ -163,14 +151,14 @@ def verify_installed(receipt, fp, receipt_path, check_db=True):
     return dict(checked_utc=now(), all_owned_files_match=True, original_pack_and_runtime_match=True,
                 database_checked=check_db, scope='Disk/row verification only; not a runtime or gameplay test')
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--mode', required=True, choices=['install', 'check', 'rollback'])
     ap.add_argument('--flashpoint-root', type=Path, default=Path('D:/Flashpoint'))
     ap.add_argument('--candidate-dir', type=Path, default=PERSISTENT_CANDIDATE_DIR)
     ap.add_argument('--receipt', required=True, type=Path)
     ap.add_argument('--database-backup', type=Path)
-    args = ap.parse_args(); fp = args.flashpoint_root.resolve(); receipt_path = args.receipt.resolve()
+    args = ap.parse_args(argv); fp = args.flashpoint_root.resolve(); receipt_path = args.receipt.resolve()
     destination = checked_child(fp / 'FPSoftware/QuestR2D2', fp)
     template = checked_child(fp / 'FPSoftware/FlashpointSecurePlayerConfigs' / (TEMPLATE_NAME + '.config'), fp)
     backups = fp / 'FPSoftware/QuestR2D2-backups'

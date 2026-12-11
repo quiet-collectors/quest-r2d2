@@ -1,6 +1,6 @@
 # Quest for R2-D2 scoped graphics experiment
 
-Status: graphics-path candidate with positive runtime observations; see STATUS for outstanding acceptance tests. Preparation tools leave Flashpoint unchanged. `manage_persistent_install.py` explicitly installs a separate QuestR2D2 host/template and changes only the selected game's two launch fields. It does not replace Windows DLLs, drivers, or the shared browser/Unity runtime. At launch, SecurePlayer performs the same temporary Unity registry selection as the original template.
+The [accepted Flashpoint repair](../../docs/STATUS.md) is available in [Flashpoint Setup](../../README.md#flashpoint-setup). It creates a separate QuestR2D2 host and template for this game's active pack. The [row helper](GAME_LAUNCH_OVERRIDE.md) changes the two launch fields and can register an uncached original pack. SecurePlayer performs the same temporary Unity registry selection as the original template.
 
 The diagnostic investigation reported a first-chance access violation in `dxilconv.dll` while using D3D9On12. The experiment changes the graphics implementation used by the same legacy Web Player; it must keep the game bytes, Info behavior, character and mission route fixed. See the current STATUS and experiment log for runtime evidence.
 
