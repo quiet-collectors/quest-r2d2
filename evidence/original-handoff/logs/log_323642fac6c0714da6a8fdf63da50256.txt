@@ -1,0 +1,113 @@
+261211 13:11:56 ------------------------------------------------------------
+261211 13:11:56 Instance starting, version 2.6.1f3_31223
+261211 13:11:56 Datafile http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/LegoStarWars-QuestForR2D2-1.7.3c-en.unity3d?config=config.xml&starWarText=text.png&trivia=trivia.xml&be=Info&retUrl=&obiwanURL=&anakinURL=&asajjURL=&dookuURL=
+web: player version 2.6.1f3
+Direct3D:
+    Version:  Direct3D 9.0c [igd10iumd32.dll 31.0.101.4502]
+    Renderer: Intel(R) Iris(R) Xe Graphics
+    Vendor:   Intel
+    VRAM:     1024 MB
+web: load mono
+web: start, src=LegoStarWars-QuestForR2D2-1.7.3c-en.unity3d?config=config.xml&starWarText=text.png&trivia=trivia.xml&be=Info&retUrl=&obiwanURL=&anakinURL=&asajjURL=&dookuURL= abs=http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/LegoStarWars-QuestForR2D2-1.7.3c-en.unity3d?config=config.xml&starWarText=text.png&trivia=trivia.xml&be=Info&retUrl=&obiwanURL=&anakinURL=&asajjURL=&dookuURL=
+Player: init engine
+ web: sucessfully initialized
+261211 13:11:57 loader: start ok
+web: parent window change: 1080a 1500x1000
+261211 13:11:58 Times: download 0.2 load 1.3
+Default GameObject BitMask: Entities already registered
+ 
+(Filename: ..\..\Runtime\BaseClasses\Tags.cpp Line: 150)
+
+desktop: 2520x1680 120Hz; virtual: 2520x1680 at 0,0
+      Warning. Strings not loaded yet. (trying to get one)
+UnityEngine.Debug:Log(Object)
+Strings:Get(StringConsts)
+LocalizeText:setText()
+LocalizeText:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Warning. Strings not loaded yet. (trying to get one)
+UnityEngine.Debug:Log(Object)
+Strings:Get(StringConsts)
+LocalizeText:setText()
+LocalizeText:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Loading XML file from parameter (config.xml)
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+       Start Load Trivia (trivia.xml)
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:LoadTrivia()
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Should load PNG: text.png
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:LoadStarWarsText()
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+_starWarsTextWWW.progress is 1
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Load Splash
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+     Total Object count 2674 (Before unload 1548)
+Cannot find the sound TriviaMouseOver on the array list of sounds.
+UnityEngine.Debug:LogWarning(Object)
+SoundList:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Cannot find the sound TriviaRight on the array list of sounds.
+UnityEngine.Debug:LogWarning(Object)
+SoundList:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Cannot find the sound TriviaWrong on the array list of sounds.
+UnityEngine.Debug:LogWarning(Object)
+SoundList:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+<getloginurl send> <root method="getloginurl"></root>
+UnityEngine.Debug:Log(Object)
+LegoBackEndGetURLs:GetURLsStart(String)
+LegoBackEndGetURLs:GetURLs(String, LegoBackEndCallbackStr)
+LegoBackEnd:GetURLs(LegoBackEndCallbackStr)
+GuiSplashManager:onSplashGone()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Star Wars Text setted. 1.5
+UnityEngine.Debug:Log(Object)
+StarWarsTextDynamicSetter:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+       Total Object count 15300 (Before unload 15160)
+[BackEnd][getURLs] Error: True
+UnityEngine.Debug:Log(Object)
+LegoBackEndCommand:Update()
+LegoBackEnd:Update()
+BackEnd:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Total Object count 15331 (Before unload 15331)
