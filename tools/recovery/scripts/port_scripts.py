@@ -1,0 +1,177 @@
+"""Generate Unity 6 game scripts from the hash-checked recovered source snapshot."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / "tools/recovery/offline"))
+from portable_sources import adapt
+
+
+def guid(family, class_name):
+    identity = f"quest-r2d2:script:Assembly - {family}.dll:{class_name}"
+    return hashlib.md5(identity.encode("utf-8")).hexdigest()
+
+
+def normalize_source(name, source):
+    # ILSpy emits a literal .ctor call when the old compiler wrote value-type
+    # fields by address first. C# invokes the parameterless base constructor.
+    source = source.replace("\t\tbase._002Ector();\n", "")
+    if name == "Cell":
+        source = source.replace("ref Vector3 reference = ref pos;\n\t\treference = new Vector3(x, y, z);",
+                                "pos = new Vector3(x, y, z);")
+    if name == "GuiObject":
+        source = source.replace("public Vector2 pivot = pivot;", "public Vector2 pivot;")
+    if name == "Strings":
+        source = source.replace("internal class Strings", "public class Strings : MonoBehaviour")
+    if name == "GuiCharSelManager":
+        source = source.replace("ParticleEmitter", "QuestLegacyEmitter")
+    if name == "DragRigidbody":
+        # Translate the original Boo iterator's MoveNext into its C# coroutine.
+        source = source.replace("using Boo.Lang;\nusing Boo.Lang.Runtime;\n", "")
+        begin = source.index("\t[Serializable]")
+        source = source[:begin] + source[source.index("\tpublic float spring;", begin):]
+        source = source.replace('object target = gameObject.AddComponent("Rigidbody");',
+                                'Rigidbody target = gameObject.AddComponent<Rigidbody>();')
+        source = source.replace('(SpringJoint)gameObject.AddComponent("SpringJoint")',
+                                'gameObject.AddComponent<SpringJoint>()')
+        source = source.replace('RuntimeServices.SetProperty(target, "isKinematic", true);',
+                                'target.isKinematic = true;')
+        source = source.replace("return new DragObject_00241(distance, this).GetEnumerator();", """Rigidbody body = springJoint.connectedBody;
+        float oldDrag = body.linearDamping;
+        float oldAngularDrag = body.angularDamping;
+        body.linearDamping = drag;
+        body.angularDamping = angularDrag;
+        Camera mainCamera = FindCamera();
+        while (Input.GetMouseButton(0))
+        {
+            springJoint.transform.position = mainCamera.ScreenPointToRay(Input.mousePosition).GetPoint(distance);
+            yield return null;
+        }
+        if (springJoint.connectedBody)
+        {
+            springJoint.connectedBody.linearDamping = oldDrag;
+            springJoint.connectedBody.angularDamping = oldAngularDrag;
+            springJoint.connectedBody = null;
+        }""")
+    # These are Unity 2.x component accessors. Raycast and collision hit
+    # structures still expose their collider/rigidbody properties in Unity 6.
+    for member, component in (("renderer", "Renderer"), ("animation", "Animation"),
+                              ("camera", "Camera"), ("light", "Light")):
+        source = re.sub(r"\." + member + r"\b", ".GetComponent<" + component + ">()", source)
+    for member, component in (("rigidbody", "Rigidbody"), ("collider", "Collider")):
+        source = re.sub(r"(?<!\bhit)(?<!\bhitInfo)\." + member + r"\b",
+                        ".GetComponent<" + component + ">()", source)
+    if name in ("MouseOrbit", "SmoothLookAt"):
+        source = re.sub(r"\brigidbody\b", "GetComponent<Rigidbody>()", source)
+    if name == "DragRigidbody":
+        source = source.replace("if ((bool)camera)", "if (GetComponent<Camera>())")
+        source = source.replace("return camera;", "return GetComponent<Camera>();")
+    source = source.replace("Camera.mainCamera", "Camera.main")
+    source = source.replace("mipmap: false", "mipChain: false")
+    source = source.replace("distance: distance, layerMask:", "maxDistance: distance, layerMask:")
+    source = re.sub(r'\.AddComponent\("(SoundList|SoundManager|MeshRenderer)"\)',
+                    r".AddComponent<\1>()", source)
+    if name == "Water":
+        # FlareLayer was removed. The built-in renderer now handles lens
+        # flares in cameras without a separate component on the camera.
+        source = re.sub(r'^\s*\w+\.gameObject\.AddComponent\("FlareLayer"\);$', '', source, flags=re.M)
+    if name == "LegoBackEndHttpUtil":
+        source = source.replace("www.data", "www.text")
+    if name == "MeshCombineUtility":
+        begin = source.index("\tpublic static Mesh Combine(")
+        end = source.index("\tprivate static void Copy(", begin)
+        source = source[:begin] + (HERE / "mesh_combine_method.cs.txt").read_text(encoding="utf-8") + "\n" + source[end:]
+    if name in ("Particle", "test2"):
+        source = source.replace(".particleEmitter", ".GetComponent<QuestLegacyEmitter>()")
+    source = source.replace("Application.LoadLevel(", "UnityEngine.SceneManagement.SceneManager.LoadScene(")
+    source = source.replace("Application.loadedLevelName", "UnityEngine.SceneManagement.SceneManager.GetActiveScene().name")
+    # All scenes ship inside the install; the old Web Player stream has no
+    # asynchronous download phase in a standalone Windows player.
+    source = re.sub(r"Application\.GetStreamProgressForLevel\(([\w.]+)\)",
+                    r"(Application.CanStreamedLevelBeLoaded(\1) ? 1f : 0f)", source)
+    return source
+
+
+def extract_shader_assets(name, source, out):
+    if name not in ("BlurEffect", "GlowEffect", "ImageEffects"):
+        return source
+    shaders = {}
+    literals = re.compile(r'"Shader (?:\\.|[^"\\])*"')
+    for match in list(literals.finditer(source)):
+        text = json.loads(match.group())
+        shader_name = re.match(r'^Shader "([^"]+)"', text)[1]
+        resource = f"QuestImageEffects/{shader_name}"
+        asset = out / "CSharp/Resources" / (resource + ".shader")
+        asset.parent.mkdir(parents=True, exist_ok=True)
+        # Unity's former rectangle texture used normalized sample coordinates
+        # at these call sites; Unity 6 RenderTextures are two-dimensional.
+        text = text.replace(", RECT)", ", 2D)").replace('Shader "' + shader_name + '"',
+                                                      'Shader "Hidden/QuestR2D2/' + shader_name + '"', 1)
+        asset.write_text(text.rstrip() + "\n", encoding="utf-8", newline="\n")
+        asset.with_suffix(".shader.meta").write_text(
+            "fileFormatVersion: 2\nguid: " + guid("CSharp", resource) + "\nShaderImporter:\n  externalObjects: {}\n"
+            "  defaultTextures: []\n  nonModifiableTextures: []\n  userData:\n  assetBundleName:\n  assetBundleVariant:\n",
+            encoding="utf-8", newline="\n")
+        shaders[match.group()] = '"' + resource + '"'
+    for literal, resource in shaders.items():
+        source = source.replace(literal, resource)
+    source = re.sub(r'new Material\((blurMatString|compositeMatString|"QuestImageEffects/\w+")\)',
+                    r"new Material(Resources.Load<Shader>(\1))", source)
+    # These shaders are now imported assets. Drop legacy disposal/hide operations
+    # on their shader objects, retaining all material lifetime operations.
+    source = re.sub(r'^\s*(?:Object\.DestroyImmediate\([^;]+\.shader\);|\w+(?:\[.+?\])?\.shader\.hideFlags = [^;]+;)$',
+                    "", source, flags=re.M)
+    return source
+
+
+def generate(out):
+    original = ROOT / "legacy/recovered-source"
+    out.mkdir(parents=True, exist_ok=False)
+    for family in ("CSharp", "UnityScript"):
+        index = json.loads((original / (family + ".identity.json")).read_text(encoding="utf-8"))
+        for file_name, digest in index["source_sha256_lf"].items():
+            if file_name.startswith("Properties/"):
+                continue
+            relative = Path(file_name)
+            source = (original / family / relative).read_text(encoding="utf-8")
+            if hashlib.sha256(source.encode()).hexdigest() != digest:
+                raise ValueError(f"Original source has changed: {family}/{file_name}")
+            name = relative.stem
+            if family == "CSharp":
+                source = adapt(name, source)
+            source = normalize_source(name, source)
+            source = extract_shader_assets(name, source, out)
+            output = out / family / relative
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(source, encoding="utf-8", newline="\n")
+            meta = "fileFormatVersion: 2\nguid: " + guid(family, name) + """
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData:
+  assetBundleName:
+  assetBundleVariant:
+"""
+            output.with_suffix(".cs.meta").write_text(meta, encoding="utf-8", newline="\n")
+    # FPSWalker and SmoothFollow exist under the same names in both original
+    # assemblies. UnityScript is independent of the C# assembly.
+    asm = out / "UnityScript/eba9dc3acbb3a431f86d8b60d20f4fca.asmdef"
+    asm.write_text(json.dumps({"name": asm.stem, "autoReferenced": False}, indent=2) + "\n", encoding="utf-8")
+    asm.with_suffix(".asmdef.meta").write_text(
+        "fileFormatVersion: 2\nguid: " + guid("UnityScript", "assembly-definition") +
+        "\nAssemblyDefinitionImporter:\n  externalObjects: {}\n  userData:\n  assetBundleName:\n  assetBundleVariant:\n",
+        encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=ROOT / "unity-project/Assets/Recovered/Scripts")
+    generate(parser.parse_args().out)

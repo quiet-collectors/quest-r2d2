@@ -1,0 +1,55 @@
+{
+  "recover_sources": {
+    "clean_regeneration_equal": true,
+    "file_count": 460,
+    "tree_sha256_sorted_json": "78b9f5cc886f8a28d28c0b61d21984073bc67c5c6f47943517a8248b1f396ec0"
+  },
+  "port_scripts": {
+    "clean_regeneration_equal": true,
+    "file_count": 930,
+    "tree_sha256_sorted_json": "27b2edb2792da54c732791237730e7092ddd1f1dc605f4739d6a04671e6dafdc"
+  },
+  "toolchain": {
+    "unity_version": "6000.3.30f1 Windows",
+    "module_source": "Official Unity Editor installer extracted Editor/Data/Managed/UnityEngine",
+    "engine_coremodule_sha256": "7ed1bac459714b2c8c47225b022a091acfde1fd4e87f0ccba2fa2c9d7d188376",
+    "dotnet_sdk": "10.0.405",
+    "csc_sha256": "74086c14eeabdd5d9ab7e071c39b2a83ce05e8d232a1aab95009ab56f50412cf",
+    "framework": "Microsoft NETStandard.Library.Ref 2.1.0",
+    "framework_package_sha256": "46ea2fcbd10a817685b85af7ce0c397d12944bdc81209e272de1e05efd33c78a",
+    "framework_netstandard_sha256": "79a49049c360a3ff282e747c311fcd567834efde564a96689872564164756e84"
+  },
+  "compile": {
+    "UnityScript": {
+      "source_file_count": 6,
+      "reference_count": 203,
+      "compiler_exit_code": 0,
+      "errors": 0,
+      "warnings": {
+        "CS0618": 1
+      }
+    },
+    "CSharp": {
+      "source_file_count": 452,
+      "reference_count": 203,
+      "compiler_exit_code": 0,
+      "errors": 0,
+      "warnings": {
+        "CS0067": 2,
+        "CS0169": 44,
+        "CS0414": 5,
+        "CS0618": 195,
+        "CS0649": 30,
+        "CS1717": 54
+      }
+    },
+    "Editor": {
+      "source_file_count": 1,
+      "reference_count": 259,
+      "compiler_exit_code": 0,
+      "errors": 0,
+      "warnings": {}
+    }
+  },
+  "scope": "Managed compilation and clean regeneration. Editor scene import, shader compilation, player build and gameplay have separate acceptance criteria."
+}

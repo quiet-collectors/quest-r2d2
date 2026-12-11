@@ -1,0 +1,2162 @@
+{
+  "particles": [
+    {
+      "file": "level1",
+      "scene": "Scenes/FullGame/Lobby/Lobby.unity",
+      "id": 2151,
+      "class": 26,
+      "go_id": 2194,
+      "go_name": "AsajjParticle",
+      "size": 108,
+      "offset": 3899896,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2194
+        },
+        "m_Enabled": true,
+        "m_CastShadows": true,
+        "m_ReceiveShadows": true,
+        "m_LightmapIndex": 255,
+        "m_Materials": [
+          {
+            "m_FileID": 2,
+            "m_PathID": 211
+          }
+        ],
+        "m_LightmapTilingOffset": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_CameraVelocityScale": 1.0,
+        "m_StretchParticles": 0,
+        "m_LengthScale": 2.0,
+        "m_VelocityScale": 1.0,
+        "m_MaxParticleSize": 0.25,
+        "m_HeightCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_WidthCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_RotationCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "UV Animation": {
+          "x Tile": 1,
+          "y Tile": 1,
+          "cycles": 1.0
+        }
+      },
+      "resolved_refs": {
+        "materials": [
+          {
+            "file": "sharedassets2.assets",
+            "id": 211,
+            "guid": "7f293459d6e4047d5f84984899f8cbd5"
+          }
+        ]
+      }
+    },
+    {
+      "file": "level1",
+      "scene": "Scenes/FullGame/Lobby/Lobby.unity",
+      "id": 2152,
+      "class": 12,
+      "go_id": 2194,
+      "go_name": "AsajjParticle",
+      "size": 90,
+      "offset": 3900008,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2194
+        },
+        "Does Animate Color?": true,
+        "colorAnimation[0]": {
+          "rgba": 168293360
+        },
+        "colorAnimation[1]": {
+          "rgba": 3020666058
+        },
+        "colorAnimation[2]": {
+          "rgba": 4284130815
+        },
+        "colorAnimation[3]": {
+          "rgba": 1311535556
+        },
+        "colorAnimation[4]": {
+          "rgba": 169482778
+        },
+        "worldRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "sizeGrow": -0.10000000149011612,
+        "rndForce": {
+          "x": 0.20000000298023224,
+          "y": 0.20000000298023224,
+          "z": 0.20000000298023224
+        },
+        "force": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "damping": 3.0,
+        "stopSimulation": false,
+        "autodestruct": false
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "level1",
+      "scene": "Scenes/FullGame/Lobby/Lobby.unity",
+      "id": 2154,
+      "class": 26,
+      "go_id": 2153,
+      "go_name": "AnakinParticle",
+      "size": 108,
+      "offset": 3900184,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2153
+        },
+        "m_Enabled": true,
+        "m_CastShadows": true,
+        "m_ReceiveShadows": true,
+        "m_LightmapIndex": 255,
+        "m_Materials": [
+          {
+            "m_FileID": 2,
+            "m_PathID": 211
+          }
+        ],
+        "m_LightmapTilingOffset": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_CameraVelocityScale": 1.0,
+        "m_StretchParticles": 0,
+        "m_LengthScale": 2.0,
+        "m_VelocityScale": 1.0,
+        "m_MaxParticleSize": 0.25,
+        "m_HeightCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_WidthCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_RotationCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "UV Animation": {
+          "x Tile": 1,
+          "y Tile": 1,
+          "cycles": 1.0
+        }
+      },
+      "resolved_refs": {
+        "materials": [
+          {
+            "file": "sharedassets2.assets",
+            "id": 211,
+            "guid": "7f293459d6e4047d5f84984899f8cbd5"
+          }
+        ]
+      }
+    },
+    {
+      "file": "level1",
+      "scene": "Scenes/FullGame/Lobby/Lobby.unity",
+      "id": 2155,
+      "class": 12,
+      "go_id": 2153,
+      "go_name": "AnakinParticle",
+      "size": 90,
+      "offset": 3900296,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2153
+        },
+        "Does Animate Color?": true,
+        "colorAnimation[0]": {
+          "rgba": 168293360
+        },
+        "colorAnimation[1]": {
+          "rgba": 3020666058
+        },
+        "colorAnimation[2]": {
+          "rgba": 4284130815
+        },
+        "colorAnimation[3]": {
+          "rgba": 1311535556
+        },
+        "colorAnimation[4]": {
+          "rgba": 169482778
+        },
+        "worldRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "sizeGrow": -0.10000000149011612,
+        "rndForce": {
+          "x": 0.20000000298023224,
+          "y": 0.20000000298023224,
+          "z": 0.20000000298023224
+        },
+        "force": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "damping": 3.0,
+        "stopSimulation": false,
+        "autodestruct": false
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "level1",
+      "scene": "Scenes/FullGame/Lobby/Lobby.unity",
+      "id": 2189,
+      "class": 26,
+      "go_id": 2188,
+      "go_name": "DookuParticle",
+      "size": 108,
+      "offset": 3902744,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2188
+        },
+        "m_Enabled": true,
+        "m_CastShadows": true,
+        "m_ReceiveShadows": true,
+        "m_LightmapIndex": 255,
+        "m_Materials": [
+          {
+            "m_FileID": 2,
+            "m_PathID": 211
+          }
+        ],
+        "m_LightmapTilingOffset": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_CameraVelocityScale": 1.0,
+        "m_StretchParticles": 0,
+        "m_LengthScale": 2.0,
+        "m_VelocityScale": 1.0,
+        "m_MaxParticleSize": 0.25,
+        "m_HeightCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_WidthCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_RotationCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "UV Animation": {
+          "x Tile": 1,
+          "y Tile": 1,
+          "cycles": 1.0
+        }
+      },
+      "resolved_refs": {
+        "materials": [
+          {
+            "file": "sharedassets2.assets",
+            "id": 211,
+            "guid": "7f293459d6e4047d5f84984899f8cbd5"
+          }
+        ]
+      }
+    },
+    {
+      "file": "level1",
+      "scene": "Scenes/FullGame/Lobby/Lobby.unity",
+      "id": 2190,
+      "class": 12,
+      "go_id": 2188,
+      "go_name": "DookuParticle",
+      "size": 90,
+      "offset": 3902856,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2188
+        },
+        "Does Animate Color?": true,
+        "colorAnimation[0]": {
+          "rgba": 168293360
+        },
+        "colorAnimation[1]": {
+          "rgba": 3020666058
+        },
+        "colorAnimation[2]": {
+          "rgba": 4284130815
+        },
+        "colorAnimation[3]": {
+          "rgba": 1311535556
+        },
+        "colorAnimation[4]": {
+          "rgba": 169482778
+        },
+        "worldRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "sizeGrow": -0.10000000149011612,
+        "rndForce": {
+          "x": 0.20000000298023224,
+          "y": 0.20000000298023224,
+          "z": 0.20000000298023224
+        },
+        "force": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "damping": 3.0,
+        "stopSimulation": false,
+        "autodestruct": false
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "level1",
+      "scene": "Scenes/FullGame/Lobby/Lobby.unity",
+      "id": 2192,
+      "class": 26,
+      "go_id": 2191,
+      "go_name": "ObiwanParticle",
+      "size": 108,
+      "offset": 3903032,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2191
+        },
+        "m_Enabled": true,
+        "m_CastShadows": true,
+        "m_ReceiveShadows": true,
+        "m_LightmapIndex": 255,
+        "m_Materials": [
+          {
+            "m_FileID": 2,
+            "m_PathID": 211
+          }
+        ],
+        "m_LightmapTilingOffset": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_CameraVelocityScale": 1.0,
+        "m_StretchParticles": 0,
+        "m_LengthScale": 2.0,
+        "m_VelocityScale": 1.0,
+        "m_MaxParticleSize": 0.25,
+        "m_HeightCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_WidthCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_RotationCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "UV Animation": {
+          "x Tile": 1,
+          "y Tile": 1,
+          "cycles": 1.0
+        }
+      },
+      "resolved_refs": {
+        "materials": [
+          {
+            "file": "sharedassets2.assets",
+            "id": 211,
+            "guid": "7f293459d6e4047d5f84984899f8cbd5"
+          }
+        ]
+      }
+    },
+    {
+      "file": "level1",
+      "scene": "Scenes/FullGame/Lobby/Lobby.unity",
+      "id": 2193,
+      "class": 12,
+      "go_id": 2191,
+      "go_name": "ObiwanParticle",
+      "size": 90,
+      "offset": 3903144,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2191
+        },
+        "Does Animate Color?": true,
+        "colorAnimation[0]": {
+          "rgba": 168293360
+        },
+        "colorAnimation[1]": {
+          "rgba": 3020666058
+        },
+        "colorAnimation[2]": {
+          "rgba": 4284130815
+        },
+        "colorAnimation[3]": {
+          "rgba": 1311535556
+        },
+        "colorAnimation[4]": {
+          "rgba": 169482778
+        },
+        "worldRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "sizeGrow": -0.10000000149011612,
+        "rndForce": {
+          "x": 0.20000000298023224,
+          "y": 0.20000000298023224,
+          "z": 0.20000000298023224
+        },
+        "force": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "damping": 3.0,
+        "stopSimulation": false,
+        "autodestruct": false
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "level1",
+      "scene": "Scenes/FullGame/Lobby/Lobby.unity",
+      "id": 8466,
+      "class": 15,
+      "go_id": 2194,
+      "go_name": "AsajjParticle",
+      "size": 108,
+      "offset": 4255688,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2194
+        },
+        "m_Emit": false,
+        "minSize": 0.10000000149011612,
+        "maxSize": 0.20000000298023224,
+        "minEnergy": 0.6000000238418579,
+        "maxEnergy": 0.6000000238418579,
+        "minEmission": 40.0,
+        "maxEmission": 40.0,
+        "worldVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localVelocity": {
+          "x": 0.0,
+          "y": 0.20000000298023224,
+          "z": 0.0
+        },
+        "rndVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "emitterVelocityScale": 0.009999999776482582,
+        "tangentVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.5
+        },
+        "Simulate in Worldspace?": true,
+        "m_OneShot": true,
+        "m_Ellipsoid": {
+          "x": 0.10000000149011612,
+          "y": 0.10000000149011612,
+          "z": 0.10000000149011612
+        },
+        "m_MinEmitterRange": -0.1663479059934616
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "level1",
+      "scene": "Scenes/FullGame/Lobby/Lobby.unity",
+      "id": 8468,
+      "class": 15,
+      "go_id": 2188,
+      "go_name": "DookuParticle",
+      "size": 108,
+      "offset": 4255848,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2188
+        },
+        "m_Emit": false,
+        "minSize": 0.10000000149011612,
+        "maxSize": 0.20000000298023224,
+        "minEnergy": 0.6000000238418579,
+        "maxEnergy": 0.6000000238418579,
+        "minEmission": 40.0,
+        "maxEmission": 40.0,
+        "worldVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localVelocity": {
+          "x": 0.0,
+          "y": 0.20000000298023224,
+          "z": 0.0
+        },
+        "rndVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "emitterVelocityScale": 0.009999999776482582,
+        "tangentVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.5
+        },
+        "Simulate in Worldspace?": true,
+        "m_OneShot": true,
+        "m_Ellipsoid": {
+          "x": 0.10000000149011612,
+          "y": 0.10000000149011612,
+          "z": 0.10000000149011612
+        },
+        "m_MinEmitterRange": -0.1663479059934616
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "level1",
+      "scene": "Scenes/FullGame/Lobby/Lobby.unity",
+      "id": 8627,
+      "class": 15,
+      "go_id": 2191,
+      "go_name": "ObiwanParticle",
+      "size": 108,
+      "offset": 4265704,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2191
+        },
+        "m_Emit": false,
+        "minSize": 0.10000000149011612,
+        "maxSize": 0.20000000298023224,
+        "minEnergy": 0.6000000238418579,
+        "maxEnergy": 0.6000000238418579,
+        "minEmission": 40.0,
+        "maxEmission": 40.0,
+        "worldVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localVelocity": {
+          "x": 0.0,
+          "y": 0.20000000298023224,
+          "z": 0.0
+        },
+        "rndVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "emitterVelocityScale": 0.009999999776482582,
+        "tangentVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.5
+        },
+        "Simulate in Worldspace?": true,
+        "m_OneShot": true,
+        "m_Ellipsoid": {
+          "x": 0.10000000149011612,
+          "y": 0.10000000149011612,
+          "z": 0.10000000149011612
+        },
+        "m_MinEmitterRange": -0.1663479059934616
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "level1",
+      "scene": "Scenes/FullGame/Lobby/Lobby.unity",
+      "id": 8628,
+      "class": 15,
+      "go_id": 2153,
+      "go_name": "AnakinParticle",
+      "size": 108,
+      "offset": 4265816,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2153
+        },
+        "m_Emit": false,
+        "minSize": 0.10000000149011612,
+        "maxSize": 0.20000000298023224,
+        "minEnergy": 0.6000000238418579,
+        "maxEnergy": 0.6000000238418579,
+        "minEmission": 40.0,
+        "maxEmission": 40.0,
+        "worldVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localVelocity": {
+          "x": 0.0,
+          "y": 0.20000000298023224,
+          "z": 0.0
+        },
+        "rndVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "emitterVelocityScale": 0.009999999776482582,
+        "tangentVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.5
+        },
+        "Simulate in Worldspace?": true,
+        "m_OneShot": true,
+        "m_Ellipsoid": {
+          "x": 0.10000000149011612,
+          "y": 0.10000000149011612,
+          "z": 0.10000000149011612
+        },
+        "m_MinEmitterRange": -0.1663479059934616
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "sharedassets2.assets",
+      "scene": null,
+      "id": 271,
+      "class": 15,
+      "go_id": 288,
+      "go_name": "shine_diamond_blue",
+      "size": 108,
+      "offset": 4256328,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 288
+        },
+        "m_Emit": true,
+        "minSize": 0.10000000149011612,
+        "maxSize": 0.3499999940395355,
+        "minEnergy": 0.6000000238418579,
+        "maxEnergy": 0.6000000238418579,
+        "minEmission": 30.0,
+        "maxEmission": 30.0,
+        "worldVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localVelocity": {
+          "x": 0.0,
+          "y": 0.4000000059604645,
+          "z": 0.0
+        },
+        "rndVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "emitterVelocityScale": 0.009999999776482582,
+        "tangentVelocity": {
+          "x": 0.4000000059604645,
+          "y": 0.4000000059604645,
+          "z": 0.4000000059604645
+        },
+        "Simulate in Worldspace?": true,
+        "m_OneShot": true,
+        "m_Ellipsoid": {
+          "x": 0.10000000149011612,
+          "y": 0.10000000149011612,
+          "z": 0.10000000149011612
+        },
+        "m_MinEmitterRange": -0.1663479059934616
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "sharedassets2.assets",
+      "scene": null,
+      "id": 272,
+      "class": 12,
+      "go_id": 288,
+      "go_name": "shine_diamond_blue",
+      "size": 90,
+      "offset": 4256440,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 288
+        },
+        "Does Animate Color?": true,
+        "colorAnimation[0]": {
+          "rgba": 169871347
+        },
+        "colorAnimation[1]": {
+          "rgba": 3020384499
+        },
+        "colorAnimation[2]": {
+          "rgba": 4278190335
+        },
+        "colorAnimation[3]": {
+          "rgba": 1311517317
+        },
+        "colorAnimation[4]": {
+          "rgba": 169482778
+        },
+        "worldRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "sizeGrow": -0.10000000149011612,
+        "rndForce": {
+          "x": 0.20000000298023224,
+          "y": 0.20000000298023224,
+          "z": 0.20000000298023224
+        },
+        "force": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "damping": 3.0,
+        "stopSimulation": false,
+        "autodestruct": false
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "sharedassets2.assets",
+      "scene": null,
+      "id": 273,
+      "class": 26,
+      "go_id": 288,
+      "go_name": "shine_diamond_blue",
+      "size": 108,
+      "offset": 4256536,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 288
+        },
+        "m_Enabled": true,
+        "m_CastShadows": true,
+        "m_ReceiveShadows": true,
+        "m_LightmapIndex": 255,
+        "m_Materials": [
+          {
+            "m_FileID": 0,
+            "m_PathID": 194
+          }
+        ],
+        "m_LightmapTilingOffset": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_CameraVelocityScale": 1.0,
+        "m_StretchParticles": 0,
+        "m_LengthScale": 2.0,
+        "m_VelocityScale": 1.0,
+        "m_MaxParticleSize": 0.25,
+        "m_HeightCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_WidthCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_RotationCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "UV Animation": {
+          "x Tile": 1,
+          "y Tile": 1,
+          "cycles": 1.0
+        }
+      },
+      "resolved_refs": {
+        "materials": [
+          {
+            "file": "sharedassets2.assets",
+            "id": 194,
+            "guid": "73c763f9622d6a045f1b5d9ebcd01851"
+          }
+        ]
+      }
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 277,
+      "class": 12,
+      "go_id": 845,
+      "go_name": "smokeObjective",
+      "size": 90,
+      "offset": 2827912,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 845
+        },
+        "Does Animate Color?": true,
+        "colorAnimation[0]": {
+          "rgba": 174219874
+        },
+        "colorAnimation[1]": {
+          "rgba": 3028320384
+        },
+        "colorAnimation[2]": {
+          "rgba": 638668363
+        },
+        "colorAnimation[3]": {
+          "rgba": 3021675291
+        },
+        "colorAnimation[4]": {
+          "rgba": 184549375
+        },
+        "worldRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "sizeGrow": 0.10000000149011612,
+        "rndForce": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "force": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "damping": 1.0,
+        "stopSimulation": false,
+        "autodestruct": false
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 278,
+      "class": 26,
+      "go_id": 845,
+      "go_name": "smokeObjective",
+      "size": 108,
+      "offset": 2828008,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 845
+        },
+        "m_Enabled": true,
+        "m_CastShadows": false,
+        "m_ReceiveShadows": false,
+        "m_LightmapIndex": 255,
+        "m_Materials": [
+          {
+            "m_FileID": 0,
+            "m_PathID": 233
+          }
+        ],
+        "m_LightmapTilingOffset": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_CameraVelocityScale": 1.0,
+        "m_StretchParticles": 2,
+        "m_LengthScale": 1.0,
+        "m_VelocityScale": 1.0,
+        "m_MaxParticleSize": 0.25,
+        "m_HeightCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_WidthCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_RotationCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "UV Animation": {
+          "x Tile": 1,
+          "y Tile": 1,
+          "cycles": 1.0
+        }
+      },
+      "resolved_refs": {
+        "materials": [
+          {
+            "file": "sharedassets5.assets",
+            "id": 233,
+            "guid": "1a1a2f04e9eba73ffcfddc9a0445dddc"
+          }
+        ]
+      }
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 279,
+      "class": 15,
+      "go_id": 845,
+      "go_name": "smokeObjective",
+      "size": 108,
+      "offset": 2828120,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 845
+        },
+        "m_Emit": true,
+        "minSize": 0.07999999821186066,
+        "maxSize": 0.800000011920929,
+        "minEnergy": 1.0,
+        "maxEnergy": 4.0,
+        "minEmission": 35.0,
+        "maxEmission": 50.0,
+        "worldVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localVelocity": {
+          "x": 0.0,
+          "y": 0.4000000059604645,
+          "z": 0.0
+        },
+        "rndVelocity": {
+          "x": 0.03999999910593033,
+          "y": 0.0,
+          "z": 0.019999999552965164
+        },
+        "emitterVelocityScale": 0.05000000074505806,
+        "tangentVelocity": {
+          "x": 0.03999999910593033,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Simulate in Worldspace?": true,
+        "m_OneShot": false,
+        "m_Ellipsoid": {
+          "x": 0.019999999552965164,
+          "y": 0.0,
+          "z": 0.009999999776482582
+        },
+        "m_MinEmitterRange": 1.0
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 290,
+      "class": 15,
+      "go_id": 911,
+      "go_name": "shine_platinum_brick",
+      "size": 108,
+      "offset": 2828976,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 911
+        },
+        "m_Emit": true,
+        "minSize": 0.10000000149011612,
+        "maxSize": 0.20000000298023224,
+        "minEnergy": 0.6000000238418579,
+        "maxEnergy": 0.6000000238418579,
+        "minEmission": 30.0,
+        "maxEmission": 30.0,
+        "worldVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localVelocity": {
+          "x": 0.0,
+          "y": 0.4000000059604645,
+          "z": 0.0
+        },
+        "rndVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "emitterVelocityScale": 0.009999999776482582,
+        "tangentVelocity": {
+          "x": 0.30000001192092896,
+          "y": 0.30000001192092896,
+          "z": 0.20000000298023224
+        },
+        "Simulate in Worldspace?": true,
+        "m_OneShot": true,
+        "m_Ellipsoid": {
+          "x": 0.10000000149011612,
+          "y": 0.10000000149011612,
+          "z": 0.10000000149011612
+        },
+        "m_MinEmitterRange": -0.1663479059934616
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 291,
+      "class": 12,
+      "go_id": 911,
+      "go_name": "shine_platinum_brick",
+      "size": 90,
+      "offset": 2829088,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 911
+        },
+        "Does Animate Color?": true,
+        "colorAnimation[0]": {
+          "rgba": 183891445
+        },
+        "colorAnimation[1]": {
+          "rgba": 3033715410
+        },
+        "colorAnimation[2]": {
+          "rgba": 4294309369
+        },
+        "colorAnimation[3]": {
+          "rgba": 1320073926
+        },
+        "colorAnimation[4]": {
+          "rgba": 169482778
+        },
+        "worldRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "sizeGrow": -0.10000000149011612,
+        "rndForce": {
+          "x": 0.20000000298023224,
+          "y": 0.20000000298023224,
+          "z": 0.20000000298023224
+        },
+        "force": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "damping": 3.0,
+        "stopSimulation": false,
+        "autodestruct": false
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 292,
+      "class": 26,
+      "go_id": 911,
+      "go_name": "shine_platinum_brick",
+      "size": 108,
+      "offset": 2829184,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 911
+        },
+        "m_Enabled": true,
+        "m_CastShadows": true,
+        "m_ReceiveShadows": true,
+        "m_LightmapIndex": 255,
+        "m_Materials": [
+          {
+            "m_FileID": 2,
+            "m_PathID": 211
+          }
+        ],
+        "m_LightmapTilingOffset": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_CameraVelocityScale": 1.0,
+        "m_StretchParticles": 0,
+        "m_LengthScale": 2.0,
+        "m_VelocityScale": 1.0,
+        "m_MaxParticleSize": 0.25,
+        "m_HeightCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_WidthCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_RotationCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "UV Animation": {
+          "x Tile": 1,
+          "y Tile": 1,
+          "cycles": 1.0
+        }
+      },
+      "resolved_refs": {
+        "materials": [
+          {
+            "file": "sharedassets2.assets",
+            "id": 211,
+            "guid": "7f293459d6e4047d5f84984899f8cbd5"
+          }
+        ]
+      }
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 301,
+      "class": 26,
+      "go_id": 639,
+      "go_name": "shine_diamond_yellow",
+      "size": 108,
+      "offset": 2829736,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 639
+        },
+        "m_Enabled": true,
+        "m_CastShadows": true,
+        "m_ReceiveShadows": true,
+        "m_LightmapIndex": 255,
+        "m_Materials": [
+          {
+            "m_FileID": 2,
+            "m_PathID": 211
+          }
+        ],
+        "m_LightmapTilingOffset": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_CameraVelocityScale": 1.0,
+        "m_StretchParticles": 0,
+        "m_LengthScale": 2.0,
+        "m_VelocityScale": 1.0,
+        "m_MaxParticleSize": 0.25,
+        "m_HeightCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_WidthCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_RotationCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "UV Animation": {
+          "x Tile": 1,
+          "y Tile": 1,
+          "cycles": 1.0
+        }
+      },
+      "resolved_refs": {
+        "materials": [
+          {
+            "file": "sharedassets2.assets",
+            "id": 211,
+            "guid": "7f293459d6e4047d5f84984899f8cbd5"
+          }
+        ]
+      }
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 302,
+      "class": 12,
+      "go_id": 639,
+      "go_name": "shine_diamond_yellow",
+      "size": 90,
+      "offset": 2829848,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 639
+        },
+        "Does Animate Color?": true,
+        "colorAnimation[0]": {
+          "rgba": 168293360
+        },
+        "colorAnimation[1]": {
+          "rgba": 3020666058
+        },
+        "colorAnimation[2]": {
+          "rgba": 4284130815
+        },
+        "colorAnimation[3]": {
+          "rgba": 1311535556
+        },
+        "colorAnimation[4]": {
+          "rgba": 169482778
+        },
+        "worldRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "sizeGrow": -0.10000000149011612,
+        "rndForce": {
+          "x": 0.20000000298023224,
+          "y": 0.20000000298023224,
+          "z": 0.20000000298023224
+        },
+        "force": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "damping": 3.0,
+        "stopSimulation": false,
+        "autodestruct": false
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 303,
+      "class": 15,
+      "go_id": 639,
+      "go_name": "shine_diamond_yellow",
+      "size": 108,
+      "offset": 2829944,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 639
+        },
+        "m_Emit": true,
+        "minSize": 0.10000000149011612,
+        "maxSize": 0.20000000298023224,
+        "minEnergy": 0.6000000238418579,
+        "maxEnergy": 0.6000000238418579,
+        "minEmission": 30.0,
+        "maxEmission": 30.0,
+        "worldVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localVelocity": {
+          "x": 0.0,
+          "y": 0.4000000059604645,
+          "z": 0.0
+        },
+        "rndVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "emitterVelocityScale": 0.009999999776482582,
+        "tangentVelocity": {
+          "x": 0.30000001192092896,
+          "y": 0.30000001192092896,
+          "z": 0.20000000298023224
+        },
+        "Simulate in Worldspace?": true,
+        "m_OneShot": true,
+        "m_Ellipsoid": {
+          "x": 0.10000000149011612,
+          "y": 0.10000000149011612,
+          "z": 0.10000000149011612
+        },
+        "m_MinEmitterRange": -0.1663479059934616
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 428,
+      "class": 15,
+      "go_id": 959,
+      "go_name": "shine_diamond_blue2",
+      "size": 108,
+      "offset": 2837984,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 959
+        },
+        "m_Emit": true,
+        "minSize": 0.10000000149011612,
+        "maxSize": 0.3499999940395355,
+        "minEnergy": 0.6000000238418579,
+        "maxEnergy": 0.6000000238418579,
+        "minEmission": 30.0,
+        "maxEmission": 30.0,
+        "worldVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localVelocity": {
+          "x": 0.0,
+          "y": 0.4000000059604645,
+          "z": 0.0
+        },
+        "rndVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "emitterVelocityScale": 0.009999999776482582,
+        "tangentVelocity": {
+          "x": 0.4000000059604645,
+          "y": 0.4000000059604645,
+          "z": 0.4000000059604645
+        },
+        "Simulate in Worldspace?": true,
+        "m_OneShot": true,
+        "m_Ellipsoid": {
+          "x": 0.10000000149011612,
+          "y": 0.10000000149011612,
+          "z": 0.10000000149011612
+        },
+        "m_MinEmitterRange": -0.1663479059934616
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 429,
+      "class": 12,
+      "go_id": 959,
+      "go_name": "shine_diamond_blue2",
+      "size": 90,
+      "offset": 2838096,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 959
+        },
+        "Does Animate Color?": true,
+        "colorAnimation[0]": {
+          "rgba": 183699215
+        },
+        "colorAnimation[1]": {
+          "rgba": 3035831559
+        },
+        "colorAnimation[2]": {
+          "rgba": 4294916352
+        },
+        "colorAnimation[3]": {
+          "rgba": 1317364266
+        },
+        "colorAnimation[4]": {
+          "rgba": 169482778
+        },
+        "worldRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "sizeGrow": -0.10000000149011612,
+        "rndForce": {
+          "x": 0.20000000298023224,
+          "y": 0.20000000298023224,
+          "z": 0.20000000298023224
+        },
+        "force": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "damping": 3.0,
+        "stopSimulation": false,
+        "autodestruct": false
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 430,
+      "class": 26,
+      "go_id": 959,
+      "go_name": "shine_diamond_blue2",
+      "size": 108,
+      "offset": 2838192,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 959
+        },
+        "m_Enabled": true,
+        "m_CastShadows": true,
+        "m_ReceiveShadows": true,
+        "m_LightmapIndex": 255,
+        "m_Materials": [
+          {
+            "m_FileID": 2,
+            "m_PathID": 194
+          }
+        ],
+        "m_LightmapTilingOffset": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_CameraVelocityScale": 1.0,
+        "m_StretchParticles": 0,
+        "m_LengthScale": 2.0,
+        "m_VelocityScale": 1.0,
+        "m_MaxParticleSize": 0.25,
+        "m_HeightCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_WidthCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_RotationCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "UV Animation": {
+          "x Tile": 1,
+          "y Tile": 1,
+          "cycles": 1.0
+        }
+      },
+      "resolved_refs": {
+        "materials": [
+          {
+            "file": "sharedassets2.assets",
+            "id": 194,
+            "guid": "73c763f9622d6a045f1b5d9ebcd01851"
+          }
+        ]
+      }
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 568,
+      "class": 15,
+      "go_id": 289,
+      "go_name": "sparks",
+      "size": 108,
+      "offset": 2845168,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 289
+        },
+        "m_Emit": true,
+        "minSize": 0.029999999329447746,
+        "maxSize": 0.05999999865889549,
+        "minEnergy": 0.10000000149011612,
+        "maxEnergy": 0.800000011920929,
+        "minEmission": 40.0,
+        "maxEmission": 70.0,
+        "worldVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rndVelocity": {
+          "x": 0.4000000059604645,
+          "y": 0.800000011920929,
+          "z": 0.4000000059604645
+        },
+        "emitterVelocityScale": 40.0,
+        "tangentVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.5
+        },
+        "Simulate in Worldspace?": false,
+        "m_OneShot": false,
+        "m_Ellipsoid": {
+          "x": 0.10000000149011612,
+          "y": 0.10000000149011612,
+          "z": 0.10000000149011612
+        },
+        "m_MinEmitterRange": 1.0
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 569,
+      "class": 26,
+      "go_id": 289,
+      "go_name": "sparks",
+      "size": 108,
+      "offset": 2845280,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 289
+        },
+        "m_Enabled": true,
+        "m_CastShadows": false,
+        "m_ReceiveShadows": false,
+        "m_LightmapIndex": 255,
+        "m_Materials": [
+          {
+            "m_FileID": 0,
+            "m_PathID": 200
+          }
+        ],
+        "m_LightmapTilingOffset": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_CameraVelocityScale": 1.0,
+        "m_StretchParticles": 0,
+        "m_LengthScale": 1.0,
+        "m_VelocityScale": 1.0,
+        "m_MaxParticleSize": 0.25,
+        "m_HeightCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_WidthCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_RotationCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "UV Animation": {
+          "x Tile": 1,
+          "y Tile": 1,
+          "cycles": 1.0
+        }
+      },
+      "resolved_refs": {
+        "materials": [
+          {
+            "file": "sharedassets5.assets",
+            "id": 200,
+            "guid": "9a42c7f878b4092beba802bf02e972d5"
+          }
+        ]
+      }
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 570,
+      "class": 12,
+      "go_id": 289,
+      "go_name": "sparks",
+      "size": 90,
+      "offset": 2845392,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 289
+        },
+        "Does Animate Color?": true,
+        "colorAnimation[0]": {
+          "rgba": 4278255599
+        },
+        "colorAnimation[1]": {
+          "rgba": 4278255599
+        },
+        "colorAnimation[2]": {
+          "rgba": 4278255599
+        },
+        "colorAnimation[3]": {
+          "rgba": 4278255599
+        },
+        "colorAnimation[4]": {
+          "rgba": 65519
+        },
+        "worldRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "sizeGrow": 0.0,
+        "rndForce": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "force": {
+          "x": 0.0,
+          "y": -3.0,
+          "z": 0.0
+        },
+        "damping": 1.0,
+        "stopSimulation": false,
+        "autodestruct": false
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 572,
+      "class": 15,
+      "go_id": 680,
+      "go_name": "smoke",
+      "size": 108,
+      "offset": 2845552,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 680
+        },
+        "m_Emit": true,
+        "minSize": 0.05000000074505806,
+        "maxSize": 0.3499999940395355,
+        "minEnergy": 1.0,
+        "maxEnergy": 2.0,
+        "minEmission": 20.0,
+        "maxEmission": 30.0,
+        "worldVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localVelocity": {
+          "x": 0.0,
+          "y": 0.4000000059604645,
+          "z": 0.0
+        },
+        "rndVelocity": {
+          "x": 0.03999999910593033,
+          "y": 0.0,
+          "z": 0.019999999552965164
+        },
+        "emitterVelocityScale": 0.05000000074505806,
+        "tangentVelocity": {
+          "x": 0.03999999910593033,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Simulate in Worldspace?": true,
+        "m_OneShot": false,
+        "m_Ellipsoid": {
+          "x": 0.019999999552965164,
+          "y": 0.0,
+          "z": 0.009999999776482582
+        },
+        "m_MinEmitterRange": 1.0
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 573,
+      "class": 26,
+      "go_id": 680,
+      "go_name": "smoke",
+      "size": 108,
+      "offset": 2845664,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 680
+        },
+        "m_Enabled": true,
+        "m_CastShadows": false,
+        "m_ReceiveShadows": false,
+        "m_LightmapIndex": 255,
+        "m_Materials": [
+          {
+            "m_FileID": 0,
+            "m_PathID": 233
+          }
+        ],
+        "m_LightmapTilingOffset": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_CameraVelocityScale": 1.0,
+        "m_StretchParticles": 2,
+        "m_LengthScale": 1.0,
+        "m_VelocityScale": 1.0,
+        "m_MaxParticleSize": 0.25,
+        "m_HeightCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_WidthCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_RotationCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "UV Animation": {
+          "x Tile": 1,
+          "y Tile": 1,
+          "cycles": 1.0
+        }
+      },
+      "resolved_refs": {
+        "materials": [
+          {
+            "file": "sharedassets5.assets",
+            "id": 233,
+            "guid": "1a1a2f04e9eba73ffcfddc9a0445dddc"
+          }
+        ]
+      }
+    },
+    {
+      "file": "sharedassets5.assets",
+      "scene": null,
+      "id": 574,
+      "class": 12,
+      "go_id": 680,
+      "go_name": "smoke",
+      "size": 90,
+      "offset": 2845776,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 680
+        },
+        "Does Animate Color?": true,
+        "colorAnimation[0]": {
+          "rgba": 174219874
+        },
+        "colorAnimation[1]": {
+          "rgba": 3028320384
+        },
+        "colorAnimation[2]": {
+          "rgba": 659443278
+        },
+        "colorAnimation[3]": {
+          "rgba": 3021675291
+        },
+        "colorAnimation[4]": {
+          "rgba": 184549375
+        },
+        "worldRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "sizeGrow": 0.10000000149011612,
+        "rndForce": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "force": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "damping": 1.0,
+        "stopSimulation": false,
+        "autodestruct": false
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "level6",
+      "scene": "Scenes/FullGame/LevelsClean/room_6_sp.unity",
+      "id": 7889,
+      "class": 15,
+      "go_id": 7943,
+      "go_name": "smoke2",
+      "size": 108,
+      "offset": 1907480,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 7943
+        },
+        "m_Emit": true,
+        "minSize": 3.0,
+        "maxSize": 50.0,
+        "minEnergy": 1.0,
+        "maxEnergy": 2.0,
+        "minEmission": 2.0,
+        "maxEmission": 5.0,
+        "worldVelocity": {
+          "x": 0.5,
+          "y": 0.5,
+          "z": 0.5
+        },
+        "localVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rndVelocity": {
+          "x": 3.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "emitterVelocityScale": 0.0,
+        "tangentVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Simulate in Worldspace?": false,
+        "m_OneShot": false,
+        "m_Ellipsoid": {
+          "x": 0.029999999329447746,
+          "y": 0.0,
+          "z": 0.009999999776482582
+        },
+        "m_MinEmitterRange": 1.0
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "level6",
+      "scene": "Scenes/FullGame/LevelsClean/room_6_sp.unity",
+      "id": 7944,
+      "class": 12,
+      "go_id": 7943,
+      "go_name": "smoke2",
+      "size": 90,
+      "offset": 1910104,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 7943
+        },
+        "Does Animate Color?": true,
+        "colorAnimation[0]": {
+          "rgba": 171573006
+        },
+        "colorAnimation[1]": {
+          "rgba": 2149122004
+        },
+        "colorAnimation[2]": {
+          "rgba": 657579620
+        },
+        "colorAnimation[3]": {
+          "rgba": 3020900113
+        },
+        "colorAnimation[4]": {
+          "rgba": 184549375
+        },
+        "worldRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "localRotationAxis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "sizeGrow": 0.10000000149011612,
+        "rndForce": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "force": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "damping": 1.0,
+        "stopSimulation": false,
+        "autodestruct": false
+      },
+      "resolved_refs": {}
+    },
+    {
+      "file": "level6",
+      "scene": "Scenes/FullGame/LevelsClean/room_6_sp.unity",
+      "id": 7945,
+      "class": 26,
+      "go_id": 7943,
+      "go_name": "smoke2",
+      "size": 108,
+      "offset": 1910200,
+      "data": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 7943
+        },
+        "m_Enabled": true,
+        "m_CastShadows": false,
+        "m_ReceiveShadows": false,
+        "m_LightmapIndex": 255,
+        "m_Materials": [
+          {
+            "m_FileID": 4,
+            "m_PathID": 233
+          }
+        ],
+        "m_LightmapTilingOffset": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_CameraVelocityScale": 1.0,
+        "m_StretchParticles": 2,
+        "m_LengthScale": 1.0,
+        "m_VelocityScale": 1.0,
+        "m_MaxParticleSize": 0.25,
+        "m_HeightCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_WidthCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "m_RotationCurve": {
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2
+        },
+        "UV Animation": {
+          "x Tile": 1,
+          "y Tile": 1,
+          "cycles": 1.0
+        }
+      },
+      "resolved_refs": {
+        "materials": [
+          {
+            "file": "sharedassets5.assets",
+            "id": 233,
+            "guid": "1a1a2f04e9eba73ffcfddc9a0445dddc"
+          }
+        ]
+      }
+    }
+  ],
+  "script_fields": [
+    {
+      "file": "level1",
+      "scene": "Scenes/FullGame/Lobby/Lobby.unity",
+      "component_id": 11765,
+      "field": "particlesObiwan",
+      "target": {
+        "file": "level1",
+        "id": 8627,
+        "guid": "644b4caf8e3e4ff4db81c07923bf1fce"
+      }
+    },
+    {
+      "file": "level1",
+      "scene": "Scenes/FullGame/Lobby/Lobby.unity",
+      "component_id": 11765,
+      "field": "particlesAnakin",
+      "target": {
+        "file": "level1",
+        "id": 8628,
+        "guid": "31b3041b96fdbd0e61cc868d09a84d30"
+      }
+    },
+    {
+      "file": "level1",
+      "scene": "Scenes/FullGame/Lobby/Lobby.unity",
+      "component_id": 11765,
+      "field": "particlesAsajj",
+      "target": {
+        "file": "level1",
+        "id": 8466,
+        "guid": "070eb1ce9e3934e40427ad2452a46141"
+      }
+    },
+    {
+      "file": "level1",
+      "scene": "Scenes/FullGame/Lobby/Lobby.unity",
+      "component_id": 11765,
+      "field": "particlesDooku",
+      "target": {
+        "file": "level1",
+        "id": 8468,
+        "guid": "f9a3d3e8e7c0fe1cbef16069a863db76"
+      }
+    }
+  ]
+}
