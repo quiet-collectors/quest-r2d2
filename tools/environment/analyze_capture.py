@@ -29,6 +29,13 @@ def main():
                 module = locate(value)
                 if module:
                     row['stack_module_candidates'].append(dict(stack_address=hex(esp+i*4),value=hex(value),module=module))
+            ebp = int(reg.get('ebp', '0'), 16); seen = set(); chain = []
+            while esp <= ebp <= esp + len(data)-8 and ebp not in seen and len(chain) < 100:
+                seen.add(ebp); previous, ret = struct.unpack_from('<II', data, ebp-esp)
+                chain.append(dict(ebp=hex(ebp), previous=hex(previous), return_address=hex(ret), module=locate(ret)))
+                if previous <= ebp: break
+                ebp = previous
+            row['ebp_frame_chain'] = chain
         rows.append(row)
     (a.capture / 'analysis.json').write_text(json.dumps(rows, indent=2), encoding='utf-8')
     print(json.dumps(rows, indent=2))

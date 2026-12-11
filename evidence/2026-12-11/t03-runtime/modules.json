@@ -1,0 +1,200 @@
+[
+  {
+    "pid": 9184,
+    "process": "Flashpoint.exe",
+    "module": "dxgi.dll",
+    "path": "C:\\WINDOWS\\SYSTEM32\\dxgi.dll",
+    "sha256": "a094cbad0f30802eff05fca7299e704d7dc7b54b1696eb0a504b9312598a1cd3",
+    "version": "10.0.26100.10248 (WinBuild.160101.0800)",
+    "capture_api": "PowerShell Get-Process; system path aliases may need architecture verification"
+  },
+  {
+    "pid": 9184,
+    "process": "Flashpoint.exe",
+    "module": "D3DCompiler_47.dll",
+    "path": "D:\\Flashpoint\\Launcher\\D3DCompiler_47.dll",
+    "sha256": "827d12e4ed62520b663078bbf26f95dfd106526e66048cf75b5c9612b2fb7ce6",
+    "version": "10.0.20348.1 (WinBuild.160101.0800)",
+    "capture_api": "PowerShell Get-Process; system path aliases may need architecture verification"
+  },
+  {
+    "pid": 21724,
+    "process": "flashpointnavigator.exe",
+    "module": "d3d11.dll",
+    "path": "C:\\WINDOWS\\system32\\d3d11.dll",
+    "sha256": "b3356285337ea7af22e867016e57b1e6c0d5a8341f97336278e0ddeca7f5e801",
+    "version": "10.0.26100.10248 (WinBuild.160101.0800)",
+    "capture_api": "PowerShell Get-Process; system path aliases may need architecture verification"
+  },
+  {
+    "pid": 21724,
+    "process": "flashpointnavigator.exe",
+    "module": "dxgi.dll",
+    "path": "C:\\WINDOWS\\SYSTEM32\\dxgi.dll",
+    "sha256": "a094cbad0f30802eff05fca7299e704d7dc7b54b1696eb0a504b9312598a1cd3",
+    "version": "10.0.26100.10248 (WinBuild.160101.0800)",
+    "capture_api": "PowerShell Get-Process; system path aliases may need architecture verification"
+  },
+  {
+    "pid": 21724,
+    "process": "flashpointnavigator.exe",
+    "module": "igd10iumd32.dll",
+    "path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igd10iumd32.dll",
+    "sha256": "94344baea421b9a3144f3a48461effa81c998e78aac8994af6ac4e98c5951706",
+    "version": "31.0.101.4502",
+    "capture_api": "PowerShell Get-Process; system path aliases may need architecture verification"
+  },
+  {
+    "pid": 21724,
+    "process": "flashpointnavigator.exe",
+    "module": "igd10um32xe.DLL",
+    "path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igd10um32xe.DLL",
+    "sha256": "935b58d0fdc7e07b8e89eaffbbef3572822968961f063e97e087b9a82c695f20",
+    "version": "31.0.101.4502",
+    "capture_api": "PowerShell Get-Process; system path aliases may need architecture verification"
+  },
+  {
+    "pid": 21724,
+    "process": "flashpointnavigator.exe",
+    "module": "igdgmm32.dll",
+    "path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igdgmm32.dll",
+    "sha256": "b99617e6f07de88f32b319bcc5e954418d3d7ab87ed3225412a4f1dc6c3ca9f4",
+    "version": "31.0.101.4502",
+    "capture_api": "PowerShell Get-Process; system path aliases may need architecture verification"
+  },
+  {
+    "pid": 21724,
+    "process": "flashpointnavigator.exe",
+    "module": "igd11dxva32.dll",
+    "path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igd11dxva32.dll",
+    "sha256": "5e0b494014939d111822a22ef5fe3e324e2f0f5ef2c43c80b00858076ec90ad7",
+    "version": "31.0.101.4502",
+    "capture_api": "PowerShell Get-Process; system path aliases may need architecture verification"
+  },
+  {
+    "pid": 21724,
+    "process": "flashpointnavigator.exe",
+    "module": "igddxvacommon32.dll",
+    "path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igddxvacommon32.dll",
+    "sha256": "05c1e05c90b7f30a2f17734933ed49535b766d24d51d68cba476197acfd158e1",
+    "version": "31.0.101.4502",
+    "capture_api": "PowerShell Get-Process; system path aliases may need architecture verification"
+  },
+  {
+    "pid": 21724,
+    "process": "flashpointnavigator.exe",
+    "module": "igdinfo32.dll",
+    "path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igdinfo32.dll",
+    "sha256": "55a9d7dd0a64a34d659f43dd4ed1862d997b54d1b323fe14f3954324240054fe",
+    "version": null,
+    "capture_api": "PowerShell Get-Process; system path aliases may need architecture verification"
+  },
+  {
+    "pid": 20224,
+    "process": "plugin-container.exe",
+    "module": "npUnity3D32.dll",
+    "path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\loader\\npUnity3D32.dll",
+    "hash_path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\loader\\npUnity3D32.dll",
+    "sha256": "e09fc6910b65ae10d18e90c38853a6dabb761ed93a8b26e1370a13e56b72df6a",
+    "version": "2.6.1.31223",
+    "pe_machine": "0x14c",
+    "path_alias_adjusted": false,
+    "capture_api": "Toolhelp32"
+  },
+  {
+    "pid": 20224,
+    "process": "plugin-container.exe",
+    "module": "webplayer_win.dll",
+    "path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\player\\2.x.x\\webplayer_win.dll",
+    "hash_path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\player\\2.x.x\\webplayer_win.dll",
+    "sha256": "ea8927be3a9f6f616c06f9ac896117fb5ffb4eedfabe48a82dae300a89499e7d",
+    "version": "2.6.1.31223",
+    "pe_machine": "0x14c",
+    "path_alias_adjusted": false,
+    "capture_api": "Toolhelp32"
+  },
+  {
+    "pid": 20224,
+    "process": "plugin-container.exe",
+    "module": "d3d9.dll",
+    "path": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\browser\\d3d9.dll",
+    "hash_path": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\browser\\d3d9.dll",
+    "sha256": "060cb161eb7a0c608a520185f0b334db325ad71d69016bc26060c9d5b9651f7d",
+    "version": "4.9.0.904",
+    "pe_machine": "0x14c",
+    "path_alias_adjusted": false,
+    "capture_api": "Toolhelp32"
+  },
+  {
+    "pid": 20224,
+    "process": "plugin-container.exe",
+    "module": "DXGI.DLL",
+    "path": "C:\\WINDOWS\\SysWOW64\\DXGI.DLL",
+    "hash_path": "C:\\WINDOWS\\SysWOW64\\DXGI.DLL",
+    "sha256": "1ebabaee3eaa02ff63dfa6a8c68530337db5f000178f6cdea43ef1c2b97f75d7",
+    "version": "10.0.26100.10248",
+    "pe_machine": "0x14c",
+    "path_alias_adjusted": false,
+    "capture_api": "Toolhelp32"
+  },
+  {
+    "pid": 20224,
+    "process": "plugin-container.exe",
+    "module": "D3D11.DLL",
+    "path": "C:\\WINDOWS\\SysWOW64\\D3D11.DLL",
+    "hash_path": "C:\\WINDOWS\\SysWOW64\\D3D11.DLL",
+    "sha256": "02594c5c3b58f15ba9c59da3ec6bae0ab787a165745240b3ac2d851b1396ca73",
+    "version": "10.0.26100.9818",
+    "pe_machine": "0x14c",
+    "path_alias_adjusted": false,
+    "capture_api": "Toolhelp32"
+  },
+  {
+    "pid": 20224,
+    "process": "plugin-container.exe",
+    "module": "igd10iumd32.dll",
+    "path": "C:\\WINDOWS\\SysWOW64\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igd10iumd32.dll",
+    "hash_path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igd10iumd32.dll",
+    "sha256": "94344baea421b9a3144f3a48461effa81c998e78aac8994af6ac4e98c5951706",
+    "version": "31.0.101.4502",
+    "pe_machine": "0x14c",
+    "path_alias_adjusted": true,
+    "capture_api": "Toolhelp32"
+  },
+  {
+    "pid": 20224,
+    "process": "plugin-container.exe",
+    "module": "igd10um32xe.DLL",
+    "path": "C:\\WINDOWS\\SysWOW64\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igd10um32xe.DLL",
+    "hash_path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igd10um32xe.DLL",
+    "sha256": "935b58d0fdc7e07b8e89eaffbbef3572822968961f063e97e087b9a82c695f20",
+    "version": "31.0.101.4502",
+    "pe_machine": "0x14c",
+    "path_alias_adjusted": true,
+    "capture_api": "Toolhelp32"
+  },
+  {
+    "pid": 20224,
+    "process": "plugin-container.exe",
+    "module": "igdgmm32.dll",
+    "path": "C:\\WINDOWS\\SysWOW64\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igdgmm32.dll",
+    "hash_path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igdgmm32.dll",
+    "sha256": "b99617e6f07de88f32b319bcc5e954418d3d7ab87ed3225412a4f1dc6c3ca9f4",
+    "version": "31.0.101.4502",
+    "pe_machine": "0x14c",
+    "path_alias_adjusted": true,
+    "capture_api": "Toolhelp32"
+  },
+  {
+    "pid": 20224,
+    "process": "plugin-container.exe",
+    "module": "mono-1-vc.dll",
+    "path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\mono\\2.x.x\\mono-1-vc.dll",
+    "hash_path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\mono\\2.x.x\\mono-1-vc.dll",
+    "sha256": "eb7e470c7753ae301b75a4bf238f9951638893fc5965fce46de95d4db82c24a7",
+    "version": null,
+    "pe_machine": "0x14c",
+    "path_alias_adjusted": false,
+    "capture_api": "Toolhelp32"
+  }
+]

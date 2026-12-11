@@ -1,0 +1,3423 @@
+261211 14:51:07 ------------------------------------------------------------
+261211 14:51:07 Instance starting, version 2.6.1f3_31223
+261211 14:51:07 Datafile http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/quest-r2d2-trace01.unity3d?config=config.xml&starWarText=text.png&trivia=trivia.xml&be=Info&retUrl=&obiwanURL=&anakinURL=&asajjURL=&dookuURL=
+web: player version 2.6.1f3
+Direct3D:
+    Version:  Direct3D 9.0c [dgvdumd.dll 17479.2.8.7]
+    Renderer: Intel(R) Iris(R) Xe Graphics (dgVoodoo DX API Layer)
+    Vendor:   REFERENCE
+    VRAM:     1024 MB
+web: load mono
+web: start, src=quest-r2d2-trace01.unity3d?config=config.xml&starWarText=text.png&trivia=trivia.xml&be=Info&retUrl=&obiwanURL=&anakinURL=&asajjURL=&dookuURL= abs=http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/quest-r2d2-trace01.unity3d?config=config.xml&starWarText=text.png&trivia=trivia.xml&be=Info&retUrl=&obiwanURL=&anakinURL=&asajjURL=&dookuURL=
+Player: init engine
+ web: sucessfully initialized
+261211 14:51:08 loader: start ok
+web: parent window change: 2006f0 1500x1000
+261211 14:51:08 Times: download 0.3 load 1.1
+Default GameObject BitMask: Entities already registered
+ 
+(Filename: ..\..\Runtime\BaseClasses\Tags.cpp Line: 150)
+
+desktop: 2520x1680 120Hz; virtual: 2520x1680 at 0,0
+      Warning. Strings not loaded yet. (trying to get one)
+UnityEngine.Debug:Log(Object)
+Strings:Get(StringConsts)
+LocalizeText:setText()
+LocalizeText:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Warning. Strings not loaded yet. (trying to get one)
+UnityEngine.Debug:Log(Object)
+Strings:Get(StringConsts)
+LocalizeText:setText()
+LocalizeText:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] SceneMasterFG::Start/0 ENTER
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Loading XML file from parameter (config.xml)
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] SceneMasterFG::Start/0 EXIT
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+       Start Load Trivia (trivia.xml)
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:LoadTrivia()
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Should load PNG: text.png
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:LoadStarWarsText()
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+_starWarsTextWWW.progress is 1
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Load Splash
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+     Total Object count 2674 (Before unload 1548)
+Cannot find the sound TriviaMouseOver on the array list of sounds.
+UnityEngine.Debug:LogWarning(Object)
+SoundList:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Cannot find the sound TriviaRight on the array list of sounds.
+UnityEngine.Debug:LogWarning(Object)
+SoundList:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Cannot find the sound TriviaWrong on the array list of sounds.
+UnityEngine.Debug:LogWarning(Object)
+SoundList:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+<getloginurl send> <root method="getloginurl"></root>
+UnityEngine.Debug:Log(Object)
+LegoBackEndGetURLs:GetURLsStart(String)
+LegoBackEndGetURLs:GetURLs(String, LegoBackEndCallbackStr)
+LegoBackEnd:GetURLs(LegoBackEndCallbackStr)
+GuiSplashManager:onSplashGone()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Star Wars Text setted. 1.5
+UnityEngine.Debug:Log(Object)
+StarWarsTextDynamicSetter:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[BackEnd][getURLs] Error: True
+UnityEngine.Debug:Log(Object)
+LegoBackEndCommand:Update()
+LegoBackEnd:Update()
+BackEnd:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiTextScrollManager::OnGetURLDone/2 ARG cr
+UnityEngine.Debug:Log(Object)
+GuiTextScrollManager:OnGetURLDone(CommResult, String)
+LegoBackEnd:OnGetURLsDone(CommResult, String)
+System.MulticastDelegate:invoke_void_CommResult_string(CommResult, String)
+LegoBackEndCommand:Update()
+LegoBackEnd:Update()
+BackEnd:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+DONE_ERROR
+UnityEngine.Debug:Log(Object)
+GuiTextScrollManager:OnGetURLDone(CommResult, String)
+LegoBackEnd:OnGetURLsDone(CommResult, String)
+System.MulticastDelegate:invoke_void_CommResult_string(CommResult, String)
+LegoBackEndCommand:Update()
+LegoBackEnd:Update()
+BackEnd:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiTextScrollManager::OnGetURLDone/2 ENTER
+UnityEngine.Debug:Log(Object)
+GuiTextScrollManager:OnGetURLDone(CommResult, String)
+LegoBackEnd:OnGetURLsDone(CommResult, String)
+System.MulticastDelegate:invoke_void_CommResult_string(CommResult, String)
+LegoBackEndCommand:Update()
+LegoBackEnd:Update()
+BackEnd:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiTextScrollManager::OnGetURLDone/2 EXIT
+UnityEngine.Debug:Log(Object)
+GuiTextScrollManager:OnGetURLDone(CommResult, String)
+LegoBackEnd:OnGetURLsDone(CommResult, String)
+System.MulticastDelegate:invoke_void_CommResult_string(CommResult, String)
+LegoBackEndCommand:Update()
+LegoBackEnd:Update()
+BackEnd:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+       Total Object count 15305 (Before unload 15165)
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:init()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+10
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:init()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:init()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:init()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+10
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:init()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:init()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:init()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:init()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+10
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:init()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:init()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:init()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:init()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiCharSelManager:selectCharacter(Int32)
+GuiCharSelManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+9
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiCharSelManager:selectCharacter(Int32)
+GuiCharSelManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiCharSelManager:selectCharacter(Int32)
+GuiCharSelManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::hideSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiCharSelManager:selectCharacter(Int32)
+GuiCharSelManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+1
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiCharSelManager:selectCharacter(Int32)
+GuiCharSelManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::hideSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiCharSelManager:selectCharacter(Int32)
+GuiCharSelManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::hideSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiCharSelManager:selectCharacter(Int32)
+GuiCharSelManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiCharSelManager:selectCharacter(Int32)
+GuiCharSelManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+9
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiCharSelManager:selectCharacter(Int32)
+GuiCharSelManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiCharSelManager:selectCharacter(Int32)
+GuiCharSelManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiCharSelManager:selectCharacter(Int32)
+GuiCharSelManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiCharSelManager:selectCharacter(Int32)
+GuiCharSelManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+9
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiCharSelManager:selectCharacter(Int32)
+GuiCharSelManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiCharSelManager:selectCharacter(Int32)
+GuiCharSelManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiCharSelManager:selectCharacter(Int32)
+GuiCharSelManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiCharSelManager:selectCharacter(Int32)
+GuiCharSelManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:nextSection()
+GuiCharProfile:NextButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+2
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:nextSection()
+GuiCharProfile:NextButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:nextSection()
+GuiCharProfile:NextButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::hideSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:nextSection()
+GuiCharProfile:NextButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+9
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:nextSection()
+GuiCharProfile:NextButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::hideSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:nextSection()
+GuiCharProfile:NextButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::hideSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:nextSection()
+GuiCharProfile:NextButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:nextSection()
+GuiCharProfile:NextButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+2
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:nextSection()
+GuiCharProfile:NextButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:nextSection()
+GuiCharProfile:NextButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:nextSection()
+GuiCharProfile:NextButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:nextSection()
+GuiCharProfile:NextButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+2
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:nextSection()
+GuiCharProfile:NextButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:nextSection()
+GuiCharProfile:NextButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:nextSection()
+GuiCharProfile:NextButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:nextSection()
+GuiCharProfile:NextButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+5
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::hideSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+2
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::hideSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::hideSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiMainMenuManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/2 ARG section
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+5
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/2 ENTER
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+AnimCameraPosition:goToSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+5
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+AnimCameraPosition:goToSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+AnimCameraPosition:goToSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+AnimCameraPosition:goToSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/2 EXIT
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/2 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+5
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/2 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+5
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:showLevels()
+GuiLevelGridManager:showContents()
+GuiLevelGridManager:Show()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/2 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelGridManager::selectLevel/1 ARG lvl
+UnityEngine.Debug:Log(Object)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+1
+UnityEngine.Debug:Log(Object)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelGridManager::selectLevel/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+8
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::hideSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+5
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::hideSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelGridManager::hideContents/0 ENTER
+UnityEngine.Debug:Log(Object)
+GuiLevelGridManager:hideContents()
+GuiLevelGridManager:Hide()
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelGridManager::hideContents/0 EXIT
+UnityEngine.Debug:Log(Object)
+GuiLevelGridManager:hideContents()
+GuiLevelGridManager:Hide()
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::hideSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+8
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+8
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelGridManager::hideContents/0 ENTER
+UnityEngine.Debug:Log(Object)
+GuiLevelGridManager:hideContents()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelGridManager::hideContents/0 EXIT
+UnityEngine.Debug:Log(Object)
+GuiLevelGridManager:hideContents()
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelGridManager::selectLevel/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiLevelGridManager:selectLevel(Int32)
+GuiLevelGridManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::Show/2 ARG num
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+0
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::Show/2 ENTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::Show/2 IL_0001 System.Void GuiLevelSelected::Show() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::Show/0 ENTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::Show/0 IL_000d System.Void GuiLevelSelected::reset() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 ENTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_0019 System.Void GuiLevelSelected::colorizeGui() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::colorizeGui/0 ENTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:colorizeGui()
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::colorizeGui/0 IL_000b Team PlayerSession::GetCharacterTeam(System.Int32) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:colorizeGui()
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::colorizeGui/0 IL_000b Team PlayerSession::GetCharacterTeam(System.Int32) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:colorizeGui()
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::colorizeGui/0 IL_0016 System.Void UnityEngine.Component::BroadcastMessage(System.String,System.Object,UnityEngine.SendMessageOptions) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:colorizeGui()
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::colorizeGui/0 IL_0016 System.Void UnityEngine.Component::BroadcastMessage(System.String,System.Object,UnityEngine.SendMessageOptions) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:colorizeGui()
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::colorizeGui/0 EXIT
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:colorizeGui()
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_0019 System.Void GuiLevelSelected::colorizeGui() AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_0029 System.String Characters::GetFirstName(System.Int32) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_0029 System.String Characters::GetFirstName(System.Int32) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_00cf System.String System.Int32::ToString() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_00cf System.String System.Int32::ToString() AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_0121 AchievementType LevelProgress::GetAchievementType() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_0121 AchievementType LevelProgress::GetAchievementType() AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_0193 System.Int32 Grid::GetDarkSideScoreForLevel(System.Int32) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_0193 System.Int32 Grid::GetDarkSideScoreForLevel(System.Int32) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_019b System.String System.Int32::ToString() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_019b System.String System.Int32::ToString() AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_01a5 System.String System.String::Concat(System.String,System.String) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_01a5 System.String System.String::Concat(System.String,System.String) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_01bc System.Int32 Grid::GetLightSideScoreForLevel(System.Int32) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_01bc System.Int32 Grid::GetLightSideScoreForLevel(System.Int32) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_01c4 System.String System.Int32::ToString() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_01c4 System.String System.Int32::ToString() AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_01ce System.String System.String::Concat(System.String,System.String) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_01ce System.String System.String::Concat(System.String,System.String) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_01e0 System.String Strings::Get(StringConsts) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_01e0 System.String Strings::Get(StringConsts) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_01ef System.String System.Int32::ToString() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_01ef System.String System.Int32::ToString() AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_01f4 System.String System.String::Concat(System.String,System.String,System.String) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_01f4 System.String System.String::Concat(System.String,System.String,System.String) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_0209 System.Void GuiObjectiveImage::setObjectiveImage(System.Int32) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiObjectiveImage::setObjectiveImage/1 ARG mission
+UnityEngine.Debug:Log(Object)
+GuiObjectiveImage:setObjectiveImage(Int32)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+1
+UnityEngine.Debug:Log(Object)
+GuiObjectiveImage:setObjectiveImage(Int32)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiObjectiveImage::setObjectiveImage/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiObjectiveImage:setObjectiveImage(Int32)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiObjectiveImage::setObjectiveImage/1 IL_0052 System.Void GuiObjectiveImage::setTexture(UnityEngine.Texture2D) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiObjectiveImage:setObjectiveImage(Int32)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiObjectiveImage::setTexture/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiObjectiveImage:setTexture(Texture2D)
+GuiObjectiveImage:setObjectiveImage(Int32)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiObjectiveImage::setTexture/1 IL_0013 System.Int32 UnityEngine.Texture::get_width() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiObjectiveImage:setTexture(Texture2D)
+GuiObjectiveImage:setObjectiveImage(Int32)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiObjectiveImage::setTexture/1 IL_0013 System.Int32 UnityEngine.Texture::get_width() AFTER
+UnityEngine.Debug:Log(Object)
+GuiObjectiveImage:setTexture(Texture2D)
+GuiObjectiveImage:setObjectiveImage(Int32)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiObjectiveImage::setTexture/1 IL_0024 System.Int32 UnityEngine.Texture::get_height() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiObjectiveImage:setTexture(Texture2D)
+GuiObjectiveImage:setObjectiveImage(Int32)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiObjectiveImage::setTexture/1 IL_0024 System.Int32 UnityEngine.Texture::get_height() AFTER
+UnityEngine.Debug:Log(Object)
+GuiObjectiveImage:setTexture(Texture2D)
+GuiObjectiveImage:setObjectiveImage(Int32)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiObjectiveImage::setTexture/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiObjectiveImage:setTexture(Texture2D)
+GuiObjectiveImage:setObjectiveImage(Int32)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiObjectiveImage::setObjectiveImage/1 IL_0052 System.Void GuiObjectiveImage::setTexture(UnityEngine.Texture2D) AFTER
+UnityEngine.Debug:Log(Object)
+GuiObjectiveImage:setObjectiveImage(Int32)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiObjectiveImage::setObjectiveImage/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiObjectiveImage:setObjectiveImage(Int32)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_0209 System.Void GuiObjectiveImage::setObjectiveImage(System.Int32) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_0264 Team PlayerSession::GetCharacterTeam(System.Int32) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_0264 Team PlayerSession::GetCharacterTeam(System.Int32) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_0276 System.String Strings::Get(StringConsts) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_0276 System.String Strings::Get(StringConsts) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_028b System.String Strings::Get(StringConsts) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 IL_028b System.String Strings::Get(StringConsts) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::reset/0 EXIT
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:reset()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::Show/0 IL_000d System.Void GuiLevelSelected::reset() AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::Show/0 IL_0013 System.Void GuiLevelSelected::showContents() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::showContents/0 ENTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:showContents()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::showContents/0 IL_000b System.Void UnityEngine.MonoBehaviour::Invoke(System.String,System.Single) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:showContents()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::showContents/0 IL_000b System.Void UnityEngine.MonoBehaviour::Invoke(System.String,System.Single) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:showContents()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::showContents/0 IL_001c System.String UnityEngine.Object::get_name() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:showContents()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::showContents/0 IL_001c System.String UnityEngine.Object::get_name() AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:showContents()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::showContents/0 IL_0021 System.Void AnimColorFromTo::goToColor(System.String) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:showContents()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::showContents/0 IL_0021 System.Void AnimColorFromTo::goToColor(System.String) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:showContents()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::showContents/0 EXIT
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:showContents()
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::Show/0 IL_0013 System.Void GuiLevelSelected::showContents() AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::Show/0 IL_0023 System.Void UnityEngine.MonoBehaviour::Invoke(System.String,System.Single) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::Show/0 IL_0023 System.Void UnityEngine.MonoBehaviour::Invoke(System.String,System.Single) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::Show/0 EXIT
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:Show()
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::Show/2 IL_0001 System.Void GuiLevelSelected::Show() AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::Show/2 EXIT
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:Show(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelGridManager:setLevelsVisible(Boolean)
+GuiLevelGridManager:onLevelsHidden()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::showLevel/0 ENTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::showLevel/0 IL_001d System.Void GridLevel::setVisible(System.Boolean) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::setVisible/1 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:setVisible(Boolean)
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::showLevel/0 IL_001d System.Void GridLevel::setVisible(System.Boolean) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::showLevel/0 IL_0027 System.Void GridLevel::goToSelected() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::goToSelected/0 ENTER
+UnityEngine.Debug:Log(Object)
+GridLevel:goToSelected()
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::goToSelected/0 IL_0039 System.Void Tween::set_finish(System.Single) BEFORE
+UnityEngine.Debug:Log(Object)
+GridLevel:goToSelected()
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::goToSelected/0 IL_0039 System.Void Tween::set_finish(System.Single) AFTER
+UnityEngine.Debug:Log(Object)
+GridLevel:goToSelected()
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::goToSelected/0 IL_004a System.Void Tween::set_duration(System.Single) BEFORE
+UnityEngine.Debug:Log(Object)
+GridLevel:goToSelected()
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::goToSelected/0 IL_004a System.Void Tween::set_duration(System.Single) AFTER
+UnityEngine.Debug:Log(Object)
+GridLevel:goToSelected()
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::goToSelected/0 IL_005c easing Tweenable::getEasingFunction(System.Int32) BEFORE
+UnityEngine.Debug:Log(Object)
+GridLevel:goToSelected()
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::goToSelected/0 IL_005c easing Tweenable::getEasingFunction(System.Int32) AFTER
+UnityEngine.Debug:Log(Object)
+GridLevel:goToSelected()
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::goToSelected/0 IL_00af System.Void Tweenable::start() BEFORE
+UnityEngine.Debug:Log(Object)
+GridLevel:goToSelected()
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::goToSelected/0 IL_00af System.Void Tweenable::start() AFTER
+UnityEngine.Debug:Log(Object)
+GridLevel:goToSelected()
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GridLevel::goToSelected/0 EXIT
+UnityEngine.Debug:Log(Object)
+GridLevel:goToSelected()
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::showLevel/0 IL_0027 System.Void GridLevel::goToSelected() AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::showLevel/0 EXIT
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:showLevel()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::OnShown/0 ENTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:OnShown()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::OnShown/0 IL_0002 System.Int32 SoundManager::PlaySound(SndId) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:OnShown()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::OnShown/0 IL_0002 System.Int32 SoundManager::PlaySound(SndId) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:OnShown()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::OnShown/0 EXIT
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:OnShown()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 ENTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseDragOver()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 IL_0001 MouseInteraction MouseEventArgs::get_Type() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseDragOver()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 IL_0001 MouseInteraction MouseEventArgs::get_Type() AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseDragOver()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 IL_002e System.Void GuiSpecialButton::playOverAnim() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseDragOver()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 IL_002e System.Void GuiSpecialButton::playOverAnim() AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseDragOver()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 EXIT
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseDragOver()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 ENTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 IL_0001 MouseInteraction MouseEventArgs::get_Type() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 IL_0001 MouseInteraction MouseEventArgs::get_Type() AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 IL_0048 UnityEngine.Vector3 UnityEngine.Vector3::get_up() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 IL_0048 UnityEngine.Vector3 UnityEngine.Vector3::get_up() AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 IL_004f System.Int32 SoundManager::PlaySound(UnityEngine.Vector3,SndId) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 IL_004f System.Int32 SoundManager::PlaySound(UnityEngine.Vector3,SndId) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 IL_0056 System.Void UnityEngine.MonoBehaviour::CancelInvoke() BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 IL_0056 System.Void UnityEngine.MonoBehaviour::CancelInvoke() AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 IL_006d System.Void GuiMainMenuManager::goToSection(System.Int32) BEFORE
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+0
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::hideSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+8
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::hideSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::hideSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:hideSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+0
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+0
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 ARG section
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+0
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 ENTER
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] AnimCameraPosition::goToSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+AnimCameraPosition:goToSection(Int32)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::showSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:showSection(Int32)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::goToSection/1 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:goToSection(Int32)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 IL_006d System.Void GuiMainMenuManager::goToSection(System.Int32) AFTER
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiLevelSelected::StartButtonHandle/2 EXIT
+UnityEngine.Debug:Log(Object)
+GuiLevelSelected:StartButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::onLevelLoadingShown/2 ARG num
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:onLevelLoadingShown(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+0
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:onLevelLoadingShown(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::onLevelLoadingShown/2 ENTER
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:onLevelLoadingShown(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] SceneMasterFG::ShowLoadLevelPreloader/1 ARG levelNum
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:ShowLoadLevelPreloader(Int32)
+GuiMainMenuManager:onLevelLoadingShown(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+0
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:ShowLoadLevelPreloader(Int32)
+GuiMainMenuManager:onLevelLoadingShown(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] SceneMasterFG::ShowLoadLevelPreloader/1 ENTER
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:ShowLoadLevelPreloader(Int32)
+GuiMainMenuManager:onLevelLoadingShown(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Create the object mainGUI because I cannot find it
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:ShowLoadLevelPreloader(Int32)
+GuiMainMenuManager:onLevelLoadingShown(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] SceneMasterFG::ShowLoadLevelPreloader/1 EXIT
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:ShowLoadLevelPreloader(Int32)
+GuiMainMenuManager:onLevelLoadingShown(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+[R2D2:trace01] GuiMainMenuManager::onLevelLoadingShown/2 EXIT
+UnityEngine.Debug:Log(Object)
+GuiMainMenuManager:onLevelLoadingShown(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+

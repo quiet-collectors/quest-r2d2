@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "status": "installed",
+  "created_utc": "2026-12-11T11:50:35.223626+00:00",
+  "host_directory": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\browser",
+  "host_manifest": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\quest-r2d2\\evidence\\2026-12-11\\graphics-host-preparation\\host-manifest.json",
+  "host_manifest_sha256": "766d171c5f497994394cc4c902a7bf20a71adcbcae2c2a6ca8c7f950559ff1c5",
+  "verified_original_browser_files": 87,
+  "source_archive_sha256": "9afa493396feec7108f42a2d97661eef96bbaac5addf0dfb5cfbc3001cd76a0a",
+  "wrapper_version": "2.87.6",
+  "output_api": "d3d11_fl11_0",
+  "files": [
+    {
+      "name": "D3D9.dll",
+      "path": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\browser\\D3D9.dll",
+      "sha256": "060cb161eb7a0c608a520185f0b334db325ad71d69016bc26060c9d5b9651f7d",
+      "size_bytes": 482816,
+      "created_by_receipt": true
+    },
+    {
+      "name": "dgVoodoo.conf",
+      "path": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\browser\\dgVoodoo.conf",
+      "sha256": "0475551fd3dea34ace41bf445e116241fba471ee27b0f703ab13bf4b97a1f617",
+      "size_bytes": 21963,
+      "created_by_receipt": true
+    }
+  ],
+  "scope": "Task-local host only; file verification does not establish loaded modules or game correctness"
+}

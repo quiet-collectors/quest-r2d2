@@ -1,0 +1,44 @@
+
+METHOD System.Void GuiTexture::.ctor() TOKEN [Method:0x0168] RVA 896c
+IL_0000: ldarg.0
+IL_0001: call System.Void GuiObject::.ctor()
+IL_0006: ret
+
+METHOD System.Void GuiTexture::Awake() TOKEN [Method:0x0169] RVA 8974
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.Texture2D GuiTexture::texture
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brfalse IL_0049
+IL_0011: ldarg.0
+IL_0012: ldfld System.Int32 GuiObject::width
+IL_0017: brtrue IL_002d
+IL_001c: ldarg.0
+IL_001d: ldarg.0
+IL_001e: ldfld UnityEngine.Texture2D GuiTexture::texture
+IL_0023: callvirt System.Int32 UnityEngine.Texture::get_width()
+IL_0028: stfld System.Int32 GuiObject::width
+IL_002d: ldarg.0
+IL_002e: ldfld System.Int32 GuiObject::height
+IL_0033: brtrue IL_0049
+IL_0038: ldarg.0
+IL_0039: ldarg.0
+IL_003a: ldfld UnityEngine.Texture2D GuiTexture::texture
+IL_003f: callvirt System.Int32 UnityEngine.Texture::get_height()
+IL_0044: stfld System.Int32 GuiObject::height
+IL_0049: ret
+
+METHOD System.Void GuiTexture::GuiDraw() TOKEN [Method:0x016a] RVA 89cc
+IL_0000: ldarg.0
+IL_0001: call System.Void GuiObject::GuiDraw()
+IL_0006: ldarg.0
+IL_0007: ldfld UnityEngine.Texture2D GuiTexture::texture
+IL_000c: ldnull
+IL_000d: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+IL_0012: brfalse IL_0028
+IL_0017: ldarg.0
+IL_0018: ldfld UnityEngine.Rect GuiObject::finalRect
+IL_001d: ldarg.0
+IL_001e: ldfld UnityEngine.Texture2D GuiTexture::texture
+IL_0023: call System.Void UnityEngine.GUI::DrawTexture(UnityEngine.Rect,UnityEngine.Texture)
+IL_0028: ret

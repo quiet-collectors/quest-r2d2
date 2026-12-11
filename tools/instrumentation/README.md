@@ -8,6 +8,14 @@ Status: diagnostic candidate, not a game repair. No runtime, save, backend or sc
 .\tools\instrumentation\Build-Trace.ps1 -Marker trace01 -IncludeNoop
 ```
 
+For trace02, which additionally observes delayed callback dispatch without changing it:
+
+```powershell
+.\tools\instrumentation\Build-Trace.ps1 -Marker trace02 -Scheduler
+```
+
+The scheduler mode covers 45 methods. `CustomTimerEx.UpdateTimer` logs only immediately before/after an actually due delegate invocation, not every frame. It also records timer registration/cleanup, briefing Awake/Start, delegate binding in showSection, and the simultaneous grid `Invoke` callbacks (`OnHidden`, `hideLevelGridGUI`, `onLevelsHidden`). It does not replace a delegate, skip a callback or change its delay.
+
 Defaults use the original archive in `legacy/originals/` and place intermediate/output files in ignored `work/trace01/`. Override `-GameZip`, `-OutputDirectory` or `-SevenZip` if needed. No Flashpoint file or configuration is changed. All dependencies used to build the candidate are archived under `vendor/`; no login or network is required to rebuild.
 
 The output DLL preserves the original type/field identities and runtime target. Method entry/exit markers cover the map click, section change, camera transition, briefing, mission image, ship tween and room-loading entry. The briefing methods additionally log before/after calls using the original IL instruction offsets. `ARG` messages are followed by a separate integer/enum log line. Markers use `[R2D2:trace01]` for the supplied candidate. There are no catch blocks hiding errors, no skipped calls, and no fabricated callback success.

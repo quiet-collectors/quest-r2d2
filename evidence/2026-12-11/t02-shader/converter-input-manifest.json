@@ -1,0 +1,44 @@
+{
+  "status": "Observed input pointer/length in three T02 converter frames; material identity unknown",
+  "dump_sha256": "7b1c04524c4e13032125c83e3b51e0219fd9d32b2798eed751903f8a4e601a00",
+  "dump_size": 739710783,
+  "shader_address": "0x2613c1f8",
+  "shader_size": 876,
+  "shader_sha256": "d2116953a69a8e0933a505b658714e54905332625386cc0dccd91ed5eec970e2",
+  "converter_frames": [
+    {
+      "ebp": "0xdddec34",
+      "next_ebp": "0xdddecac",
+      "return_address": "0x5bb92451",
+      "input_pointer": "0x2613c1f8",
+      "input_length": 876,
+      "pointer_argument_offset": "0x8"
+    },
+    {
+      "ebp": "0xdddecac",
+      "next_ebp": "0xddded6c",
+      "return_address": "0x5bb99412",
+      "input_pointer": "0x2613c1f8",
+      "input_length": 876,
+      "pointer_argument_offset": "0x8"
+    },
+    {
+      "ebp": "0xddded6c",
+      "next_ebp": "0xdddedc0",
+      "return_address": "0x6033bc6a",
+      "input_pointer": "0x2613c1f8",
+      "input_length": 876,
+      "pointer_argument_offset": "0xc"
+    }
+  ],
+  "disassembler": {
+    "path": "C:\\WINDOWS\\System32\\d3dcompiler_47.dll",
+    "sha256": "0cf25282b3e88be18e08dde1033ad8ecbd6e238251a0e480cffce0c8e7b5b093"
+  },
+  "stack_associated_vertex": {
+    "address": "0x25ec7070",
+    "size": 1412,
+    "sha256": "2a06e2dbd7b35022690c36e9c2dbd79eb051aa81589fc4e3bf872bed30b8d024",
+    "pipeline_association_proven": false
+  }
+}

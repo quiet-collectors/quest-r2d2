@@ -1,0 +1,171 @@
+{
+  "sha256": "ea8927be3a9f6f616c06f9ac896117fb5ffb4eedfabe48a82dae300a89499e7d",
+  "image_base": "0x10000000",
+  "strings": [
+    {
+      "file_offset": "0x3440cc",
+      "rva": "0x3456cc",
+      "text": "D3D9 initialization failed, using OpenGL"
+    },
+    {
+      "file_offset": "0x3440f8",
+      "rva": "0x3456f8",
+      "text": "Failed to initialize Direct3D 9 REF device."
+    },
+    {
+      "file_offset": "0x34414c",
+      "rva": "0x34574c",
+      "text": "Forcing OpenGL"
+    },
+    {
+      "file_offset": "0x344506",
+      "rva": "0x345b06",
+      "text": "`@GL: OpenGL implementation totally broken, disable"
+    },
+    {
+      "file_offset": "0x344574",
+      "rva": "0x345b74",
+      "text": "..\\..\\Runtime\\GfxDevice\\opengl\\GLContext.cpp"
+    },
+    {
+      "file_offset": "0x344808",
+      "rva": "0x345e08",
+      "text": "..\\..\\Runtime\\GfxDevice\\opengl\\GpuProgramsGL.cpp"
+    },
+    {
+      "file_offset": "0x344bcc",
+      "rva": "0x3461cc",
+      "text": "GL: SiS Mirage, broken OpenGL"
+    },
+    {
+      "file_offset": "0x344e84",
+      "rva": "0x346484",
+      "text": "ATI Radeon 7500 OpenGL Engine"
+    },
+    {
+      "file_offset": "0x344ea4",
+      "rva": "0x3464a4",
+      "text": "ATI Radeon 7000 OpenGL Engine"
+    },
+    {
+      "file_offset": "0x34535c",
+      "rva": "0x34695c",
+      "text": "OpenGL:"
+    },
+    {
+      "file_offset": "0x34536c",
+      "rva": "0x34696c",
+      "text": "OpenGL %d.%d [%s]"
+    },
+    {
+      "file_offset": "0x345580",
+      "rva": "0x346b80",
+      "text": "..\\..\\Runtime\\GfxDevice\\opengl\\RenderTextureGL.cpp"
+    },
+    {
+      "file_offset": "0x3457f0",
+      "rva": "0x346df0",
+      "text": "..\\..\\Runtime\\GfxDevice\\opengl\\TexturesGL.cpp"
+    },
+    {
+      "file_offset": "0x345e04",
+      "rva": "0x347404",
+      "text": "d3d: Direct3DCreate9 not found"
+    },
+    {
+      "file_offset": "0x345e24",
+      "rva": "0x347424",
+      "text": "Direct3DCreate9"
+    },
+    {
+      "file_offset": "0x345e4c",
+      "rva": "0x34744c",
+      "text": "d3d9.dll"
+    },
+    {
+      "file_offset": "0x346a64",
+      "rva": "0x348064",
+      "text": "Direct3D:"
+    },
+    {
+      "file_offset": "0x346a70",
+      "rva": "0x348070",
+      "text": "Direct3D 9.0c ["
+    },
+    {
+      "file_offset": "0x359e9c",
+      "rva": "0x35b49c",
+      "text": "opengl"
+    },
+    {
+      "file_offset": "0x35dd90",
+      "rva": "0x35f390",
+      "text": "Couldn't setup OpenGL for the requested monitor resolution"
+    },
+    {
+      "file_offset": "0x36f7d0",
+      "rva": "0x370dd0",
+      "text": "DIRECT3D_VERSION"
+    },
+    {
+      "file_offset": "0x36f7ec",
+      "rva": "0x370dec",
+      "text": "DIRECT3D"
+    },
+    {
+      "file_offset": "0x3724d8",
+      "rva": "0x373ad8",
+      "text": "Direct3DShaderValidatorCreate9"
+    },
+    {
+      "file_offset": "0x37c9e4",
+      "rva": "0x37dfe4",
+      "text": "\\d3d9.dll"
+    },
+    {
+      "file_offset": "0x3a0c34",
+      "rva": "0x3a2234",
+      "text": "GetCommandLineW"
+    },
+    {
+      "file_offset": "0x3a12c6",
+      "rva": "0x3a28c6",
+      "text": "CommandLineToArgvW"
+    },
+    {
+      "file_offset": "0x3a18a0",
+      "rva": "0x3a2ea0",
+      "text": "OPENGL32.dll"
+    },
+    {
+      "file_offset": "0x3a1c1c",
+      "rva": "0x3a321c",
+      "text": "GetCommandLineA"
+    }
+  ],
+  "imports": [
+    {
+      "va": "0x1032b104",
+      "dll": "KERNEL32.dll",
+      "name": "GetModuleHandleA"
+    },
+    {
+      "va": "0x1032b210",
+      "dll": "KERNEL32.dll",
+      "name": "LoadLibraryA"
+    },
+    {
+      "va": "0x1032b214",
+      "dll": "KERNEL32.dll",
+      "name": "GetProcAddress"
+    }
+  ],
+  "open_gl_selector": {
+    "va": "0x103a7d14",
+    "file_offset": "0x3a6114",
+    "original_value": -1,
+    "absolute_pointer_references": [
+      "0x8f497"
+    ]
+  }
+}

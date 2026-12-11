@@ -1,0 +1,623 @@
+{
+  "prepared_at": "2026-12-11T14:44:51.335781+03:00",
+  "status": "PREPARED ONLY: not launched, no wrapper installed, template not deployed",
+  "browser_source": "D:\\Flashpoint\\FPSoftware\\fpnavigator-portable\\Bin\\flashpointnavigator",
+  "browser_copy": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\browser",
+  "profile": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\profile",
+  "profile_source": "Fresh task-only profile with explicit proxy/cache/portable defaults, no user history copied",
+  "template": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\quest_r2d2_graphics_host.config",
+  "template_sha256": "c0b33b399045e0097b96cf98a44549e407e2bd2b8a765bc8c337d8c4c453a1d7",
+  "browser_files": [
+    {
+      "relative_path": "api-ms-win-core-console-l1-1-0.dll",
+      "size_bytes": 19136,
+      "sha256": "6ee46c6b6727eb77bcbcdd54dc506680ca34af7bc7ca433b77775de90358844e",
+      "source_sha256": "6ee46c6b6727eb77bcbcdd54dc506680ca34af7bc7ca433b77775de90358844e",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-datetime-l1-1-0.dll",
+      "size_bytes": 18624,
+      "sha256": "dcb9cf7e31d6772434c683353a1514f10d87d39feaa9b3edf3fa983b2988294c",
+      "source_sha256": "dcb9cf7e31d6772434c683353a1514f10d87d39feaa9b3edf3fa983b2988294c",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-debug-l1-1-0.dll",
+      "size_bytes": 18624,
+      "sha256": "b15964d49a2c5219e0923137aa9028611be81fdbdcbb0d43bb3aaa23114e401f",
+      "source_sha256": "b15964d49a2c5219e0923137aa9028611be81fdbdcbb0d43bb3aaa23114e401f",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-errorhandling-l1-1-0.dll",
+      "size_bytes": 18624,
+      "sha256": "582e87ade6dac258844154b068c291ff8d8f6d7ab6ee029fcd3cf1391874c74b",
+      "source_sha256": "582e87ade6dac258844154b068c291ff8d8f6d7ab6ee029fcd3cf1391874c74b",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-file-l1-1-0.dll",
+      "size_bytes": 22208,
+      "sha256": "fc0551de11b310dfd8f3fc924f309d5e754b547ffc475cf6c3d007bb5366f148",
+      "source_sha256": "fc0551de11b310dfd8f3fc924f309d5e754b547ffc475cf6c3d007bb5366f148",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-file-l1-2-0.dll",
+      "size_bytes": 18624,
+      "sha256": "348b70e57ae0329ac40ac3d866b8e896b0b8fef7e8809a09566f33af55d33271",
+      "source_sha256": "348b70e57ae0329ac40ac3d866b8e896b0b8fef7e8809a09566f33af55d33271",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-file-l2-1-0.dll",
+      "size_bytes": 18624,
+      "sha256": "6d5881719e9599bf10a4193c8e2ded2a38c10de0ba8904f48c67f2da6e84ed3e",
+      "source_sha256": "6d5881719e9599bf10a4193c8e2ded2a38c10de0ba8904f48c67f2da6e84ed3e",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-handle-l1-1-0.dll",
+      "size_bytes": 18624,
+      "sha256": "df6bed7bcccaf7298133df99e497fa70da761be99c2a5b2742cfc835bf62d356",
+      "source_sha256": "df6bed7bcccaf7298133df99e497fa70da761be99c2a5b2742cfc835bf62d356",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-heap-l1-1-0.dll",
+      "size_bytes": 19136,
+      "sha256": "4a5f33a0837a9d9f22d49ee6d062bae671a4c5c5522db6ffe03c1aa2c0bd008e",
+      "source_sha256": "4a5f33a0837a9d9f22d49ee6d062bae671a4c5c5522db6ffe03c1aa2c0bd008e",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-interlocked-l1-1-0.dll",
+      "size_bytes": 19136,
+      "sha256": "21bd55b9d42a5faa5fa3c5dd9fad1665df3c33557cc4f7a58248a88b69d372b8",
+      "source_sha256": "21bd55b9d42a5faa5fa3c5dd9fad1665df3c33557cc4f7a58248a88b69d372b8",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-libraryloader-l1-1-0.dll",
+      "size_bytes": 19136,
+      "sha256": "edeb5b3003db4ee3767fa012e812323fadef67663c1b45fed3fca96cad5aecc8",
+      "source_sha256": "edeb5b3003db4ee3767fa012e812323fadef67663c1b45fed3fca96cad5aecc8",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-localization-l1-2-0.dll",
+      "size_bytes": 21184,
+      "sha256": "a7ac7ece5e626c0b4e32c13299e9a44c8c380c8981ce4965cbe4c83759d2f52d",
+      "source_sha256": "a7ac7ece5e626c0b4e32c13299e9a44c8c380c8981ce4965cbe4c83759d2f52d",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-memory-l1-1-0.dll",
+      "size_bytes": 19136,
+      "sha256": "624841916513409c3cfcf45589eb96548c77b829e5d56a5783249d3ab7dc8998",
+      "source_sha256": "624841916513409c3cfcf45589eb96548c77b829e5d56a5783249d3ab7dc8998",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-namedpipe-l1-1-0.dll",
+      "size_bytes": 18624,
+      "sha256": "4b20aaf0e3b7566b797652f8d84b749ab23f7d1557dba882c0590fe1be98ced6",
+      "source_sha256": "4b20aaf0e3b7566b797652f8d84b749ab23f7d1557dba882c0590fe1be98ced6",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-processenvironment-l1-1-0.dll",
+      "size_bytes": 19648,
+      "sha256": "5f476627a904b182d9b3f142594defa267db3ce8206bac24af063a29635b3a8b",
+      "source_sha256": "5f476627a904b182d9b3f142594defa267db3ce8206bac24af063a29635b3a8b",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-processthreads-l1-1-0.dll",
+      "size_bytes": 20672,
+      "sha256": "611b3e36ad3e0045ab4170a5d4e2d05fd2a26dde2f7b09ea51f4264e263a544b",
+      "source_sha256": "611b3e36ad3e0045ab4170a5d4e2d05fd2a26dde2f7b09ea51f4264e263a544b",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-processthreads-l1-1-1.dll",
+      "size_bytes": 19136,
+      "sha256": "42a9a3d8a4a7c82cb6ec42c62d3a522daa95beb01ecb776aac2bfd4aa1e58d62",
+      "source_sha256": "42a9a3d8a4a7c82cb6ec42c62d3a522daa95beb01ecb776aac2bfd4aa1e58d62",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-profile-l1-1-0.dll",
+      "size_bytes": 18112,
+      "sha256": "50fd585270fa79fd056ec04b6991d0e65cca28c1116834a59d5591f8d8c2c214",
+      "source_sha256": "50fd585270fa79fd056ec04b6991d0e65cca28c1116834a59d5591f8d8c2c214",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+      "size_bytes": 18112,
+      "sha256": "cf42c1215695579ade1842246ec43da9a9b28e8107957c0c340ce3ba9f689584",
+      "source_sha256": "cf42c1215695579ade1842246ec43da9a9b28e8107957c0c340ce3ba9f689584",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-string-l1-1-0.dll",
+      "size_bytes": 18624,
+      "sha256": "e7272ff3b00508732896bf96f8dab5ad32fe4531746ab1c228c315f1b4d48156",
+      "source_sha256": "e7272ff3b00508732896bf96f8dab5ad32fe4531746ab1c228c315f1b4d48156",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-synch-l1-1-0.dll",
+      "size_bytes": 20672,
+      "sha256": "0787fd3d9606b8614f9073c5f04cc6cb153bbf2992297cebb8c537c066a78c9f",
+      "source_sha256": "0787fd3d9606b8614f9073c5f04cc6cb153bbf2992297cebb8c537c066a78c9f",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-synch-l1-2-0.dll",
+      "size_bytes": 19136,
+      "sha256": "25687e95b65d0521f8c737df301bf90db8940e1c0758bb6ea5c217cf7d2f2270",
+      "source_sha256": "25687e95b65d0521f8c737df301bf90db8940e1c0758bb6ea5c217cf7d2f2270",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-sysinfo-l1-1-0.dll",
+      "size_bytes": 19648,
+      "sha256": "653be79fa676d052cce60d743282018faaaf22e15a3cb8f1eee01f243d56b431",
+      "source_sha256": "653be79fa676d052cce60d743282018faaaf22e15a3cb8f1eee01f243d56b431",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-timezone-l1-1-0.dll",
+      "size_bytes": 18624,
+      "sha256": "0fa42237fd1140fd125c6edb728d4c70ad0276c72fa96c2faabf7f429fa7e8f1",
+      "source_sha256": "0fa42237fd1140fd125c6edb728d4c70ad0276c72fa96c2faabf7f429fa7e8f1",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-core-util-l1-1-0.dll",
+      "size_bytes": 18624,
+      "sha256": "3db27d95689f936b4591ebad18173ad07fac07d69d68eeff06dee158599d731f",
+      "source_sha256": "3db27d95689f936b4591ebad18173ad07fac07d69d68eeff06dee158599d731f",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-crt-conio-l1-1-0.dll",
+      "size_bytes": 19648,
+      "sha256": "c17786e9031062f56e4b205f394a795e11ef9367b922763ddf391f2acab2e979",
+      "source_sha256": "c17786e9031062f56e4b205f394a795e11ef9367b922763ddf391f2acab2e979",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-crt-convert-l1-1-0.dll",
+      "size_bytes": 22720,
+      "sha256": "90a63611d9169a8cd7d030cd2b107b6e290e50e2beba6fa640a7497a8599aff5",
+      "source_sha256": "90a63611d9169a8cd7d030cd2b107b6e290e50e2beba6fa640a7497a8599aff5",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-crt-environment-l1-1-0.dll",
+      "size_bytes": 19136,
+      "sha256": "2b0fea07db507b7266346eab3ca7ede3821876aadc519daf059b130b85640918",
+      "source_sha256": "2b0fea07db507b7266346eab3ca7ede3821876aadc519daf059b130b85640918",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "size_bytes": 20672,
+      "sha256": "921b7cf74744c4336f976db6750921b2a0960e8aa11268457f5ed27c0e13b2c8",
+      "source_sha256": "921b7cf74744c4336f976db6750921b2a0960e8aa11268457f5ed27c0e13b2c8",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-crt-heap-l1-1-0.dll",
+      "size_bytes": 19648,
+      "sha256": "3d109fd01f6684414d8a1d0d2f5e6c5b4e24de952a0695884744a6cbd44a8ec7",
+      "source_sha256": "3d109fd01f6684414d8a1d0d2f5e6c5b4e24de952a0695884744a6cbd44a8ec7",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-crt-locale-l1-1-0.dll",
+      "size_bytes": 19136,
+      "sha256": "e087f611b3659151dfb674728202944a7c0fe71710f280840e00a5c4b640632d",
+      "source_sha256": "e087f611b3659151dfb674728202944a7c0fe71710f280840e00a5c4b640632d",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-crt-math-l1-1-0.dll",
+      "size_bytes": 29376,
+      "sha256": "06985d00bf4985024e95442702bbdb53c2127e99f16440424f3380a88883f1a5",
+      "source_sha256": "06985d00bf4985024e95442702bbdb53c2127e99f16440424f3380a88883f1a5",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-crt-multibyte-l1-1-0.dll",
+      "size_bytes": 26816,
+      "sha256": "b52f2b9de19d12b0e727e13e3dde93009e487bfb2dd97fd23952c7080949d97e",
+      "source_sha256": "b52f2b9de19d12b0e727e13e3dde93009e487bfb2dd97fd23952c7080949d97e",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-crt-private-l1-1-0.dll",
+      "size_bytes": 73408,
+      "sha256": "d0ff5f6bb94961d4c17f0709297a6b5a5fa323c9ac82f4fe27187912b4b13cf3",
+      "source_sha256": "d0ff5f6bb94961d4c17f0709297a6b5a5fa323c9ac82f4fe27187912b4b13cf3",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-crt-process-l1-1-0.dll",
+      "size_bytes": 19648,
+      "sha256": "6d4a1aad695a3451c2d3f564c7cc8d37192cd35539874df6ae55e24847e51784",
+      "source_sha256": "6d4a1aad695a3451c2d3f564c7cc8d37192cd35539874df6ae55e24847e51784",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "size_bytes": 23232,
+      "sha256": "66b86ed0867fe22e80b9b737f3ee428be71f5e98d36f774abbf92e3aaca71bfb",
+      "source_sha256": "66b86ed0867fe22e80b9b737f3ee428be71f5e98d36f774abbf92e3aaca71bfb",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "size_bytes": 24768,
+      "sha256": "104a76b41cbd9a945dba43a6ffa8c6de99db2105d4ce93a717729a9bd020f728",
+      "source_sha256": "104a76b41cbd9a945dba43a6ffa8c6de99db2105d4ce93a717729a9bd020f728",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-crt-string-l1-1-0.dll",
+      "size_bytes": 24768,
+      "sha256": "44a4db6080f6bdae6151f60ae5dc420faa3be50902e88f8f14ad457dec3fe4ea",
+      "source_sha256": "44a4db6080f6bdae6151f60ae5dc420faa3be50902e88f8f14ad457dec3fe4ea",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-crt-time-l1-1-0.dll",
+      "size_bytes": 21184,
+      "sha256": "cafdb772a1d7acf0807478fdba1e00fd101fc29c136547b37131f80d21dacffd",
+      "source_sha256": "cafdb772a1d7acf0807478fdba1e00fd101fc29c136547b37131f80d21dacffd",
+      "matches": true
+    },
+    {
+      "relative_path": "api-ms-win-crt-utility-l1-1-0.dll",
+      "size_bytes": 19136,
+      "sha256": "8858d883d180cea63e3bf4a3f5bc9e0f9fa16c9a35a84c4efe65308cea13a364",
+      "source_sha256": "8858d883d180cea63e3bf4a3f5bc9e0f9fa16c9a35a84c4efe65308cea13a364",
+      "matches": true
+    },
+    {
+      "relative_path": "application.ini",
+      "size_bytes": 467,
+      "sha256": "26d9c730df7e44014bf9a8712f66a245e3db162be821f848296b313d9569caa3",
+      "source_sha256": "26d9c730df7e44014bf9a8712f66a245e3db162be821f848296b313d9569caa3",
+      "matches": true
+    },
+    {
+      "relative_path": "browser\\blocklist.xml",
+      "size_bytes": 166332,
+      "sha256": "b682a0ed08bb389c207ba2384306b6f5ac58875cd68439f3e94d529af29559ff",
+      "source_sha256": "b682a0ed08bb389c207ba2384306b6f5ac58875cd68439f3e94d529af29559ff",
+      "matches": true
+    },
+    {
+      "relative_path": "browser\\chrome.manifest",
+      "size_bytes": 40,
+      "sha256": "29058fa9a14b0d4b2b9a90da000fb5fcca5a20ee38e18b9af7eece7f79a45432",
+      "source_sha256": "29058fa9a14b0d4b2b9a90da000fb5fcca5a20ee38e18b9af7eece7f79a45432",
+      "matches": true
+    },
+    {
+      "relative_path": "browser\\components\\browsercomps.dll",
+      "size_bytes": 48640,
+      "sha256": "0218a581dddfbb21a7e3a09fa59c25f58f581f7d4ad0da9125ab13d61a6c0677",
+      "source_sha256": "0218a581dddfbb21a7e3a09fa59c25f58f581f7d4ad0da9125ab13d61a6c0677",
+      "matches": true
+    },
+    {
+      "relative_path": "browser\\components\\components.manifest",
+      "size_bytes": 34,
+      "sha256": "bd640c499611185b722bc733b20bbcd3f8d54c8fe9e5bba0017a8d702c1f6a79",
+      "source_sha256": "bd640c499611185b722bc733b20bbcd3f8d54c8fe9e5bba0017a8d702c1f6a79",
+      "matches": true
+    },
+    {
+      "relative_path": "browser\\extensions\\{972ce4c6-7e08-4474-a285-3208198ce6fd}.xpi",
+      "size_bytes": 3761,
+      "sha256": "0947267dab9be6da8d2ed4ff6371e2fda50652f203dde1c305ebdde2cd6cdfe3",
+      "source_sha256": "0947267dab9be6da8d2ed4ff6371e2fda50652f203dde1c305ebdde2cd6cdfe3",
+      "matches": true
+    },
+    {
+      "relative_path": "browser\\omni.ja",
+      "size_bytes": 12265857,
+      "sha256": "880fa67fbdd75d5bf46b65916717c3c04a89dd12c808eef3cd0aed8bae8e42ca",
+      "source_sha256": "880fa67fbdd75d5bf46b65916717c3c04a89dd12c808eef3cd0aed8bae8e42ca",
+      "matches": true
+    },
+    {
+      "relative_path": "browser\\VisualElements\\VisualElements_150.png",
+      "size_bytes": 7792,
+      "sha256": "e530ee32f51eec9c51795efa44dfa89fcbcc592a3ffb5438e3a919ca6e376471",
+      "source_sha256": "e530ee32f51eec9c51795efa44dfa89fcbcc592a3ffb5438e3a919ca6e376471",
+      "matches": true
+    },
+    {
+      "relative_path": "browser\\VisualElements\\VisualElements_70.png",
+      "size_bytes": 5153,
+      "sha256": "667a11e812599a34a5e4d432979f3e83d0024ac7a5ccb8ba94613479275c9001",
+      "source_sha256": "667a11e812599a34a5e4d432979f3e83d0024ac7a5ccb8ba94613479275c9001",
+      "matches": true
+    },
+    {
+      "relative_path": "BrowserPluginExtender.dll",
+      "size_bytes": 202752,
+      "sha256": "027c38b6630b9be0c44b57fb0593d83054746a7407a6db78e7b5e23bc01d61fe",
+      "source_sha256": "027c38b6630b9be0c44b57fb0593d83054746a7407a6db78e7b5e23bc01d61fe",
+      "matches": true
+    },
+    {
+      "relative_path": "chrome.manifest",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches": true
+    },
+    {
+      "relative_path": "d3dcompiler_47.dll",
+      "size_bytes": 3714016,
+      "sha256": "4a62063a3c7efcf0faa3800a93fcd26728ef753d3b83bc919c12cebfb582f0f0",
+      "source_sha256": "4a62063a3c7efcf0faa3800a93fcd26728ef753d3b83bc919c12cebfb582f0f0",
+      "matches": true
+    },
+    {
+      "relative_path": "defaults\\pref\\channel-prefs.js",
+      "size_bytes": 245,
+      "sha256": "f89cdb0e43dc6a79021b99f6faf623c768ade1418a7647fe83e4320ed21e9a30",
+      "source_sha256": "f89cdb0e43dc6a79021b99f6faf623c768ade1418a7647fe83e4320ed21e9a30",
+      "matches": true
+    },
+    {
+      "relative_path": "defaults\\pref\\flashpointbrowser.js",
+      "size_bytes": 330,
+      "sha256": "e8c1fd4774d935220e504ef906d8041c212e21fbfafd4b92430f3f18525a810c",
+      "source_sha256": "e8c1fd4774d935220e504ef906d8041c212e21fbfafd4b92430f3f18525a810c",
+      "matches": true
+    },
+    {
+      "relative_path": "dependentlibs.list",
+      "size_bytes": 504,
+      "sha256": "2e357bbb135b3eb94fc1fa718142385b50c98ce7612bea7117ea81488a619989",
+      "source_sha256": "2e357bbb135b3eb94fc1fa718142385b50c98ce7612bea7117ea81488a619989",
+      "matches": true
+    },
+    {
+      "relative_path": "dictionaries\\en-US.aff",
+      "size_bytes": 3074,
+      "sha256": "3e13de9b20b1a2e7c21b73979d748fe255d789031793857d750bda9966d9d6b6",
+      "source_sha256": "3e13de9b20b1a2e7c21b73979d748fe255d789031793857d750bda9966d9d6b6",
+      "matches": true
+    },
+    {
+      "relative_path": "dictionaries\\en-US.dic",
+      "size_bytes": 586387,
+      "sha256": "a91dcd5a2a43e9639d2fa4dffea0781020b5c218db17781f6a27018fe9a48d35",
+      "source_sha256": "a91dcd5a2a43e9639d2fa4dffea0781020b5c218db17781f6a27018fe9a48d35",
+      "matches": true
+    },
+    {
+      "relative_path": "flashpointnavigator.exe",
+      "size_bytes": 256512,
+      "sha256": "9b0b2b2312a01d79d5983a964d61357553974b35cf1d49b97405286850b151f4",
+      "source_sha256": "9b0b2b2312a01d79d5983a964d61357553974b35cf1d49b97405286850b151f4",
+      "matches": true
+    },
+    {
+      "relative_path": "flashpointnavigator.VisualElementsManifest.xml",
+      "size_bytes": 344,
+      "sha256": "5f153ee11fe315451e2a8ab85c5771c2f5c05336ed3faede882918e0c9bbfe23",
+      "source_sha256": "5f153ee11fe315451e2a8ab85c5771c2f5c05336ed3faede882918e0c9bbfe23",
+      "matches": true
+    },
+    {
+      "relative_path": "fonts\\TwemojiMozilla.ttf",
+      "size_bytes": 1437964,
+      "sha256": "e52ebdb734105d3d634936b5ee436b2b91bed9c0200f0e9c84c7d663224610c7",
+      "source_sha256": "e52ebdb734105d3d634936b5ee436b2b91bed9c0200f0e9c84c7d663224610c7",
+      "matches": true
+    },
+    {
+      "relative_path": "freebl3.chk",
+      "size_bytes": 899,
+      "sha256": "c66e9fbf69e8318a45bd1e68039c5bdda9e1cae6d1631add11f2b0bb8e454add",
+      "source_sha256": "c66e9fbf69e8318a45bd1e68039c5bdda9e1cae6d1631add11f2b0bb8e454add",
+      "matches": true
+    },
+    {
+      "relative_path": "freebl3.dll",
+      "size_bytes": 365568,
+      "sha256": "720696baade0dbf723c719d8876895641a0f3b579d99fc8b8702ea1e9edbe741",
+      "source_sha256": "720696baade0dbf723c719d8876895641a0f3b579d99fc8b8702ea1e9edbe741",
+      "matches": true
+    },
+    {
+      "relative_path": "gkmedias.dll",
+      "size_bytes": 6811648,
+      "sha256": "506a81f8016952842bb99e6c6cb849ec27061568ee59ac138ea5f73d885af05c",
+      "source_sha256": "506a81f8016952842bb99e6c6cb849ec27061568ee59ac138ea5f73d885af05c",
+      "matches": true
+    },
+    {
+      "relative_path": "icudt58l.dat",
+      "size_bytes": 11697648,
+      "sha256": "dfb6d916cabdf75e4da1c4bf521c71f2795ceda73fe0fec260c258690e3f1898",
+      "source_sha256": "dfb6d916cabdf75e4da1c4bf521c71f2795ceda73fe0fec260c258690e3f1898",
+      "matches": true
+    },
+    {
+      "relative_path": "lgpllibs.dll",
+      "size_bytes": 58880,
+      "sha256": "1ebf336963dc6f716289214a351fa19ebd712a22ef7c20e688d6dc357600db20",
+      "source_sha256": "1ebf336963dc6f716289214a351fa19ebd712a22ef7c20e688d6dc357600db20",
+      "matches": true
+    },
+    {
+      "relative_path": "libEGL.dll",
+      "size_bytes": 22016,
+      "sha256": "98a3668bddfb2ad8c5a4b23ddf77f73eac94f7f8904dee89311e389188266966",
+      "source_sha256": "98a3668bddfb2ad8c5a4b23ddf77f73eac94f7f8904dee89311e389188266966",
+      "matches": true
+    },
+    {
+      "relative_path": "libGLESv2.dll",
+      "size_bytes": 1764352,
+      "sha256": "8ce233efd468fac93d5195a727bfeb777fea2c2e073adb9c364fa34b77a9bcb8",
+      "source_sha256": "8ce233efd468fac93d5195a727bfeb777fea2c2e073adb9c364fa34b77a9bcb8",
+      "matches": true
+    },
+    {
+      "relative_path": "mozavcodec.dll",
+      "size_bytes": 1570816,
+      "sha256": "6fc6634d758f4ec89fe72fc86707a2eff335bdc50db6078a55a0f19860a896d7",
+      "source_sha256": "6fc6634d758f4ec89fe72fc86707a2eff335bdc50db6078a55a0f19860a896d7",
+      "matches": true
+    },
+    {
+      "relative_path": "mozavutil.dll",
+      "size_bytes": 165888,
+      "sha256": "bbffb2ed6d8726c8248b94935213126c1b5ac87c593f776d58eec348a517004d",
+      "source_sha256": "bbffb2ed6d8726c8248b94935213126c1b5ac87c593f776d58eec348a517004d",
+      "matches": true
+    },
+    {
+      "relative_path": "mozglue.dll",
+      "size_bytes": 195584,
+      "sha256": "9d0891c752b63c290ebc95cb233c64638ca4ed97ce8f8b4d6b53521567d892d9",
+      "source_sha256": "9d0891c752b63c290ebc95cb233c64638ca4ed97ce8f8b4d6b53521567d892d9",
+      "matches": true
+    },
+    {
+      "relative_path": "mozilla.cfg",
+      "size_bytes": 5747,
+      "sha256": "ff59c71005395fe16a4d60218653ab0a59cd092227ec4b71ab9c523d6a16e15a",
+      "source_sha256": "ff59c71005395fe16a4d60218653ab0a59cd092227ec4b71ab9c523d6a16e15a",
+      "matches": true
+    },
+    {
+      "relative_path": "mozsqlite3.dll",
+      "size_bytes": 781824,
+      "sha256": "6ffc942bda57d60cac43dca25a8598a3e18d033aaaa2edd651ba7d467fb0e6b8",
+      "source_sha256": "6ffc942bda57d60cac43dca25a8598a3e18d033aaaa2edd651ba7d467fb0e6b8",
+      "matches": true
+    },
+    {
+      "relative_path": "msvcp140.dll",
+      "size_bytes": 440120,
+      "sha256": "9c1dc36d319382e1501cdeaae36bad5b820ea84393ef6149e377d2fb2fc361a5",
+      "source_sha256": "9c1dc36d319382e1501cdeaae36bad5b820ea84393ef6149e377d2fb2fc361a5",
+      "matches": true
+    },
+    {
+      "relative_path": "nss3.dll",
+      "size_bytes": 927232,
+      "sha256": "324cadaa3958b3f5c9f6ae598c94b48ae4767da8c164a31ed464caff8de4e830",
+      "source_sha256": "324cadaa3958b3f5c9f6ae598c94b48ae4767da8c164a31ed464caff8de4e830",
+      "matches": true
+    },
+    {
+      "relative_path": "nssckbi.dll",
+      "size_bytes": 343040,
+      "sha256": "2eda82b5794e56637a8a0b93046007dd2b8d3ca2a56f8cc627911f91779dda6b",
+      "source_sha256": "2eda82b5794e56637a8a0b93046007dd2b8d3ca2a56f8cc627911f91779dda6b",
+      "matches": true
+    },
+    {
+      "relative_path": "omni.ja",
+      "size_bytes": 7882123,
+      "sha256": "1867d22f5bb4e07038a324577d56eab2e1a637977286a26e9403ecf340a53854",
+      "source_sha256": "1867d22f5bb4e07038a324577d56eab2e1a637977286a26e9403ecf340a53854",
+      "matches": true
+    },
+    {
+      "relative_path": "platform.ini",
+      "size_bytes": 47,
+      "sha256": "16232a50b77d1c2290153c150a3eee8deb32a182342e42024a3dae23c390bc47",
+      "source_sha256": "16232a50b77d1c2290153c150a3eee8deb32a182342e42024a3dae23c390bc47",
+      "matches": true
+    },
+    {
+      "relative_path": "plugin-container.exe",
+      "size_bytes": 18432,
+      "sha256": "f34d947832de146f82676f24a6feb8ef37021b68e3c7cd77610c45e3fae1cca8",
+      "source_sha256": "f34d947832de146f82676f24a6feb8ef37021b68e3c7cd77610c45e3fae1cca8",
+      "matches": true
+    },
+    {
+      "relative_path": "plugin-hang-ui.exe",
+      "size_bytes": 24576,
+      "sha256": "5bd53f15895da9db1e423952fcd891e065f4cb4a13a12e8f290809aee285b7da",
+      "source_sha256": "5bd53f15895da9db1e423952fcd891e065f4cb4a13a12e8f290809aee285b7da",
+      "matches": true
+    },
+    {
+      "relative_path": "precomplete",
+      "size_bytes": 3230,
+      "sha256": "d8540fcf078e044a4fc22d3cacf486f5839d9c04bb7d0e3e049be488638fec18",
+      "source_sha256": "d8540fcf078e044a4fc22d3cacf486f5839d9c04bb7d0e3e049be488638fec18",
+      "matches": true
+    },
+    {
+      "relative_path": "removed-files",
+      "size_bytes": 646,
+      "sha256": "613b67a7adf8c96ad951b37c44438e3586eaac310c3f51885f18adde168af396",
+      "source_sha256": "613b67a7adf8c96ad951b37c44438e3586eaac310c3f51885f18adde168af396",
+      "matches": true
+    },
+    {
+      "relative_path": "softokn3.chk",
+      "size_bytes": 899,
+      "sha256": "529f5a07d4d8913613f872634f8a13e70ea5b270a8e3c4a5c6dd12ae07280fe5",
+      "source_sha256": "529f5a07d4d8913613f872634f8a13e70ea5b270a8e3c4a5c6dd12ae07280fe5",
+      "matches": true
+    },
+    {
+      "relative_path": "softokn3.dll",
+      "size_bytes": 190464,
+      "sha256": "2762dc609979282aa2d2677f0ab308cb8b5ebdcb7f95c4ea9d1df8c229998848",
+      "source_sha256": "2762dc609979282aa2d2677f0ab308cb8b5ebdcb7f95c4ea9d1df8c229998848",
+      "matches": true
+    },
+    {
+      "relative_path": "ucrtbase.dll",
+      "size_bytes": 900288,
+      "sha256": "7041885b2a8300bf12a46510228ce8d103d74e83b1baf696b84ff3e5ab785dd1",
+      "source_sha256": "7041885b2a8300bf12a46510228ce8d103d74e83b1baf696b84ff3e5ab785dd1",
+      "matches": true
+    },
+    {
+      "relative_path": "uninstall\\helper.exe",
+      "size_bytes": 846209,
+      "sha256": "810951dcf61be538e547e4b4c2cf308b5b51c876371369b28ec4413686c7c58f",
+      "source_sha256": "810951dcf61be538e547e4b4c2cf308b5b51c876371369b28ec4413686c7c58f",
+      "matches": true
+    },
+    {
+      "relative_path": "vcruntime140.dll",
+      "size_bytes": 83784,
+      "sha256": "6823b98c3e922490a2f97f54862d32193900077e49f0360522b19e06e6da24b4",
+      "source_sha256": "6823b98c3e922490a2f97f54862d32193900077e49f0360522b19e06e6da24b4",
+      "matches": true
+    },
+    {
+      "relative_path": "xul.dll",
+      "size_bytes": 36469760,
+      "sha256": "8ccea1ef9db1d0632b7c1ac2c102d04510ff4c174ec4ae74c31103718aad2c93",
+      "source_sha256": "8ccea1ef9db1d0632b7c1ac2c102d04510ff4c174ec4ae74c31103718aad2c93",
+      "matches": true
+    }
+  ],
+  "profile_preferences": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\profile\\user.js",
+  "profile_preferences_sha256": "4fb75bc2f470d74848a1074ae566ad7ce3949198e9184ebc336a4f75ad63f11f"
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "ProcessId": 17860,
+    "ParentProcessId": 17696,
+    "Name": "Flashpoint.exe",
+    "ExecutablePath": "D:\\Flashpoint\\Launcher\\Flashpoint.exe",
+    "CommandLine": "\"D:\\Flashpoint\\Launcher\\Flashpoint.exe\" "
+  },
+  {
+    "ProcessId": 9184,
+    "ParentProcessId": 17860,
+    "Name": "Flashpoint.exe",
+    "ExecutablePath": "D:\\Flashpoint\\Launcher\\Flashpoint.exe",
+    "CommandLine": "\"D:\\Flashpoint\\Launcher\\Flashpoint.exe\" --type=gpu-process --user-data-dir=\"C:\\Users\\mr_al\\AppData\\Roaming\\flashpoint-launcher\" --gpu-preferences=UAAAAAAAAADgAAAYAAAAAAAAAAAAAAAAAABgAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEgAAAAAAAAASAAAAAAAAAAYAAAAAgAAABAAAAAAAAAAGAAAAAAAAAAQAAAAAAAAAAAAAAAOAAAAEAAAAAAAAAABAAAADgAAAAgAAAAAAAAACAAAAAAAAAA= --use-gl=angle --use-angle=swiftshader-webgl --mojo-platform-channel-handle=1752 --field-trial-handle=1820,i,5297862941105627950,6459425977521728075,131072 --disable-features=SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand /prefetch:2"
+  },
+  {
+    "ProcessId": 4764,
+    "ParentProcessId": 17860,
+    "Name": "Flashpoint.exe",
+    "ExecutablePath": "D:\\Flashpoint\\Launcher\\Flashpoint.exe",
+    "CommandLine": "\"D:\\Flashpoint\\Launcher\\Flashpoint.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\Users\\mr_al\\AppData\\Roaming\\flashpoint-launcher\" --mojo-platform-channel-handle=1948 --field-trial-handle=1820,i,5297862941105627950,6459425977521728075,131072 --disable-features=SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand /prefetch:8"
+  },
+  {
+    "ProcessId": 19448,
+    "ParentProcessId": 17860,
+    "Name": "Flashpoint.exe",
+    "ExecutablePath": "D:\\Flashpoint\\Launcher\\Flashpoint.exe",
+    "CommandLine": "D:\\Flashpoint\\Launcher\\Flashpoint.exe D:\\Flashpoint\\Launcher\\resources\\app.asar\\build\\back\\index.js \"\""
+  },
+  {
+    "ProcessId": 10780,
+    "ParentProcessId": 17860,
+    "Name": "Flashpoint.exe",
+    "ExecutablePath": "D:\\Flashpoint\\Launcher\\Flashpoint.exe",
+    "CommandLine": "\"D:\\Flashpoint\\Launcher\\Flashpoint.exe\" --type=renderer --user-data-dir=\"C:\\Users\\mr_al\\AppData\\Roaming\\flashpoint-launcher\" --app-path=\"D:\\Flashpoint\\Launcher\\resources\\app.asar\" --no-sandbox --no-zygote --disable-gpu-compositing --lang=en-US --device-scale-factor=2 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=12373549567 --mojo-platform-channel-handle=2740 --field-trial-handle=1820,i,5297862941105627950,6459425977521728075,131072 --disable-features=SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand /prefetch:1"
+  },
+  {
+    "ProcessId": 1820,
+    "ParentProcessId": 19448,
+    "Name": "php.exe",
+    "ExecutablePath": "D:\\Flashpoint\\Legacy\\php.exe",
+    "CommandLine": "php -S 127.0.0.1:22600 router.php"
+  },
+  {
+    "ProcessId": 20720,
+    "ParentProcessId": 19448,
+    "Name": "Flashpoint Game Server.exe",
+    "ExecutablePath": "D:\\Flashpoint\\Server\\Flashpoint Game Server.exe",
+    "CommandLine": "\"Flashpoint Game Server.exe\" -useInfinityServer=true \"-rootPath=\\\"../\\\"\" -proxyPort=22500"
+  },
+  {
+    "ProcessId": 18080,
+    "ParentProcessId": 1232,
+    "Name": "FlashpointSecurePlayer.exe",
+    "ExecutablePath": "D:\\Flashpoint\\FPSoftware\\FlashpointSecurePlayer.exe",
+    "CommandLine": "\"D:\\Flashpoint\\FPSoftware\\FlashpointSecurePlayer.exe\" quest_r2d2_graphics_host http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html"
+  },
+  {
+    "ProcessId": 21724,
+    "ParentProcessId": 18080,
+    "Name": "flashpointnavigator.exe",
+    "ExecutablePath": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\browser\\flashpointnavigator.exe",
+    "CommandLine": "\"C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\browser\\flashpointnavigator.exe\" -no-remote -profile \"C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\profile\" \"http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html\""
+  },
+  {
+    "ProcessId": 20224,
+    "ParentProcessId": 21724,
+    "Name": "plugin-container.exe",
+    "ExecutablePath": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\browser\\plugin-container.exe",
+    "CommandLine": "\"C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\browser\\plugin-container.exe\" --channel=\"21724.0.1962530457\\1157251114\" \"D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\loader\\npUnity3D32.dll\" -greomni \"C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\browser\\omni.ja\" -appomni \"C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\browser\\browser\\omni.ja\" -appdir \"C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\browser\\browser\" - 21724 plugin"
+  }
+]

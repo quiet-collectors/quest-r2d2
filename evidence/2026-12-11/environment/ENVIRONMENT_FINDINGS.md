@@ -50,7 +50,10 @@ directly from `D:\Flashpoint\FPSoftware\BrowserPlugins\UnityWebPlayer\Unity3d2.x
 All three loaded-file SHA-256 values match the research manifest. Player and
 loader version is 2.6.1.31223. The GPU is Intel Iris Xe, driver 31.0.101.4502;
 system d3d9.dll and d3d9on12.dll were also loaded. These module observations do
-not identify the cause of the crash.
+not identify the cause of the crash. Later T02 showed that PowerShell's
+System32 aliases can cause 64-bit hashing of the wrong system counterpart;
+see `../t02-native/T02_NATIVE_FINDINGS.md` for corrected SysWOW64 hashes.
+The Unity loader/player/Mono paths are unaffected by this limitation.
 
 The root agent clicked Anakin's first available mission ship at
 14:17:16.968 MSK. Application Error event 1000 at 14:17:17.907 reports

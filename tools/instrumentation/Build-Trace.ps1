@@ -4,7 +4,8 @@ param(
     [string]$OutputDirectory,
     [ValidatePattern('^[A-Za-z0-9._-]+$')][string]$Marker = 'trace01',
     [string]$SevenZip = "$env:ProgramFiles\7-Zip\7z.exe",
-    [switch]$IncludeNoop
+    [switch]$IncludeNoop,
+    [switch]$Scheduler
 )
 $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
@@ -46,7 +47,9 @@ $internalDir = Join-Path $OutputDirectory 'internal'
 python $bundleTool $GameZip $internalDir --extract
 if ($LASTEXITCODE -ne 0) { throw 'Original extraction failed' }
 $patchedDll = Join-Path $OutputDirectory "Assembly - CSharp.$Marker.dll"
-& $exe (Join-Path $internalDir 'Assembly - CSharp.dll') $patchedDll $Marker | Tee-Object -FilePath (Join-Path $OutputDirectory "instrument-$Marker.log")
+$instrumentArgs = @((Join-Path $internalDir 'Assembly - CSharp.dll'), $patchedDll, $Marker)
+if ($Scheduler) { $instrumentArgs += 'scheduler' }
+& $exe @instrumentArgs | Tee-Object -FilePath (Join-Path $OutputDirectory "instrument-$Marker.log")
 if ($LASTEXITCODE -ne 0) { throw 'Instrumentation failed' }
 $verify = Join-Path $OutputDirectory 'VerifyInstrumentation.exe'
 & $csc '/nologo' "/r:$cecilDll" "/r:$rocksDll" "/out:$verify" (Join-Path $PSScriptRoot 'VerifyInstrumentation.cs')

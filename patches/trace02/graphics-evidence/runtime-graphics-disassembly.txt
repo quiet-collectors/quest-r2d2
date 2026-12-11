@@ -1,0 +1,83 @@
+
+device-selection
+10090095  cmp      dword ptr [0x103a7d14], 0
+1009009c  jne      0x100900b5
+1009009e  push     0x1034574c
+100900a3  call     0x101172d6
+100900a8  pop      ecx
+100900a9  call     0x10093ca4
+100900ae  mov      dword ptr [0x103c25e8], eax
+100900b3  jmp      0x100900ba
+100900b5  mov      eax, dword ptr [0x103c25e8]
+100900ba  cmp      byte ptr [0x103c25e4], 0
+100900c1  je       0x100900e2
+100900c3  push     1
+100900c5  call     0x100a04f2
+100900ca  pop      ecx
+100900cb  mov      dword ptr [0x103c25e8], eax
+100900d0  test     eax, eax
+100900d2  jne      0x1009010b
+100900d4  push     0x103456f8
+100900d9  call     0x1012e7c6
+100900de  pop      ecx
+100900df  xor      al, al
+100900e1  ret      
+100900e2  test     eax, eax
+100900e4  jne      0x1009010b
+100900e6  push     eax
+100900e7  call     0x100a04f2
+100900ec  pop      ecx
+100900ed  mov      dword ptr [0x103c25e8], eax
+100900f2  test     eax, eax
+100900f4  jne      0x1009010b
+100900f6  push     0x103456cc
+100900fb  call     0x101172d6
+10090100  pop      ecx
+10090101  call     0x10093ca4
+10090106  mov      dword ptr [0x103c25e8], eax
+1009010b  xor      ecx, ecx
+1009010d  test     eax, eax
+1009010f  setne    cl
+10090112  mov      al, cl
+10090114  ret      
+
+d3d9-load-library
+1009aa08  push     ebp
+1009aa09  mov      ebp, esp
+1009aa0b  mov      eax, dword ptr [ebp + 8]
+1009aa0e  sub      esp, 0x10
+1009aa11  push     esi
+1009aa12  push     0x1034744c
+1009aa17  mov      dword ptr [0x103c2b08], eax
+1009aa1c  call     dword ptr [0x1032b210]
+1009aa22  xor      esi, esi
+1009aa24  mov      dword ptr [0x103c2b68], eax
+1009aa29  cmp      eax, esi
+1009aa2b  jne      0x1009aa3f
+1009aa2d  push     0x10347434
+1009aa32  call     0x101172d6
+1009aa37  pop      ecx
+1009aa38  xor      al, al
+1009aa3a  jmp      0x1009ab11
+1009aa3f  push     0x10347424
+1009aa44  push     eax
+1009aa45  call     dword ptr [0x1032b214]
+1009aa4b  cmp      eax, esi
+1009aa4d  jne      0x1009aa6e
+1009aa4f  push     0x10347404
+1009aa54  call     0x101172d6
+1009aa59  pop      ecx
+1009aa5a  push     dword ptr [0x103c2b68]
+1009aa60  call     dword ptr [0x1032b218]
+1009aa66  mov      dword ptr [0x103c2b68], esi
+1009aa6c  jmp      0x1009aa38
+1009aa6e  push     0x20
+1009aa70  call     eax
+1009aa72  mov      dword ptr [0x103c2b54], eax
+1009aa77  cmp      eax, esi
+1009aa79  jne      0x1009aa82
+1009aa7b  push     0x103473ec
+1009aa80  jmp      0x1009aa54
+1009aa82  mov      ecx, dword ptr [eax]
+1009aa84  lea      edx, [ebp - 0x10]
+1009aa87  push     edx

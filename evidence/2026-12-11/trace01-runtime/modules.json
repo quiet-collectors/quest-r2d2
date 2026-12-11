@@ -1,0 +1,178 @@
+[
+  {
+    "pid": 9184,
+    "process": "Flashpoint.exe",
+    "module": "dxgi.dll",
+    "path": "C:\\WINDOWS\\SYSTEM32\\dxgi.dll",
+    "sha256": "a094cbad0f30802eff05fca7299e704d7dc7b54b1696eb0a504b9312598a1cd3",
+    "version": "10.0.26100.10248 (WinBuild.160101.0800)"
+  },
+  {
+    "pid": 9184,
+    "process": "Flashpoint.exe",
+    "module": "D3DCompiler_47.dll",
+    "path": "D:\\Flashpoint\\Launcher\\D3DCompiler_47.dll",
+    "sha256": "827d12e4ed62520b663078bbf26f95dfd106526e66048cf75b5c9612b2fb7ce6",
+    "version": "10.0.20348.1 (WinBuild.160101.0800)"
+  },
+  {
+    "pid": 9544,
+    "process": "flashpointnavigator.exe",
+    "module": "d3d11.dll",
+    "path": "C:\\WINDOWS\\system32\\d3d11.dll",
+    "sha256": "b3356285337ea7af22e867016e57b1e6c0d5a8341f97336278e0ddeca7f5e801",
+    "version": "10.0.26100.10248 (WinBuild.160101.0800)"
+  },
+  {
+    "pid": 9544,
+    "process": "flashpointnavigator.exe",
+    "module": "dxgi.dll",
+    "path": "C:\\WINDOWS\\SYSTEM32\\dxgi.dll",
+    "sha256": "a094cbad0f30802eff05fca7299e704d7dc7b54b1696eb0a504b9312598a1cd3",
+    "version": "10.0.26100.10248 (WinBuild.160101.0800)"
+  },
+  {
+    "pid": 9544,
+    "process": "flashpointnavigator.exe",
+    "module": "igd10iumd32.dll",
+    "path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igd10iumd32.dll",
+    "sha256": "94344baea421b9a3144f3a48461effa81c998e78aac8994af6ac4e98c5951706",
+    "version": "31.0.101.4502"
+  },
+  {
+    "pid": 9544,
+    "process": "flashpointnavigator.exe",
+    "module": "igd10um32xe.DLL",
+    "path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igd10um32xe.DLL",
+    "sha256": "935b58d0fdc7e07b8e89eaffbbef3572822968961f063e97e087b9a82c695f20",
+    "version": "31.0.101.4502"
+  },
+  {
+    "pid": 9544,
+    "process": "flashpointnavigator.exe",
+    "module": "igdgmm32.dll",
+    "path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igdgmm32.dll",
+    "sha256": "b99617e6f07de88f32b319bcc5e954418d3d7ab87ed3225412a4f1dc6c3ca9f4",
+    "version": "31.0.101.4502"
+  },
+  {
+    "pid": 6328,
+    "process": "plugin-container.exe",
+    "module": "npUnity3D32.dll",
+    "path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\loader\\npUnity3D32.dll",
+    "sha256": "e09fc6910b65ae10d18e90c38853a6dabb761ed93a8b26e1370a13e56b72df6a",
+    "version": "2.6.1.31223"
+  },
+  {
+    "pid": 6328,
+    "process": "plugin-container.exe",
+    "module": "webplayer_win.dll",
+    "path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\player\\2.x.x\\webplayer_win.dll",
+    "sha256": "ea8927be3a9f6f616c06f9ac896117fb5ffb4eedfabe48a82dae300a89499e7d",
+    "version": "2.6.1.31223"
+  },
+  {
+    "pid": 6328,
+    "process": "plugin-container.exe",
+    "module": "d3d9.dll",
+    "path": "C:\\WINDOWS\\SYSTEM32\\d3d9.dll",
+    "sha256": "4c6c939709f2b4cf2af58ea303ff9a45b0175d927f1f5b8fef681f0ca219b692",
+    "version": "10.0.26100.10248 (WinBuild.160101.0800)"
+  },
+  {
+    "pid": 6328,
+    "process": "plugin-container.exe",
+    "module": "d3d9on12.dll",
+    "path": "C:\\WINDOWS\\SYSTEM32\\d3d9on12.dll",
+    "sha256": "ef9c4afcb0e2687623891fb850514d9613afd84d7fc328017ca782cf70141216",
+    "version": "10.0.26100.10068 (WinBuild.160101.0800)"
+  },
+  {
+    "pid": 6328,
+    "process": "plugin-container.exe",
+    "module": "d3d12.dll",
+    "path": "C:\\WINDOWS\\SYSTEM32\\d3d12.dll",
+    "sha256": "28f643658b91cb8583b9b39fd4cbc153939435658fa92335841f5d1b1c7a930b",
+    "version": "10.0.26100.10068 (WinBuild.160101.0800)"
+  },
+  {
+    "pid": 6328,
+    "process": "plugin-container.exe",
+    "module": "dxgi.dll",
+    "path": "C:\\WINDOWS\\SYSTEM32\\dxgi.dll",
+    "sha256": "a094cbad0f30802eff05fca7299e704d7dc7b54b1696eb0a504b9312598a1cd3",
+    "version": "10.0.26100.10248 (WinBuild.160101.0800)"
+  },
+  {
+    "pid": 6328,
+    "process": "plugin-container.exe",
+    "module": "D3D12Core.dll",
+    "path": "C:\\WINDOWS\\SYSTEM32\\D3D12Core.dll",
+    "sha256": "5cda8f28cb1f909b45ad2415e755e2b093bdbcc3c4fee65a134059cdadf3fd18",
+    "version": "10.0.26100.10068 (WinBuild.160101.0800)"
+  },
+  {
+    "pid": 6328,
+    "process": "plugin-container.exe",
+    "module": "igd12umd32.dll",
+    "path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igd12umd32.dll",
+    "sha256": "7ef3f3a9ebc778789e7efce1b756ad4c708ad14408bfff03ec92a3aa25804432",
+    "version": "31.0.101.4502"
+  },
+  {
+    "pid": 6328,
+    "process": "plugin-container.exe",
+    "module": "igd12um32xel.dll",
+    "path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igd12um32xel.dll",
+    "sha256": "cf291a87c512b4d1384b099382b7933c44dee34b0e1dc7615df0ecbc014e6697",
+    "version": "31.0.101.4502"
+  },
+  {
+    "pid": 6328,
+    "process": "plugin-container.exe",
+    "module": "igdgmm32.dll",
+    "path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igdgmm32.dll",
+    "sha256": "b99617e6f07de88f32b319bcc5e954418d3d7ab87ed3225412a4f1dc6c3ca9f4",
+    "version": "31.0.101.4502"
+  },
+  {
+    "pid": 6328,
+    "process": "plugin-container.exe",
+    "module": "D3DSCache.dll",
+    "path": "C:\\WINDOWS\\SYSTEM32\\D3DSCache.dll",
+    "sha256": "af5c80dea027d47468b92e8248425367b787b7e568e3e54655ac7ec5e07f7ec1",
+    "version": "10.0.26100.8117 (WinBuild.160101.0800)"
+  },
+  {
+    "pid": 6328,
+    "process": "plugin-container.exe",
+    "module": "igd12dxva32.dll",
+    "path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igd12dxva32.dll",
+    "sha256": "b11985b339f0f569bb345a5c71b94a24f74e5f97c12bd5f5331b5cd81d58dee4",
+    "version": "31.0.101.4502"
+  },
+  {
+    "pid": 6328,
+    "process": "plugin-container.exe",
+    "module": "igddxvacommon32.dll",
+    "path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igddxvacommon32.dll",
+    "sha256": "05c1e05c90b7f30a2f17734933ed49535b766d24d51d68cba476197acfd158e1",
+    "version": "31.0.101.4502"
+  },
+  {
+    "pid": 6328,
+    "process": "plugin-container.exe",
+    "module": "igdinfo32.dll",
+    "path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igdinfo32.dll",
+    "sha256": "55a9d7dd0a64a34d659f43dd4ed1862d997b54d1b323fe14f3954324240054fe",
+    "version": null
+  },
+  {
+    "pid": 6328,
+    "process": "plugin-container.exe",
+    "module": "mono-1-vc.dll",
+    "path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\mono\\2.x.x\\mono-1-vc.dll",
+    "sha256": "eb7e470c7753ae301b75a4bf238f9951638893fc5965fce46de95d4db82c24a7",
+    "version": null
+  }
+]

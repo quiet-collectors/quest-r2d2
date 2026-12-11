@@ -1,0 +1,115 @@
+{
+  "captured_at": "2026-12-11T14:53:35.365094+03:00",
+  "pid": 20224,
+  "executable": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\browser\\plugin-container.exe",
+  "modules": [
+    {
+      "name": "npUnity3D32.dll",
+      "path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\loader\\npUnity3D32.dll",
+      "base": "0x10000000",
+      "size": 368640,
+      "hash_path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\loader\\npUnity3D32.dll",
+      "path_alias_adjusted": false,
+      "sha256": "e09fc6910b65ae10d18e90c38853a6dabb761ed93a8b26e1370a13e56b72df6a",
+      "size_bytes": 340720,
+      "pe_machine": "0x14c",
+      "file_version": "2.6.1.31223"
+    },
+    {
+      "name": "webplayer_win.dll",
+      "path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\player\\2.x.x\\webplayer_win.dll",
+      "base": "0x4d00000",
+      "size": 4300800,
+      "hash_path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\player\\2.x.x\\webplayer_win.dll",
+      "path_alias_adjusted": false,
+      "sha256": "ea8927be3a9f6f616c06f9ac896117fb5ffb4eedfabe48a82dae300a89499e7d",
+      "size_bytes": 4086784,
+      "pe_machine": "0x14c",
+      "file_version": "2.6.1.31223"
+    },
+    {
+      "name": "d3d9.dll",
+      "path": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\browser\\d3d9.dll",
+      "base": "0x5cf40000",
+      "size": 1716224,
+      "hash_path": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\graphics-host\\browser\\d3d9.dll",
+      "path_alias_adjusted": false,
+      "sha256": "060cb161eb7a0c608a520185f0b334db325ad71d69016bc26060c9d5b9651f7d",
+      "size_bytes": 482816,
+      "pe_machine": "0x14c",
+      "file_version": "4.9.0.904"
+    },
+    {
+      "name": "DXGI.DLL",
+      "path": "C:\\WINDOWS\\SysWOW64\\DXGI.DLL",
+      "base": "0x6dd60000",
+      "size": 1101824,
+      "hash_path": "C:\\WINDOWS\\SysWOW64\\DXGI.DLL",
+      "path_alias_adjusted": false,
+      "sha256": "1ebabaee3eaa02ff63dfa6a8c68530337db5f000178f6cdea43ef1c2b97f75d7",
+      "size_bytes": 1108304,
+      "pe_machine": "0x14c",
+      "file_version": "10.0.26100.10248"
+    },
+    {
+      "name": "D3D11.DLL",
+      "path": "C:\\WINDOWS\\SysWOW64\\D3D11.DLL",
+      "base": "0x667f0000",
+      "size": 2007040,
+      "hash_path": "C:\\WINDOWS\\SysWOW64\\D3D11.DLL",
+      "path_alias_adjusted": false,
+      "sha256": "02594c5c3b58f15ba9c59da3ec6bae0ab787a165745240b3ac2d851b1396ca73",
+      "size_bytes": 2038696,
+      "pe_machine": "0x14c",
+      "file_version": "10.0.26100.9818"
+    },
+    {
+      "name": "igd10iumd32.dll",
+      "path": "C:\\WINDOWS\\SysWOW64\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igd10iumd32.dll",
+      "base": "0x663a0000",
+      "size": 4472832,
+      "hash_path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igd10iumd32.dll",
+      "path_alias_adjusted": true,
+      "sha256": "94344baea421b9a3144f3a48461effa81c998e78aac8994af6ac4e98c5951706",
+      "size_bytes": 4768480,
+      "pe_machine": "0x14c",
+      "file_version": "31.0.101.4502"
+    },
+    {
+      "name": "igd10um32xe.DLL",
+      "path": "C:\\WINDOWS\\SysWOW64\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igd10um32xe.DLL",
+      "base": "0x64c70000",
+      "size": 24281088,
+      "hash_path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igd10um32xe.DLL",
+      "path_alias_adjusted": true,
+      "sha256": "935b58d0fdc7e07b8e89eaffbbef3572822968961f063e97e087b9a82c695f20",
+      "size_bytes": 25615296,
+      "pe_machine": "0x14c",
+      "file_version": "31.0.101.4502"
+    },
+    {
+      "name": "igdgmm32.dll",
+      "path": "C:\\WINDOWS\\SysWOW64\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igdgmm32.dll",
+      "base": "0x648b0000",
+      "size": 3371008,
+      "hash_path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_2779bcd68539f204\\igdgmm32.dll",
+      "path_alias_adjusted": true,
+      "sha256": "b99617e6f07de88f32b319bcc5e954418d3d7ab87ed3225412a4f1dc6c3ca9f4",
+      "size_bytes": 3606304,
+      "pe_machine": "0x14c",
+      "file_version": "31.0.101.4502"
+    },
+    {
+      "name": "mono-1-vc.dll",
+      "path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\mono\\2.x.x\\mono-1-vc.dll",
+      "base": "0xd4b0000",
+      "size": 1687552,
+      "hash_path": "D:\\Flashpoint\\FPSoftware\\BrowserPlugins\\UnityWebPlayer\\Unity3d2.x\\mono\\2.x.x\\mono-1-vc.dll",
+      "path_alias_adjusted": false,
+      "sha256": "eb7e470c7753ae301b75a4bf238f9951638893fc5965fce46de95d4db82c24a7",
+      "size_bytes": 1592832,
+      "pe_machine": "0x14c",
+      "file_version": null
+    }
+  ]
+}

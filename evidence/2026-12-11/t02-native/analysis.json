@@ -1,0 +1,510 @@
+[
+  {
+    "capture": "first-chance-01-tid-3100",
+    "exception": {
+      "code": "0xc0000005",
+      "address": "0x5bbc4855",
+      "first_chance": 1,
+      "information": [
+        0,
+        52
+      ]
+    },
+    "registers": {
+      "edi": "0x25daef18",
+      "esi": "0xdddba24",
+      "ebx": "0x25daef18",
+      "edx": "0xddda1f4",
+      "ecx": "0x0",
+      "eax": "0xddda26c",
+      "ebp": "0xddda208",
+      "eip": "0x5bbc4855",
+      "eflags": "0x10246",
+      "esp": "0xddda208"
+    },
+    "fault_module": "dxilconv.dll+0x34855",
+    "instructions": [
+      "5bbc4855 8b4934 mov ecx, dword ptr [ecx + 0x34]",
+      "5bbc4858 8908 mov dword ptr [eax], ecx",
+      "5bbc485a 5d pop ebp",
+      "5bbc485b c20400 ret 4",
+      "5bbc485e 8b415c mov eax, dword ptr [ecx + 0x5c]",
+      "5bbc4861 c3 ret ",
+      "5bbc4862 8d4138 lea eax, [ecx + 0x38]",
+      "5bbc4865 c3 ret ",
+      "5bbc4866 56 push esi",
+      "5bbc4867 8b7104 mov esi, dword ptr [ecx + 4]",
+      "5bbc486a 8b4908 mov ecx, dword ptr [ecx + 8]",
+      "5bbc486d e8d8f4ffff call 0x5bbc3d4a",
+      "5bbc4872 6a09 push 9",
+      "5bbc4874 6a06 push 6",
+      "5bbc4876 56 push esi",
+      "5bbc4877 50 push eax"
+    ],
+    "stack_module_candidates": [
+      {
+        "stack_address": "0xddda20c",
+        "value": "0x5bba88a7",
+        "module": "dxilconv.dll+0x188a7"
+      },
+      {
+        "stack_address": "0xddda228",
+        "value": "0x5bbaafd2",
+        "module": "dxilconv.dll+0x1afd2"
+      },
+      {
+        "stack_address": "0xddda23c",
+        "value": "0x5bbab2f5",
+        "module": "dxilconv.dll+0x1b2f5"
+      },
+      {
+        "stack_address": "0xddda24c",
+        "value": "0x5bb90101",
+        "module": "dxilconv.dll+0x101"
+      },
+      {
+        "stack_address": "0xddda254",
+        "value": "0x5bb93d47",
+        "module": "dxilconv.dll+0x3d47"
+      },
+      {
+        "stack_address": "0xddda2a8",
+        "value": "0x5bba706f",
+        "module": "dxilconv.dll+0x1706f"
+      },
+      {
+        "stack_address": "0xddda2d4",
+        "value": "0x5bb9b8f1",
+        "module": "dxilconv.dll+0xb8f1"
+      },
+      {
+        "stack_address": "0xddda2f4",
+        "value": "0x5bba9910",
+        "module": "dxilconv.dll+0x19910"
+      },
+      {
+        "stack_address": "0xdddaa58",
+        "value": "0x5bc5f070",
+        "module": "dxilconv.dll+0xcf070"
+      }
+    ],
+    "ebp_frame_chain": [
+      {
+        "ebp": "0xddda208",
+        "previous": "0xddda2d0",
+        "return_address": "0x5bba88a7",
+        "module": "dxilconv.dll+0x188a7"
+      },
+      {
+        "ebp": "0xddda2d0",
+        "previous": "0xdddc6c0",
+        "return_address": "0x5bb9b8f1",
+        "module": "dxilconv.dll+0xb8f1"
+      },
+      {
+        "ebp": "0xdddc6c0",
+        "previous": "0xdddec34",
+        "return_address": "0x5bb9a60d",
+        "module": "dxilconv.dll+0xa60d"
+      },
+      {
+        "ebp": "0xdddec34",
+        "previous": "0xdddecac",
+        "return_address": "0x5bb92451",
+        "module": "dxilconv.dll+0x2451"
+      },
+      {
+        "ebp": "0xdddecac",
+        "previous": "0xddded6c",
+        "return_address": "0x5bb99412",
+        "module": "dxilconv.dll+0x9412"
+      },
+      {
+        "ebp": "0xddded6c",
+        "previous": "0xdddedc0",
+        "return_address": "0x6033bc6a",
+        "module": "D3D12Core.dll+0x1abc6a"
+      },
+      {
+        "ebp": "0xdddedc0",
+        "previous": "0xdddeddc",
+        "return_address": "0x6024638b",
+        "module": "D3D12Core.dll+0xb638b"
+      },
+      {
+        "ebp": "0xdddeddc",
+        "previous": "0xdddee0c",
+        "return_address": "0x6025307f",
+        "module": "D3D12Core.dll+0xc307f"
+      },
+      {
+        "ebp": "0xdddee0c",
+        "previous": "0xdddeec4",
+        "return_address": "0x6022e342",
+        "module": "D3D12Core.dll+0x9e342"
+      },
+      {
+        "ebp": "0xdddeec4",
+        "previous": "0xdddeee4",
+        "return_address": "0x6022dd02",
+        "module": "D3D12Core.dll+0x9dd02"
+      },
+      {
+        "ebp": "0xdddeee4",
+        "previous": "0xdddef1c",
+        "return_address": "0x6022dcb4",
+        "module": "D3D12Core.dll+0x9dcb4"
+      },
+      {
+        "ebp": "0xdddef1c",
+        "previous": "0xdddefe0",
+        "return_address": "0x60473b6e",
+        "module": "d3d12.dll+0x3b6e"
+      },
+      {
+        "ebp": "0xdddefe0",
+        "previous": "0xdddf0a0",
+        "return_address": "0x60243515",
+        "module": "D3D12Core.dll+0xb3515"
+      },
+      {
+        "ebp": "0xdddf0a0",
+        "previous": "0xdddf3dc",
+        "return_address": "0x602458fe",
+        "module": "D3D12Core.dll+0xb58fe"
+      },
+      {
+        "ebp": "0xdddf3dc",
+        "previous": "0xdddf6ec",
+        "return_address": "0x602450fe",
+        "module": "D3D12Core.dll+0xb50fe"
+      },
+      {
+        "ebp": "0xdddf6ec",
+        "previous": "0xdddf72c",
+        "return_address": "0x604f71f4",
+        "module": "d3d9on12.dll+0x571f4"
+      },
+      {
+        "ebp": "0xdddf72c",
+        "previous": "0xdddf9c4",
+        "return_address": "0x604f70fb",
+        "module": "d3d9on12.dll+0x570fb"
+      },
+      {
+        "ebp": "0xdddf9c4",
+        "previous": "0xdddfcc8",
+        "return_address": "0x604d04b5",
+        "module": "d3d9on12.dll+0x304b5"
+      },
+      {
+        "ebp": "0xdddfcc8",
+        "previous": "0xdddfcfc",
+        "return_address": "0x604d0048",
+        "module": "d3d9on12.dll+0x30048"
+      },
+      {
+        "ebp": "0xdddfcfc",
+        "previous": "0xdddfd2c",
+        "return_address": "0x604b6efd",
+        "module": "d3d9on12.dll+0x16efd"
+      },
+      {
+        "ebp": "0xdddfd2c",
+        "previous": "0xdddfdc0",
+        "return_address": "0x604b692a",
+        "module": "d3d9on12.dll+0x1692a"
+      },
+      {
+        "ebp": "0xdddfdc0",
+        "previous": "0xdddfe74",
+        "return_address": "0x606839fe",
+        "module": "d3d9.dll+0x1439fe"
+      },
+      {
+        "ebp": "0xdddfe74",
+        "previous": "0xdddfe94",
+        "return_address": "0x60684c78",
+        "module": "d3d9.dll+0x144c78"
+      },
+      {
+        "ebp": "0xdddfe94",
+        "previous": "0xdddfea4",
+        "return_address": "0x76195d49",
+        "module": "KERNEL32.DLL+0x15d49"
+      },
+      {
+        "ebp": "0xdddfea4",
+        "previous": "0xdddfefc",
+        "return_address": "0x76f2c98b",
+        "module": "ntdll.dll+0x6c98b"
+      },
+      {
+        "ebp": "0xdddfefc",
+        "previous": "0xdddff0c",
+        "return_address": "0x76f2c911",
+        "module": "ntdll.dll+0x6c911"
+      },
+      {
+        "ebp": "0xdddff0c",
+        "previous": "0x0",
+        "return_address": "0x0",
+        "module": null
+      }
+    ]
+  },
+  {
+    "capture": "unhandled",
+    "exception": {
+      "code": "0xc0000005",
+      "address": "0x5bbc4855",
+      "first_chance": 0,
+      "information": [
+        0,
+        52
+      ]
+    },
+    "registers": {
+      "edi": "0x25daef18",
+      "esi": "0xdddba24",
+      "ebx": "0x25daef18",
+      "edx": "0xddda1f4",
+      "ecx": "0x0",
+      "eax": "0xddda26c",
+      "ebp": "0xddda208",
+      "eip": "0x5bbc4855",
+      "eflags": "0x10246",
+      "esp": "0xddda208"
+    },
+    "fault_module": "dxilconv.dll+0x34855",
+    "instructions": [
+      "5bbc4855 8b4934 mov ecx, dword ptr [ecx + 0x34]",
+      "5bbc4858 8908 mov dword ptr [eax], ecx",
+      "5bbc485a 5d pop ebp",
+      "5bbc485b c20400 ret 4",
+      "5bbc485e 8b415c mov eax, dword ptr [ecx + 0x5c]",
+      "5bbc4861 c3 ret ",
+      "5bbc4862 8d4138 lea eax, [ecx + 0x38]",
+      "5bbc4865 c3 ret ",
+      "5bbc4866 56 push esi",
+      "5bbc4867 8b7104 mov esi, dword ptr [ecx + 4]",
+      "5bbc486a 8b4908 mov ecx, dword ptr [ecx + 8]",
+      "5bbc486d e8d8f4ffff call 0x5bbc3d4a",
+      "5bbc4872 6a09 push 9",
+      "5bbc4874 6a06 push 6",
+      "5bbc4876 56 push esi",
+      "5bbc4877 50 push eax"
+    ],
+    "stack_module_candidates": [
+      {
+        "stack_address": "0xddda20c",
+        "value": "0x5bba88a7",
+        "module": "dxilconv.dll+0x188a7"
+      },
+      {
+        "stack_address": "0xddda228",
+        "value": "0x5bbaafd2",
+        "module": "dxilconv.dll+0x1afd2"
+      },
+      {
+        "stack_address": "0xddda23c",
+        "value": "0x5bbab2f5",
+        "module": "dxilconv.dll+0x1b2f5"
+      },
+      {
+        "stack_address": "0xddda24c",
+        "value": "0x5bb90101",
+        "module": "dxilconv.dll+0x101"
+      },
+      {
+        "stack_address": "0xddda254",
+        "value": "0x5bb93d47",
+        "module": "dxilconv.dll+0x3d47"
+      },
+      {
+        "stack_address": "0xddda2a8",
+        "value": "0x5bba706f",
+        "module": "dxilconv.dll+0x1706f"
+      },
+      {
+        "stack_address": "0xddda2d4",
+        "value": "0x5bb9b8f1",
+        "module": "dxilconv.dll+0xb8f1"
+      },
+      {
+        "stack_address": "0xddda2f4",
+        "value": "0x5bba9910",
+        "module": "dxilconv.dll+0x19910"
+      },
+      {
+        "stack_address": "0xdddaa58",
+        "value": "0x5bc5f070",
+        "module": "dxilconv.dll+0xcf070"
+      }
+    ],
+    "ebp_frame_chain": [
+      {
+        "ebp": "0xddda208",
+        "previous": "0xddda2d0",
+        "return_address": "0x5bba88a7",
+        "module": "dxilconv.dll+0x188a7"
+      },
+      {
+        "ebp": "0xddda2d0",
+        "previous": "0xdddc6c0",
+        "return_address": "0x5bb9b8f1",
+        "module": "dxilconv.dll+0xb8f1"
+      },
+      {
+        "ebp": "0xdddc6c0",
+        "previous": "0xdddec34",
+        "return_address": "0x5bb9a60d",
+        "module": "dxilconv.dll+0xa60d"
+      },
+      {
+        "ebp": "0xdddec34",
+        "previous": "0xdddecac",
+        "return_address": "0x5bb92451",
+        "module": "dxilconv.dll+0x2451"
+      },
+      {
+        "ebp": "0xdddecac",
+        "previous": "0xddded6c",
+        "return_address": "0x5bb99412",
+        "module": "dxilconv.dll+0x9412"
+      },
+      {
+        "ebp": "0xddded6c",
+        "previous": "0xdddedc0",
+        "return_address": "0x6033bc6a",
+        "module": "D3D12Core.dll+0x1abc6a"
+      },
+      {
+        "ebp": "0xdddedc0",
+        "previous": "0xdddeddc",
+        "return_address": "0x6024638b",
+        "module": "D3D12Core.dll+0xb638b"
+      },
+      {
+        "ebp": "0xdddeddc",
+        "previous": "0xdddee0c",
+        "return_address": "0x6025307f",
+        "module": "D3D12Core.dll+0xc307f"
+      },
+      {
+        "ebp": "0xdddee0c",
+        "previous": "0xdddeec4",
+        "return_address": "0x6022e342",
+        "module": "D3D12Core.dll+0x9e342"
+      },
+      {
+        "ebp": "0xdddeec4",
+        "previous": "0xdddeee4",
+        "return_address": "0x6022dd02",
+        "module": "D3D12Core.dll+0x9dd02"
+      },
+      {
+        "ebp": "0xdddeee4",
+        "previous": "0xdddef1c",
+        "return_address": "0x6022dcb4",
+        "module": "D3D12Core.dll+0x9dcb4"
+      },
+      {
+        "ebp": "0xdddef1c",
+        "previous": "0xdddefe0",
+        "return_address": "0x60473b6e",
+        "module": "d3d12.dll+0x3b6e"
+      },
+      {
+        "ebp": "0xdddefe0",
+        "previous": "0xdddf0a0",
+        "return_address": "0x60243515",
+        "module": "D3D12Core.dll+0xb3515"
+      },
+      {
+        "ebp": "0xdddf0a0",
+        "previous": "0xdddf3dc",
+        "return_address": "0x602458fe",
+        "module": "D3D12Core.dll+0xb58fe"
+      },
+      {
+        "ebp": "0xdddf3dc",
+        "previous": "0xdddf6ec",
+        "return_address": "0x602450fe",
+        "module": "D3D12Core.dll+0xb50fe"
+      },
+      {
+        "ebp": "0xdddf6ec",
+        "previous": "0xdddf72c",
+        "return_address": "0x604f71f4",
+        "module": "d3d9on12.dll+0x571f4"
+      },
+      {
+        "ebp": "0xdddf72c",
+        "previous": "0xdddf9c4",
+        "return_address": "0x604f70fb",
+        "module": "d3d9on12.dll+0x570fb"
+      },
+      {
+        "ebp": "0xdddf9c4",
+        "previous": "0xdddfcc8",
+        "return_address": "0x604d04b5",
+        "module": "d3d9on12.dll+0x304b5"
+      },
+      {
+        "ebp": "0xdddfcc8",
+        "previous": "0xdddfcfc",
+        "return_address": "0x604d0048",
+        "module": "d3d9on12.dll+0x30048"
+      },
+      {
+        "ebp": "0xdddfcfc",
+        "previous": "0xdddfd2c",
+        "return_address": "0x604b6efd",
+        "module": "d3d9on12.dll+0x16efd"
+      },
+      {
+        "ebp": "0xdddfd2c",
+        "previous": "0xdddfdc0",
+        "return_address": "0x604b692a",
+        "module": "d3d9on12.dll+0x1692a"
+      },
+      {
+        "ebp": "0xdddfdc0",
+        "previous": "0xdddfe74",
+        "return_address": "0x606839fe",
+        "module": "d3d9.dll+0x1439fe"
+      },
+      {
+        "ebp": "0xdddfe74",
+        "previous": "0xdddfe94",
+        "return_address": "0x60684c78",
+        "module": "d3d9.dll+0x144c78"
+      },
+      {
+        "ebp": "0xdddfe94",
+        "previous": "0xdddfea4",
+        "return_address": "0x76195d49",
+        "module": "KERNEL32.DLL+0x15d49"
+      },
+      {
+        "ebp": "0xdddfea4",
+        "previous": "0xdddfefc",
+        "return_address": "0x76f2c98b",
+        "module": "ntdll.dll+0x6c98b"
+      },
+      {
+        "ebp": "0xdddfefc",
+        "previous": "0xdddff0c",
+        "return_address": "0x76f2c911",
+        "module": "ntdll.dll+0x6c911"
+      },
+      {
+        "ebp": "0xdddff0c",
+        "previous": "0x0",
+        "return_address": "0x0",
+        "module": null
+      }
+    ]
+  }
+]

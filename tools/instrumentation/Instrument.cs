@@ -35,7 +35,10 @@ class Instrument {
   il.InsertBefore(target,str); il.InsertBefore(target,call);
  }
  static int Main(string[] a) {
-  if(a.Length!=3) { Console.Error.WriteLine("Instrument INPUT.dll OUTPUT.dll BUILD_MARKER"); return 2; }
+  if(a.Length<3 || a.Length>4) { Console.Error.WriteLine("Instrument INPUT.dll OUTPUT.dll BUILD_MARKER [scheduler]"); return 2; }
+  bool scheduler=a.Length==4 && a[3]=="scheduler";
+  if(a.Length==4 && !scheduler)throw new ArgumentException("Unknown instrumentation mode");
+  if(scheduler) foreach(var n in new [] { "GuiLevelSelected::Awake", "GuiLevelSelected::Start", "GuiLevelGridManager::Hide", "GuiLevelGridManager::hideLevels", "GuiLevelGridManager::hideLevelGridGUI", "GuiLevelGridManager::OnHidden", "GuiLevelGridManager::onLevelsHidden", "GuiLevelGridManager::setLevelsVisible", "IntervalEx::SetInterval", "IntervalEx::ClearInterval", "CustomTimerEx::Wake", "CustomTimerEx::Sleep", "CustomTimerEx::UpdateTimer", "GridLevel::startFromAnim" }) Targets.Add(n);
   if(Hash(a[0])!=Expected) throw new InvalidDataException("Unexpected source DLL SHA256");
   if(!System.Text.RegularExpressions.Regex.IsMatch(a[2],"^[A-Za-z0-9._-]+$")) throw new ArgumentException("Unsafe marker");
   var module=ModuleDefinition.ReadModule(a[0]);
@@ -49,11 +52,14 @@ class Instrument {
    var offsets=old.ToDictionary(i=>i,i=>i.Offset);
    m.Body.SimplifyMacros();
    string prefix="[R2D2:"+a[2]+"] "+n+"/"+m.Parameters.Count;
-   LogBefore(m,old[0],prefix+" ENTER",log,false);
+   // UpdateTimer runs every frame. Record only the actual due callback dispatch.
+   bool dispatchOnly=scheduler && n=="CustomTimerEx::UpdateTimer";
+   if(!dispatchOnly) LogBefore(m,old[0],prefix+" ENTER",log,false);
    // Log around calls on the transition, but avoid flooding startup and sound/section internals.
-   bool fine=n.StartsWith("GuiLevelSelected::") || n.StartsWith("GuiObjectiveImage::") || n=="GridLevel::goToSelected";
+   bool fine=n.StartsWith("GuiLevelSelected::") || n.StartsWith("GuiObjectiveImage::") || n=="GridLevel::goToSelected" || (scheduler && (n.StartsWith("GuiLevelGridManager::") || n=="GuiMainMenuManager::showSection" || n=="CustomTimerEx::UpdateTimer"));
    foreach(var i in old) {
-    if(i.OpCode==OpCodes.Ret) LogBefore(m,i,prefix+" EXIT",log,true);
+    if(!dispatchOnly && i.OpCode==OpCodes.Ret) LogBefore(m,i,prefix+" EXIT",log,true);
+    if(scheduler && n=="GuiMainMenuManager::showSection" && i.OpCode==OpCodes.Ldftn) LogBefore(m,i,prefix+" BIND "+((MethodReference)i.Operand).FullName,log,true);
     if(fine && (i.OpCode==OpCodes.Call || i.OpCode==OpCodes.Callvirt || i.OpCode==OpCodes.Newobj)) {
      var r=i.Operand as MethodReference;
      if(r==null || r.DeclaringType.FullName=="UnityEngine.Debug")continue;
@@ -64,7 +70,7 @@ class Instrument {
    }
    // Explicit parameter values reuse existing runtime type identities.
    var p=m.Parameters.FirstOrDefault(x=>x.ParameterType.FullName=="System.Int32" || x.ParameterType.FullName=="CommResult");
-   if(p!=null) {
+   if(p!=null && !dispatchOnly) {
     var first=m.Body.Instructions[0];var il=m.Body.GetILProcessor();
     il.InsertBefore(first,il.Create(OpCodes.Ldstr,prefix+" ARG "+p.Name));il.InsertBefore(first,il.Create(OpCodes.Call,log));
     il.InsertBefore(first,il.Create(OpCodes.Ldarg,p));il.InsertBefore(first,il.Create(OpCodes.Box,p.ParameterType));il.InsertBefore(first,il.Create(OpCodes.Call,log));

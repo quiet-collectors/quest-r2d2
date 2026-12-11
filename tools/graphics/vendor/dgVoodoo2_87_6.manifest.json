@@ -1,0 +1,174 @@
+{
+  "checked_utc": "2026-12-11",
+  "source_release": "https://github.com/dege-diosg/dgVoodoo2/releases/tag/2.87.6",
+  "source_url": "https://github.com/dege-diosg/dgVoodoo2/releases/download/2.87.6/dgVoodoo2_87_6.zip",
+  "version": "2.87.6",
+  "release_published_at": "2026-10-25T16:42:45Z",
+  "sha256": "9afa493396feec7108f42a2d97661eef96bbaac5addf0dfb5cfbc3001cd76a0a",
+  "size_bytes": 9244362,
+  "github_asset_digest_match": true,
+  "zip_crc_pass": true,
+  "files": [
+    {
+      "path": "3Dfx/arm64/Glide.dll",
+      "size_bytes": 977920,
+      "sha256": "292d847fc8aab4d6f6a33aed341e5e01e60084e742b18bfa51d8518a2f04d293"
+    },
+    {
+      "path": "3Dfx/arm64/Glide2x.dll",
+      "size_bytes": 973824,
+      "sha256": "26120f0a36d66b0f4b2478d79d950d0f5ad0af876fc7fbdf79340d2516d0c42d"
+    },
+    {
+      "path": "3Dfx/arm64/Glide3x.dll",
+      "size_bytes": 996864,
+      "sha256": "06dd1af8f539e23fba811b5daf0474cd25ae877ca4468edbe1c894e0b552a6a3"
+    },
+    {
+      "path": "3Dfx/arm64_chpe_x86/Glide.dll",
+      "size_bytes": 1184768,
+      "sha256": "d83ce0fdead8e27d91898dceb46d5d3f08b3d43984723d135c9fe21bc519e9c2"
+    },
+    {
+      "path": "3Dfx/arm64_chpe_x86/Glide2x.dll",
+      "size_bytes": 1184256,
+      "sha256": "030f1b6eb71fb67ca2604567a03fef8c2234e80100b6ca9d827251ac6aa7e838"
+    },
+    {
+      "path": "3Dfx/arm64_chpe_x86/Glide3x.dll",
+      "size_bytes": 1206784,
+      "sha256": "7aef58d6dc9f0d3322e924ec3a241558f972d451ce8379b25c5ba2367dde6ca7"
+    },
+    {
+      "path": "3Dfx/arm64_chpe_x86/Napalm/Glide3x.dll",
+      "size_bytes": 1291776,
+      "sha256": "26376d0b01c542d0bd5cc4238bba5176eaebdd48b4c5adab5b0b06a823ed9458"
+    },
+    {
+      "path": "3Dfx/x64/Glide.dll",
+      "size_bytes": 244224,
+      "sha256": "5cbd1148a7d5a750e3e9113b9022564f3d1275fd4d1b2e768000d18485d018b6"
+    },
+    {
+      "path": "3Dfx/x64/Glide2x.dll",
+      "size_bytes": 244224,
+      "sha256": "ea3ccb7f31edbd4e3e8e2473c230cc8972ab749538f9b55b4fa500fa313f0795"
+    },
+    {
+      "path": "3Dfx/x64/Glide3x.dll",
+      "size_bytes": 248320,
+      "sha256": "3799096f28309893d3bd5124fdec52f7d8c85ec08aaecc8bbed2a34bdb7e88fe"
+    },
+    {
+      "path": "3Dfx/x86/Glide.dll",
+      "size_bytes": 211968,
+      "sha256": "fef4ec7e871636d5eef7c3def8b73aa2d42660620c5ef649507ffd7df267d7b0"
+    },
+    {
+      "path": "3Dfx/x86/Glide2x.dll",
+      "size_bytes": 211456,
+      "sha256": "e629a3a1c82d7fa72fb3c264805c2bc1eb193430ed9483e91ab1db902307c637"
+    },
+    {
+      "path": "3Dfx/x86/Glide3x.dll",
+      "size_bytes": 217088,
+      "sha256": "a7038f011f1788ad3828192ee4833221927e8bf9ea90c2329de8ffd9d629d343"
+    },
+    {
+      "path": "3Dfx/x86/Napalm/Glide3x.dll",
+      "size_bytes": 226304,
+      "sha256": "3e0373b4c36f6e33a656e55b945ad3f09257e4f2fbcec0b9847628fceadf7a7f"
+    },
+    {
+      "path": "Cpl/arm64/dgVoodooCpl.exe",
+      "size_bytes": 447488,
+      "sha256": "caf4e77a78aa07b699d22863d590be87511adea70b20aa66bab2415e6bd6b17c"
+    },
+    {
+      "path": "Cpl/x64/ReadMe.txt",
+      "size_bytes": 52,
+      "sha256": "478b0cc90b9fc0298f5be46fd3b8a453ed6441d8a237004c939dbf99adf7c58b"
+    },
+    {
+      "path": "dgVoodoo.conf",
+      "size_bytes": 21964,
+      "sha256": "45cc0eb8e6ed4f067aca1b2e4ac1268dfbd164bbbd06d264c53e8a60642c4dbf"
+    },
+    {
+      "path": "dgVoodooCpl.exe",
+      "size_bytes": 452096,
+      "sha256": "db43fd68878de5a088897cc2dbabc4b2254cfc32bb29a3d2c2dc60e5512eb9a1"
+    },
+    {
+      "path": "Doc/Readme.url",
+      "size_bytes": 68,
+      "sha256": "9c0331928bf6ac7fd618cb0269e284a3e849f48c0c9bbe9f2e65df77fc272a60"
+    },
+    {
+      "path": "Doc/ReadmeDirectX.url",
+      "size_bytes": 68,
+      "sha256": "51b1fb228a90191604af094c0adab10eb95da75d79cdf09a93d01462f944062c"
+    },
+    {
+      "path": "Doc/ReadmeGlide.url",
+      "size_bytes": 66,
+      "sha256": "c04479f57b9c3d2768fb1dfa55889457c0ffc6cc4b139a0942c0b0ab5d3245dc"
+    },
+    {
+      "path": "MS/arm64x/D3D9.dll",
+      "size_bytes": 3166208,
+      "sha256": "c0b25843a58cc0ca0b7cc5240c39dd0e6062fa77ee47719794a1c92b8247c671"
+    },
+    {
+      "path": "MS/arm64_chpe_x86/D3D8.dll",
+      "size_bytes": 2012672,
+      "sha256": "853d53b7b74b06cbacd49d10c2e3c9c37df1beca512ca7248faaf0b6b1a66cac"
+    },
+    {
+      "path": "MS/arm64_chpe_x86/D3D9.dll",
+      "size_bytes": 2255360,
+      "sha256": "91958dff76d52fa675b9be91e77d87cc05c199ae3cd9799ea0c044d96de4d6e7"
+    },
+    {
+      "path": "MS/arm64_chpe_x86/D3DImm.dll",
+      "size_bytes": 1024512,
+      "sha256": "82d3cb473a4c54a5ead825294e03d75efbb62e9fa242163440bbb695f0dd7098"
+    },
+    {
+      "path": "MS/arm64_chpe_x86/DDraw.dll",
+      "size_bytes": 1240064,
+      "sha256": "3a9c33911da835e551e3c2e56e0b0875adba60b2a24bd82375bf3e63512cf48c"
+    },
+    {
+      "path": "MS/x64/D3D9.dll",
+      "size_bytes": 565760,
+      "sha256": "4eea9c105fb43aab91a381dec88a42fa9dc62c283a76e222c74e5ccf4e4c956a"
+    },
+    {
+      "path": "MS/x86/D3D8.dll",
+      "size_bytes": 414208,
+      "sha256": "25a0ceeb85fcc4675c6f964442eecc14fedd504effd39c931a627249ad4685e2"
+    },
+    {
+      "path": "MS/x86/D3D9.dll",
+      "size_bytes": 482816,
+      "sha256": "060cb161eb7a0c608a520185f0b334db325ad71d69016bc26060c9d5b9651f7d"
+    },
+    {
+      "path": "MS/x86/D3DImm.dll",
+      "size_bytes": 208384,
+      "sha256": "85aa1d15d6880dbe927458f6a045a631264ba128528010b7296ec5c3a640e0ac"
+    },
+    {
+      "path": "MS/x86/DDraw.dll",
+      "size_bytes": 256000,
+      "sha256": "f68cd82bfb585c9b6676c6282b0fac713c9567eae624bc991c5bcfe5881c7bef"
+    },
+    {
+      "path": "QuickGuide.url",
+      "size_bytes": 65,
+      "sha256": "eb8b3e0ea127dd8d406782eb5b511553f1b3f144321de9bb7153d3ca51a1d4e4"
+    }
+  ],
+  "scope": "Original unmodified upstream release for Quest for R2-D2 scoped graphics experiment; no Flashpoint installation or runtime validation yet."
+}
