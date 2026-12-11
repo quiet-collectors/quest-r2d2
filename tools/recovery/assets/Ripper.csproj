@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DefineConstants>NET_STANDARD;NET_CORE;UNIVERSAL</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);CS0436;CS0618;SYSLIB0004;SYSLIB0050;SYSLIB0051</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(UTinySource)/uTinyRipperCore/**/*.cs" Exclude="$(UTinySource)/uTinyRipperCore/obj/**/*.cs" />
+    <Compile Include="$(UTinySource)/uTinyRipperConsole/ConsoleLogger.cs" />
+    <Compile Include="ExportGame.cs" />
+  </ItemGroup>
+</Project>

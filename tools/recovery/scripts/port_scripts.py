@@ -82,6 +82,51 @@ def normalize_source(name, source):
         source = re.sub(r'^\s*\w+\.gameObject\.AddComponent\("FlareLayer"\);$', '', source, flags=re.M)
     if name == "LegoBackEndHttpUtil":
         source = source.replace("www.data", "www.text")
+    if name == "SoundList":
+        # R was a developer shortcut for optional hand-tuned overrides. The
+        # authored values for all 103 sounds already exist in the game script.
+        source = re.sub(r"\t\tXmlTextReader xmlTextReader = \(\(Application.platform.*?;\n", """		string path = Application.isEditor
+			? System.IO.Path.Combine(Application.dataPath, "../Deploy/soundlist.xml")
+			: "soundlist.xml";
+		if (!System.IO.File.Exists(path))
+		{
+			_reloadingSounds = false;
+			return;
+		}
+		XmlTextReader xmlTextReader = new XmlTextReader(path);
+""", source, count=1)
+    if name == "StarWarsTransition":
+        source = source.replace("private void Start()", "private System.Collections.IEnumerator Start()")
+        source = source.replace("private GameObject plane;", "private GameObject plane;\n\n\tprivate Mesh transitionMesh;")
+        source = source.replace("Mesh mesh = new Mesh();", "Mesh mesh = transitionMesh = new Mesh();")
+        source = source.replace("plane.AddComponent(typeof(MeshFilter));", "MeshFilter filter = plane.AddComponent<MeshFilter>();")
+        source = source.replace("plane.AddComponent(typeof(MeshRenderer));",
+                                "MeshRenderer display = plane.AddComponent<MeshRenderer>();\n\t\tdisplay.enabled = false;")
+        source = source.replace("mesh.RecalculateNormals();", "mesh.RecalculateNormals();\n\t\tfilter.sharedMesh = mesh;\n\t\tyield return new WaitForEndOfFrame();")
+        source = source.replace('Invoke("start", 4f);', 'display.enabled = true;\n\t\tInvoke("start", 4f);')
+        source = source.replace("\t\tObject.Destroy(plane);\n", "")
+        begin = source.index("\tprivate void setMaterial()")
+        end = source.index("\tprivate Vector3 screenPos", begin)
+        source = source[:begin] + """	private void setMaterial()
+	{
+		Shader shader = Resources.Load<Shader>("QuestImageEffects/TransitionPlane");
+		mat = new Material(shader);
+		mat.SetTexture("_MainTex", screenTex);
+		mat.SetTexture("_AlphaTex", Resources.Load<Texture2D>("TransitionTransparency"));
+		mat.SetColor("_Color", Color.white);
+		mat.SetTextureOffset("_AlphaTex", new Vector2(t.begin, 0f));
+		plane.GetComponent<MeshRenderer>().sharedMaterial = mat;
+	}
+
+	private void OnDestroy()
+	{
+		if (mat) Destroy(mat);
+		if (screenTex) Destroy(screenTex);
+		if (transitionMesh) Destroy(transitionMesh);
+		if (plane) Destroy(plane);
+	}
+
+""" + source[end:]
     if name == "MeshCombineUtility":
         begin = source.index("\tpublic static Mesh Combine(")
         end = source.index("\tprivate static void Copy(", begin)
@@ -97,7 +142,21 @@ def normalize_source(name, source):
     return source
 
 
+def write_shader(out, shader_name, text):
+    resource = f"QuestImageEffects/{shader_name}"
+    asset = out / "CSharp/Resources" / (resource + ".shader")
+    asset.parent.mkdir(parents=True, exist_ok=True)
+    asset.write_text(text.rstrip() + "\n", encoding="utf-8", newline="\n")
+    asset.with_suffix(".shader.meta").write_text(
+        "fileFormatVersion: 2\nguid: " + guid("CSharp", resource) + "\nShaderImporter:\n  externalObjects: {}\n"
+        "  defaultTextures: []\n  nonModifiableTextures: []\n  userData:\n  assetBundleName:\n  assetBundleVariant:\n",
+        encoding="utf-8", newline="\n")
+    return resource
+
+
 def extract_shader_assets(name, source, out):
+    if name == "StarWarsTransition":
+        write_shader(out, "TransitionPlane", (HERE / "TransitionPlane.shader.txt").read_text(encoding="utf-8"))
     if name not in ("BlurEffect", "GlowEffect", "ImageEffects"):
         return source
     shaders = {}
@@ -105,18 +164,11 @@ def extract_shader_assets(name, source, out):
     for match in list(literals.finditer(source)):
         text = json.loads(match.group())
         shader_name = re.match(r'^Shader "([^"]+)"', text)[1]
-        resource = f"QuestImageEffects/{shader_name}"
-        asset = out / "CSharp/Resources" / (resource + ".shader")
-        asset.parent.mkdir(parents=True, exist_ok=True)
         # Unity's former rectangle texture used normalized sample coordinates
         # at these call sites; Unity 6 RenderTextures are two-dimensional.
         text = text.replace(", RECT)", ", 2D)").replace('Shader "' + shader_name + '"',
                                                       'Shader "Hidden/QuestR2D2/' + shader_name + '"', 1)
-        asset.write_text(text.rstrip() + "\n", encoding="utf-8", newline="\n")
-        asset.with_suffix(".shader.meta").write_text(
-            "fileFormatVersion: 2\nguid: " + guid("CSharp", resource) + "\nShaderImporter:\n  externalObjects: {}\n"
-            "  defaultTextures: []\n  nonModifiableTextures: []\n  userData:\n  assetBundleName:\n  assetBundleVariant:\n",
-            encoding="utf-8", newline="\n")
+        resource = write_shader(out, shader_name, text)
         shaders[match.group()] = '"' + resource + '"'
     for literal, resource in shaders.items():
         source = source.replace(literal, resource)
@@ -164,7 +216,7 @@ MonoImporter:
     # FPSWalker and SmoothFollow exist under the same names in both original
     # assemblies. UnityScript is independent of the C# assembly.
     asm = out / "UnityScript/eba9dc3acbb3a431f86d8b60d20f4fca.asmdef"
-    asm.write_text(json.dumps({"name": asm.stem, "autoReferenced": False}, indent=2) + "\n", encoding="utf-8")
+    asm.write_text(json.dumps({"name": asm.stem, "autoReferenced": False}, indent=2) + "\n", encoding="utf-8", newline="\r\n")
     asm.with_suffix(".asmdef.meta").write_text(
         "fileFormatVersion: 2\nguid: " + guid("UnityScript", "assembly-definition") +
         "\nAssemblyDefinitionImporter:\n  externalObjects: {}\n  userData:\n  assetBundleName:\n  assetBundleVariant:\n",

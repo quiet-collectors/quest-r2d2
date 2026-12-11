@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_Name: planet_proyected
+  m_Shader: {fileID: 4800000, guid: 371c8c5163c62d4640f5a3af35a9d476, type: 3}
+  m_ShaderKeywords:
+  m_LightmapFlags: 0
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 94d1fa8f6b424f45d7a6958a3bb6d33a, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0.2, y: 1}
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: 93b82c053ed11f3dbcfa24ece4eefaea, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - _Shininess: 1
+    m_Colors:
+    - _Color: {r: 0.23795895, g: 0.30403075, b: 0.45804197, a: 0.6}
+    - _SpecColor: {r: 0, g: 0, b: 0, a: 1}
+    - _Emission: {r: 0.27238515, g: 0.3516332, b: 0.5104895, a: 0}

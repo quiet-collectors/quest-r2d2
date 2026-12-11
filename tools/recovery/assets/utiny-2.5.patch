@@ -1,0 +1,198 @@
+diff --git a/uTinyRipperCore/Parser/Asset/AssetInfo.cs b/uTinyRipperCore/Parser/Asset/AssetInfo.cs
+index f3bf6b2..424aa14 100644
+--- a/uTinyRipperCore/Parser/Asset/AssetInfo.cs
++++ b/uTinyRipperCore/Parser/Asset/AssetInfo.cs
+@@ -6,7 +6,7 @@ namespace uTinyRipper
+ 	public class AssetInfo
+ 	{
+ 		public AssetInfo(ISerializedFile serializedFile, long pathID, ClassIDType classID):
+-			this(serializedFile, pathID, classID, new UnityGUID(Guid.NewGuid()))
++			this(serializedFile, pathID, classID, QuestGuid("asset:" + serializedFile.Name + ":" + pathID.ToString(System.Globalization.CultureInfo.InvariantCulture)))
+ 		{
+ 		}
+ 
+@@ -23,6 +23,12 @@ namespace uTinyRipper
+ 			GUID = guid;
+ 		}
+ 
++		internal static UnityGUID QuestGuid(string key)
++        {
++            using (var md5 = System.Security.Cryptography.MD5.Create())
++                return new UnityGUID(new Guid(md5.ComputeHash(System.Text.Encoding.UTF8.GetBytes("quest-r2d2:" + key))));
++        }
++
+ 		public ISerializedFile File { get; }
+ 
+ 		public long PathID { get; }
+diff --git a/uTinyRipperCore/Parser/Classes/Cubemap.cs b/uTinyRipperCore/Parser/Classes/Cubemap.cs
+index 8dce68d..dc5817b 100644
+--- a/uTinyRipperCore/Parser/Classes/Cubemap.cs
++++ b/uTinyRipperCore/Parser/Classes/Cubemap.cs
+@@ -1,4 +1,4 @@
+-using System.Collections.Generic;
++﻿using System.Collections.Generic;
+ using uTinyRipper.YAML;
+ using uTinyRipper.Converters;
+ 
+@@ -54,7 +54,7 @@ namespace uTinyRipper.Classes
+ 		protected sealed override YAMLMappingNode ExportYAMLRoot(IExportContainer container)
+ 		{
+ 			YAMLMappingNode node = base.ExportYAMLRoot(container);
+-			node.Add(SourceTexturesName, SourceTextures.ExportYAML(container));
++			node.Add(SourceTexturesName, (SourceTextures ?? System.Array.Empty<PPtr<Texture2D>>()).ExportYAML(container));
+ 			return node;
+ 		}
+ 
+diff --git a/uTinyRipperCore/Parser/Classes/MonoBehaviour.cs b/uTinyRipperCore/Parser/Classes/MonoBehaviour.cs
+index 12ee289..44012bf 100644
+--- a/uTinyRipperCore/Parser/Classes/MonoBehaviour.cs
++++ b/uTinyRipperCore/Parser/Classes/MonoBehaviour.cs
+@@ -1,4 +1,4 @@
+-using System.Collections.Generic;
++﻿using System.Collections.Generic;
+ using System.IO;
+ using uTinyRipper.Classes.Objects;
+ using uTinyRipper.Converters;
+@@ -16,6 +16,8 @@ namespace uTinyRipper.Classes
+ 		{
+ 		}
+ 
++		public static readonly Dictionary<string, int> QuestStructureReads = new Dictionary<string, int>();
++
+ 		public override void Read(AssetReader reader)
+ 		{
+ 			long position = reader.BaseStream.Position;
+@@ -46,6 +48,11 @@ namespace uTinyRipper.Classes
+ 			if (!ReadStructure(reader))
+ 			{
+ 				ObjectInfo info = File.GetAssetEntry(PathID);
++				long remaining = position + info.ByteSize - reader.BaseStream.Position;
++				string typeName = Script.FindAsset(File)?.ClassName ?? "<missing>";
++				string key = typeName + "\t" + (Structure == null ? "unparsed" : "parsed") + "\t" + remaining;
++				QuestStructureReads.TryGetValue(key, out int count);
++				QuestStructureReads[key] = count + 1;
+ 				reader.BaseStream.Position = position + info.ByteSize;
+ 			}
+ 		}
+diff --git a/uTinyRipperCore/Parser/Files/SerializedFile/SerializedFile.cs b/uTinyRipperCore/Parser/Files/SerializedFile/SerializedFile.cs
+index 6c82136..513cdf5 100644
+--- a/uTinyRipperCore/Parser/Files/SerializedFile/SerializedFile.cs
++++ b/uTinyRipperCore/Parser/Files/SerializedFile/SerializedFile.cs
+@@ -1,4 +1,4 @@
+-using System;
++﻿using System;
+ using System.Collections.Generic;
+ using System.IO;
+ using uTinyRipper.Classes;
+@@ -76,6 +76,12 @@ namespace uTinyRipper
+ 
+ 		private static AssetLayout GetLayout(GameCollection collection, SerializedFileScheme scheme, string name)
+ 		{
++			// The packaged game is 2.5.1f5. The separately supplied Web Player
++			// runtime and its native default-resources file are 2.6.1.31223.
++			if (FilenameUtils.IsDefaultResource(name))
++			{
++				return collection.GetLayout(new LayoutInfo(Version.Parse("2.6.1f3"), Platform.StandaloneWinPlayer, TransferInstructionFlags.SerializeGameRelease));
++			}
+ 			if (!SerializedFileMetadata.HasPlatform(scheme.Header.Version))
+ 			{
+ 				return collection.Layout;
+diff --git a/uTinyRipperCore/Structure/GameCollection/Assembly/Mono/MonoManager.cs b/uTinyRipperCore/Structure/GameCollection/Assembly/Mono/MonoManager.cs
+index b9b5021..258a748 100644
+--- a/uTinyRipperCore/Structure/GameCollection/Assembly/Mono/MonoManager.cs
++++ b/uTinyRipperCore/Structure/GameCollection/Assembly/Mono/MonoManager.cs
+@@ -1,4 +1,4 @@
+-using Mono.Cecil;
++﻿using Mono.Cecil;
+ using System;
+ using System.Collections.Generic;
+ using System.IO;
+@@ -133,7 +133,7 @@ namespace uTinyRipper.Game.Assembly.Mono
+ 			{
+ 				return default;
+ 			}
+-			return new ScriptIdentifier(type.Scope.Name, type.Namespace, type.Name);
++			return new ScriptIdentifier(AssemblyManager.ToAssemblyName(type.Scope.Name), type.Namespace, type.Name);
+ 		}
+ 
+ 		public ScriptIdentifier GetScriptID(string assembly, string @namespace, string name)
+@@ -204,6 +204,7 @@ namespace uTinyRipper.Game.Assembly.Mono
+ 
+ 		private AssemblyDefinition FindAssembly(string name)
+ 		{
++			name = AssemblyManager.ToAssemblyName(name);
+ 			if (m_assemblies.TryGetValue(name, out AssemblyDefinition assembly))
+ 			{
+ 				return assembly;
+diff --git a/uTinyRipperCore/Structure/GameCollection/Assembly/Mono/MonoType.cs b/uTinyRipperCore/Structure/GameCollection/Assembly/Mono/MonoType.cs
+index c14778f..71b9c5c 100644
+--- a/uTinyRipperCore/Structure/GameCollection/Assembly/Mono/MonoType.cs
++++ b/uTinyRipperCore/Structure/GameCollection/Assembly/Mono/MonoType.cs
+@@ -1,4 +1,4 @@
+-using Mono.Cecil;
++﻿using Mono.Cecil;
+ using System;
+ using System.Collections.Generic;
+ using uTinyRipper.Converters.Script;
+@@ -411,6 +411,13 @@ namespace uTinyRipper.Game.Assembly.Mono
+ 			IReadOnlyDictionary<GenericParameter, TypeReference> arguments = context.GetContextArguments();
+ 			foreach (FieldDefinition field in definition.Fields)
+ 			{
++				// These two modern-serializable fields are absent from every original
++				// record of the matching Quest 2.5.1 types (22 and 7 components).
++				if ((definition.Name == "CombatHandler" && field.Name == "activeEnemies") ||
++					(definition.Name == "Switcher" && field.Name == "currentStage"))
++				{
++					continue;
++				}
+ 				MonoFieldContext fieldContext = new MonoFieldContext(field, arguments, manager.Layout);
+ 				if (IsSerializable(fieldContext))
+ 				{
+diff --git a/uTinyRipperCore/Structure/ProjectCollection/Collections/SceneExportCollection.cs b/uTinyRipperCore/Structure/ProjectCollection/Collections/SceneExportCollection.cs
+index 8b1e9ec..32d9722 100644
+--- a/uTinyRipperCore/Structure/ProjectCollection/Collections/SceneExportCollection.cs
++++ b/uTinyRipperCore/Structure/ProjectCollection/Collections/SceneExportCollection.cs
+@@ -1,4 +1,4 @@
+-using System;
++﻿using System;
+ using System.Collections.Generic;
+ using System.IO;
+ using System.Linq;
+@@ -50,7 +50,7 @@ namespace uTinyRipper.Project
+ 			}
+ 			if (GUID.IsZero)
+ 			{
+-				GUID = new UnityGUID(Guid.NewGuid());
++				GUID = uTinyRipper.AssetInfo.QuestGuid("scene:" + file.Name);
+ 			}
+ 
+ 			if (OcclusionCullingSettings.HasReadPVSData(File.Version))
+diff --git a/uTinyRipperCore/Utils/FileUtils.cs b/uTinyRipperCore/Utils/FileUtils.cs
+index 531db43..463ea6b 100644
+--- a/uTinyRipperCore/Utils/FileUtils.cs
++++ b/uTinyRipperCore/Utils/FileUtils.cs
+@@ -164,11 +164,14 @@ namespace uTinyRipper
+ 			}
+ 
+ 			ext = ext ?? Path.GetExtension(validFileName);
+-			for (int counter = 0; counter < int.MaxValue; counter++)
++			string collisionKey = Path.Combine(dirPath, validFileName);
++			NextFileSuffix.TryGetValue(collisionKey, out int start);
++			for (int counter = start; counter < int.MaxValue; counter++)
+ 			{
+ 				string proposedName = $"{name}_{counter}{ext}";
+ 				if (!File.Exists(Path.Combine(dirPath, proposedName)))
+ 				{
++					NextFileSuffix[collisionKey] = counter + 1;
+ 					return proposedName;
+ 				}
+ 			}
+@@ -194,6 +197,8 @@ namespace uTinyRipper
+ 		public const int MaxFileNameLength = 256;
+ 		public const int MaxFilePathLength = 260;
+ 
++		// Export is single threaded and uses a fresh directory. Avoid scanning every earlier Custom Mesh suffix.
++		private static readonly Dictionary<string, int> NextFileSuffix = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+ 		private static readonly HashSet<string> ReservedNames = new HashSet<string>()
+ 		{
+ 			"aux", "con", "nul", "prn",

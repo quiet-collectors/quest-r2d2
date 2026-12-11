@@ -1,0 +1,553 @@
+{
+  "AddPassLightmap.shader": {
+    "source_sha256_lf": "75540c5fabbf8f8bd7e6d7818d65d08f0de31a48e6dfb035bbf85cfecbc57538",
+    "original_name": "Hidden/TerrainEngine/Splatmap/Lightmap-AddPass",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/TerrainShaders/Splats/AddPass.shader",
+    "unity6_name": "Hidden/TerrainEngine/Splatmap/Diffuse-AddPass"
+  },
+  "AddPassRealtime.shader": {
+    "source_sha256_lf": "4855a3f982f2b3a9126875bb3f3fe96c73759cc5d3deacc4bcb2dde646d85fb7",
+    "original_name": "Hidden/TerrainEngine/Splatmap/Realtime-AddPass",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/TerrainShaders/Splats/AddPass.shader",
+    "unity6_name": "Hidden/TerrainEngine/Splatmap/Diffuse-AddPass"
+  },
+  "AddPassVertexLit.shader": {
+    "source_sha256_lf": "7cfd9ccf20c9156e2f5b9f3121e4c5c5d69327d65e3d46cca66747e0d54af899",
+    "original_name": "Hidden/TerrainEngine/Splatmap/Vertexlit-AddPass",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/TerrainShaders/Splats/AddPass.shader",
+    "unity6_name": "Hidden/TerrainEngine/Splatmap/Diffuse-AddPass"
+  },
+  "Alpha-Bumped.shader": {
+    "source_sha256_lf": "c9d6fc34baf4faf0338be66ec53de79f02baf35c2e576747f776cf33e5254ef2",
+    "original_name": "Transparent/Bumped Diffuse",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Alpha-Bumped.shader",
+    "unity6_name": "Legacy Shaders/Transparent/Bumped Diffuse"
+  },
+  "Alpha-BumpSpec.shader": {
+    "source_sha256_lf": "f255e9271a5fd0e7f5a9323de8258712897b6599a5e2045ab6213a457fe38c59",
+    "original_name": "Transparent/Bumped Specular",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Alpha-BumpSpec.shader",
+    "unity6_name": "Legacy Shaders/Transparent/Bumped Specular"
+  },
+  "Alpha-Diffuse.shader": {
+    "source_sha256_lf": "e6890a13b6359f6b303c59af62c3505229cd761665aead16695c872e391ca80e",
+    "original_name": "Transparent/Diffuse",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Alpha-Diffuse.shader",
+    "unity6_name": "Legacy Shaders/Transparent/Diffuse"
+  },
+  "Alpha-Glossy.shader": {
+    "source_sha256_lf": "31076d921651d7826016f62a86a3b4f727106043732dc8646e36265e02376bb9",
+    "original_name": "Transparent/Specular",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Alpha-Glossy.shader",
+    "unity6_name": "Legacy Shaders/Transparent/Specular"
+  },
+  "Alpha-Parallax.shader": {
+    "source_sha256_lf": "aa72f597fac15776e51145f7c754789df52520e2bbcfe5f0940e1efe35b1229e",
+    "original_name": "Transparent/Parallax Diffuse",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Alpha-Parallax.shader",
+    "unity6_name": "Legacy Shaders/Transparent/Parallax Diffuse"
+  },
+  "Alpha-ParallaxSpec.shader": {
+    "source_sha256_lf": "f9e52f29fa648a22c2eeea3dfd9e95895bf585a6f76210e6dffd62e76e1ea4a4",
+    "original_name": "Transparent/Parallax Specular",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Alpha-ParallaxSpec.shader",
+    "unity6_name": "Legacy Shaders/Transparent/Parallax Specular"
+  },
+  "Alpha-VertexLit.shader": {
+    "source_sha256_lf": "9a2fd5787fd81c36978e4abf5952d48278ae066ceb08b18ee5e341ad18b4221d",
+    "original_name": "Transparent/VertexLit",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Alpha-VertexLit.shader",
+    "unity6_name": "Legacy Shaders/Transparent/VertexLit"
+  },
+  "AlphaTest-Bumped.shader": {
+    "source_sha256_lf": "0c1306688c0d2769415b38f6a315cba3caa4576446327e3554a3222e0b219b48",
+    "original_name": "Transparent/Cutout/Bumped Diffuse",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/AlphaTest-Bumped.shader",
+    "unity6_name": "Legacy Shaders/Transparent/Cutout/Bumped Diffuse"
+  },
+  "AlphaTest-BumpSpec.shader": {
+    "source_sha256_lf": "eecf6667d4512b25a9be6a7750eb9887292e5e978d8b775bd15b7df79aba6a66",
+    "original_name": "Transparent/Cutout/Bumped Specular",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/AlphaTest-BumpSpec.shader",
+    "unity6_name": "Legacy Shaders/Transparent/Cutout/Bumped Specular"
+  },
+  "AlphaTest-Diffuse.shader": {
+    "source_sha256_lf": "3d2b722a0c16e13f2cd02f19402c43f88c5e2d71ac35d5a70432fa5060030d6b",
+    "original_name": "Transparent/Cutout/Diffuse",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/AlphaTest-Diffuse.shader",
+    "unity6_name": "Legacy Shaders/Transparent/Cutout/Diffuse"
+  },
+  "AlphaTest-Glossy.shader": {
+    "source_sha256_lf": "7daba507b5c29e98ec350fd79ae2e96bc9ebd5c5e818743f04118d335037b5a6",
+    "original_name": "Transparent/Cutout/Specular",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/AlphaTest-Glossy.shader",
+    "unity6_name": "Legacy Shaders/Transparent/Cutout/Specular"
+  },
+  "AlphaTest-VertexLit.shader": {
+    "source_sha256_lf": "1c7e5f716867f9f5e397c97a0a9df92208eee64f7fbebf74e6809c82c62c5b36",
+    "original_name": "Transparent/Cutout/VertexLit",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/AlphaTest-VertexLit.shader",
+    "unity6_name": "Legacy Shaders/Transparent/Cutout/VertexLit"
+  },
+  "BaseMapLightmap.shader": {
+    "source_sha256_lf": "80d7a0d1a9d3c62c0049ef14d4a6cda41a63423039b24977264111c5fcc10163",
+    "original_name": "Hidden/TerrainEngine/Splatmap/Lightmap-BaseMap",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/TerrainShaders/Splats/DiffuseBase.shader",
+    "unity6_name": "Hidden/TerrainEngine/Splatmap/Diffuse-Base"
+  },
+  "BaseMapRealtime.shader": {
+    "source_sha256_lf": "9d9e227745a5d1d4e3ec3c3b1cc98bb6a82e5f952da7c89e66d7ebcdf7e77aae",
+    "original_name": "Hidden/TerrainEngine/Splatmap/Realtime-BaseMap",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/TerrainShaders/Splats/DiffuseBase.shader",
+    "unity6_name": "Hidden/TerrainEngine/Splatmap/Diffuse-Base"
+  },
+  "BaseMapVertexLit.shader": {
+    "source_sha256_lf": "b929a3bba834a189c3277ac9ecf7db1e38e918a6f069338df154c08232042e31",
+    "original_name": "Hidden/TerrainEngine/Splatmap/VertexLit-BaseMap",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/TerrainShaders/Splats/DiffuseBase.shader",
+    "unity6_name": "Hidden/TerrainEngine/Splatmap/Diffuse-Base"
+  },
+  "BillboardTree.shader": {
+    "source_sha256_lf": "3bdcbe5012734c6b618e31e9e5a86d44751e60a35a2459c53a8d30d864089be4",
+    "original_name": "Hidden/TerrainEngine/BillboardTree",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/TerrainShaders/Trees/BillboardTree.shader",
+    "unity6_name": "Hidden/TerrainEngine/BillboardTree"
+  },
+  "Camera-DepthNormalTexture.shader": {
+    "source_sha256_lf": "03da8139b0b54f899b522fcfe453cbdfca7240e00a39e568f30e5241446ac33d",
+    "original_name": "Hidden/Camera-DepthNormalTexture",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Internal-DepthNormalsTexture.shader",
+    "unity6_name": "Hidden/Internal-DepthNormalsTexture"
+  },
+  "Camera-DepthTexture.shader": {
+    "source_sha256_lf": "b1825e90a6ff8bd29ee03db6bac82acb79f666be13471a3cfdf290c24dc5f117",
+    "original_name": "Hidden/Camera-DepthTexture",
+    "implementation": "hlsl-port"
+  },
+  "diamond shader.shader": {
+    "source_sha256_lf": "b7fd2eeaa65ffdcb2b043ea1bd7f57ae98d19ec6e96b769be8294ac06fe66f35",
+    "original_name": "FX/Diamond",
+    "implementation": "hlsl-port"
+  },
+  "FirstPassLightmap.shader": {
+    "source_sha256_lf": "9f74931a7eef1ac3d46aa520c27fe2d72b9555415f21cf2ff5c4e75e4c923f2a",
+    "original_name": "Hidden/TerrainEngine/Splatmap/Lightmap-FirstPass",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/TerrainShaders/Splats/FirstPass.shader",
+    "unity6_name": "Nature/Terrain/Diffuse"
+  },
+  "FirstPassRealtime.shader": {
+    "source_sha256_lf": "bea452fc332c9e8748726018d60fcf7f26eefb2cda16ccecdbae9f589c296414",
+    "original_name": "Hidden/TerrainEngine/Splatmap/Realtime-FirstPass",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/TerrainShaders/Splats/FirstPass.shader",
+    "unity6_name": "Nature/Terrain/Diffuse"
+  },
+  "FirstPassVertexLit.shader": {
+    "source_sha256_lf": "091046cb5216f4f8c69fde61b0569c3e8925c4f0126c440a5070e69f5c829f91",
+    "original_name": "Hidden/TerrainEngine/Splatmap/Vertexlit-FirstPass",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/TerrainShaders/Splats/FirstPass.shader",
+    "unity6_name": "Nature/Terrain/Diffuse"
+  },
+  "Flare.shader": {
+    "source_sha256_lf": "f2c90991ffa442a1e34d81d2f7e573fc8de6c7090788824b3cd5b99745c6fcab",
+    "original_name": "FX/Flare",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Flare.shader",
+    "unity6_name": "FX/Flare"
+  },
+  "Font.shader": {
+    "source_sha256_lf": "c760ce2f97fd4fe65445d8c756bedfd4716fca11800c699a47d3d2f6c0eecbbf",
+    "original_name": "GUI/Text Shader",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResources/Font.shader",
+    "unity6_name": "GUI/Text Shader"
+  },
+  "Glass.shader": {
+    "source_sha256_lf": "e8514427d781aa5b9c73d8d5003da1e38424a7ba19175a6de541af96b7f41133",
+    "original_name": "Glass",
+    "implementation": "hlsl-port"
+  },
+  "Illumin-Bumped.shader": {
+    "source_sha256_lf": "00dc924464204b79685cd242a39df3f58fda0bcea4f18f4675dc8e9857bb5b03",
+    "original_name": "Self-Illumin/Bumped Diffuse",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Illumin-Bumped.shader",
+    "unity6_name": "Legacy Shaders/Self-Illumin/Bumped Diffuse"
+  },
+  "Illumin-BumpSpec.shader": {
+    "source_sha256_lf": "1f480b29b6ef70ce4afadb68eb435507b61aead17cb774ef45b684973b8dda6d",
+    "original_name": "Self-Illumin/Bumped Specular",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Illumin-BumpSpec.shader",
+    "unity6_name": "Legacy Shaders/Self-Illumin/Bumped Specular"
+  },
+  "Illumin-Diffuse.shader": {
+    "source_sha256_lf": "f30a623195830d07ecb1ca17757911d3b4a5af84ec81d498624737f6fd931661",
+    "original_name": "Self-Illumin/Diffuse",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Illumin-Diffuse.shader",
+    "unity6_name": "Legacy Shaders/Self-Illumin/Diffuse"
+  },
+  "Illumin-Glossy.shader": {
+    "source_sha256_lf": "6d17819b06062991605bc83c6174bbb2979bcd186d3ac12051de8bbe4893effc",
+    "original_name": "Self-Illumin/Specular",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Illumin-Glossy.shader",
+    "unity6_name": "Legacy Shaders/Self-Illumin/Specular"
+  },
+  "Illumin-Parallax.shader": {
+    "source_sha256_lf": "b40d32f9a57dc410c984fb9961b536e282139f3049f2224c4d33567ac582603e",
+    "original_name": "Self-Illumin/Parallax Diffuse",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Illumin-Parallax.shader",
+    "unity6_name": "Legacy Shaders/Self-Illumin/Parallax Diffuse"
+  },
+  "Illumin-ParallaxSpec.shader": {
+    "source_sha256_lf": "3f1332c76cac2309281a7c491880123aea54fd329c6c18ba4a0b452c4d52a3fd",
+    "original_name": "Self-Illumin/Parallax Specular",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Illumin-ParallaxSpec.shader",
+    "unity6_name": "Legacy Shaders/Self-Illumin/Parallax Specular"
+  },
+  "Illumin-VertexLit.shader": {
+    "source_sha256_lf": "7038f76b20c369f6803bfe10810260c9bf2e26e88b4ed6e4dc2bedb1c407b77c",
+    "original_name": "Self-Illumin/VertexLit",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Illumin-VertexLit.shader",
+    "unity6_name": "Legacy Shaders/Self-Illumin/VertexLit"
+  },
+  "Lightmap-Bumped.shader": {
+    "source_sha256_lf": "d0653761de4ef460b8cf429f830bb60d1bcf32bec48390483be0875a7ca1401d",
+    "original_name": "Lightmapped/Bumped Diffuse",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Lightmap-Bumped.shader",
+    "unity6_name": "Legacy Shaders/Lightmapped/Bumped Diffuse"
+  },
+  "Lightmap-BumpSpec.shader": {
+    "source_sha256_lf": "a74255e5b9f97775bb2d382b0d0d1301466aa4687d83d030bf028cb4bcf309ad",
+    "original_name": "Lightmapped/Bumped Specular",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Lightmap-BumpSpec.shader",
+    "unity6_name": "Legacy Shaders/Lightmapped/Bumped Specular"
+  },
+  "Lightmap-Diffuse.shader": {
+    "source_sha256_lf": "669e31022506dfceacdd1643b66e4814b196a7d17f8d7322221fce0b4a304cf1",
+    "original_name": "Lightmapped/Diffuse",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Lightmap-Diffuse.shader",
+    "unity6_name": "Legacy Shaders/Lightmapped/Diffuse"
+  },
+  "Lightmap-Glossy.shader": {
+    "source_sha256_lf": "0164581cdfb0392a76a7a5976345ea3df46b07c33443b4fe98b0c28151ad320e",
+    "original_name": "Lightmapped/Specular",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Lightmap-Glossy.shader",
+    "unity6_name": "Legacy Shaders/Lightmapped/Specular"
+  },
+  "Lightmap-VertexLit.shader": {
+    "source_sha256_lf": "da2c31ea29bce23247421cbcc6311ff7ed3f13d678873da1302263b5e6bfbc03",
+    "original_name": "Lightmapped/VertexLit",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Lightmap-VertexLit.shader",
+    "unity6_name": "Legacy Shaders/Lightmapped/VertexLit"
+  },
+  "LightSaber.shader": {
+    "source_sha256_lf": "a8e9eac7a5e2f27e8094365666461409b625f6f143e887346eba1212bed4535a",
+    "original_name": "Lightsaber",
+    "implementation": "original-fixed-function"
+  },
+  "LightSaberHalo.shader": {
+    "source_sha256_lf": "91cdcabfc145c9341915052f48e6d4ec693cd019bc2289a8ba7171e6f9321351",
+    "original_name": "LightsaberHalo",
+    "implementation": "hlsl-port"
+  },
+  "Normal-Bumped.shader": {
+    "source_sha256_lf": "83765dad1b445b97e8344cba7b6615affe2851502b1d0347627ce99cf80810dc",
+    "original_name": "Bumped Diffuse",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Normal-Bumped.shader",
+    "unity6_name": "Legacy Shaders/Bumped Diffuse"
+  },
+  "Normal-BumpSpec.shader": {
+    "source_sha256_lf": "6ab92095137027b8495bf8d1ccb7eb7701b8f1256d8c48b83bd010a0752c3c1e",
+    "original_name": "Bumped Specular",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Normal-BumpSpec.shader",
+    "unity6_name": "Legacy Shaders/Bumped Specular"
+  },
+  "Normal-Diffuse.shader": {
+    "source_sha256_lf": "8fd255330a9c4e3f895ca800ef7493f9d4b51a1509f8d25c7761dea2d7cdec39",
+    "original_name": "Diffuse",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Normal-Diffuse.shader",
+    "unity6_name": "Legacy Shaders/Diffuse"
+  },
+  "Normal-DiffuseDetail.shader": {
+    "source_sha256_lf": "756fe4c6c1e9c04e86cbc73cca9138a97c57cbfcd6da40355ec00f007a9633af",
+    "original_name": "Diffuse Detail",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Normal-DiffuseDetail.shader",
+    "unity6_name": "Legacy Shaders/Diffuse Detail"
+  },
+  "Normal-DiffuseFast.shader": {
+    "source_sha256_lf": "a9427b050cad2ad638e310d10195ac41872c2956aed097f8f306ae9ecbc0e6a5",
+    "original_name": "Diffuse Fast",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Normal-DiffuseFast.shader",
+    "unity6_name": "Legacy Shaders/Diffuse Fast"
+  },
+  "Normal-Glossy.shader": {
+    "source_sha256_lf": "713841c239e7c3678de72dedc44053b2abb7db8c6cc958abc9aa8be9c37ede3c",
+    "original_name": "Specular",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Normal-Glossy.shader",
+    "unity6_name": "Legacy Shaders/Specular"
+  },
+  "Normal-Parallax.shader": {
+    "source_sha256_lf": "d679dc17864fdf32b957ed50bb69db3d3708dcc02effc0456caa5acf537261c7",
+    "original_name": "Parallax Diffuse",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Normal-Parallax.shader",
+    "unity6_name": "Legacy Shaders/Parallax Diffuse"
+  },
+  "Normal-ParallaxSpec.shader": {
+    "source_sha256_lf": "4d771d3e7a2ab0f7fd83aadaecd07a063a2f68bdbd1784f8e462897cc479c5dc",
+    "original_name": "Parallax Specular",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Normal-ParallaxSpec.shader",
+    "unity6_name": "Legacy Shaders/Parallax Specular"
+  },
+  "Normal-VertexLit.shader": {
+    "source_sha256_lf": "dee52a5bad1f722a9abf9f7e18d876ef92336326c3aec118fefb1f565d857f09",
+    "original_name": "VertexLit",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Normal-VertexLit.shader",
+    "unity6_name": "Legacy Shaders/VertexLit"
+  },
+  "Particle Add.shader": {
+    "source_sha256_lf": "4f84af3be9f1857aff014c44e35139daff097610a82c7417067a3532a79f766f",
+    "original_name": "Particles/Additive",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Particle Add.shader",
+    "unity6_name": "Legacy Shaders/Particles/Additive"
+  },
+  "Particle AddMultiply.shader": {
+    "source_sha256_lf": "d997b2a14c62b0c2ba81e2c24b38d5ee53ab92b69f16e6d290238e24f5a304c3",
+    "original_name": "Particles/~Additive-Multiply",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Particle AddMultiply.shader",
+    "unity6_name": "Legacy Shaders/Particles/~Additive-Multiply"
+  },
+  "Particle AddSmooth.shader": {
+    "source_sha256_lf": "7455fc71a2af1813ccda075447b24ccc1e3221bd1fe9419609363a8429ff8dd5",
+    "original_name": "Particles/Additive (Soft)",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Particle AddSmooth.shader",
+    "unity6_name": "Legacy Shaders/Particles/Additive (Soft)"
+  },
+  "Particle Alpha Blend.shader": {
+    "source_sha256_lf": "331e24fa8cfacca62c23f8ded7905986d0b7372845e34ccb1b450b9f6c15a1b5",
+    "original_name": "Particles/Alpha Blended",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Particle Alpha Blend.shader",
+    "unity6_name": "Legacy Shaders/Particles/Alpha Blended"
+  },
+  "Particle Multiply.shader": {
+    "source_sha256_lf": "2b87bb473fb3e390a672c36629048d64d7487f569a8a4e60093e9461d175a44d",
+    "original_name": "Particles/Multiply",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Particle Multiply.shader",
+    "unity6_name": "Legacy Shaders/Particles/Multiply"
+  },
+  "Particle MultiplyDouble.shader": {
+    "source_sha256_lf": "b0d573bdca9097df769608ba13d13e6e72a6834ee867e622fad9b772c1a3dfb3",
+    "original_name": "Particles/Multiply (Double)",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Particle MultiplyDouble.shader",
+    "unity6_name": "Legacy Shaders/Particles/Multiply (Double)"
+  },
+  "Particle Premultiply Blend.shader": {
+    "source_sha256_lf": "e0c30cfa0ca0e10ebe04247c388ca2fdf5400fa374779525e073122a2ee4fc5f",
+    "original_name": "Particles/Alpha Blended Premultiply",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Particle Premultiply Blend.shader",
+    "unity6_name": "Legacy Shaders/Particles/Alpha Blended Premultiply"
+  },
+  "Particle VertexLit Blended.shader": {
+    "source_sha256_lf": "b4f7b2432699ee2a8a51302a47bd530ecaa221be4c654ba136d506b8fa5b7b4c",
+    "original_name": "Particles/VertexLit Blended",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Particle VertexLit Blended.shader",
+    "unity6_name": "Legacy Shaders/Particles/VertexLit Blended"
+  },
+  "Reflect-Bumped.shader": {
+    "source_sha256_lf": "7117ef30aec1ece5ddb2648c5d8658c1f7a785dc4b04e6c37b75ac5efc21e26a",
+    "original_name": "Reflective/Bumped Diffuse",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Reflect-Bumped.shader",
+    "unity6_name": "Legacy Shaders/Reflective/Bumped Diffuse"
+  },
+  "Reflect-BumpNolight.shader": {
+    "source_sha256_lf": "614d803370b1ab3ed0f3e6ad7147d030b01523bc662635ca25055823d7b80b25",
+    "original_name": "Reflective/Bumped Unlit",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Reflect-BumpNolight.shader",
+    "unity6_name": "Legacy Shaders/Reflective/Bumped Unlit"
+  },
+  "Reflect-BumpSpec.shader": {
+    "source_sha256_lf": "ed2cf8fe7938aefbefb3109bef334a028daccb605669d694a27a9136a44815f7",
+    "original_name": "Reflective/Bumped Specular",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Reflect-BumpSpec.shader",
+    "unity6_name": "Legacy Shaders/Reflective/Bumped Specular"
+  },
+  "Reflect-BumpVertexLit.shader": {
+    "source_sha256_lf": "9aea60c611fa0b97daf1c240bdb3ef0f01c1c82c322eef587c6cc2d8766ded11",
+    "original_name": "Reflective/Bumped VertexLit",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Reflect-BumpVertexLit.shader",
+    "unity6_name": "Legacy Shaders/Reflective/Bumped VertexLit"
+  },
+  "Reflect-Diffuse.shader": {
+    "source_sha256_lf": "e3a79acc36893be2402ddb21afcda5276cf8076ef473b74341869447ffbf0171",
+    "original_name": "Reflective/Diffuse",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Reflect-Diffuse.shader",
+    "unity6_name": "Legacy Shaders/Reflective/Diffuse"
+  },
+  "Reflect-Glossy.shader": {
+    "source_sha256_lf": "54a1d7b6b89b9bda8d3ca343519b270d26e111dcf1140ec5187ede64783e6ba3",
+    "original_name": "Reflective/Specular",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Reflect-Glossy.shader",
+    "unity6_name": "Legacy Shaders/Reflective/Specular"
+  },
+  "Reflect-Parallax.shader": {
+    "source_sha256_lf": "4515ebd38933163eebafee9ca746257a3260543a91a851353454402311083b60",
+    "original_name": "Reflective/Parallax Diffuse",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Reflect-Parallax.shader",
+    "unity6_name": "Legacy Shaders/Reflective/Parallax Diffuse"
+  },
+  "Reflect-ParallaxSpec.shader": {
+    "source_sha256_lf": "2ae3e27ba8238c0f1ada1c67c95abbf54b3a41a1cf282babb36842ff19756517",
+    "original_name": "Reflective/Parallax Specular",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Reflect-ParallaxSpec.shader",
+    "unity6_name": "Legacy Shaders/Reflective/Parallax Specular"
+  },
+  "Reflect-VertexLit.shader": {
+    "source_sha256_lf": "6ea6f243a85a215038e267431bce295e651e26bb60939fbab0976383fcea432f",
+    "original_name": "Reflective/VertexLit",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Reflect-VertexLit.shader",
+    "unity6_name": "Legacy Shaders/Reflective/VertexLit"
+  },
+  "SH-Tree Bark rendertex.shader": {
+    "source_sha256_lf": "a9d9d21244d9502a31d1993914124cb6ff032938fdd8be6b07c3452035802a90",
+    "original_name": "Hidden/TerrainEngine/Soft Occlusion Bark rendertex",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Nature/SoftOcclusion/TreeSoftOcclusionBarkRendertex.shader",
+    "unity6_name": "Hidden/Nature/Tree Soft Occlusion Bark Rendertex"
+  },
+  "SH-Tree Bark.shader": {
+    "source_sha256_lf": "86244026e6e0613c77140908205a545d99dcc3f527829e5f6671a656cf1976ba",
+    "original_name": "Nature/Soft Occlusion Bark",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Nature/SoftOcclusion/TreeSoftOcclusionBark.shader",
+    "unity6_name": "Nature/Tree Soft Occlusion Bark"
+  },
+  "SH-Tree Leaves rendertex.shader": {
+    "source_sha256_lf": "c5411118538b55357f941a66a08da11d521ea12ba9245d28f28c53c3c10a12b8",
+    "original_name": "Hidden/TerrainEngine/Soft Occlusion Leaves rendertex",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Nature/SoftOcclusion/TreeSoftOcclusionLeavesRendertex.shader",
+    "unity6_name": "Hidden/Nature/Tree Soft Occlusion Leaves Rendertex"
+  },
+  "SH-Tree Leaves.shader": {
+    "source_sha256_lf": "b47f6c01ee46bbc49736d931bb6b1f91cea623c8ef772f6126b441e8acdd6e94",
+    "original_name": "Nature/Soft Occlusion Leaves",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Nature/SoftOcclusion/TreeSoftOcclusionLeaves.shader",
+    "unity6_name": "Nature/Tree Soft Occlusion Leaves"
+  },
+  "Shader.shader": {
+    "source_sha256_lf": "17768689c623173134f7264b249427686035679ef4c56d647a81f57556a21cea",
+    "original_name": "Decal",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Decal.shader",
+    "unity6_name": "Legacy Shaders/Decal"
+  },
+  "Shadow-ScreenBlur.shader": {
+    "source_sha256_lf": "b92c5eda3122a14285296fcc025346cde9b713f98cbaca2e7821e0bd613df7c9",
+    "original_name": "Hidden/Shadow-ScreenBlur",
+    "implementation": "hlsl-port"
+  },
+  "ShadowProjection.shader": {
+    "source_sha256_lf": "8c28aaed182138c6252ab21bfa3a00dcac56aa272dbac1a6b800f2734267a70c",
+    "original_name": "FX/Projector Multiply",
+    "implementation": "hlsl-port"
+  },
+  "skybox cubed.shader": {
+    "source_sha256_lf": "9be742f931d51c5330147ec8c6082d106764399fc3d52657b6c6d64e8ceec4bc",
+    "original_name": "RenderFX/Skybox Cubed",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Skybox-Cubed.shader",
+    "unity6_name": "Skybox/Cubemap"
+  },
+  "Skybox.shader": {
+    "source_sha256_lf": "d6f1160efe4631e4ad0dfcd4543117fa48faaf02b48b2612a304a9fef08168ed",
+    "original_name": "RenderFX/Skybox",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/Skybox.shader",
+    "unity6_name": "Skybox/6 Sided"
+  },
+  "Vegetation-TwoPassUnlit.shader": {
+    "source_sha256_lf": "1587cc22e77ebadb48565f2a562e82396886b33d7da4ab772c491df6a6484bf0",
+    "original_name": "Nature/Vegetation Two Pass unlit",
+    "implementation": "original-fixed-function"
+  },
+  "VertexLit.shader": {
+    "source_sha256_lf": "b63a6849ccbd4be9b5416d19f9e48e96d7630cf6b6770e2e7afc4e60c436526d",
+    "original_name": "Hidden/TerrainEngine/Details/Vertexlit",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/TerrainShaders/Details/VertexLit.shader",
+    "unity6_name": "Hidden/TerrainEngine/Details/Vertexlit"
+  },
+  "WavingGrass.shader": {
+    "source_sha256_lf": "b4be50a5faacb8eff1a510da326b1f6366d9b971cde6c6ce517f8d471da4df05",
+    "original_name": "Hidden/TerrainEngine/Details/WavingDoublePass",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/TerrainShaders/Details/WavingGrass.shader",
+    "unity6_name": "Hidden/TerrainEngine/Details/WavingDoublePass"
+  },
+  "WavingGrassBillboard.shader": {
+    "source_sha256_lf": "0146885cfda9078516aedb0459ceae7d628f164a4469e512321ab6dae94e3470",
+    "original_name": "Hidden/TerrainEngine/Details/BillboardWavingDoublePass",
+    "implementation": "official-builtin",
+    "source_in_package": "DefaultResourcesExtra/TerrainShaders/Details/WavingGrassBillboard.shader",
+    "unity6_name": "Hidden/TerrainEngine/Details/BillboardWavingDoublePass"
+  }
+}

@@ -10,6 +10,8 @@ public class StarWarsTransition : Tweenable
 
 	private GameObject plane;
 
+	private Mesh transitionMesh;
+
 	public event TransitionHandler TransitionFinished;
 
 	public event TransitionHandler TransitionStarted;
@@ -21,14 +23,15 @@ public class StarWarsTransition : Tweenable
 		Object.DontDestroyOnLoad(this);
 	}
 
-	private void Start()
+	private System.Collections.IEnumerator Start()
 	{
 		t = new Tween(this, None.easeNone, 0f, 0.5f, 1.5f, useSeconds: true);
 		Debug.Log("transition starts here");
 		plane = new GameObject("plane");
-		Mesh mesh = new Mesh();
-		plane.AddComponent(typeof(MeshFilter));
-		plane.AddComponent(typeof(MeshRenderer));
+		Mesh mesh = transitionMesh = new Mesh();
+		MeshFilter filter = plane.AddComponent<MeshFilter>();
+		MeshRenderer display = plane.AddComponent<MeshRenderer>();
+		display.enabled = false;
 		Vector3[] vertices = new Vector3[4]
 		{
 			screenPos(0f, 0f),
@@ -50,6 +53,8 @@ public class StarWarsTransition : Tweenable
 		mesh.uv2 = uv;
 		mesh.triangles = triangles;
 		mesh.RecalculateNormals();
+		filter.sharedMesh = mesh;
+		yield return new WaitForEndOfFrame();
 		TakeSnapshot();
 		if (this.NewRoomReady != null)
 		{
@@ -58,6 +63,7 @@ public class StarWarsTransition : Tweenable
 		setMaterial();
 		plane.transform.parent = base.transform;
 		plane.transform.localScale = Vector3.one;
+		display.enabled = true;
 		Invoke("start", 4f);
 	}
 
@@ -89,7 +95,6 @@ public class StarWarsTransition : Tweenable
 		{
 			this.TransitionFinished(this);
 		}
-		Object.Destroy(plane);
 		Object.Destroy(this);
 	}
 
@@ -100,20 +105,21 @@ public class StarWarsTransition : Tweenable
 
 	private void setMaterial()
 	{
-		MeshRenderer meshRenderer = (MeshRenderer)plane.GetComponent(typeof(MeshRenderer));
-		meshRenderer.material.shader = Shader.Find("StarWars/TransitionPlane");
-		meshRenderer.material.SetTexture("_MainTex", screenTex);
-		meshRenderer.material.SetTexture("_AlphaTex", (Texture2D)Resources.Load("TransitionTransparency", typeof(Texture2D)));
-		meshRenderer.material.SetColor("_Color", Color.white);
-		Material material = meshRenderer.material;
-		Color color = new Color(0.4f, 0.4f, 0.4f, 1f);
-		material.SetColor("_Emission", color);
-		meshRenderer.material.SetColor("_SpecColor", Color.black);
-		meshRenderer.material.SetFloat("_Shininess", 0.1f);
-		mat = meshRenderer.material;
-		Material material2 = mat;
-		Vector2 vector = new Vector2(t.begin, 0f);
-		material2.SetTextureOffset("_AlphaTex", vector);
+		Shader shader = Resources.Load<Shader>("QuestImageEffects/TransitionPlane");
+		mat = new Material(shader);
+		mat.SetTexture("_MainTex", screenTex);
+		mat.SetTexture("_AlphaTex", Resources.Load<Texture2D>("TransitionTransparency"));
+		mat.SetColor("_Color", Color.white);
+		mat.SetTextureOffset("_AlphaTex", new Vector2(t.begin, 0f));
+		plane.GetComponent<MeshRenderer>().sharedMaterial = mat;
+	}
+
+	private void OnDestroy()
+	{
+		if (mat) Destroy(mat);
+		if (screenTex) Destroy(screenTex);
+		if (transitionMesh) Destroy(transitionMesh);
+		if (plane) Destroy(plane);
 	}
 
 	private Vector3 screenPos(float posX, float posY)

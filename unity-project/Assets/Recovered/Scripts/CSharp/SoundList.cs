@@ -166,7 +166,15 @@ public class SoundList : MonoBehaviour
 
 	private void parseXMLSoundList()
 	{
-		XmlTextReader xmlTextReader = ((Application.platform != RuntimePlatform.OSXEditor && Application.platform != RuntimePlatform.WindowsEditor) ? new XmlTextReader("soundlist.xml") : new XmlTextReader(Application.dataPath + "/../Deploy/soundlist.xml"));
+		string path = Application.isEditor
+			? System.IO.Path.Combine(Application.dataPath, "../Deploy/soundlist.xml")
+			: "soundlist.xml";
+		if (!System.IO.File.Exists(path))
+		{
+			_reloadingSounds = false;
+			return;
+		}
+		XmlTextReader xmlTextReader = new XmlTextReader(path);
 		Hashtable hashtable = new Hashtable();
 		while (xmlTextReader.Read())
 		{

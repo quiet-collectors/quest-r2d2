@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 100001}
+  m_IsPrefabParent: 1
+--- !u!1 &100001
+GameObject:
+  serializedVersion: 5
+  m_Component:
+  - component: {fileID: 400001}
+  - component: {fileID: 11400001}
+  - component: {fileID: 11400002}
+  m_Layer: 0
+  m_Name: GUIFadeToBlack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400001
+Transform:
+  m_GameObject: {fileID: 100001}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!114 &11400001
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3b4deb76ed506f2f5239f0e999f733b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  value: 0
+  begin: 0
+  finish: 1
+  duration: 1
+  useSeconds: 1
+  animDuration: 2
+  startColor: {r: 0, g: 0, b: 0, a: 1}
+  endColor: {r: 0, g: 0, b: 0, a: 0}
+--- !u!114 &11400002
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e07bb94252e5f9145c165d2efc70f6a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  HorizontalPositioning: 0
+  VerticalPositioning: 0
+  ProportionalPositioning: 0
+  ProportionalScaling: 0
+  ProportionalPosition: 0
+  ProportionalScale: 5
+  pivot: {x: 0, y: 0}
+  x: 0
+  y: 0
+  width: 750
+  height: 500
+  rotation: 0
+  depth: -1
+  color: {r: 0, g: 0, b: 0, a: 1}
+  MouseEnabled: 0
+  guide: 0
+  visible: 1
+  finalRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 735
+    height: 514
+  finalColor: {r: 0, g: 0, b: 0, a: 1}
+  finalRotation: 0
+  finalDepth: -1
+  finalPivot: {x: 0, y: 0}
+  texture: {fileID: 2800000, guid: 93b82c053ed11f3dbcfa24ece4eefaea, type: 2}

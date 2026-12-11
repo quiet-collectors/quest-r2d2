@@ -1,0 +1,735 @@
+{
+  "compiler": "Windows d3dcompiler_47.dll, shader model 4.0",
+  "unity": "6000.3.30f1",
+  "scope": "HLSL entry points for the hand ports and selected used built-ins, including the authored fade. Default, linear fog and soft-particle variants where used. No ShaderLab/editor import or visual assertion.",
+  "results": {
+    "Glass.shader": [
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2312,
+        "bytecode_sha256": "6f09544fcbb63f1b32610d356bd8a4430e082cc1b15d6c744482d10ac8523992",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 936,
+        "bytecode_sha256": "d39b4b4d9e8166f7879054db2d5232c498a987d94f48cac8e0efa4f9da7af3b4",
+        "warning_count": 0
+      }
+    ],
+    "LightSaberHalo.shader": [
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2024,
+        "bytecode_sha256": "8346da182da158ccb56c85ee9e9530f9bebe2e1e109b9ce3759c657f46401e46",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 836,
+        "bytecode_sha256": "c0862d59e929179eb712aaf0b4f38ae36c6812083dbb65b602dc24fbbdd667fc",
+        "warning_count": 0
+      }
+    ],
+    "ShadowProjection.shader": [
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2304,
+        "bytecode_sha256": "8b099c89bc98cc5fa46bb59bfaf64c43849b8c8692266d17348e203cb5d3e8c9",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1060,
+        "bytecode_sha256": "37319a2ef22de5a3b4c9d43f3cc27ae48f7c96e832254a243f4d9a2165b09036",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2380,
+        "bytecode_sha256": "f327452e94c15f5b6d6ee08f3bc090c97a49061f4d9c26ec95bc0238fe9d52d8",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1936,
+        "bytecode_sha256": "c2af2d72c1b8a358b5b8d889f85f6b905e62fd075b06eefaeaaaeab1ad8eeac4",
+        "warning_count": 0
+      }
+    ],
+    "diamond shader.shader": [
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2660,
+        "bytecode_sha256": "5c81c82324eceab0dc8cfcb32a47feda213c5835cdfe50b139d84a0f16407ca1",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "backFace",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1012,
+        "bytecode_sha256": "2b34df8eb53cd262f0b9e1bb19939ba4fa50a9d40032be549955d9216c2edd1f",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2736,
+        "bytecode_sha256": "5a63cb9598d8a9c15019624733ebc141144cd4d2c26ea1540021a4f8b1e4aecf",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR",
+        "entry": "backFace",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1900,
+        "bytecode_sha256": "f347268168db5bd5e096ae918257d8d69f766eee0c8f3574670ba5689112e8b7",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 1,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2660,
+        "bytecode_sha256": "5c81c82324eceab0dc8cfcb32a47feda213c5835cdfe50b139d84a0f16407ca1",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 1,
+        "variant": "default",
+        "entry": "frontFace",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1040,
+        "bytecode_sha256": "480c61daebd32382339d55be6043ca3a944638b3ad20163217da0502474f4999",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 1,
+        "variant": "FOG_LINEAR",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2736,
+        "bytecode_sha256": "5a63cb9598d8a9c15019624733ebc141144cd4d2c26ea1540021a4f8b1e4aecf",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 1,
+        "variant": "FOG_LINEAR",
+        "entry": "frontFace",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1900,
+        "bytecode_sha256": "2681719611854620f5c0fd3afbddbd7dce6dfff4494bd47baa90c0183633c29f",
+        "warning_count": 0
+      }
+    ],
+    "Shadow-ScreenBlur.shader": [
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "vert_img",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 1768,
+        "bytecode_sha256": "3c23799d36865eb66a72bf5e470815d73c7afe7d0fee8027e57a60d6c4609776",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 3300,
+        "bytecode_sha256": "1dfc0b244b76724a005f66ad6c771b0d599a0c0747947807601a75ef5f5e0400",
+        "warning_count": 0
+      }
+    ],
+    "Camera-DepthTexture.shader": [
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 3104,
+        "bytecode_sha256": "c8d89b711112a542cfa61055d6d29e0939807c074e0726cdd9e480597d9d4e50",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 456,
+        "bytecode_sha256": "434f993df4b77eadabe3b2671fff149669ef205a8321a0914ef334979fabc2a0",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 1,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 3488,
+        "bytecode_sha256": "e0abbc9c0a7cf0456621f19d93de97b76a2f3e62ef1428d86fbd594734d3685f",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 1,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1052,
+        "bytecode_sha256": "5be0989b75c872eacf7ad9863b928d62400caf3f710d870dd3c910f1d88ab92c",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 2,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 5636,
+        "bytecode_sha256": "a200b15bb6bf1fc5a1867d8252fafcd58c80187099867ec1a32d95f1d27129fd",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 2,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 480,
+        "bytecode_sha256": "bdd99cf887a43f2b26d3612a155f36549597f7e099ce23f42b2c57c29c3419f2",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 3,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 5972,
+        "bytecode_sha256": "fdce27b8a489439fd55cedcfce42697be03cda1c20bf132a3869eb4d21a4f2f4",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 3,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1256,
+        "bytecode_sha256": "511d56337fa7a55f6391f2c2f539c71710e1248dc6966c81067d5cbcad270a29",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 4,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 4264,
+        "bytecode_sha256": "21f1bfe9ac569cae325ce14cb03cf472e2f59d4b81d25367f15ea15c9e40dd67",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 4,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 456,
+        "bytecode_sha256": "434f993df4b77eadabe3b2671fff149669ef205a8321a0914ef334979fabc2a0",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 5,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 4364,
+        "bytecode_sha256": "b322443c5a8d1bf92b2f431aea9e9e256a2dab0c8ce4577ee29d3a1690edc54b",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 5,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1000,
+        "bytecode_sha256": "2ff24ff293b612ac0cb2c24c00adbb5b2d50689f4344df09afa88fd039b7add6",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 6,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 4388,
+        "bytecode_sha256": "45f995fce2385638a0c64e9eec06d56185f31b56e693d288ab243f0863c30f88",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 6,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1000,
+        "bytecode_sha256": "2ff24ff293b612ac0cb2c24c00adbb5b2d50689f4344df09afa88fd039b7add6",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 7,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 3776,
+        "bytecode_sha256": "118b071f0d9c1346ed786ac5bece938280e7be5c99d1c6fd75a895ff55606ad9",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 7,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 708,
+        "bytecode_sha256": "35b06a1595ce25d79281b32598946cc01ce6ef3fde8f16edef655c41581955e4",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 8,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 5404,
+        "bytecode_sha256": "6fd3ffe0864e9fb45f91919cdd18f92e987e6fd5bb5ac3dfa96197bd16968ab4",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 8,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1048,
+        "bytecode_sha256": "f5672c833322074fee6a7f817167703fa6ce25c0e694b32539293171cd017510",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 9,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 5248,
+        "bytecode_sha256": "afe5a3ef1304f0869f16e6b3aebf3d66b74ff2ba98a9161333363ed683390060",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 9,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1048,
+        "bytecode_sha256": "f5672c833322074fee6a7f817167703fa6ce25c0e694b32539293171cd017510",
+        "warning_count": 0
+      }
+    ],
+    "Particle Multiply.shader": [
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2192,
+        "bytecode_sha256": "ffb5977db06c26330b24646e72be921b1b8f8ef83642fa29f35d72d7e7ee2f35",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 748,
+        "bytecode_sha256": "db6aba77b6965f9d61b82d97ea2176e7820a2d6fa76fb6a236f96a8df7b49b3c",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2268,
+        "bytecode_sha256": "6ab48f2adf5ea626e97a1944469cd0b571733e203588e5e6e0bdc4ef59c7bcb4",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1660,
+        "bytecode_sha256": "6a7f39baea2648215c028678574f5d73f4e5281eb6b6f59dc82052165316527d",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "SOFTPARTICLES_ON",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 3024,
+        "bytecode_sha256": "79271a75033adbb0e90d3b686dfa4294d2379ecd3567ce532aca79af00f39aca",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "SOFTPARTICLES_ON",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1940,
+        "bytecode_sha256": "865b1f6862ce3e48928d5e5f9c47c9160513684a41d06e38fe12570ff5b4b067",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR+SOFTPARTICLES_ON",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 3080,
+        "bytecode_sha256": "3abc2ed7f0172e1f39671bda0fe0ad6a24bb2db911d20ff4ce585b4e24cf12e2",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR+SOFTPARTICLES_ON",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 2368,
+        "bytecode_sha256": "c26efa79262b232806298fc205723be48cdf69f9ab56616d9e47b42005ba6648",
+        "warning_count": 0
+      }
+    ],
+    "Particle Add.shader": [
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2192,
+        "bytecode_sha256": "ffb5977db06c26330b24646e72be921b1b8f8ef83642fa29f35d72d7e7ee2f35",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1084,
+        "bytecode_sha256": "b2e37b966b5ad61e8bbeeb96f3b26bf8db3345c5c664b2288a6990de39f7c44a",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2268,
+        "bytecode_sha256": "6ab48f2adf5ea626e97a1944469cd0b571733e203588e5e6e0bdc4ef59c7bcb4",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1908,
+        "bytecode_sha256": "87872a100511ff3c65eb9b159140998c59ed550d51c477f22b5a62819f108694",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "SOFTPARTICLES_ON",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 3024,
+        "bytecode_sha256": "79271a75033adbb0e90d3b686dfa4294d2379ecd3567ce532aca79af00f39aca",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "SOFTPARTICLES_ON",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1944,
+        "bytecode_sha256": "b16b87d9a18ced8086366c8888da998784a8e258e79fea3d16f02d3e75e70915",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR+SOFTPARTICLES_ON",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 3080,
+        "bytecode_sha256": "3abc2ed7f0172e1f39671bda0fe0ad6a24bb2db911d20ff4ce585b4e24cf12e2",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR+SOFTPARTICLES_ON",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 2316,
+        "bytecode_sha256": "43f050bd1806fa4bd3ba4cf809a1565d7d6347fe17b65e6b4a11181102d1fe4c",
+        "warning_count": 0
+      }
+    ],
+    "Particle AddSmooth.shader": [
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2192,
+        "bytecode_sha256": "ffb5977db06c26330b24646e72be921b1b8f8ef83642fa29f35d72d7e7ee2f35",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 700,
+        "bytecode_sha256": "f0c1648472b599f91438a285f7e88d7b72c1c21acd1a1e493c8503dd0de42e06",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2268,
+        "bytecode_sha256": "6ab48f2adf5ea626e97a1944469cd0b571733e203588e5e6e0bdc4ef59c7bcb4",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1576,
+        "bytecode_sha256": "2360340137f12eac8087177763932758e3d0c4c19bdcb3258e3fcb6bdebba302",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "SOFTPARTICLES_ON",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 3024,
+        "bytecode_sha256": "79271a75033adbb0e90d3b686dfa4294d2379ecd3567ce532aca79af00f39aca",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "SOFTPARTICLES_ON",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1892,
+        "bytecode_sha256": "7cd816aa3520398dd896d968ba9cd2dddffffe18566dc85e282d3b359151a567",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR+SOFTPARTICLES_ON",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 3080,
+        "bytecode_sha256": "3abc2ed7f0172e1f39671bda0fe0ad6a24bb2db911d20ff4ce585b4e24cf12e2",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR+SOFTPARTICLES_ON",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 2284,
+        "bytecode_sha256": "6fe37e846043936238ba2e1d639ad0d3e54506ef1f95239279eea9f5f0e4e967",
+        "warning_count": 0
+      }
+    ],
+    "Particle Alpha Blend.shader": [
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2204,
+        "bytecode_sha256": "4b3c6369a11094be2813c3b959a079445ae3f7260bb66cc0ad25071ba1260b62",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 720,
+        "bytecode_sha256": "e64f9a226070b42e1d6436b0820ca2554cb95890af1db9b40de31839433201da",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2280,
+        "bytecode_sha256": "5b4a94bd24a834a11d8285f564798d1ee177a50cf80a7c62e81311cbd631517d",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1632,
+        "bytecode_sha256": "129e5e35f978a51bee658340c988f1e7ccc494dddc377b0a1032109a34ac021c",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "SOFTPARTICLES_ON",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 3036,
+        "bytecode_sha256": "2bb1152b7111e001181c190ad3494fb2845d2da7bfeefdeaafa0b68bdbc77ac1",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "SOFTPARTICLES_ON",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1912,
+        "bytecode_sha256": "e17a10698db8aa4319a6c437911600435e052f68754d3a8510deab9a5ca5c9bb",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR+SOFTPARTICLES_ON",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 3092,
+        "bytecode_sha256": "b209577c43cd29fbd08664fe4d7ecdb3f616e8886e93a51645c6d53c6e878a45",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "FOG_LINEAR+SOFTPARTICLES_ON",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 2340,
+        "bytecode_sha256": "e26d5b05be98954df712790383584b7bfb31e317ea5b955874940b6ad3fa1933",
+        "warning_count": 0
+      }
+    ],
+    "Particle Premultiply Blend.shader": [
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2192,
+        "bytecode_sha256": "ffb5977db06c26330b24646e72be921b1b8f8ef83642fa29f35d72d7e7ee2f35",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 680,
+        "bytecode_sha256": "111f57508cf742852ffde19376870c40479f2c1389db9f2706a1532242d683db",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "SOFTPARTICLES_ON",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 3024,
+        "bytecode_sha256": "67f961d8410eeb1136f7943d54c08cdb1a117a78bc9f28f3bf6039dcb206ff3c",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "SOFTPARTICLES_ON",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1872,
+        "bytecode_sha256": "0136b4e027829286b1a0297888d6e90a83c74cb39ffa4d3906baa04cbdc2f925",
+        "warning_count": 0
+      }
+    ],
+    "Font.shader": [
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2148,
+        "bytecode_sha256": "fe0a27a99a342800ff835b355de4e908b0a0ea11921294d81c95b0bd15b56ce2",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 672,
+        "bytecode_sha256": "15cbe0389ac8ee241a4e64ccd2294a9e8b322e2fbf61c77172b0c7bafc928846",
+        "warning_count": 0
+      }
+    ],
+    "TransitionPlane.shader": [
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "vert",
+        "profile": "vs_4_0",
+        "bytecode_bytes": 2268,
+        "bytecode_sha256": "3b6d1e88f3e5b74613d3a0701629596cf069f0f9a727b27ad48191058f8dbd98",
+        "warning_count": 0
+      },
+      {
+        "shader_pass": 0,
+        "variant": "default",
+        "entry": "frag",
+        "profile": "ps_4_0",
+        "bytecode_bytes": 1112,
+        "bytecode_sha256": "73c55aff3aa8cbaf1ab87323a2ddc8fd5d66155b1325ab38efdfca4212b93494",
+        "warning_count": 0
+      }
+    ]
+  }
+}

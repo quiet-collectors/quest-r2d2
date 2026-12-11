@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 100001}
+  m_IsPrefabParent: 1
+--- !u!1 &100001
+GameObject:
+  serializedVersion: 5
+  m_Component:
+  - component: {fileID: 279}
+  - component: {fileID: 400001}
+  m_Layer: 0
+  m_Name: smokeObjective
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400001
+Transform:
+  m_GameObject: {fileID: 100001}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.01859653, y: 0.33176062, z: -0.16464692}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!114 &279
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7728253af35d4cb2a2aaf8e9ac21013a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  minSize: 0.0799999982
+  maxSize: 0.800000012
+  minEnergy: 1
+  maxEnergy: 4
+  minEmission: 35
+  maxEmission: 50
+  emitterVelocityScale: 0.0500000007
+  worldVelocity: {x: 0, y: 0, z: 0}
+  localVelocity: {x: 0, y: 0.400000006, z: 0}
+  tangentVelocity: {x: 0.0399999991, y: 0, z: 0}
+  emitting: 1
+  oneShot: 0
+  worldSpace: 1
+  ellipsoid: {x: 0.0199999996, y: 0, z: 0.00999999978}
+  minRange: 1
+  randomVelocity: {x: 0.0399999991, y: 0, z: 0.0199999996}
+  animateColor: 1
+  sizeGrow: 0.100000001
+  damping: 1
+  force: {x: 0, y: 0, z: 0}
+  randomForce: {x: 0, y: 0, z: 0}
+  rendererEnabled: 1
+  sorted: 1
+  maxParticleSize: 0.25
+  colors:
+  - {r: 0.384313725, g: 0.384313725, b: 0.384313725, a: 0.0392156863}
+  - {r: 0.501960784, g: 0.501960784, b: 0.501960784, a: 0.705882353}
+  - {r: 0.294117647, g: 0.305882353, b: 0.0666666667, a: 0.149019608}
+  - {r: 0.105882353, g: 0.105882353, b: 0.105882353, a: 0.705882353}
+  - {r: 1, g: 1, b: 1, a: 0.0392156863}
+  particleMaterial: {fileID: 2100000, guid: 1a1a2f04e9eba73ffcfddc9a0445dddc, type: 2}

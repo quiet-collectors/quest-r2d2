@@ -1,0 +1,300 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 100001}
+  m_IsPrefabParent: 1
+--- !u!1 &100001
+GameObject:
+  serializedVersion: 5
+  m_Component:
+  - component: {fileID: 400001}
+  m_Layer: 0
+  m_Name: diamond_c_exploding
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400001
+Transform:
+  m_GameObject: {fileID: 100001}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.3637753, y: 2.042427, z: -0.27411842}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 400002}
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!1 &100002
+GameObject:
+  serializedVersion: 5
+  m_Component:
+  - component: {fileID: 400002}
+  - component: {fileID: 3300001}
+  - component: {fileID: 2300001}
+  - component: {fileID: 6500001}
+  - component: {fileID: 11400001}
+  - component: {fileID: 11400002}
+  - component: {fileID: 11400003}
+  m_Layer: 22
+  m_Name: diamond_b
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400002
+Transform:
+  m_GameObject: {fileID: 100002}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0.3}
+  m_LocalScale: {x: 0.46926588, y: 0.46926588, z: 0.5216442}
+  m_Children:
+  - {fileID: 400003}
+  - {fileID: 400004}
+  m_Father: {fileID: 400001}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 90, y: -0, z: -0}
+--- !u!33 &3300001
+MeshFilter:
+  m_GameObject: {fileID: 100002}
+  m_Mesh: {fileID: 4300000, guid: 1a0b71e3e35bdcd137757ad527e06e37, type: 2}
+--- !u!23 &2300001
+MeshRenderer:
+  m_GameObject: {fileID: 100002}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_Materials:
+  - {fileID: 2100000, guid: af33835c8ec273b5a4609740b4420144, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 0
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+--- !u!65 &6500001
+BoxCollider:
+  m_GameObject: {fileID: 100002}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 0
+  serializedVersion: 2
+  m_Size: {x: 0.8, y: 0.8, z: 0.67000437}
+  m_Center: {x: 0, y: 1.4901161E-08, z: -4.4703484E-08}
+--- !u!114 &11400001
+MonoBehaviour:
+  m_GameObject: {fileID: 100002}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba8df44a3d252b48d5cf81c7d5940b08, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  itemType: 0
+  shinePSPrefab: {fileID: 100001, guid: d02f573ebfa6a4f28f46e20dcdb7ded8, type: 2}
+  objsToDisableOnPick:
+  - {fileID: 100002}
+  - {fileID: 100004}
+  - {fileID: 100003}
+  objToFadeOnPick: []
+--- !u!114 &11400002
+MonoBehaviour:
+  m_GameObject: {fileID: 100002}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05fce15b912d40036fc1c841def998a7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+--- !u!114 &11400003
+MonoBehaviour:
+  m_GameObject: {fileID: 100002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe1e3cb6733ccb802ce24cde24e711e0, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  shinePSPrefab: {fileID: 100001, guid: d02f573ebfa6a4f28f46e20dcdb7ded8, type: 2}
+  objsToDisableOnPick:
+  - {fileID: 100002}
+  - {fileID: 100004}
+  - {fileID: 100003}
+--- !u!1 &100003
+GameObject:
+  serializedVersion: 5
+  m_Component:
+  - component: {fileID: 400003}
+  - component: {fileID: 3300002}
+  - component: {fileID: 2300002}
+  m_Layer: 0
+  m_Name: diamond_glow_floor_yellow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400003
+Transform:
+  m_GameObject: {fileID: 100003}
+  m_LocalRotation: {x: -1, y: 0, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.5751047}
+  m_LocalScale: {x: 2.1309881, y: 2.1309876, z: 1.9170152}
+  m_Children: []
+  m_Father: {fileID: 400002}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 180, y: -0, z: 0}
+--- !u!33 &3300002
+MeshFilter:
+  m_GameObject: {fileID: 100003}
+  m_Mesh: {fileID: 4300000, guid: 194d7d2bc4ac178a4ce18f470e2996c7, type: 2}
+--- !u!23 &2300002
+MeshRenderer:
+  m_GameObject: {fileID: 100003}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_Materials:
+  - {fileID: 2100000, guid: cd90e5190cdcd2ae415bc8627a0ec134, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 0
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+--- !u!1 &100004
+GameObject:
+  serializedVersion: 5
+  m_Component:
+  - component: {fileID: 400004}
+  - component: {fileID: 3300003}
+  - component: {fileID: 2300003}
+  - component: {fileID: 11400004}
+  - component: {fileID: 11400005}
+  - component: {fileID: 11400006}
+  m_Layer: 0
+  m_Name: diamond_glow_yellow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400004
+Transform:
+  m_GameObject: {fileID: 100004}
+  m_LocalRotation: {x: 1, y: -4.371139E-08, z: -4.371139E-08, w: 0}
+  m_LocalPosition: {x: 0, y: 1.628798E-08, z: 0.45219058}
+  m_LocalScale: {x: 1.9430026, y: 1.9430016, z: 2.4690607}
+  m_Children: []
+  m_Father: {fileID: 400002}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 180, y: -5.008956E-06, z: 5.008956E-06}
+--- !u!33 &3300003
+MeshFilter:
+  m_GameObject: {fileID: 100004}
+  m_Mesh: {fileID: 4300000, guid: 5cb1c1c280cc6c32966003f2f5efe699, type: 2}
+--- !u!23 &2300003
+MeshRenderer:
+  m_GameObject: {fileID: 100004}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 0
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+--- !u!114 &11400004
+MonoBehaviour:
+  m_GameObject: {fileID: 100004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 097c904d50c348bfed3f8d2f628b0d2f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  rot: {x: 0, y: 0, z: 50}
+--- !u!114 &11400005
+MonoBehaviour:
+  m_GameObject: {fileID: 100004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63418ee436fe6808875602a6adb90f14, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  config: 0
+--- !u!114 &11400006
+MonoBehaviour:
+  m_GameObject: {fileID: 100004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed79f8422bf1454c04eab67ca4d208db, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  color1: {r: 1, g: 1, b: 1, a: 1}
+  color2: {r: 1, g: 1, b: 1, a: 1}
+  minInterpolationVariation: 0
+  maxInterpolationVariation: 0
+  timeToInterpolate: 1000
+  timeInterpolationVariation: 0
+  colorToSet: _Color
+  originalMaterial: {fileID: 2100000, guid: cd90e5190cdcd2ae415bc8627a0ec134, type: 2}

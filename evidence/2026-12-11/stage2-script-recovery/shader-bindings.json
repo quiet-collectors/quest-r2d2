@@ -1,0 +1,500 @@
+{
+  "official_release": "Unity 6000.3.30f1",
+  "builtin_package_sha256": "30487baadac85f049dd1db5220cb97498eca316e5add1e6734c8fdeebcb8f43a",
+  "original_shader_guids_preserved": 81,
+  "shaders_reproduced_from_clean_export": 81,
+  "material_count": 5565,
+  "referenced_distinct_shaders": 20,
+  "material_queues": {
+    "-1": 5565
+  },
+  "assets": {
+    "AddPassLightmap.shader": {
+      "shader_guid": "3827cb6b7b761a668d86a1817277fac0",
+      "material_count": 0,
+      "sha256_lf": "8f549d4048784f8e568230d3e209e960f5888b145ce1e0cb89ea96b61cfaf9cb",
+      "implementation": "official-builtin"
+    },
+    "AddPassRealtime.shader": {
+      "shader_guid": "0be545e6b1936dda2263e411810fb66a",
+      "material_count": 0,
+      "sha256_lf": "a0f521d9d7d177a3305e131fce86407597bc1f7f1f0393e0c879972b580efd57",
+      "implementation": "official-builtin"
+    },
+    "AddPassVertexLit.shader": {
+      "shader_guid": "c074e4c67fc95ef005e066c16f1b8dc2",
+      "material_count": 0,
+      "sha256_lf": "07d4d617a35ab23c45936f35427f07cfbe7d331ec7149140f4a5d48cbe3174a2",
+      "implementation": "official-builtin"
+    },
+    "Alpha-BumpSpec.shader": {
+      "shader_guid": "2e18625cc0c9ce7da8e16c06ebf6d8ef",
+      "material_count": 0,
+      "sha256_lf": "15da35af6b80b74d105588055c866623f7a6d6334f99270cf4f8a9a3d9d1e6a2",
+      "implementation": "official-builtin"
+    },
+    "Alpha-Bumped.shader": {
+      "shader_guid": "0cf163e715f927b59bc8931fd381c7e6",
+      "material_count": 0,
+      "sha256_lf": "11b11c46123e70e41d0bcb7a45e9bad390c33099e025b7674df79c71820fb419",
+      "implementation": "official-builtin"
+    },
+    "Alpha-Diffuse.shader": {
+      "shader_guid": "bfddd17a7f0bb437dba657f6f8b69fea",
+      "material_count": 8,
+      "sha256_lf": "4d0ae4255da0961de0441d06efe25e19d752adfd0d0d5a7f9e663caace4dd7b4",
+      "implementation": "official-builtin"
+    },
+    "Alpha-Glossy.shader": {
+      "shader_guid": "b23579816995e48a5007e33da93c8963",
+      "material_count": 0,
+      "sha256_lf": "ab4dfae2841229e953c97417d90deff34b510e1a49172853b34829bb3ac01b9d",
+      "implementation": "official-builtin"
+    },
+    "Alpha-Parallax.shader": {
+      "shader_guid": "083c2377ada29e12c186dcf4e83da8d2",
+      "material_count": 0,
+      "sha256_lf": "03105536286f97b6cfd42bb8aa07ec494b4fb7207c741ff2e13e728a69102bf8",
+      "implementation": "official-builtin"
+    },
+    "Alpha-ParallaxSpec.shader": {
+      "shader_guid": "3fea6dbacc60751f468e4aedff287688",
+      "material_count": 0,
+      "sha256_lf": "bafe0bf6881d6451c465d39790a830871edf90cb3c4eaf2ab5914ad5ad7a8116",
+      "implementation": "official-builtin"
+    },
+    "Alpha-VertexLit.shader": {
+      "shader_guid": "371c8c5163c62d4640f5a3af35a9d476",
+      "material_count": 29,
+      "sha256_lf": "49f189690ea8d4291db198dcdde6d6d65c069aeef2b7a6f3560cca7ab9cfad16",
+      "implementation": "official-builtin"
+    },
+    "AlphaTest-BumpSpec.shader": {
+      "shader_guid": "b8d1e04a930cc1a4603ee49c52b81bb2",
+      "material_count": 0,
+      "sha256_lf": "0f153dc5d019f4c84ca68340b82b87936d4024b4a77b9ca5cd2a6a50407255cc",
+      "implementation": "official-builtin"
+    },
+    "AlphaTest-Bumped.shader": {
+      "shader_guid": "35476c8715cb7b44ca8ada98e969f82f",
+      "material_count": 0,
+      "sha256_lf": "70fe0d8f54a4bda8a1af9386ed1871d1949e4fce6d4e19acd522f4be596491b0",
+      "implementation": "official-builtin"
+    },
+    "AlphaTest-Diffuse.shader": {
+      "shader_guid": "e8f26e8e0902fba702eeae32059b2397",
+      "material_count": 0,
+      "sha256_lf": "af9aadd3f4a75e7d9702046ffacd715983b535d844549aade4d8cd0dffbd6b75",
+      "implementation": "official-builtin"
+    },
+    "AlphaTest-Glossy.shader": {
+      "shader_guid": "5cb80918d363f1bf72eeb20c6cd9720b",
+      "material_count": 0,
+      "sha256_lf": "71922bbca77a22919518661d11ed3035dcd794e3a917b04248cb55d45c16faca",
+      "implementation": "official-builtin"
+    },
+    "AlphaTest-VertexLit.shader": {
+      "shader_guid": "e2837f2cbc27f92b3e5032324e1a2c41",
+      "material_count": 5,
+      "sha256_lf": "b3ccb317c95626d22ed88b12cadc7b2c7c8bd59ce615e26804bbf4a7c950cbac",
+      "implementation": "official-builtin"
+    },
+    "BaseMapLightmap.shader": {
+      "shader_guid": "bc15ebfd800d018740f5b2b13bbc9189",
+      "material_count": 0,
+      "sha256_lf": "d72b89c1659b7de0c3b862737ce6dbe9d8b4b7b310983d54f2871f0b89e7e3b2",
+      "implementation": "official-builtin"
+    },
+    "BaseMapRealtime.shader": {
+      "shader_guid": "e6fe9cd485d91212b1a752a181de4302",
+      "material_count": 0,
+      "sha256_lf": "c5026912516922c3c4707013e35b96f34b3b733f65bc71dd461b774503ac4a8d",
+      "implementation": "official-builtin"
+    },
+    "BaseMapVertexLit.shader": {
+      "shader_guid": "602a336ec398d285b91b020d0e97b601",
+      "material_count": 0,
+      "sha256_lf": "e66118584dfba34786a3ad8be6fd87eb48a1de7b5ff9ed4beff48c1b21ab7c3c",
+      "implementation": "official-builtin"
+    },
+    "BillboardTree.shader": {
+      "shader_guid": "16b66d50c24374a9979e43fae2e1179c",
+      "material_count": 0,
+      "sha256_lf": "b27d7c037d808b71b5b61d382179967b899874eb8ad7107943dff61914e1f44d",
+      "implementation": "official-builtin"
+    },
+    "Camera-DepthNormalTexture.shader": {
+      "shader_guid": "26feac98debebef5f1b4543bdd75e876",
+      "material_count": 0,
+      "sha256_lf": "6489394724dba6976d38bea89a89bbd36439641678067d4138d7dc73f4c049d6",
+      "implementation": "official-builtin"
+    },
+    "Camera-DepthTexture.shader": {
+      "shader_guid": "49f2e0e8abf00c4c16cc3b31be2db84f",
+      "material_count": 0,
+      "sha256_lf": "6c47b8a71bf2db902e123afdacef6c0d94c8ad7d782807bc40ef9c580604f34f",
+      "implementation": "hlsl-port"
+    },
+    "FirstPassLightmap.shader": {
+      "shader_guid": "b537a474fc4a650ce873a2ea1851e4ed",
+      "material_count": 0,
+      "sha256_lf": "0cd1d38f23fb11a7b04c795809bc95bd7e2bb34b9906325ac27f824961c4fd85",
+      "implementation": "official-builtin"
+    },
+    "FirstPassRealtime.shader": {
+      "shader_guid": "439d73d663b31a97a13656d7ff61ca2d",
+      "material_count": 0,
+      "sha256_lf": "ac84bc5b23b8379adc0a68c0f423cf6f58ea8545b624ba458d08f28873a9f13f",
+      "implementation": "official-builtin"
+    },
+    "FirstPassVertexLit.shader": {
+      "shader_guid": "322039af21beba3678b77b07f815bdbb",
+      "material_count": 0,
+      "sha256_lf": "2e3179b29eac847f4b9bcbd43569ea23e3d76d6e3b266eb52433a9b9245004ab",
+      "implementation": "official-builtin"
+    },
+    "Flare.shader": {
+      "shader_guid": "0a7392e32aade8ba73336ab429b75916",
+      "material_count": 0,
+      "sha256_lf": "4221adeaca55015b134290a0b21f0938330ed1f73afffd3c30e6a3c5be7cbe56",
+      "implementation": "official-builtin"
+    },
+    "Font.shader": {
+      "shader_guid": "6d6a45fe32a8dddd00402e6aaaf18a47",
+      "material_count": 17,
+      "sha256_lf": "3be785bd87563631c6320f309f076f30d503cb8b9ef9f6ef97cda5d274cdfc85",
+      "implementation": "official-builtin"
+    },
+    "Glass.shader": {
+      "shader_guid": "90ee9c027f07cefd8b56a5c6688b9765",
+      "material_count": 4,
+      "sha256_lf": "7a7093ce2da7a4aed1b12c81bb3480533caf6b1cf746482012405b26146ecd13",
+      "implementation": "hlsl-port"
+    },
+    "Illumin-BumpSpec.shader": {
+      "shader_guid": "e7eaac02899febb030bad515ab126a2d",
+      "material_count": 0,
+      "sha256_lf": "ac06ceee3b52b00d1768f93c9f50372cd4c351ea93d7bd6dec170b4525fa5f38",
+      "implementation": "official-builtin"
+    },
+    "Illumin-Bumped.shader": {
+      "shader_guid": "60ad8311fa0e2b7e93a71ca3a708aaff",
+      "material_count": 0,
+      "sha256_lf": "ef62dcedce03f0fe50b24bee91831fe7f6e8373c9191db1c78f806f5bd84ce0c",
+      "implementation": "official-builtin"
+    },
+    "Illumin-Diffuse.shader": {
+      "shader_guid": "84e98be67410f8dc96d3cf390730741a",
+      "material_count": 1,
+      "sha256_lf": "2eebbc061e41aafdbd0bc654d5125e82f4bad3bbcc5374774b8b45bdb9286fef",
+      "implementation": "official-builtin"
+    },
+    "Illumin-Glossy.shader": {
+      "shader_guid": "3e4120ff07a51b8c360185d3013da902",
+      "material_count": 0,
+      "sha256_lf": "a53f516a73d75ec47f21c5af3d70987ca2b2ea7503488da78ff34c09f649bb0a",
+      "implementation": "official-builtin"
+    },
+    "Illumin-Parallax.shader": {
+      "shader_guid": "75c94c6a19a085b96ccd05c71f6a2bf4",
+      "material_count": 0,
+      "sha256_lf": "0b26d12c106e9a5375107b88243a3e07462544241b1a0318802501ec326b8304",
+      "implementation": "official-builtin"
+    },
+    "Illumin-ParallaxSpec.shader": {
+      "shader_guid": "c9c0a7946f42da3d4c852b9e9cbf8747",
+      "material_count": 0,
+      "sha256_lf": "2270736eeae090ee59a2f7bb80b1d095500be901a2449dc9ea366af59d864474",
+      "implementation": "official-builtin"
+    },
+    "Illumin-VertexLit.shader": {
+      "shader_guid": "59011ccf380b6be144b7b1c574513682",
+      "material_count": 1,
+      "sha256_lf": "d3d84d79967674d400ef3895d128b89fa16350bc6f6795adeb8ea99eba093854",
+      "implementation": "official-builtin"
+    },
+    "LightSaber.shader": {
+      "shader_guid": "e1201b4ab0784bc9d20d9beb755e6553",
+      "material_count": 1,
+      "sha256_lf": "a8e9eac7a5e2f27e8094365666461409b625f6f143e887346eba1212bed4535a",
+      "implementation": "original-fixed-function"
+    },
+    "LightSaberHalo.shader": {
+      "shader_guid": "5a0b054768c4d3e3aeb97b07b42a15bb",
+      "material_count": 6,
+      "sha256_lf": "b29593b83e42bc28e53c66f425e78d6f221c123625e1227f3a5b6e7996871131",
+      "implementation": "hlsl-port"
+    },
+    "Lightmap-BumpSpec.shader": {
+      "shader_guid": "bb84081da1e06d0177acc93fca666240",
+      "material_count": 0,
+      "sha256_lf": "880952a4a2fb705164af360e47269edf097250745b165700980903a4a41ab67d",
+      "implementation": "official-builtin"
+    },
+    "Lightmap-Bumped.shader": {
+      "shader_guid": "a0d67f215d632b3db97f00d0bc134e0d",
+      "material_count": 0,
+      "sha256_lf": "5ed056f3e316581a312c180a4d872868a7c2d2273070e1bcd3cf2e4f91bb87a4",
+      "implementation": "official-builtin"
+    },
+    "Lightmap-Diffuse.shader": {
+      "shader_guid": "9d8a7bea669ebcca2c41138e425bb34b",
+      "material_count": 0,
+      "sha256_lf": "4ce981f9d85dfd16847b7e32fabce7bd3a7a8fee2a204a75453237d127bb9664",
+      "implementation": "official-builtin"
+    },
+    "Lightmap-Glossy.shader": {
+      "shader_guid": "ae332cbef82b921e43e4f9c04aaf7a57",
+      "material_count": 0,
+      "sha256_lf": "6dc1772db574620e4fe6492a6a12212131025ab53a91e4449edc2d878574cead",
+      "implementation": "official-builtin"
+    },
+    "Lightmap-VertexLit.shader": {
+      "shader_guid": "3e89187684f6e17dc165eec6cbe19182",
+      "material_count": 9,
+      "sha256_lf": "87c6a9cec00f4997b77e1681ba5ca19922c3419427aae3d95755fb99d026fab1",
+      "implementation": "official-builtin"
+    },
+    "Normal-BumpSpec.shader": {
+      "shader_guid": "1499d1c3dc4323456fe0e68158c96600",
+      "material_count": 0,
+      "sha256_lf": "bb70dc0d4a65723c7e1ebe3e295eadb22878d1f1aa049c58c87414221d37a89d",
+      "implementation": "official-builtin"
+    },
+    "Normal-Bumped.shader": {
+      "shader_guid": "2187bdb22583cdbbaf770ad3a3cbc7b0",
+      "material_count": 0,
+      "sha256_lf": "6d06efece0a30cedc8f190104807207d78aebd1a5997dc60dd1d356f86aaf9fc",
+      "implementation": "official-builtin"
+    },
+    "Normal-Diffuse.shader": {
+      "shader_guid": "7bfa705d793356874b62a7366dc56f07",
+      "material_count": 125,
+      "sha256_lf": "546a9f91d519151ff39955c11dcaf0cc9e2b0e1791640bac266542f71d48510d",
+      "implementation": "official-builtin"
+    },
+    "Normal-DiffuseDetail.shader": {
+      "shader_guid": "1ae1cf95217834246b81c8a67cbc5492",
+      "material_count": 0,
+      "sha256_lf": "aa03763d018423e4fe5192fd7f5ed663618ff31bf565564a81e724e48204797c",
+      "implementation": "official-builtin"
+    },
+    "Normal-DiffuseFast.shader": {
+      "shader_guid": "6176c89dfacb65a20a022f86d8cce303",
+      "material_count": 0,
+      "sha256_lf": "84f246e4c1b28bab86ddeaf666e6ba30f0d3f512fa76b6873ac717a990c9500e",
+      "implementation": "official-builtin"
+    },
+    "Normal-Glossy.shader": {
+      "shader_guid": "34a5375ac22f260d41df3e1df20cd02c",
+      "material_count": 0,
+      "sha256_lf": "dd776d352514430e2f4481085e15744aaec56330fc4b1b86f51f5c87e1280dfc",
+      "implementation": "official-builtin"
+    },
+    "Normal-Parallax.shader": {
+      "shader_guid": "73c57f1c326aefdf9a89c7a0588a9d04",
+      "material_count": 0,
+      "sha256_lf": "6f7f444b1de4233b0cbabc9f48f805091254ec2076bf40c11737e79f831c5e5a",
+      "implementation": "official-builtin"
+    },
+    "Normal-ParallaxSpec.shader": {
+      "shader_guid": "edf2eba4e78eb09f723dd778525051a2",
+      "material_count": 0,
+      "sha256_lf": "6772f081e729e82ed31604ed6d9b67f1b366ea094d0c5bc3446da1113da0cc0c",
+      "implementation": "official-builtin"
+    },
+    "Normal-VertexLit.shader": {
+      "shader_guid": "5ea87b083abccd56ca97d67ec421b7de",
+      "material_count": 571,
+      "sha256_lf": "283f31ee0cd679cacf878ec34e4c86d74bbf4b0b8e8ca4fef13fc6b2046d36a6",
+      "implementation": "official-builtin"
+    },
+    "Particle Add.shader": {
+      "shader_guid": "58b80ab52d91906137fc91a724555b80",
+      "material_count": 4748,
+      "sha256_lf": "a0285249565f4186176bd3a0f836bfacbbbb2844925ad171a2c14edc29bfd927",
+      "implementation": "official-builtin"
+    },
+    "Particle AddMultiply.shader": {
+      "shader_guid": "6031630f55312d61703bf335efac5bb3",
+      "material_count": 0,
+      "sha256_lf": "d48dbeb94d829fd385f9b9144f22f0583a682dd3d7263228c165b4dee1005bd5",
+      "implementation": "official-builtin"
+    },
+    "Particle AddSmooth.shader": {
+      "shader_guid": "c6554295601fdf47f69b22121ffa7780",
+      "material_count": 3,
+      "sha256_lf": "3340324ecc1cebf7a21118aed00d9f927a883807e2c50f69f433620330b8edd3",
+      "implementation": "official-builtin"
+    },
+    "Particle Alpha Blend.shader": {
+      "shader_guid": "f6fcc7c26b809868963dcc07b2e35799",
+      "material_count": 26,
+      "sha256_lf": "0c68a4cb1248f543db2f1211fd477fc5ae9d3989fa37689cd14267673e78eb45",
+      "implementation": "official-builtin"
+    },
+    "Particle Multiply.shader": {
+      "shader_guid": "21242ad99df39df206ecc9e434e2b124",
+      "material_count": 5,
+      "sha256_lf": "114874dfcaf7d9fd3f10d6fa8a20502c1c81918663c283418e62599bdd74fca1",
+      "implementation": "official-builtin"
+    },
+    "Particle MultiplyDouble.shader": {
+      "shader_guid": "416cc62580e628b51da650b46a1a7328",
+      "material_count": 0,
+      "sha256_lf": "56d0727c4670d7cff9454a00960b329cc9f77f61951324424117919df40bb63b",
+      "implementation": "official-builtin"
+    },
+    "Particle Premultiply Blend.shader": {
+      "shader_guid": "ff9693722d807e782fb3ef845117e791",
+      "material_count": 1,
+      "sha256_lf": "8402e655571251e3a98b85f21cc870ea7a5e54486423a666c27b2336f7cca681",
+      "implementation": "official-builtin"
+    },
+    "Particle VertexLit Blended.shader": {
+      "shader_guid": "c6f258c187e28549f8cc5dc340231681",
+      "material_count": 0,
+      "sha256_lf": "28739fb1537d2fb333723630f0c413ae823946c32e45536952d94f44a0bb9d52",
+      "implementation": "official-builtin"
+    },
+    "Reflect-BumpNolight.shader": {
+      "shader_guid": "b024704bf88a6ce8724899601c3bfbfd",
+      "material_count": 0,
+      "sha256_lf": "46c06102684544d3d2fac3a1970622228ee25ca2fec9113ab35fde656a2f58e0",
+      "implementation": "official-builtin"
+    },
+    "Reflect-BumpSpec.shader": {
+      "shader_guid": "852d44b0a0014b8f85de21e9f3262b1d",
+      "material_count": 0,
+      "sha256_lf": "511ce9b3ac89c89569785d4a50a286c1a2cf0193ad1d03d5874f47ab8fba925a",
+      "implementation": "official-builtin"
+    },
+    "Reflect-BumpVertexLit.shader": {
+      "shader_guid": "5dcba50cc111a5a79e985a3f942eb72d",
+      "material_count": 0,
+      "sha256_lf": "b14dcd48c2078153eb3b279e1c3e2b0d1cab35dca078864f482490cbca345e1b",
+      "implementation": "official-builtin"
+    },
+    "Reflect-Bumped.shader": {
+      "shader_guid": "13ed5a49b19bfe0d7fd3b869314a9215",
+      "material_count": 0,
+      "sha256_lf": "80d55d95b9fc7b17214a7d8a838e3cb09d8738a54dba50811451dba2c97e4f7d",
+      "implementation": "official-builtin"
+    },
+    "Reflect-Diffuse.shader": {
+      "shader_guid": "56b3bff92735eea92a1009caf3023350",
+      "material_count": 0,
+      "sha256_lf": "c2c55b99edfeb06417a7408a61439349a8719d938b1783f7e68cf7d972d250dc",
+      "implementation": "official-builtin"
+    },
+    "Reflect-Glossy.shader": {
+      "shader_guid": "c8a462091644e952be781a64c841ae22",
+      "material_count": 0,
+      "sha256_lf": "b7642aabb28788f412d88fc04cdcaea84ff6f2642411954451607f54d0d3bf32",
+      "implementation": "official-builtin"
+    },
+    "Reflect-Parallax.shader": {
+      "shader_guid": "420b17583d44b946caadccda2b28de25",
+      "material_count": 0,
+      "sha256_lf": "b979552f54faee075505dc3ae855bbee706c6c9195ed332e45feb980977b7b88",
+      "implementation": "official-builtin"
+    },
+    "Reflect-ParallaxSpec.shader": {
+      "shader_guid": "e6727808a19e0d595aec01355884191d",
+      "material_count": 0,
+      "sha256_lf": "c1f9d1ecc1dc56dd29652a2d2951b01069dad70b1b206cc11363283e8503f1a0",
+      "implementation": "official-builtin"
+    },
+    "Reflect-VertexLit.shader": {
+      "shader_guid": "6dbb45e69d0bdcd733b3207242466177",
+      "material_count": 1,
+      "sha256_lf": "cd12832159e02d846b1fb63e3227acdb2a1599599b043ae6f57e4f9ac31a133b",
+      "implementation": "official-builtin"
+    },
+    "SH-Tree Bark rendertex.shader": {
+      "shader_guid": "5751cf3f8abc681a0963bd837d9bea34",
+      "material_count": 0,
+      "sha256_lf": "9038355356149865a484accc6df98271a46f25476791fbfa75d78fec38b03b56",
+      "implementation": "official-builtin"
+    },
+    "SH-Tree Bark.shader": {
+      "shader_guid": "c929d4c943a32a06eec7cd9113f2f557",
+      "material_count": 0,
+      "sha256_lf": "96dbd73abd8b5580eec894f3ce7f9a023875c42dd248a9cc9c25cff333d4752d",
+      "implementation": "official-builtin"
+    },
+    "SH-Tree Leaves rendertex.shader": {
+      "shader_guid": "5f9316489988057ee18ebc1cae8fa88d",
+      "material_count": 0,
+      "sha256_lf": "4ad13d63657960463be2ddba664bb15c3691f82295e54ee10d3825c152101c92",
+      "implementation": "official-builtin"
+    },
+    "SH-Tree Leaves.shader": {
+      "shader_guid": "542ee9c25acbe1b1b2963b7e469a0d40",
+      "material_count": 0,
+      "sha256_lf": "805995a822a06cf012f1dc848efdbd6ed5fffb35f55e01a3d9603aa9626842ca",
+      "implementation": "official-builtin"
+    },
+    "Shader.shader": {
+      "shader_guid": "2c2aa8937c882d56cbb9cd8f0dcd9776",
+      "material_count": 0,
+      "sha256_lf": "9c797cdd801dfdfd66a3a081b3b5322173fa3ebc4bf60d71aae9fad2dfa10726",
+      "implementation": "official-builtin"
+    },
+    "Shadow-ScreenBlur.shader": {
+      "shader_guid": "dd60e88b0e143f29b7f75332c8b3b4bf",
+      "material_count": 0,
+      "sha256_lf": "04bd2830b0afb97d9324a1e4e5a5c1a5dab6ecc3620a25f1f1bb319f028a99d6",
+      "implementation": "hlsl-port"
+    },
+    "ShadowProjection.shader": {
+      "shader_guid": "f6e989c9a6fdcb256a11a473d9aa7fd7",
+      "material_count": 1,
+      "sha256_lf": "7f9d655bbb3f3ccf973c35bf39604cd058ee81028b576bdbd52062cb015f2673",
+      "implementation": "hlsl-port"
+    },
+    "Skybox.shader": {
+      "shader_guid": "69f7ae3b6cf699b40f009a7572fd763b",
+      "material_count": 0,
+      "sha256_lf": "a3e1e0c7ebe2616e5f34fde4f79fa508f65a7d6bb63af4595753b9103b4953d4",
+      "implementation": "official-builtin"
+    },
+    "Vegetation-TwoPassUnlit.shader": {
+      "shader_guid": "b2833dc4e7f3cae719ea4eeb80dbd49c",
+      "material_count": 0,
+      "sha256_lf": "1587cc22e77ebadb48565f2a562e82396886b33d7da4ab772c491df6a6484bf0",
+      "implementation": "original-fixed-function"
+    },
+    "VertexLit.shader": {
+      "shader_guid": "7d5b8803437115310af9f7ac68e0b3a8",
+      "material_count": 0,
+      "sha256_lf": "730c8f28c36c2ef19505f3ce724a74db8e1e5c487718928f7b85266d68795c90",
+      "implementation": "official-builtin"
+    },
+    "WavingGrass.shader": {
+      "shader_guid": "6ca382e367dc4a62f71293dae31c45bf",
+      "material_count": 0,
+      "sha256_lf": "0629ff819c8b8d5b451184e73526ab75433a1accedbbc6f7494890d922a648f7",
+      "implementation": "official-builtin"
+    },
+    "WavingGrassBillboard.shader": {
+      "shader_guid": "ec846be366715d16ef7184bfb47880e2",
+      "material_count": 0,
+      "sha256_lf": "dfe9b534f27ba6cec0691cf7074bcd3a28cc34ada4e39ad6b439a24ec7c215c5",
+      "implementation": "official-builtin"
+    },
+    "diamond shader.shader": {
+      "shader_guid": "0843d0c09ec40c24593f23c8cb157207",
+      "material_count": 3,
+      "sha256_lf": "de19a8669349d6e275cf1a95dd5d696ec5ad8f0e3b83d4c2016c8cad7088cba6",
+      "implementation": "hlsl-port"
+    },
+    "skybox cubed.shader": {
+      "shader_guid": "fe153263e4ff4d2ad1fee083ae55a0cd",
+      "material_count": 0,
+      "sha256_lf": "b942f0de81beac0481dbc5d76fa54affcafb0b1f3b8cc8a0ef2332ed3bd20f95",
+      "implementation": "official-builtin"
+    }
+  },
+  "scope": "Serialized material bindings and reproducible sources. Rendering needs player verification."
+}

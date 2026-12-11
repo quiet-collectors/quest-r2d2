@@ -1,0 +1,442 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 100001}
+  m_IsPrefabParent: 1
+--- !u!1 &100001
+GameObject:
+  serializedVersion: 5
+  m_Component:
+  - component: {fileID: 400001}
+  - component: {fileID: 11100001}
+  m_Layer: 0
+  m_Name: force_dark
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400001
+Transform:
+  m_GameObject: {fileID: 100001}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.4036864, y: 1.4036864, z: 1.4036864}
+  m_Children:
+  - {fileID: 400002}
+  - {fileID: 400003}
+  - {fileID: 400004}
+  - {fileID: 400005}
+  - {fileID: 400006}
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!111 &11100001
+Animation:
+  m_GameObject: {fileID: 100001}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Animation: {fileID: 0}
+  m_Animations: []
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_CullingType: 0
+--- !u!1 &100002
+GameObject:
+  serializedVersion: 5
+  m_Component:
+  - component: {fileID: 400002}
+  - component: {fileID: 3300001}
+  - component: {fileID: 2300001}
+  - component: {fileID: 11400001}
+  - component: {fileID: 11400002}
+  m_Layer: 0
+  m_Name: glow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400002
+Transform:
+  m_GameObject: {fileID: 100002}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.0268965, y: 1.0268965, z: 1.0268965}
+  m_Children: []
+  m_Father: {fileID: 400001}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: -90, y: -0, z: 0}
+--- !u!33 &3300001
+MeshFilter:
+  m_GameObject: {fileID: 100002}
+  m_Mesh: {fileID: 4300000, guid: e85da62499ef6a840cf979bc43271998, type: 2}
+--- !u!23 &2300001
+MeshRenderer:
+  m_GameObject: {fileID: 100002}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_Materials:
+  - {fileID: 2100000, guid: 071c70050f13c3629255ecea14d87577, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 0
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+--- !u!114 &11400001
+MonoBehaviour:
+  m_GameObject: {fileID: 100002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37c12eaafdac35c1f56d7d6313982e66, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  scale1: {x: 1, y: 1, z: 1}
+  scale2: {x: 2, y: 2, z: 2}
+  minInterpolationVariation: 0
+  maxInterpolationVariation: 0
+  timeToInterpolate: 1000
+  timeInterpolationVariation: 0
+--- !u!114 &11400002
+MonoBehaviour:
+  m_GameObject: {fileID: 100002}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed79f8422bf1454c04eab67ca4d208db, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  color1: {r: 0.25384617, g: 0.64571095, b: 1, a: 0.30588236}
+  color2: {r: 0.12923078, g: 0.30854285, b: 0.8, a: 0.4745098}
+  minInterpolationVariation: 0
+  maxInterpolationVariation: 0
+  timeToInterpolate: 1000
+  timeInterpolationVariation: 0
+  colorToSet: _TintColor
+  originalMaterial: {fileID: 0}
+--- !u!1 &100003
+GameObject:
+  serializedVersion: 5
+  m_Component:
+  - component: {fileID: 400003}
+  - component: {fileID: 3300002}
+  - component: {fileID: 2300002}
+  - component: {fileID: 11400003}
+  m_Layer: 0
+  m_Name: rain
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400003
+Transform:
+  m_GameObject: {fileID: 100003}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0.002466736, z: 0}
+  m_LocalScale: {x: 1.0281377, y: 1.0281374, z: 1.3835049}
+  m_Children: []
+  m_Father: {fileID: 400001}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: -90, y: -0, z: 0}
+--- !u!33 &3300002
+MeshFilter:
+  m_GameObject: {fileID: 100003}
+  m_Mesh: {fileID: 4300000, guid: 89e76a7752252d3c5bf671b4208bf51b, type: 2}
+--- !u!23 &2300002
+MeshRenderer:
+  m_GameObject: {fileID: 100003}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_Materials:
+  - {fileID: 2100000, guid: 071c70050f13c3629255ecea14d87577, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 0
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+--- !u!114 &11400003
+MonoBehaviour:
+  m_GameObject: {fileID: 100003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1c2d018a36036cb73e0cb2907e52457, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  go: {fileID: 100003}
+  valx: 0
+  valy: -0.03
+--- !u!1 &100004
+GameObject:
+  serializedVersion: 5
+  m_Component:
+  - component: {fileID: 400004}
+  - component: {fileID: 3300003}
+  - component: {fileID: 2300003}
+  - component: {fileID: 11400004}
+  - component: {fileID: 11400005}
+  m_Layer: 0
+  m_Name: ring_f
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400004
+Transform:
+  m_GameObject: {fileID: 100004}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 5.1339747E-08, z: 0}
+  m_LocalScale: {x: 0.7841289, y: 0.80628616, z: 0.7841287}
+  m_Children: []
+  m_Father: {fileID: 400001}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: -90, y: -0, z: 0}
+--- !u!33 &3300003
+MeshFilter:
+  m_GameObject: {fileID: 100004}
+  m_Mesh: {fileID: 4300000, guid: 6ea7baf020d9ca6373d628f5894573e5, type: 2}
+--- !u!23 &2300003
+MeshRenderer:
+  m_GameObject: {fileID: 100004}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_Materials:
+  - {fileID: 2100000, guid: 071c70050f13c3629255ecea14d87577, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 0
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+--- !u!114 &11400004
+MonoBehaviour:
+  m_GameObject: {fileID: 100004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37c12eaafdac35c1f56d7d6313982e66, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  scale1: {x: 1, y: 1, z: 1}
+  scale2: {x: 0.9, y: 0.9, z: 0.9}
+  minInterpolationVariation: 0
+  maxInterpolationVariation: 0
+  timeToInterpolate: 1000
+  timeInterpolationVariation: 0
+--- !u!114 &11400005
+MonoBehaviour:
+  m_GameObject: {fileID: 100004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 097c904d50c348bfed3f8d2f628b0d2f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  rot: {x: 0, y: 0, z: -200}
+--- !u!1 &100005
+GameObject:
+  serializedVersion: 5
+  m_Component:
+  - component: {fileID: 400005}
+  - component: {fileID: 3300004}
+  - component: {fileID: 2300004}
+  - component: {fileID: 11400006}
+  - component: {fileID: 11400007}
+  m_Layer: 0
+  m_Name: fing
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400005
+Transform:
+  m_GameObject: {fileID: 100005}
+  m_LocalRotation: {x: -0.27059796, y: -0.6532815, z: -0.6532815, w: 0.27059796}
+  m_LocalPosition: {x: 0, y: -0.043030757, z: 0}
+  m_LocalScale: {x: 1.05805, y: 1.05805, z: 1.3128847}
+  m_Children: []
+  m_Father: {fileID: 400001}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 90, y: 44.999985, z: 180}
+--- !u!33 &3300004
+MeshFilter:
+  m_GameObject: {fileID: 100005}
+  m_Mesh: {fileID: 4300000, guid: 5fdb78c81ef8d0fb33ba69ce77413824, type: 2}
+--- !u!23 &2300004
+MeshRenderer:
+  m_GameObject: {fileID: 100005}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_Materials:
+  - {fileID: 2100000, guid: 071c70050f13c3629255ecea14d87577, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 0
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+--- !u!114 &11400006
+MonoBehaviour:
+  m_GameObject: {fileID: 100005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 097c904d50c348bfed3f8d2f628b0d2f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  rot: {x: 0, y: 0, z: 140}
+--- !u!114 &11400007
+MonoBehaviour:
+  m_GameObject: {fileID: 100005}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed79f8422bf1454c04eab67ca4d208db, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  color1: {r: 0.06666667, g: 0.5058824, b: 0.9764706, a: 0.27058825}
+  color2: {r: 0.49988165, g: 0.73389125, b: 0.9846154, a: 0.15294118}
+  minInterpolationVariation: 0
+  maxInterpolationVariation: 0
+  timeToInterpolate: 200
+  timeInterpolationVariation: 0
+  colorToSet: _TintColor
+  originalMaterial: {fileID: 0}
+--- !u!1 &100006
+GameObject:
+  serializedVersion: 5
+  m_Component:
+  - component: {fileID: 400006}
+  - component: {fileID: 3300005}
+  - component: {fileID: 2300005}
+  m_Layer: 0
+  m_Name: glow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400006
+Transform:
+  m_GameObject: {fileID: 100006}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.6745161, y: 1.6745157, z: 1.6745157}
+  m_Children: []
+  m_Father: {fileID: 400001}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: -90, y: -0, z: 0}
+--- !u!33 &3300005
+MeshFilter:
+  m_GameObject: {fileID: 100006}
+  m_Mesh: {fileID: 4300000, guid: e85da62499ef6a840cf979bc43271998, type: 2}
+--- !u!23 &2300005
+MeshRenderer:
+  m_GameObject: {fileID: 100006}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_Materials:
+  - {fileID: 2100000, guid: 071c70050f13c3629255ecea14d87577, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 0
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
