@@ -12,9 +12,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("The Quest for R2-D2 Setup")]
-[assembly: AssemblyVersion("14.0.0.0")]
-
 internal static class Installer
 {
     internal static readonly bool Flashpoint =
@@ -85,7 +82,7 @@ internal static class Installer
                             !SameContents(entry, path, hash))
                             throw new IOException("This folder contains a different copy. Choose another folder to keep both versions. Your campaign is stored separately.");
                     }
-                    return "Player 14 is already installed. All game files match.";
+                    return SetupData.Title + " is already installed. All game files match.";
                 }
                 Directory.CreateDirectory(stage);
                 try
@@ -94,7 +91,7 @@ internal static class Installer
                     if (Flashpoint) return ApplyFlashpoint(stage, target, rollback);
                     // The destination is published only after extracting the entire game.
                     Directory.Move(Path.Combine(stage, "QuestForR2D2"), Path.Combine(target, "QuestForR2D2"));
-                    return "Player 14 is ready. Open QuestForR2D2.exe in the game folder to play.";
+                    return SetupData.Title + " is ready. Open QuestForR2D2.exe in the game folder to play.";
                 }
                 finally
                 {
@@ -157,7 +154,7 @@ internal sealed class SetupForm : Form
     internal SetupForm()
     {
         bool fp = Installer.Flashpoint;
-        Text = "The Quest for R2-D2";
+        Text = SetupData.Title;
         Font = new Font("Segoe UI", 10);
         AutoScaleDimensions = new SizeF(96, 96);
         AutoScaleMode = AutoScaleMode.Dpi;
@@ -167,7 +164,7 @@ internal sealed class SetupForm : Form
         ClientSize = new Size(578, 301);
         BackColor = Color.White;
         var heading = new Label {
-            Text = fp ? "Flashpoint  ·  Unity Web Player" : "Windows  ·  Player 14",
+            Text = fp ? "Flashpoint  ·  Unity Web Player" : "Windows  ·  " + SetupData.Title,
             Font = new Font("Segoe UI", 16, FontStyle.Bold),
             ForeColor = Color.FromArgb(21, 61, 110)
         };

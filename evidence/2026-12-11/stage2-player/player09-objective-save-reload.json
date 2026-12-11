@@ -44,7 +44,7 @@
   },
   "original_game_assembly_sha256": "b7e9268a7efdba65e84c6576366849bf23d07c3fd2434805032bb1cab2c50b32",
   "original_globalgamemanagers_sha256": "6fc7c0269ac8a258aa8393ff3bfa91fb77a5ab4846d2fdc4a07c11d0a79f5338",
-  "scope": "Isolated copy of Windows Player 09 with a diagnostic Mono assembly. The test drives authored breakable panel damage and supplies the real player collider to the authored exit. The room, score computation, result screen, BackEnd, file write and second-process read are real. Null graphics, no manual swordplay, simulation of menu inputs.",
+  "scope": "Isolated copy of Windows ver. 0.9 with a diagnostic Mono assembly. The test drives authored breakable panel damage and supplies the real player collider to the authored exit. The room, score computation, result screen, BackEnd, file write and second-process read are real. Null graphics, no manual swordplay, simulation of menu inputs.",
   "other_observations": [
     "Original WigDisabler.checkTexture null reference on character activation also occurred in the Flashpoint reference.",
     "A preceding sandboxed run reached the results but could not write to its isolated LocalLow product directory. The authorized run used a separate fresh test product."

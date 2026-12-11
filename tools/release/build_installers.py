@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -13,6 +14,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 WIN_ZIP = ROOT / "releases/windows/QuestForR2D2-Windows-x64.zip"
+WIN_MANIFEST = ROOT / "evidence/2026-12-11/player14/distribution.json"
 GAME = "d66ca361-8381-2257-70e7-1157e1ef6bd2-1711285296243.zip"
 PYTHON_SHA = "f6cca216a359be84797cabb54149ce5e062afb16cc7567eb7fc51cacb2d86b65"
 GAME_SHA = "a1e36ee241918a9fd69095d0dedfc250e2d06377ef00cb21973372e79146e0d6"
@@ -53,13 +55,31 @@ def flashpoint_bundle(runtime, output):
 
 
 def build(edition, payload, output, staging):
+    title = "The Quest for R2-D2"
+    file_version = "14.0.0.0"
+    if edition == "Windows":
+        manifest = json.loads(WIN_MANIFEST.read_text(encoding="utf-8"))
+        require(payload, manifest["archive_sha256"])
+        version = re.fullmatch(r"ver\. (0\.[1-9][0-9]*)", manifest["build"])
+        if not version:
+            raise ValueError("Expected a Windows release label such as ver. 0.14")
+        title += f" ({manifest['build']})"
+        file_version = version[1] + ".0.0"
     with ZipFile(payload) as archive:
         if archive.testzip() is not None:
             raise ValueError("Corrupt payload")
     destination = output / f"QuestForR2D2-{edition}-Setup.exe"
     source = staging / "SetupData.cs"
-    source.write_text('internal static class SetupData { internal const string Sha256 = "' +
-                      digest(payload).upper() + '"; }\n', encoding="ascii")
+    source.write_text(f"""using System.Reflection;
+[assembly: AssemblyTitle("{title} Setup")]
+[assembly: AssemblyProduct("{title}")]
+[assembly: AssemblyVersion("{file_version}")]
+internal static class SetupData
+{{
+    internal const string Title = "{title}";
+    internal const string Sha256 = "{digest(payload).upper()}";
+}}
+""", encoding="ascii")
     generated = staging / destination.name
     subprocess.run([
         COMPILER, "/nologo", "/target:winexe", "/platform:x64", "/optimize+", "/codepage:65001",
@@ -81,8 +101,6 @@ def main():
     with tempfile.TemporaryDirectory(dir=output) as temp:
         staging = Path(temp)
         if args.edition in (None, "Windows"):
-            manifest = ROOT / "evidence/2026-12-11/player14/distribution.json"
-            require(WIN_ZIP, json.loads(manifest.read_text(encoding="utf-8"))["archive_sha256"])
             build("Windows", WIN_ZIP, output, staging)
         if args.edition in (None, "Flashpoint"):
             payload = staging / "Flashpoint.zip"

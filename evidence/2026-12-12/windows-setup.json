@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "release": "r14",
+  "file": "QuestForR2D2-Windows-Setup.exe",
+  "bytes": 84743168,
+  "title": "The Quest for R2-D2 (ver. 0.14)",
+  "file_version": "0.14.0.0",
+  "github_asset_id": 867280464,
+  "github_digest": "sha256:1050147bf1b4d2d234d3c57bda0177e981989a15f761730dc0f2c1c2e939593a",
+  "checks": {
+    "setup_sha256": "1050147bf1b4d2d234d3c57bda0177e981989a15f761730dc0f2c1c2e939593a",
+    "embedded_zip_sha256": "6076a4bf7c907347dc4baed89ac896b8f7f36c20f300d9d0ccea7c8ce88468ca",
+    "verified_files": 218,
+    "launch_path": "QuestForR2D2/QuestForR2D2.exe",
+    "installation_in_unicode_path": true,
+    "second_install_exact_match": true,
+    "different_installation_preserved": true,
+    "ready": "The Quest for R2-D2 (ver. 0.14) is ready. Open QuestForR2D2.exe in the game folder to play.",
+    "repeat": "The Quest for R2-D2 (ver. 0.14) is already installed. All game files match.",
+    "scope": "Exercised the Windows setup handler on isolated folders. The 218 game files match the ver. 0.14 distribution."
+  }
+}

@@ -120,7 +120,7 @@ def compare(game, project, log, output, player):
         if not any(component.endswith('/' + goal) for component in row['objectives']):
             raise ValueError(f'No authored terminal objective for {row["team"]} mission {row["mission"]}')
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
-    report = {'basis': 'Isolated Unity 6000.3.30f1 Windows Player 10 loaded Splash and 22 room scenes; component and spawn inspection before authored gameplay Start callbacks.',
+    report = {'basis': 'Isolated Unity 6000.3.30f1 Windows ver. 0.10 loaded Splash and 22 room scenes; component and spawn inspection before authored gameplay Start callbacks.',
               'dataSource': legacy_bundle.SOURCE_SHA, 'playerExecutableSha256': sha(player),
               'releaseManagedSha256': sha(player.parent / (player.stem + '_Data/Managed/Assembly-CSharp.dll')),
               'diagnosticManagedSha256': sha(log.parent / 'Assembly-CSharp.dll'),

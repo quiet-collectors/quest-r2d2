@@ -35,5 +35,5 @@ if __name__ == '__main__':
         parser.add_argument('--' + key, type=Path, required=True)
     parser.add_argument('--use-repo-scripts', action='store_true')
     parser.add_argument('--expect', choices=('first-muted', 'restored'), default='restored',
-                        help='Use first-muted for the Player11 baseline, restored for the corrected game.')
+                        help='Use first-muted for the ver. 0.11 baseline, restored for the corrected game.')
     main(parser.parse_args())

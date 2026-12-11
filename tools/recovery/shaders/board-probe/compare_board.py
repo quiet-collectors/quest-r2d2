@@ -31,7 +31,7 @@ def compare(before, after, flashpoint):
     report = {
         "viewport_pixels": [750, 500],
         "flashpoint_c03_crop_xyxy": [255, 115, 1005, 615],
-        "mask": "strictly black Player11 pixel changed by disabling only the grid Renderer in the same frame",
+        "mask": "strictly black ver. 0.11 pixel changed by disabling only the grid Renderer in the same frame",
         "selected_pixels": int(surface.sum()),
         "renders": {},
     }

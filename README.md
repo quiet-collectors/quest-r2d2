@@ -10,9 +10,9 @@ Play Three Melons’ original 2010 game through Flashpoint, or pick up the campa
 | Download | [Windows Setup · 80.8 MiB](https://github.com/quiet-collectors/quest-r2d2/releases/download/r14/QuestForR2D2-Windows-Setup.exe) | [Flashpoint Setup · 22.5 MiB](https://github.com/quiet-collectors/quest-r2d2/releases/download/r14/QuestForR2D2-Flashpoint-Setup.exe) |
 | Launch | Open `QuestForR2D2.exe` | Select **Play** on the game's Flashpoint card |
 | Progress | Wins, best scores and upgrades saved locally per character | Guest play through **Continue without saving** |
-| Status | **Player 14 is still in development** | Original game with a graphics fix for mission selection |
+| Status | **The Windows port (ver. 0.14) is still in development** | Original game with a graphics fix for mission selection |
 
-Both installers run on 64-bit Windows. Sign in to GitHub with an account that has access to this private repository. Under **Assets**, choose one of the two files ending in **Setup.exe**. GitHub’s **Source code** archives are for developers.
+Both installers run on 64-bit Windows. Under **Assets**, choose one of the two files ending in **Setup.exe**. GitHub’s **Source code** archives are for developers.
 
 ## Windows setup
 
@@ -63,7 +63,6 @@ This edition runs the original Unity Web Player inside Flashpoint’s own browse
 
 | What you see | What to do |
 |---|---|
-| GitHub returns 404 | Sign in with an account that has repository access, then reopen the [release page](https://github.com/quiet-collectors/quest-r2d2/releases/latest). |
 | Windows Setup finds a different copy | Choose another parent folder. Setup checks an existing installation before reusing it. |
 | A Unity DLL or the data folder is missing | Run Windows Setup in a fresh folder and open the executable from there. |
 | Flashpoint reports missing or different components | Check `version.txt`. Run `Manager\FlashpointManager.exe` and install or repair Unity support, including Flashpoint Navigator and SecurePlayer. Close Manager and retry. [Flashpoint Manager help](https://flashpointarchive.org/datahub/Extended_FAQ) |
@@ -76,7 +75,7 @@ These are the versions used for verification on 11 December 2026. Other hardware
 | Component | Tested configuration |
 |---|---|
 | Test PC | Windows 11 x64 26H2, build 26300.10251 · Intel Iris Xe, driver 31.0.101.4502 |
-| Windows game | Player 14 · Unity 6000.3.30f1 (`2fdaaa454674`) · x86-64 Mono · Direct3D 11 |
+| Windows game | ver. 0.14 · Unity 6000.3.30f1 (`2fdaaa454674`) · x86-64 Mono · Direct3D 11 |
 | Flashpoint | Infinity 14.0.3 “Kingfisher” · Launcher 14.0.3 · standard `Data\Games` folder and local proxy `127.0.0.1:22500` |
 | Flashpoint host | SecurePlayer 2.2.5.0 · Flashpoint Navigator x86 52.9.2022.07.25 |
 | Web Player | Unity Web Player 2.6.1f3, build 31223 · 32-bit loader and player DLLs 2.6.1.31223 |
@@ -86,7 +85,7 @@ These are the versions used for verification on 11 December 2026. Other hardware
 
 **Flashpoint** passed three cold launches, including one after restoring and reinstalling the fix. In a disconnected session, the player completed mission 1, returned to the lobby and entered mission 2. [Offline playthrough](evidence/2026-12-11/offline-acceptance/assessment.json)
 
-**Windows** retained two offline wins from Player 11. Player 14 loaded that campaign and started mission 3. Automated checks covered the opening seconds of 86 room visits across 30 mission routes. A complete playthrough of every objective is still pending. [Campaign check](evidence/2026-12-11/player14/profile-update.json) · [Room coverage](evidence/2026-12-11/player14/routes/summary.json)
+**Windows** saved two offline wins in ver. 0.11. The updated game (ver. 0.14) loaded that campaign and started mission 3. Automated checks covered the opening seconds of 86 room visits across 30 mission routes. A complete playthrough of every objective is still pending. [Campaign check](evidence/2026-12-11/player14/profile-update.json) · [Room coverage](evidence/2026-12-11/player14/routes/summary.json)
 
 ## Project files
 

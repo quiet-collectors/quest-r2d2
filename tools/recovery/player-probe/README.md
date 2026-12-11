@@ -22,7 +22,7 @@ python tools/recovery/player-probe/test_campaign.py --player D:\QuestBuild\Quest
 python tools/recovery/player-probe/test_combat_audio.py --player D:\QuestBuild\QuestForR2D2.exe --project D:\QuestProject --editor D:\Unity\Editor\Unity.exe --scratch D:\QuestTests\music01 --expect restored
 ```
 
-Для воспроизведения исходного дефекта используйте проект и бинарник Player11 с `--expect first-muted`. Для сравнения с исправленным кодом в той же сборке добавьте `--use-repo-scripts --expect restored`. Подстановка затрагивает только PlayerStateMaster и SoundManager в диагностической копии. Первый контакт должен завершить окно измерения до 30-й секунды процесса. Если компьютер загружен и это условие нарушено, освободите ресурсы и повторите тест в новом каталоге.
+Для воспроизведения исходного дефекта используйте проект и бинарник ver. 0.11 с `--expect first-muted`. Для сравнения с исправленным кодом в той же сборке добавьте `--use-repo-scripts --expect restored`. Подстановка затрагивает только PlayerStateMaster и SoundManager в диагностической копии. Первый контакт должен завершить окно измерения до 30-й секунды процесса. Если компьютер загружен и это условие нарушено, освободите ресурсы и повторите тест в новом каталоге.
 
 ## Обновление существующего сохранения
 
