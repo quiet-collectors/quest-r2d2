@@ -4,6 +4,8 @@ The original Flashpoint game passed the Stage 1 acceptance run. The standalone p
 
 ## What comes from the game
 
+The normal Player 11 GUI reached the original Anakin victory result with score 1,933 after the built-in `WINNOW` command. Next returned to the map and Start opened mission 2. Its local campaign still contained the Asajj mission 2 score from the earlier cold test. The complete Windows ZIP has 218 verified members including the two-session test kit. [Windows release](../releases/windows/README.md) · [First GUI process log](../evidence/2026-12-11/stage2-player/build11-anakin-run1.txt) · [First GUI process campaign](../evidence/2026-12-11/stage2-player/build11-ui-test-campaign.xml)
+
 The original scene build order begins with `PreloaderFullGame`. The project contains 27 scenes, including lobby and results scenes and individual level rooms. The recovered C# scripts and six translated UnityScript classes are bound by the serialized MonoScript identity from the bundle. Audio includes the original Ogg payloads, and `StreamingAssets/Quest` holds the original English configuration, trivia and title image. The original managed source export is in `legacy/recovered-source`. See [script recovery](SCRIPT_RECOVERY.md) and [audio recovery](AUDIO_RECOVERY.md).
 
 Twelve ellipsoid particle emitters in the original bundle each had a renderer and animator. The modern adapter restores these on their original owning objects, using the original materials, size and life ranges, velocities and five color keys. The four character-selection fields point directly to the restored emitters in the lobby. Position sampling, random forces and tangent motion approximate legacy engine behavior. Visual timing and blending require a comparison in the running player. The serialized input records are in `manifests/recovery/legacy-particles.json`.
@@ -23,6 +25,8 @@ On Windows, use an activated Unity 6000.3.30f1 editor with Windows standalone bu
 The command uses a new directory under `work` for each output and retains its batch log as `work/editor-build-*.log`. The build starts at the game's original preloader and fixes the initial window to 750 × 500. Distribute the complete generated directory together, including `QuestForR2D2.exe`, `QuestForR2D2_Data`, `UnityPlayer.dll` and the Mono runtime. The player runs without the editor.
 
 ## Verify the player
+
+The published Player 10 GUI run on Intel Iris Xe reached Asajj's mission 2 loss screen and displayed a best score of 60 on the mission card after a full restart. Player 11's separate instrumented Windows test drove Anakin's real mission 1 objective, advanced through the victory screen's Next action, reached the lobby grid and reloaded score 1,944 and the win flag in a second process. That test used a private profile and no rendered graphics. [Cold GUI read](../evidence/2026-12-11/stage2-player/build10-asajj-cold-read-60.png) · [Player 11 diagnostic results and limits](../evidence/2026-12-11/stage2-player/player11-objective-save-reload/receipt.json)
 
 1. Start the generated executable in windowed mode with external networking disconnected. Keep the existing Flashpoint installation available as the reference.
 2. Select a character, open the lobby map and select an available ship. Check the briefing, press Start, and test movement, jumps, combat, camera, sound and UI. Compare a victory, the result screen, the lobby transition and entry into another mission with the recorded Flashpoint run.

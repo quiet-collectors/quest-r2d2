@@ -1,0 +1,50 @@
+using System.Reflection;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+// Copy into an isolated player build only. Records a mouse click and its game
+// targets; does not inject player input, select a character or alter game state.
+[DefaultExecutionOrder(32000)]
+public sealed class QuestInputTrace : MonoBehaviour
+{
+    int lastSection = -100;
+    string lastScene;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void Install()
+    {
+        var host = new GameObject("Quest input observer");
+        DontDestroyOnLoad(host);
+        host.AddComponent<QuestInputTrace>();
+    }
+
+    static object Field(object obj, string name)
+    {
+        return obj == null ? null : obj.GetType().GetField(name,
+            BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)?.GetValue(obj);
+    }
+
+    void LateUpdate()
+    {
+        var menu = GuiMainMenuManager.instance;
+        int section = menu == null ? -1 : menu.currentSection;
+        string scene = SceneManager.GetActiveScene().name;
+        if (scene != lastScene || section != lastSection)
+        {
+            Debug.Log($"[Quest input] scene={scene} section={section} character={PlayerSession.selectedCharacter}");
+            lastScene = scene;
+            lastSection = section;
+        }
+        bool down = Input.GetMouseButtonDown(0);
+        bool up = Input.GetMouseButtonUp(0);
+        if (!down && !up) return;
+        var picker = FindFirstObjectByType<Picker3D>();
+        var select = GuiCharSelManager.instance;
+        var evt = Field(picker, "_lastEvent") as GuiEvent;
+        var cam = picker == null ? null : picker.cam;
+        string hitName = "(none)";
+        if (cam != null && Physics.Raycast(cam.ScreenPointToRay(Input.mousePosition), out var hit, Mathf.Infinity, 1 << 27))
+            hitName = hit.collider.name;
+        Debug.Log($"[Quest input] frame={Time.frameCount} screen={Screen.width}x{Screen.height} pos={Input.mousePosition} down={down} up={up} section={section} selected={PlayerSession.selectedCharacter} hotspots={Field(select, "hotspotsEnabled")} layer={Field(picker, "_layerNum")} event={evt?.type} target={evt?.go?.name} hit27={hitName}");
+    }
+}

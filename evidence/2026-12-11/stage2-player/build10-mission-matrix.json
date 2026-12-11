@@ -1,0 +1,2206 @@
+{
+  "basis": "Isolated Unity 6000.3.30f1 Windows Player 10 loaded Splash and 22 room scenes; component and spawn inspection before authored gameplay Start callbacks.",
+  "dataSource": "cb4157615a08588bb553348d3ab644fcd1df848fd10f965c2e650d99c1a50271",
+  "playerExecutableSha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "releaseManagedSha256": "9ef8d0812bfba407212c85ecdd83d6b0ee6c7d4b4ab912826451185efa5eca4e",
+  "diagnosticManagedSha256": "55a12f3b6945b70d418eb0e6e0eac8066672d4ac9a982ef0facccb2973617dd4",
+  "heroesInOriginalSelectionOrder": [
+    "ObiWan",
+    "Anakin",
+    "Asajj",
+    "Dooku"
+  ],
+  "roomScenes": 22,
+  "terminalObjectivesChecked": 30,
+  "slotsPerTeam": 15,
+  "visitsByTeam": {
+    "Republic": 43,
+    "Separatist": 43
+  },
+  "visits": [
+    {
+      "scene": "room_8_sp",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DEACTIVATE THE SENSOR ARRAY!",
+      "branch": "_room8Rep_Level_1",
+      "root": "_room8",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 5,
+      "mission": 1,
+      "step": 1,
+      "layer": 0,
+      "items": 230,
+      "enemies": 24,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroyMultiple/DESTROY",
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level4",
+        "roomRootID": 8904,
+        "branchID": 5456,
+        "spawnID": 5037
+      }
+    },
+    {
+      "scene": "room_8_sp",
+      "team": "Separatist",
+      "gate": "DESTROY",
+      "title": "DESTROY THE REPUBLICAN SENSOR ARRAY!",
+      "branch": "_room8Sep_Level_1",
+      "root": "_room8",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 5,
+      "mission": 1,
+      "step": 1,
+      "layer": 0,
+      "items": 230,
+      "enemies": 24,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroyMultiple/DESTROY",
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level4",
+        "roomRootID": 8904,
+        "branchID": 23905,
+        "spawnID": 15425
+      }
+    },
+    {
+      "scene": "room_4_sp",
+      "team": "Republic",
+      "gate": "KILL_EM_ALL",
+      "title": "GET RID OF ALL THE DROIDS!",
+      "branch": "_room4Rep_Level_2",
+      "root": "_room4",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 6,
+      "mission": 2,
+      "step": 1,
+      "layer": 0,
+      "items": 122,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level5",
+        "roomRootID": 1332,
+        "branchID": 3747,
+        "spawnID": 3730
+      }
+    },
+    {
+      "scene": "room_6_sp",
+      "team": "Republic",
+      "gate": "KILL_EM_ALL",
+      "title": "GET RID OF ALL THE DROIDS!",
+      "branch": "_room6Rep_Level_2",
+      "root": "_room6",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 7,
+      "mission": 2,
+      "step": 2,
+      "layer": 0,
+      "items": 131,
+      "enemies": 19,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroyAllEnemies/KILLEM_ALL",
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level6",
+        "roomRootID": 13058,
+        "branchID": 10850,
+        "spawnID": 1541
+      }
+    },
+    {
+      "scene": "room_4_sp",
+      "team": "Separatist",
+      "gate": "KILL_EM_ALL",
+      "title": "ELIMINATE ALL THE TROOPERS AND RECOVER THE SHIP!",
+      "branch": "_room4Sep_Level_2",
+      "root": "_room4",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 6,
+      "mission": 2,
+      "step": 1,
+      "layer": 0,
+      "items": 122,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level5",
+        "roomRootID": 1332,
+        "branchID": 5156,
+        "spawnID": 5179
+      }
+    },
+    {
+      "scene": "room_6_sp",
+      "team": "Separatist",
+      "gate": "KILL_EM_ALL",
+      "title": "ELIMINATE ALL THE TROOPERS AND RECOVER THE SHIP!",
+      "branch": "_room6Sep_Level_2",
+      "root": "_room6",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 7,
+      "mission": 2,
+      "step": 2,
+      "layer": 0,
+      "items": 131,
+      "enemies": 19,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroyAllEnemies/KILLEM_ALL",
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level6",
+        "roomRootID": 13058,
+        "branchID": 5183,
+        "spawnID": 4635
+      }
+    },
+    {
+      "scene": "room_19_pl",
+      "team": "Republic",
+      "gate": "BUILD",
+      "title": "FIND AND REPAIR THE GENERATOR!",
+      "branch": "_room19Rep_Level3",
+      "root": "_room19",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 8,
+      "mission": 3,
+      "step": 1,
+      "layer": 0,
+      "items": 158,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level7",
+        "roomRootID": 2877,
+        "branchID": 6094,
+        "spawnID": 6118
+      }
+    },
+    {
+      "scene": "room_15_pl",
+      "team": "Republic",
+      "gate": "BUILD",
+      "title": "FIND AND REPAIR THE GENERATOR!",
+      "branch": "_room15Rep_level3",
+      "root": "_room15",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 9,
+      "mission": 3,
+      "step": 2,
+      "layer": 0,
+      "items": 131,
+      "enemies": 17,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjBuild/BUILD"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level8",
+        "roomRootID": 2812,
+        "branchID": 5749,
+        "spawnID": 4466
+      }
+    },
+    {
+      "scene": "room_19_pl",
+      "team": "Separatist",
+      "gate": "BUILD",
+      "title": "RECONFIGURE THE FREQUENCY FILTERS!",
+      "branch": "_room19Sep_Level3",
+      "root": "_room19",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 8,
+      "mission": 3,
+      "step": 1,
+      "layer": 0,
+      "items": 158,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level7",
+        "roomRootID": 2877,
+        "branchID": 6413,
+        "spawnID": 6402
+      }
+    },
+    {
+      "scene": "room_15_pl",
+      "team": "Separatist",
+      "gate": "BUILD",
+      "title": "RECONFIGURE THE FREQUENCY FILTERS!",
+      "branch": "_room15Sep_level3",
+      "root": "_room15",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 9,
+      "mission": 3,
+      "step": 2,
+      "layer": 0,
+      "items": 131,
+      "enemies": 17,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjBuild/BUILD"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level8",
+        "roomRootID": 2812,
+        "branchID": 7764,
+        "spawnID": 6926
+      }
+    },
+    {
+      "scene": "room_1_sp",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DESTROY THE HOMING BEACON!",
+      "branch": "_room1Rep_1_level_4",
+      "root": "_room1",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 10,
+      "mission": 4,
+      "step": 1,
+      "layer": 0,
+      "items": 144,
+      "enemies": 13,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level9",
+        "roomRootID": 3827,
+        "branchID": 10370,
+        "spawnID": 6361
+      }
+    },
+    {
+      "scene": "room_3_sp",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DESTROY THE HOMING BEACON!",
+      "branch": "_room3Rep_level4",
+      "root": "_room3",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 11,
+      "mission": 4,
+      "step": 2,
+      "layer": 0,
+      "items": 87,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level10",
+        "roomRootID": 1572,
+        "branchID": 1662,
+        "spawnID": 1630
+      }
+    },
+    {
+      "scene": "room_2_sp",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DESTROY THE HOMING BEACON!",
+      "branch": "_room2Rep_1_Level_4",
+      "root": "_room2",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 12,
+      "mission": 4,
+      "step": 3,
+      "layer": 0,
+      "items": 109,
+      "enemies": 18,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroy/DESTROY",
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level11",
+        "roomRootID": 5880,
+        "branchID": 1912,
+        "spawnID": 3698
+      }
+    },
+    {
+      "scene": "room_2_sp",
+      "team": "Separatist",
+      "gate": "BUILD",
+      "title": "REPAIR THE HOMING BEACON!",
+      "branch": "_room2Sep_1_Level_4",
+      "root": "_room2",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 12,
+      "mission": 4,
+      "step": 1,
+      "layer": 0,
+      "items": 107,
+      "enemies": 16,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level11",
+        "roomRootID": 5880,
+        "branchID": 15553,
+        "spawnID": 9771
+      }
+    },
+    {
+      "scene": "room_3_sp",
+      "team": "Separatist",
+      "gate": "BUILD",
+      "title": "REPAIR THE HOMING BEACON!",
+      "branch": "_room3Sep_level4",
+      "root": "_room3",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 11,
+      "mission": 4,
+      "step": 2,
+      "layer": 0,
+      "items": 87,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level10",
+        "roomRootID": 1572,
+        "branchID": 1422,
+        "spawnID": 1430
+      }
+    },
+    {
+      "scene": "room_1_sp",
+      "team": "Separatist",
+      "gate": "BUILD",
+      "title": "REPAIR THE HOMING BEACON!",
+      "branch": "_room1Sep_1_level_4",
+      "root": "_room1",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 10,
+      "mission": 4,
+      "step": 3,
+      "layer": 0,
+      "items": 141,
+      "enemies": 15,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjBuild/BUILD",
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level9",
+        "roomRootID": 3827,
+        "branchID": 6219,
+        "spawnID": 8159
+      }
+    },
+    {
+      "scene": "room_12_pl",
+      "team": "Republic",
+      "gate": "KILL_EM_ALL",
+      "title": "ELIMINATE THE SEPARATIST ARMY!",
+      "branch": "_room12Rep_Level5",
+      "root": "_room12",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 13,
+      "mission": 5,
+      "step": 1,
+      "layer": 0,
+      "items": 215,
+      "enemies": 20,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level12",
+        "roomRootID": 17952,
+        "branchID": 4953,
+        "spawnID": 4349
+      }
+    },
+    {
+      "scene": "room_21_pl",
+      "team": "Republic",
+      "gate": "KILL_EM_ALL",
+      "title": "ELIMINATE THE SEPARATIST ARMY!",
+      "branch": "_room21Rep_level5",
+      "root": "_room21",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 14,
+      "mission": 5,
+      "step": 2,
+      "layer": 0,
+      "items": 91,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level13",
+        "roomRootID": 1715,
+        "branchID": 3469,
+        "spawnID": 3479
+      }
+    },
+    {
+      "scene": "room_14_pl",
+      "team": "Republic",
+      "gate": "KILL_EM_ALL",
+      "title": "ELIMINATE THE SEPARATIST ARMY!",
+      "branch": "_room14Rep_Level5",
+      "root": "_room14",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 15,
+      "mission": 5,
+      "step": 3,
+      "layer": 0,
+      "items": 162,
+      "enemies": 23,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroyAllEnemies/KILLEM_ALL"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level14",
+        "roomRootID": 6434,
+        "branchID": 1890,
+        "spawnID": 4244
+      }
+    },
+    {
+      "scene": "room_14_pl",
+      "team": "Separatist",
+      "gate": "KILL_EM_ALL",
+      "title": "DEFEAT THE REPUBLIC ARMY!",
+      "branch": "_room14Sep_Level5",
+      "root": "_room14",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 15,
+      "mission": 5,
+      "step": 1,
+      "layer": 0,
+      "items": 160,
+      "enemies": 23,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level14",
+        "roomRootID": 6434,
+        "branchID": 17032,
+        "spawnID": 11489
+      }
+    },
+    {
+      "scene": "room_21_pl",
+      "team": "Separatist",
+      "gate": "KILL_EM_ALL",
+      "title": "DEFEAT THE REPUBLIC ARMY!",
+      "branch": "_room21Sep_level5",
+      "root": "_room21",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 14,
+      "mission": 5,
+      "step": 2,
+      "layer": 0,
+      "items": 91,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level13",
+        "roomRootID": 1715,
+        "branchID": 3562,
+        "spawnID": 3526
+      }
+    },
+    {
+      "scene": "room_12_pl",
+      "team": "Separatist",
+      "gate": "KILL_EM_ALL",
+      "title": "DEFEAT THE REPUBLIC ARMY!",
+      "branch": "_room12Sep_Level5",
+      "root": "_room12",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 13,
+      "mission": 5,
+      "step": 3,
+      "layer": 0,
+      "items": 217,
+      "enemies": 20,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroyAllEnemies/KILLEM_ALL"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level12",
+        "roomRootID": 17952,
+        "branchID": 8506,
+        "spawnID": 2901
+      }
+    },
+    {
+      "scene": "room_11_sp",
+      "team": "Republic",
+      "gate": "KILL_EM_ALL",
+      "title": "DEFEAT ALL THE DROIDS!",
+      "branch": "_room11Rep_level6",
+      "root": "_room11",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 17,
+      "mission": 6,
+      "step": 1,
+      "layer": 0,
+      "items": 136,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level16",
+        "roomRootID": 2448,
+        "branchID": 2144,
+        "spawnID": 2151
+      }
+    },
+    {
+      "scene": "room_9_sp",
+      "team": "Republic",
+      "gate": "KILL_EM_ALL",
+      "title": "DEFEAT ALL THE DROIDS!",
+      "branch": "_room9Rep_level6",
+      "root": "_room9",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 16,
+      "mission": 6,
+      "step": 2,
+      "layer": 0,
+      "items": 231,
+      "enemies": 29,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroyAllEnemies/KILLEM_ALL",
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level15",
+        "roomRootID": 8351,
+        "branchID": 1268,
+        "spawnID": 3701
+      }
+    },
+    {
+      "scene": "room_11_sp",
+      "team": "Separatist",
+      "gate": "KILL_EM_ALL",
+      "title": "GET RID OF ALL THE CLONE TROOPERS!",
+      "branch": "_room11Sep_level6",
+      "root": "_room11",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 17,
+      "mission": 6,
+      "step": 1,
+      "layer": 0,
+      "items": 136,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level16",
+        "roomRootID": 2448,
+        "branchID": 3064,
+        "spawnID": 3071
+      }
+    },
+    {
+      "scene": "room_9_sp",
+      "team": "Separatist",
+      "gate": "KILL_EM_ALL",
+      "title": "GET RID OF ALL THE CLONE TROOPERS!",
+      "branch": "_room9Sep_level6",
+      "root": "_room9",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 16,
+      "mission": 6,
+      "step": 2,
+      "layer": 0,
+      "items": 231,
+      "enemies": 29,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroyAllEnemies/KILLEM_ALL",
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level15",
+        "roomRootID": 8351,
+        "branchID": 21373,
+        "spawnID": 14724
+      }
+    },
+    {
+      "scene": "room_23_sp",
+      "team": "Republic",
+      "gate": "BUILD",
+      "title": "REACTIVATE THE AMPLIFIER!",
+      "branch": "_room23Rep_level7",
+      "root": "_room23",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 18,
+      "mission": 7,
+      "step": 1,
+      "layer": 0,
+      "items": 126,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level17",
+        "roomRootID": 2583,
+        "branchID": 3932,
+        "spawnID": 3940
+      }
+    },
+    {
+      "scene": "room_5_sp",
+      "team": "Republic",
+      "gate": "BUILD",
+      "title": "REACTIVATE THE AMPLIFIER!",
+      "branch": "_room5Rep_level7",
+      "root": "_room5",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 19,
+      "mission": 7,
+      "step": 2,
+      "layer": 0,
+      "items": 201,
+      "enemies": 24,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjBuild/BUILD",
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level18",
+        "roomRootID": 17096,
+        "branchID": 5681,
+        "spawnID": 17838
+      }
+    },
+    {
+      "scene": "room_23_sp",
+      "team": "Separatist",
+      "gate": "DESTROY",
+      "title": "DEACTIVATE THE AMPLIFIER!",
+      "branch": "_room23Sep_level7",
+      "root": "_room23",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 18,
+      "mission": 7,
+      "step": 1,
+      "layer": 0,
+      "items": 126,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level17",
+        "roomRootID": 2583,
+        "branchID": 5432,
+        "spawnID": 5440
+      }
+    },
+    {
+      "scene": "room_5_sp",
+      "team": "Separatist",
+      "gate": "DESTROY",
+      "title": "DEACTIVATE THE AMPLIFIER!",
+      "branch": "_room5Sep_level7",
+      "root": "_room5",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 19,
+      "mission": 7,
+      "step": 2,
+      "layer": 0,
+      "items": 201,
+      "enemies": 24,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroyMultiple/DESTROY",
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level18",
+        "roomRootID": 17096,
+        "branchID": 2526,
+        "spawnID": 5054
+      }
+    },
+    {
+      "scene": "room_8_sp",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "TURN OFF THAT RACKET!",
+      "branch": "_room8Rep_Level_8",
+      "root": "_room8",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 5,
+      "mission": 8,
+      "step": 1,
+      "layer": 1,
+      "items": 225,
+      "enemies": 32,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level4",
+        "roomRootID": 8904,
+        "branchID": 5458,
+        "spawnID": 20210
+      }
+    },
+    {
+      "scene": "room_3_sp",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "TURN OFF THAT RACKET!",
+      "branch": "_room3Rep_level8",
+      "root": "_room3",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 11,
+      "mission": 8,
+      "step": 2,
+      "layer": 1,
+      "items": 87,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level10",
+        "roomRootID": 1572,
+        "branchID": 1764,
+        "spawnID": 1771
+      }
+    },
+    {
+      "scene": "room_6_sp",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "TURN OFF THAT RACKET!",
+      "branch": "_room6Rep_Level_8",
+      "root": "_room6",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 7,
+      "mission": 8,
+      "step": 3,
+      "layer": 1,
+      "items": 133,
+      "enemies": 18,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroyMultiple/DESTROY",
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level6",
+        "roomRootID": 13058,
+        "branchID": 760,
+        "spawnID": 2883
+      }
+    },
+    {
+      "scene": "room_6_sp",
+      "team": "Separatist",
+      "gate": "BUILD",
+      "title": "RECONFIGURE THE ALTERNATOR!",
+      "branch": "_room6Sep_Level_8",
+      "root": "_room6",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 7,
+      "mission": 8,
+      "step": 1,
+      "layer": 1,
+      "items": 131,
+      "enemies": 22,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level6",
+        "roomRootID": 13058,
+        "branchID": 7505,
+        "spawnID": 1400
+      }
+    },
+    {
+      "scene": "room_3_sp",
+      "team": "Separatist",
+      "gate": "BUILD",
+      "title": "RECONFIGURE THE ALTERNATOR!",
+      "branch": "_room3Sep_level8",
+      "root": "_room3",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 11,
+      "mission": 8,
+      "step": 2,
+      "layer": 1,
+      "items": 87,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level10",
+        "roomRootID": 1572,
+        "branchID": 1938,
+        "spawnID": 1946
+      }
+    },
+    {
+      "scene": "room_8_sp",
+      "team": "Separatist",
+      "gate": "BUILD",
+      "title": "RECONFIGURE THE ALTERNATOR!",
+      "branch": "_room8Sep_Level_8",
+      "root": "_room8",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 5,
+      "mission": 8,
+      "step": 3,
+      "layer": 1,
+      "items": 232,
+      "enemies": 32,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjBuild/BUILD",
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level4",
+        "roomRootID": 8904,
+        "branchID": 23889,
+        "spawnID": 18432
+      }
+    },
+    {
+      "scene": "room_14_pl",
+      "team": "Republic",
+      "gate": "BUILD",
+      "title": "REPAIR THE SIGNAL EMITTER!",
+      "branch": "_room14Rep_Level9",
+      "root": "_room14",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 15,
+      "mission": 9,
+      "step": 1,
+      "layer": 1,
+      "items": 160,
+      "enemies": 27,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level14",
+        "roomRootID": 6434,
+        "branchID": 1902,
+        "spawnID": 14466
+      }
+    },
+    {
+      "scene": "room_19_pl",
+      "team": "Republic",
+      "gate": "BUILD",
+      "title": "REPAIR THE SIGNAL EMITTER!",
+      "branch": "_room19Rep_Level9",
+      "root": "_room19",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 8,
+      "mission": 9,
+      "step": 2,
+      "layer": 1,
+      "items": 158,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level7",
+        "roomRootID": 2877,
+        "branchID": 3031,
+        "spawnID": 3040
+      }
+    },
+    {
+      "scene": "room_13_pl",
+      "team": "Republic",
+      "gate": "BUILD",
+      "title": "REPAIR THE SIGNAL EMITTER!",
+      "branch": "_room13Rep_level9",
+      "root": "_room13",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 20,
+      "mission": 9,
+      "step": 3,
+      "layer": 0,
+      "items": 144,
+      "enemies": 22,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjBuild/BUILD"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level19",
+        "roomRootID": 6045,
+        "branchID": 2558,
+        "spawnID": 4262
+      }
+    },
+    {
+      "scene": "room_13_pl",
+      "team": "Separatist",
+      "gate": "DESTROY",
+      "title": "ELIMINATE THE FAKE SIGNAL!",
+      "branch": "_room13Sep_level9",
+      "root": "_room13",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 20,
+      "mission": 9,
+      "step": 1,
+      "layer": 0,
+      "items": 144,
+      "enemies": 22,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level19",
+        "roomRootID": 6045,
+        "branchID": 15425,
+        "spawnID": 10017
+      }
+    },
+    {
+      "scene": "room_19_pl",
+      "team": "Separatist",
+      "gate": "DESTROY",
+      "title": "ELIMINATE THE FAKE SIGNAL!",
+      "branch": "_room19Sep_Level9",
+      "root": "_room19",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 8,
+      "mission": 9,
+      "step": 2,
+      "layer": 1,
+      "items": 158,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level7",
+        "roomRootID": 2877,
+        "branchID": 6412,
+        "spawnID": 5739
+      }
+    },
+    {
+      "scene": "room_14_pl",
+      "team": "Separatist",
+      "gate": "DESTROY",
+      "title": "ELIMINATE THE FAKE SIGNAL!",
+      "branch": "_room14Sep_Level9",
+      "root": "_room14",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 15,
+      "mission": 9,
+      "step": 3,
+      "layer": 1,
+      "items": 160,
+      "enemies": 27,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroyMultiple/DESTROY"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level14",
+        "roomRootID": 6434,
+        "branchID": 17030,
+        "spawnID": 13914
+      }
+    },
+    {
+      "scene": "room_17_pl",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DESTROY THE SEPARATIST NODE!",
+      "branch": "_room17Rep_level_10",
+      "root": "_room17",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 21,
+      "mission": 10,
+      "step": 1,
+      "layer": 0,
+      "items": 141,
+      "enemies": 24,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level20",
+        "roomRootID": 7528,
+        "branchID": 8702,
+        "spawnID": 2909
+      }
+    },
+    {
+      "scene": "room_20_pl",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DESTROY THE SEPARATIST NODE!",
+      "branch": "_room20Rep_level_10",
+      "root": "_room20",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 22,
+      "mission": 10,
+      "step": 2,
+      "layer": 0,
+      "items": 155,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level21",
+        "roomRootID": 2254,
+        "branchID": 3565,
+        "spawnID": 3573
+      }
+    },
+    {
+      "scene": "room_18_pl",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DESTROY THE SEPARATIST NODE!",
+      "branch": "_room18Rep_level_10",
+      "root": "_room18",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 24,
+      "mission": 10,
+      "step": 3,
+      "layer": 2,
+      "items": 81,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level23",
+        "roomRootID": 2088,
+        "branchID": 999,
+        "spawnID": 6853
+      }
+    },
+    {
+      "scene": "room_16_pl",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DESTROY THE SEPARATIST NODE!",
+      "branch": "_room16Rep_level_10",
+      "root": "_room16",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 23,
+      "mission": 10,
+      "step": 4,
+      "layer": 0,
+      "items": 128,
+      "enemies": 24,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroy/DESTROY"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level22",
+        "roomRootID": 6858,
+        "branchID": 1803,
+        "spawnID": 4575
+      }
+    },
+    {
+      "scene": "room_16_pl",
+      "team": "Separatist",
+      "gate": "DESTROY",
+      "title": "DEACTIVATE THE REPUBLIC NODE!",
+      "branch": "_room16Sep_level_10",
+      "root": "_room16",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 23,
+      "mission": 10,
+      "step": 1,
+      "layer": 0,
+      "items": 121,
+      "enemies": 24,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level22",
+        "roomRootID": 6858,
+        "branchID": 17315,
+        "spawnID": 12243
+      }
+    },
+    {
+      "scene": "room_18_pl",
+      "team": "Separatist",
+      "gate": "DESTROY",
+      "title": "DEACTIVATE THE REPUBLIC NODE!",
+      "branch": "_room18Sep_level_10",
+      "root": "_room18",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 24,
+      "mission": 10,
+      "step": 2,
+      "layer": 2,
+      "items": 81,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level23",
+        "roomRootID": 2088,
+        "branchID": 7847,
+        "spawnID": 6601
+      }
+    },
+    {
+      "scene": "room_20_pl",
+      "team": "Separatist",
+      "gate": "DESTROY",
+      "title": "DEACTIVATE THE REPUBLIC NODE!",
+      "branch": "_room20Sep_level_10",
+      "root": "_room20",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 22,
+      "mission": 10,
+      "step": 3,
+      "layer": 0,
+      "items": 155,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level21",
+        "roomRootID": 2254,
+        "branchID": 4801,
+        "spawnID": 4809
+      }
+    },
+    {
+      "scene": "room_17_pl",
+      "team": "Separatist",
+      "gate": "DESTROY",
+      "title": "DEACTIVATE THE REPUBLIC NODE!",
+      "branch": "_room17Sep_level_10",
+      "root": "_room17",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 21,
+      "mission": 10,
+      "step": 4,
+      "layer": 0,
+      "items": 149,
+      "enemies": 25,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroy/DESTROY"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level20",
+        "roomRootID": 7528,
+        "branchID": 17041,
+        "spawnID": 19586
+      }
+    },
+    {
+      "scene": "room_13_pl",
+      "team": "Republic",
+      "gate": "BUILD",
+      "title": "FIND AND REPAIR THE ATTACK GUNSHIP!",
+      "branch": "_room13Rep_level_11",
+      "root": "_room13",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 20,
+      "mission": 11,
+      "step": 1,
+      "layer": 1,
+      "items": 144,
+      "enemies": 19,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level19",
+        "roomRootID": 6045,
+        "branchID": 2557,
+        "spawnID": 13070
+      }
+    },
+    {
+      "scene": "room_18_pl",
+      "team": "Republic",
+      "gate": "BUILD",
+      "title": "FIND AND REPAIR THE ATTACK GUNSHIP!",
+      "branch": "_room18Rep_level_11",
+      "root": "_room18",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 24,
+      "mission": 11,
+      "step": 2,
+      "layer": 0,
+      "items": 81,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level23",
+        "roomRootID": 2088,
+        "branchID": 997,
+        "spawnID": 974
+      }
+    },
+    {
+      "scene": "room_15_pl",
+      "team": "Republic",
+      "gate": "BUILD",
+      "title": "FIND AND REPAIR THE ATTACK GUNSHIP!",
+      "branch": "_room15Rep_level11",
+      "root": "_room15",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 9,
+      "mission": 11,
+      "step": 3,
+      "layer": 1,
+      "items": 130,
+      "enemies": 24,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjBuild/BUILD"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level8",
+        "roomRootID": 2812,
+        "branchID": 1709,
+        "spawnID": 3343
+      }
+    },
+    {
+      "scene": "room_15_pl",
+      "team": "Separatist",
+      "gate": "BUILD",
+      "title": "FIND AND REPAIR THE SEPARATIST SHUTTLE!",
+      "branch": "_room15Sep_level11",
+      "root": "_room15",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 9,
+      "mission": 11,
+      "step": 1,
+      "layer": 1,
+      "items": 130,
+      "enemies": 22,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level8",
+        "roomRootID": 2812,
+        "branchID": 10573,
+        "spawnID": 10162
+      }
+    },
+    {
+      "scene": "room_18_pl",
+      "team": "Separatist",
+      "gate": "BUILD",
+      "title": "FIND AND REPAIR THE SEPARATIST SHUTTLE!",
+      "branch": "_room18Sep_level_11",
+      "root": "_room18",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 24,
+      "mission": 11,
+      "step": 2,
+      "layer": 0,
+      "items": 89,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level23",
+        "roomRootID": 2088,
+        "branchID": 7851,
+        "spawnID": 7985
+      }
+    },
+    {
+      "scene": "room_13_pl",
+      "team": "Separatist",
+      "gate": "BUILD",
+      "title": "FIND AND REPAIR THE SEPARATIST SHUTTLE!",
+      "branch": "_room13Sep_level_11",
+      "root": "_room13",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 20,
+      "mission": 11,
+      "step": 3,
+      "layer": 1,
+      "items": 144,
+      "enemies": 22,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjBuild/BUILD"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level19",
+        "roomRootID": 6045,
+        "branchID": 15426,
+        "spawnID": 12930
+      }
+    },
+    {
+      "scene": "room_19_pl",
+      "team": "Republic",
+      "gate": "KILL_EM_ALL",
+      "title": "ELIMINATE ALL THE DROIDS!",
+      "branch": "_room19Rep_Level12",
+      "root": "_room19",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 8,
+      "mission": 12,
+      "step": 1,
+      "layer": 2,
+      "items": 158,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level7",
+        "roomRootID": 2877,
+        "branchID": 6093,
+        "spawnID": 6519
+      }
+    },
+    {
+      "scene": "room_21_pl",
+      "team": "Republic",
+      "gate": "KILL_EM_ALL",
+      "title": "ELIMINATE ALL THE DROIDS!",
+      "branch": "_room21Rep_level12",
+      "root": "_room21",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 14,
+      "mission": 12,
+      "step": 2,
+      "layer": 1,
+      "items": 91,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level13",
+        "roomRootID": 1715,
+        "branchID": 3470,
+        "spawnID": 3247
+      }
+    },
+    {
+      "scene": "room_17_pl",
+      "team": "Republic",
+      "gate": "KILL_EM_ALL",
+      "title": "ELIMINATE ALL THE DROIDS!",
+      "branch": "_room17Rep_level_12",
+      "root": "_room17",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 21,
+      "mission": 12,
+      "step": 3,
+      "layer": 1,
+      "items": 141,
+      "enemies": 30,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroyAllEnemies/KILLEM_ALL"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level20",
+        "roomRootID": 7528,
+        "branchID": 8703,
+        "spawnID": 17739
+      }
+    },
+    {
+      "scene": "room_21_pl",
+      "team": "Separatist",
+      "gate": "KILL_EM_ALL",
+      "title": "GET RID OF ALL THE TROOPERS!",
+      "branch": "_room21Sep_level12",
+      "root": "_room21",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 14,
+      "mission": 12,
+      "step": 1,
+      "layer": 1,
+      "items": 91,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level13",
+        "roomRootID": 1715,
+        "branchID": 3561,
+        "spawnID": 4367
+      }
+    },
+    {
+      "scene": "room_19_pl",
+      "team": "Separatist",
+      "gate": "KILL_EM_ALL",
+      "title": "GET RID OF ALL THE TROOPERS!",
+      "branch": "_room19Sep_Level12",
+      "root": "_room19",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 8,
+      "mission": 12,
+      "step": 2,
+      "layer": 2,
+      "items": 158,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level7",
+        "roomRootID": 2877,
+        "branchID": 6411,
+        "spawnID": 5969
+      }
+    },
+    {
+      "scene": "room_17_pl",
+      "team": "Separatist",
+      "gate": "KILL_EM_ALL",
+      "title": "GET RID OF ALL THE TROOPERS!",
+      "branch": "_room17Sep_level_12",
+      "root": "_room17",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 21,
+      "mission": 12,
+      "step": 3,
+      "layer": 1,
+      "items": 142,
+      "enemies": 30,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroyAllEnemies/KILLEM_ALL"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level20",
+        "roomRootID": 7528,
+        "branchID": 17042,
+        "spawnID": 16159
+      }
+    },
+    {
+      "scene": "room_2_sp",
+      "team": "Republic",
+      "gate": "KILL_EM_ALL",
+      "title": "DEFEAT ALL THE DROIDS AND TAKE THE SHIP!",
+      "branch": "_room2Rep_1_Level_13",
+      "root": "_room2",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 12,
+      "mission": 13,
+      "step": 1,
+      "layer": 1,
+      "items": 103,
+      "enemies": 23,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level11",
+        "roomRootID": 5880,
+        "branchID": 1913,
+        "spawnID": 12894
+      }
+    },
+    {
+      "scene": "room_4_sp",
+      "team": "Republic",
+      "gate": "KILL_EM_ALL",
+      "title": "DEFEAT ALL THE DROIDS AND TAKE THE SHIP!",
+      "branch": "_room4Rep_Level_13",
+      "root": "_room4",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 6,
+      "mission": 13,
+      "step": 2,
+      "layer": 1,
+      "items": 122,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level5",
+        "roomRootID": 1332,
+        "branchID": 3748,
+        "spawnID": 4968
+      }
+    },
+    {
+      "scene": "room_9_sp",
+      "team": "Republic",
+      "gate": "KILL_EM_ALL",
+      "title": "DEFEAT ALL THE DROIDS AND TAKE THE SHIP!",
+      "branch": "_room9Rep_level_13",
+      "root": "_room9",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 16,
+      "mission": 13,
+      "step": 3,
+      "layer": 1,
+      "items": 234,
+      "enemies": 28,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroyAllEnemies/KILLEM_ALL",
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level15",
+        "roomRootID": 8351,
+        "branchID": 1266,
+        "spawnID": 19001
+      }
+    },
+    {
+      "scene": "room_9_sp",
+      "team": "Separatist",
+      "gate": "KILL_EM_ALL",
+      "title": "DEFEAT ALL THE TROOPERS!",
+      "branch": "_room9Sep_level_13",
+      "root": "_room9",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 16,
+      "mission": 13,
+      "step": 1,
+      "layer": 1,
+      "items": 231,
+      "enemies": 29,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level15",
+        "roomRootID": 8351,
+        "branchID": 22685,
+        "spawnID": 17510
+      }
+    },
+    {
+      "scene": "room_4_sp",
+      "team": "Separatist",
+      "gate": "KILL_EM_ALL",
+      "title": "DEFEAT ALL THE TROOPERS!",
+      "branch": "_room4Sep_Level_13",
+      "root": "_room4",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 6,
+      "mission": 13,
+      "step": 2,
+      "layer": 1,
+      "items": 122,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level5",
+        "roomRootID": 1332,
+        "branchID": 5157,
+        "spawnID": 4568
+      }
+    },
+    {
+      "scene": "room_2_sp",
+      "team": "Separatist",
+      "gate": "KILL_EM_ALL",
+      "title": "DEFEAT ALL THE TROOPERS!",
+      "branch": "_room2Sep_1_Level_13",
+      "root": "_room2",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 12,
+      "mission": 13,
+      "step": 3,
+      "layer": 1,
+      "items": 109,
+      "enemies": 25,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroyAllEnemies/KILLEM_ALL",
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level11",
+        "roomRootID": 5880,
+        "branchID": 15551,
+        "spawnID": 12333
+      }
+    },
+    {
+      "scene": "room_16_pl",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DESTROY THE SEPARATIST FREQUENCY FILTERS!",
+      "branch": "_room16Rep_level_14",
+      "root": "_room16",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 23,
+      "mission": 14,
+      "step": 1,
+      "layer": 1,
+      "items": 121,
+      "enemies": 27,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level22",
+        "roomRootID": 6858,
+        "branchID": 1804,
+        "spawnID": 15331
+      }
+    },
+    {
+      "scene": "room_20_pl",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DESTROY THE SEPARATIST FREQUENCY FILTERS!",
+      "branch": "_room20Rep_level_14",
+      "root": "_room20",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 22,
+      "mission": 14,
+      "step": 2,
+      "layer": 1,
+      "items": 155,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level21",
+        "roomRootID": 2254,
+        "branchID": 3566,
+        "spawnID": 4701
+      }
+    },
+    {
+      "scene": "room_18_pl",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DESTROY THE SEPARATIST FREQUENCY FILTERS!",
+      "branch": "_room18Rep_level_14",
+      "root": "_room18",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 24,
+      "mission": 14,
+      "step": 3,
+      "layer": 1,
+      "items": 81,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level23",
+        "roomRootID": 2088,
+        "branchID": 998,
+        "spawnID": 1982
+      }
+    },
+    {
+      "scene": "room_12_pl",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DESTROY THE SEPARATIST FREQUENCY FILTERS!",
+      "branch": "_room12Rep_Level_14",
+      "root": "_room12",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 13,
+      "mission": 14,
+      "step": 4,
+      "layer": 1,
+      "items": 224,
+      "enemies": 25,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroy/DESTROY"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level12",
+        "roomRootID": 17952,
+        "branchID": 14810,
+        "spawnID": 4943
+      }
+    },
+    {
+      "scene": "room_12_pl",
+      "team": "Separatist",
+      "gate": "BUILD",
+      "title": "FIND AND REPAIR THE FREQUENCY FILTERS!",
+      "branch": "_room12Sep_Level_14",
+      "root": "_room12",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 13,
+      "mission": 14,
+      "step": 1,
+      "layer": 1,
+      "items": 215,
+      "enemies": 24,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level12",
+        "roomRootID": 17952,
+        "branchID": 8214,
+        "spawnID": 10159
+      }
+    },
+    {
+      "scene": "room_18_pl",
+      "team": "Separatist",
+      "gate": "BUILD",
+      "title": "FIND AND REPAIR THE FREQUENCY FILTERS!",
+      "branch": "_room18Sep_level_14",
+      "root": "_room18",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 24,
+      "mission": 14,
+      "step": 2,
+      "layer": 1,
+      "items": 81,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level23",
+        "roomRootID": 2088,
+        "branchID": 7849,
+        "spawnID": 4814
+      }
+    },
+    {
+      "scene": "room_20_pl",
+      "team": "Separatist",
+      "gate": "BUILD",
+      "title": "FIND AND REPAIR THE FREQUENCY FILTERS!",
+      "branch": "_room20Sep_level_14",
+      "root": "_room20",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 22,
+      "mission": 14,
+      "step": 3,
+      "layer": 1,
+      "items": 155,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level21",
+        "roomRootID": 2254,
+        "branchID": 4802,
+        "spawnID": 4325
+      }
+    },
+    {
+      "scene": "room_16_pl",
+      "team": "Separatist",
+      "gate": "BUILD",
+      "title": "FIND AND REPAIR THE FREQUENCY FILTERS!",
+      "branch": "_room16Sep_level_14",
+      "root": "_room16",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 23,
+      "mission": 14,
+      "step": 4,
+      "layer": 1,
+      "items": 124,
+      "enemies": 26,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjBuild/BUILD"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level22",
+        "roomRootID": 6858,
+        "branchID": 17314,
+        "spawnID": 14355
+      }
+    },
+    {
+      "scene": "room_7_sp",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DEACTIVATE THE TARGETING COMPUTER!",
+      "branch": "_room7Rep_level15",
+      "root": "_room7",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 25,
+      "mission": 15,
+      "step": 1,
+      "layer": 0,
+      "items": 299,
+      "enemies": 42,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level24",
+        "roomRootID": 6090,
+        "branchID": 8702,
+        "spawnID": 11912
+      }
+    },
+    {
+      "scene": "room_11_sp",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DEACTIVATE THE TARGETING COMPUTER!",
+      "branch": "_room11Rep_level15",
+      "root": "_room11",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 17,
+      "mission": 15,
+      "step": 2,
+      "layer": 1,
+      "items": 136,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level16",
+        "roomRootID": 2448,
+        "branchID": 4423,
+        "spawnID": 4416
+      }
+    },
+    {
+      "scene": "room_5_sp",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DEACTIVATE THE TARGETING COMPUTER!",
+      "branch": "_room5Rep_level_15",
+      "root": "_room5",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 19,
+      "mission": 15,
+      "step": 3,
+      "layer": 1,
+      "items": 204,
+      "enemies": 28,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level18",
+        "roomRootID": 17096,
+        "branchID": 7989,
+        "spawnID": 7284
+      }
+    },
+    {
+      "scene": "room_23_sp",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DEACTIVATE THE TARGETING COMPUTER!",
+      "branch": "_room23Rep_level_15",
+      "root": "_room23",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 18,
+      "mission": 15,
+      "step": 4,
+      "layer": 1,
+      "items": 126,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level17",
+        "roomRootID": 2583,
+        "branchID": 3933,
+        "spawnID": 5226
+      }
+    },
+    {
+      "scene": "room_10_sp",
+      "team": "Republic",
+      "gate": "DESTROY",
+      "title": "DEACTIVATE THE TARGETING COMPUTER!",
+      "branch": "_room10Rep_level15",
+      "root": "_room10",
+      "spawn": "EntitySpawnPointRepublic",
+      "buildIndex": 26,
+      "mission": 15,
+      "step": 5,
+      "layer": 0,
+      "items": 361,
+      "enemies": 36,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroy/DESTROY",
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level25",
+        "roomRootID": 5074,
+        "branchID": 17939,
+        "spawnID": 19110
+      }
+    },
+    {
+      "scene": "room_10_sp",
+      "team": "Separatist",
+      "gate": "DESTROY",
+      "title": "DESTROY THE LASER CANNONS!",
+      "branch": "_room10Sep_level15",
+      "root": "_room10",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 26,
+      "mission": 15,
+      "step": 1,
+      "layer": 0,
+      "items": 356,
+      "enemies": 36,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level25",
+        "roomRootID": 5074,
+        "branchID": 11402,
+        "spawnID": 16706
+      }
+    },
+    {
+      "scene": "room_23_sp",
+      "team": "Separatist",
+      "gate": "DESTROY",
+      "title": "DESTROY THE LASER CANNONS!",
+      "branch": "_room23Sep_level_15",
+      "root": "_room23",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 18,
+      "mission": 15,
+      "step": 2,
+      "layer": 1,
+      "items": 126,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level17",
+        "roomRootID": 2583,
+        "branchID": 5433,
+        "spawnID": 5011
+      }
+    },
+    {
+      "scene": "room_5_sp",
+      "team": "Separatist",
+      "gate": "DESTROY",
+      "title": "DESTROY THE LASER CANNONS!",
+      "branch": "_room5Sep_level_15",
+      "root": "_room5",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 19,
+      "mission": 15,
+      "step": 3,
+      "layer": 1,
+      "items": 204,
+      "enemies": 30,
+      "spawnCount": 1,
+      "objectives": [
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level18",
+        "roomRootID": 17096,
+        "branchID": 11624,
+        "spawnID": 9686
+      }
+    },
+    {
+      "scene": "room_11_sp",
+      "team": "Separatist",
+      "gate": "DESTROY",
+      "title": "DESTROY THE LASER CANNONS!",
+      "branch": "_room11Sep_level15",
+      "root": "_room11",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 17,
+      "mission": 15,
+      "step": 4,
+      "layer": 1,
+      "items": 136,
+      "enemies": 0,
+      "spawnCount": 1,
+      "objectives": [],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level16",
+        "roomRootID": 2448,
+        "branchID": 6005,
+        "spawnID": 5961
+      }
+    },
+    {
+      "scene": "room_7_sp",
+      "team": "Separatist",
+      "gate": "DESTROY",
+      "title": "DESTROY THE LASER CANNONS!",
+      "branch": "_room7Sep_level15",
+      "root": "_room7",
+      "spawn": "EntitySpawnPointSeparatist",
+      "buildIndex": 25,
+      "mission": 15,
+      "step": 5,
+      "layer": 0,
+      "items": 307,
+      "enemies": 42,
+      "spawnCount": 1,
+      "objectives": [
+        "ObjDestroy/DESTROY",
+        "TeleportToNextRoom/GO_TO_POINT"
+      ],
+      "branchActiveInitially": false,
+      "original": {
+        "file": "level24",
+        "roomRootID": 6090,
+        "branchID": 11152,
+        "spawnID": 1218
+      }
+    }
+  ]
+}

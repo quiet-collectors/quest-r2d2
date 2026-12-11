@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import uuid
 
 
 METHOD = """
@@ -39,6 +40,18 @@ def main(args):
     scratch.mkdir(parents=True, exist_ok=False)
     game = scratch / "player"
     shutil.copytree(args.player.resolve().parent, game)
+    if args.matrix:
+        # Isolate application preferences and LocalLow even if a future component
+        # queries the profile during scene deserialization.
+        data_dir = game / (args.player.stem + "_Data")
+        product = ("Matrix" + uuid.uuid4().hex)[:len("The Quest for R2-D2")].encode()
+        for path in (data_dir / "app.info", data_dir / "globalgamemanagers"):
+            content = path.read_bytes()
+            for old, new in ((b"The Quest for R2-D2", product), (b"Quest R2D2 Restoration", b"Quest R2D2 Integration")):
+                if len(old) != len(new) or content.count(old) != 1:
+                    raise ValueError("Unexpected diagnostic product identity")
+                content = content.replace(old, new)
+            path.write_bytes(content)
     assembly = "Assembly-CSharp.dll"
     response, = (project / "Library/Bee/artifacts").glob("*P.dag/Assembly-CSharp.rsp")
     text = response.read_text(encoding="utf-8-sig")
@@ -61,6 +74,10 @@ def main(args):
         if text.count(relative_mesh) != 1:
             raise ValueError("MeshCombineUtility was not found in the Player response file")
         text = text.replace(relative_mesh, restored.as_posix())
+    if args.matrix:
+        method = Path(__file__).with_name("mission_matrix.cs.txt").read_text(encoding="utf-8")
+        invoke = "InspectMissionMatrix()"
+        prefix, success = "[Matrix", "[Matrix] PASS"
     master = master.replace(start, method + "\n\t" + start +
         '\n        if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-questProbeRoom") >= 0)' +
         '\n        { StartCoroutine(' + invoke + '); return; }')
@@ -72,7 +89,7 @@ def main(args):
                         "@" + str(response) + "2"], cwd=project, stdout=stream, stderr=subprocess.STDOUT, check=True)
     shutil.copyfile(scratch / assembly, game / (args.player.stem + "_Data") / "Managed" / assembly)
     result = subprocess.run([str(game / args.player.name), "-batchmode", "-nographics", "-questProbeRoom",
-                             "-logFile", str(scratch / "probe.log")], cwd=game, timeout=100)
+                             "-logFile", str(scratch / "probe.log")], cwd=game, timeout=360 if args.matrix else 100)
     log = (scratch / "probe.log").read_text(encoding="utf-8", errors="replace")
     for line in log.splitlines():
         if line.startswith(prefix) or "Exception:" in line:
@@ -87,4 +104,5 @@ if __name__ == "__main__":
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--room", default="room_8_sp")
     p.add_argument("--mesh", action="store_true", help="Verify original lobby triangle-strip combination in a headless copy.")
+    p.add_argument("--matrix", action="store_true", help="Load all campaign rooms and inspect both sides' authored variants.")
     main(p.parse_args())

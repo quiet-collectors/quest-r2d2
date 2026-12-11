@@ -2,9 +2,11 @@
 
 **Stage 1 accepted on 11 December 2026.** The installed Flashpoint game passed three independent cold starts, including one after rollback and reinstallation. The player then won mission 1 while disconnected, returned to the lobby and entered mission 2. The Unity log contains the victory, score, lobby load and second level start. [Acceptance evidence](evidence/2026-12-11/offline-acceptance/assessment.json)
 
-The original Flashpoint game is the reference for Stage 2, which recovers an editable Unity project and a standalone Windows build with local saves. Verification applies to the tested Windows machine and normal play of missions 1 and 2. Cross-session saves, other missions and additional modes remain unverified.
+**Windows Player 11 is available.** Extract the whole ZIP and start `QuestForR2D2.exe`. The Unity 6000.3.30f1 project contains all 27 original scenes, recovered scripts and local campaign persistence. On Intel Iris Xe, the ordinary player entered mission 1 as Anakin, used the built-in `WINNOW` to exercise victory and Next, returned to the grid and started mission 2. The preceding Player 10 independently showed Asajj's score in the briefing after a full restart. [Download the Windows build](releases/windows/QuestForR2D2-Windows-x64.zip) · [Editable project](unity-project) · [Verification and remaining coverage](docs/STATUS.md)
 
 Read `AGENTS.md`, `docs/STATUS.md` and `docs/SESSION_HANDOFF.md` before continuing. Original research is preserved under `evidence/original-handoff/`; statements there are historical observations or hypotheses, not current runtime verification.
+
+The [Windows port](docs/MODERN_WINDOWS.md) targets Unity 6000.3.30f1. The recovered project includes the game's 27 scenes in build order, its editable gameplay scripts and a local campaign store. The original Flashpoint game and the modern project have separate acceptance records.
 
 The baseline was reproduced on 2026-12-11 in Flashpoint 14.0.3. First-chance capture identified a native null read inside `dxilconv.dll` on the D3D9On12 graphics path during camera movement, before the mission briefing callback. Normal crash reporting pointed at Mono instead. On the tested Intel Iris Xe system, a dedicated browser host with an app-local x86 dgVoodoo D3D9 → D3D11 renderer avoids that failure. No system libraries, graphics driver, game bundle, backend responses or Unity runtime files are replaced. The ordinary game card uses the new host; all other game rows remain unchanged.
 

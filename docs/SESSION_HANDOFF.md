@@ -4,6 +4,8 @@ Stage 1 is accepted. Three independent cold starts, clean reinstallation, both s
 
 ## Modern Windows project
 
+The current release is Player 11. The LFS ZIP is `releases/windows/QuestForR2D2-Windows-x64.zip` (84,725,955 bytes, SHA-256 `3c2b3b2009084d2d77de2aff536c7d2ca475b5a2b50812a0f367f10452b329d2`). The workspace Windows download path names the same local file. The editable source archive under `outputs/Проект-Unity` contains 33,756 verified members, represents project commit `0899cbd84179428418a690a7f2e4fb26d7febbb2`, and has SHA-256 `0e88edd9eb147358f699f6261b79f793574dead8ce78b573e03161c3757da344`. Use these values when refreshing either archive. The ordinary GUI win used `WINNOW`, reached Next and then mission 2. The isolated objective/reload test used a diagnostic assembly in a separate profile. Remaining work includes the fully disconnected standalone route, longer gameplay coverage, and the logged cosmetic texture exception. [Windows package](../releases/windows/README.md) · [Source receipt](../evidence/2026-12-11/stage2-player/source-archive-0899cbd.json) · [Current checks](STATUS.md)
+
 The stage 2 checkout is `unity-project`, targeting Unity 6000.3.30f1 revision `2fdaaa454674`. The modern Windows build command and player acceptance route are in [MODERN_WINDOWS](MODERN_WINDOWS.md). The editor and Windows Mono player modules have been obtained from the archive digest in `manifests/recovery/editor.json`. The current user's official licensing client lists Unity Personal and editor/headless entitlements. Real player verification requires the executable, surrounding data and a win followed by a full restart and campaign reload.
 
 ## Windows build workspace

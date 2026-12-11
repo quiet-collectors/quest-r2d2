@@ -4,6 +4,12 @@
 
 ## Modern Windows port
 
+**Current release — Player 11.** In the normal Intel Iris Xe GUI, Anakin's first mission reached the original victory screen with the game's `WINNOW` command, score 1,933, an enabled Next button, a return to the lobby grid and Start into mission 2. The saved XML records Anakin's win and retains Asajj's score of 60. An isolated diagnostic Windows player reached the mission 1 objective, won with 1,944, returned to the grid and reloaded the win flag and score in a second process. A network sample showed zero player TCP connections with one physical network adapter up and the three Flashpoint ports listening. Fully disconnected Player 11 gameplay and a complete manual campaign remain open. The nonfatal `WigDisabler.checkTexture` exception is present in the first GUI mission log. [Windows download](../releases/windows/README.md) · [GUI win](../evidence/2026-12-11/stage2-player/build11-anakin-win-result.png) · [Next mission](../evidence/2026-12-11/stage2-player/build11-anakin-next-room.png) · [Network observation](../evidence/2026-12-11/stage2-player/build11-runtime-network-sample.json) · [Diagnostic objective and reload](../evidence/2026-12-11/stage2-player/player11-objective-save-reload/receipt.json)
+
+### Earlier Windows checkpoints
+
+A separate isolated Windows player visited 86 configured side/room variants, covering all four characters and all 22 rooms. The diagnostic compared all 30 terminal mission objectives and their source mappings. The driver selected rooms directly. Manual completion of each campaign mission remains outside that test. [Mission matrix and test method](MISSION_MATRIX.md)
+
 The modern Windows port has recovered its 27-scene build list, 84 decodable audio clips and gameplay code. Compiling the two runtime assemblies and the build script against the official Unity 6000.3.30f1 libraries succeeded. Local profile and callback tests persisted progress across processes. Results for stage 2 are recorded in [the Windows project notes](MODERN_WINDOWS.md).
 
 The complete editable scene and resource set, the conversion tools and static checks were published to `main` in `4f62bb8`. A separate remote lookup confirmed the full commit. On the user's machine the licensed Unity Editor subsequently compiled and loaded the game, UnityScript-derived and editor assemblies. The asset audit resolved 1,012,737 local and cross-file references. The 196 originally unbound script components are listed in the [recovery manifest](../manifests/recovery/original-unbound-components.json).

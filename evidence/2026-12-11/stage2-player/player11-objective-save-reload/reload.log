@@ -1,0 +1,89 @@
+Mono path[0] = '<workspace>/work/campaign-integration-11/player/QuestForR2D2_Data/Managed'
+Mono config path = '<workspace>/work/campaign-integration-11/player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.30f1 (2fdaaa454674)
+[Subsystems] Discovering subsystems at path <workspace>/work/campaign-integration-11/player/QuestForR2D2_Data/UnitySubsystems
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Default GameObject BitMask: Entities already registered
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  2.025 seconds
+- Finished resetting the current domain, in  0.014 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
+UnloadTime: 2.700300 ms
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+Warning. Strings not loaded yet. (trying to get one)
+[CampaignTest] isolatedProduct=QuestTest8e7a44b877 mode=reload
+Loading XML file from parameter (config.xml)
+Warning. Strings not loaded yet. (trying to get one)
+Should recover texture
+Start Load Trivia (trivia.xml)
+Should load PNG: text.png
+_starWarsTextWWW.progress is 1
+Load Splash
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 2.100000 ms
+Unloading 64 unused Assets to reduce memory usage. Loaded Objects now: 2646.
+Total: 3.894000 ms (FindLiveObjects: 0.365100 ms CreateObjectMapping: 0.156100 ms MarkObjects: 3.085400 ms  DeleteObjects: 0.286200 ms)
+
+Cannot find the sound TriviaMouseOver on the array list of sounds.
+Cannot find the sound TriviaRight on the array list of sounds.
+Cannot find the sound TriviaWrong on the array list of sounds.
+[CampaignTest] splash loaded, advance to lobby
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 19.512300 ms
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+Unloading 70 unused Assets to reduce memory usage. Loaded Objects now: 15241.
+Total: 7.622600 ms (FindLiveObjects: 1.254100 ms CreateObjectMapping: 0.545600 ms MarkObjects: 5.537000 ms  DeleteObjects: 0.283900 ms)
+
+Should recover texture
+Should recover texture
+Should recover texture
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Room/Combine_0/floor_x2"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Room/Combine_0/floor_x2"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Room/Combine_0/floor_x2"
+Get Grid Status
+[CampaignTest] backendLoad=DONE_OK
+[CampaignTest] read won=True score=1944 m1=AVAILABLE m2=AVAILABLE m3=LOCKED
+[CampaignTest] PASS reload
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

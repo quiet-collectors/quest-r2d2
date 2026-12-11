@@ -1,0 +1,82 @@
+    [Serializable]
+    private class MissionInspection
+    {
+        public string scene, team, gate, title, branch, root, spawn;
+        public int buildIndex, mission, step, layer, items, enemies, spawnCount;
+        public string[] objectives;
+        public bool branchActiveInitially;
+    }
+
+    private void ReadMissionScene(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
+    {
+        try
+        {
+            if (scene.name == splash)
+            {
+                var activators = Resources.FindObjectsOfTypeAll<CharacterActivator>();
+                foreach (var actor in activators)
+                    if (actor.obiWan && actor.anakin && actor.asajj && actor.dooku)
+                    {
+                        foreach (var hero in new[] {actor.obiWan, actor.anakin, actor.asajj, actor.dooku})
+                            if (!hero.GetComponent<PlayerStateMaster>() || !hero.GetComponent<CharacterController>())
+                                throw new Exception("Missing character components: " + hero.name);
+                        Debug.Log("[Matrix actors] " + actor.obiWan.name + "|" + actor.anakin.name + "|" + actor.asajj.name + "|" + actor.dooku.name);
+                    }
+                foreach (GameObject sceneRoot in scene.GetRootGameObjects()) sceneRoot.SetActive(false);
+                return;
+            }
+            GameObject root = GameObject.FindGameObjectWithTag("RoomRoot");
+            if (!root || root.scene != scene) throw new Exception("Missing active tagged room root in " + scene.name);
+            SideActivator sides = root.GetComponent<SideActivator>();
+            foreach (bool republic in new[] {true, false})
+            {
+                var levels = republic ? Levels.RoomsRep : Levels.RoomsSep;
+                var objectives = republic ? Levels.ObjectiveRep : Levels.ObjectiveSep;
+                var flavors = republic ? sides.republicSides : sides.separatistSides;
+                for (int mission = 0; mission < levels.Length; mission++)
+                for (int step = 0; step < levels[mission].Length; step++)
+                {
+                    var room = levels[mission][step];
+                    if (room.name != scene.name) continue;
+                    GameObject flavor = flavors[room.layer];
+                    string spawnName = republic ? "EntitySpawnPointRepublic" : "EntitySpawnPointSeparatist";
+                    var record = new MissionInspection {
+                        scene = scene.name, buildIndex = scene.buildIndex, team = republic ? "Republic" : "Separatist",
+                        mission = mission + 1, step = step + 1, layer = room.layer,
+                        title = objectives[mission].title, gate = objectives[mission].type.ToString(),
+                        items = room.totalNumberOfItems, enemies = room.totalNumberOfEnemies,
+                        branch = flavor.name, root = root.name, branchActiveInitially = flavor.activeInHierarchy
+                    };
+                    foreach (Transform child in flavor.GetComponentsInChildren<Transform>(true))
+                        if (child.name == spawnName) { record.spawn = child.name; record.spawnCount++; }
+                    var components = new System.Collections.Generic.List<string>();
+                    foreach (MonoBehaviour behaviour in flavor.GetComponentsInChildren<MonoBehaviour>(true))
+                        if (behaviour is ILevelObjective objective)
+                            components.Add(behaviour.GetType().Name + "/" + objective.GetObjectiveType());
+                    record.objectives = components.ToArray();
+                    if (record.spawnCount != 1) throw new Exception("Wrong spawn count in " + flavor.name);
+                    Debug.Log("[Matrix row] " + JsonUtility.ToJson(record));
+                }
+            }
+            // Inspect the loaded serialized contents before unrelated gameplay Start()
+            // methods. This scene inspector does not start the player's campaign.
+            foreach (GameObject sceneRoot in scene.GetRootGameObjects()) sceneRoot.SetActive(false);
+        }
+        catch (Exception ex) { Debug.LogError("[Matrix failure] " + ex); Application.Quit(2); }
+    }
+
+    private IEnumerator InspectMissionMatrix()
+    {
+        Strings.LoadFromFile(System.IO.Path.Combine(Application.streamingAssetsPath, "Quest", "config.xml"));
+        preloaderObj.SetActive(false);
+        var names = new System.Collections.Generic.SortedSet<string>(StringComparer.Ordinal);
+        foreach (var side in new[] { Levels.RoomsRep, Levels.RoomsSep })
+        foreach (var mission in side)
+        foreach (var room in mission) names.Add(room.name);
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded += ReadMissionScene;
+        yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(splash);
+        foreach (string room in names) yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(room);
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded -= ReadMissionScene;
+        Debug.Log("[Matrix] PASS loadedRooms=" + names.Count);
+        Application.Quit(0);
+    }

@@ -1,0 +1,66 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "945add94a131efdacfe89e63ae5c0e3e2d427833abdf8b0bf288701286b4ec5b",
+  "original_globalgamemanagers_sha256": "6fc7c0269ac8a258aa8393ff3bfa91fb77a5ab4846d2fdc4a07c11d0a79f5338",
+  "diagnostic_assembly_sha256": "3506d5d5939ed232de20dedf6f6aa13b502cc1dab22f6a6b051f494b3d6fb3a7",
+  "profile_product": "QuestTest8e7a44b877",
+  "verify_next": true,
+  "executions": [
+    {
+      "mode": "win",
+      "exit": 0,
+      "observations": [
+        "[CampaignTest] isolatedProduct=QuestTest8e7a44b877 mode=win",
+        "[CampaignTest] splash loaded, advance to lobby",
+        "[CampaignTest] backendLoad=DONE_OK",
+        "[CampaignTest] read won=False score=0 m1=AVAILABLE m2=AVAILABLE m3=LOCKED",
+        "[CampaignTest] dispatched authored Tutorial Continue button MouseUp",
+        "[CampaignTest] gameplay inputLocked=False timeScale=1",
+        "[CampaignTest] real room=room_8_sp player=Anakin objective=objective_2_destroy authoredParts=5 hp=250",
+        "[CampaignTest] real objectiveComplete=True",
+        "[CampaignTest] simulated player entrance into Teleport missionComplete=True",
+        "[CampaignTest] real win screen=GUIResults score=1944 won=True filePresent=True",
+        "[CampaignTest] results Next visible=true enabled=true total=1944",
+        "[CampaignTest] Next returned to scene=Lobby section=GRID",
+        "[CampaignTest] PASS win"
+      ],
+      "exception_first_frames": [
+        "at WigDisabler.checkTexture ()"
+      ]
+    },
+    {
+      "mode": "reload",
+      "exit": 0,
+      "observations": [
+        "[CampaignTest] isolatedProduct=QuestTest8e7a44b877 mode=reload",
+        "[CampaignTest] splash loaded, advance to lobby",
+        "[CampaignTest] backendLoad=DONE_OK",
+        "[CampaignTest] read won=True score=1944 m1=AVAILABLE m2=AVAILABLE m3=LOCKED",
+        "[CampaignTest] PASS reload"
+      ],
+      "exception_first_frames": []
+    }
+  ],
+  "identical_profile_bytes": true,
+  "profile_sha256": "a465c6d28d91fb39828d6656cdbc85ec9860e559361978164825d85092d84458",
+  "anakin_mission_1": {
+    "id": "0",
+    "won": "1",
+    "scr": "1944",
+    "bt": "0",
+    "ic": "0",
+    "ek": "0"
+  },
+  "scope": "Isolated Windows Player with the Unity player build compiler response and test-only Mono driver. No rendered graphics: on the Null device the test omits material atlas allocation and keeps font metrics. The driver invokes authored panel damage, dispatches original tutorial/Next MouseUp, and supplies the real player collider to the exit. Room, score, game state, results animations, button enablement, lobby return, save and second-process load are exercised.",
+  "manual_coverage": "Does not test physical controller input, travel, combat timing, rendered frames, audible sound or absence of network routes.",
+  "logs": {
+    "win.log": {
+      "original_sha256": "8e594e821909300ae09340b3fe4d68491f6d267f312ce2ca79c356a8bbf53c46",
+      "published_sha256": "23843a3c21faa8245e1f4b0e77aa5ef10cb891ff7793f544f71aa602d3c84e70"
+    },
+    "reload.log": {
+      "original_sha256": "0fdf8d0911df751b9a5a579f3d0985044092250e158bfbee188d506f77aa3279",
+      "published_sha256": "f421b439142bfd176fa0e1bc88696cf2977dfe57693da3eae8f805e18e87d134"
+    }
+  }
+}
