@@ -1,0 +1,529 @@
+{
+  "originalBundleSha256": "cb4157615a08588bb553348d3ab644fcd1df848fd10f965c2e650d99c1a50271",
+  "serializedFile": "sharedassets2.assets",
+  "animationPathId": 307,
+  "gameObjectPathId": 287,
+  "effect": "explosion_generic",
+  "playAutomatically": true,
+  "default": {
+    "m_FileID": 0,
+    "m_PathID": 175
+  },
+  "registeredClips": [
+    {
+      "m_FileID": 0,
+      "m_PathID": 175
+    }
+  ],
+  "clip": "Take 001",
+  "exportedClipGuid": "8ce4cdafcacb4f00cddcb23cd9375415",
+  "sampleRate": 30.0,
+  "tracks": [
+    {
+      "channel": "m_PositionCurves",
+      "path": "Brick01",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": -0.15324847400188446,
+        "y": 0.8612029552459717,
+        "z": 0.19218003749847412
+      },
+      "valueAtFrame12": {
+        "x": -0.3329358696937561,
+        "y": 1.0982969999313354,
+        "z": 0.29005423188209534
+      }
+    },
+    {
+      "channel": "m_PositionCurves",
+      "path": "Brick02",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": 0.04530220106244087,
+        "y": 0.8155580163002014,
+        "z": -0.014761416241526604
+      },
+      "valueAtFrame12": {
+        "x": 0.4077289402484894,
+        "y": 0.9590086936950684,
+        "z": 0.011776884086430073
+      }
+    },
+    {
+      "channel": "m_PositionCurves",
+      "path": "Brick03",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": -0.2856234610080719,
+        "y": 0.8060692548751831,
+        "z": -0.074276864528656
+      },
+      "valueAtFrame12": {
+        "x": -1.0558834075927734,
+        "y": 0.4877365827560425,
+        "z": -0.10505013167858124
+      }
+    },
+    {
+      "channel": "m_PositionCurves",
+      "path": "Brick04",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": -0.1661345511674881,
+        "y": 0.819208025932312,
+        "z": -0.09684035181999207
+      },
+      "valueAtFrame12": {
+        "x": -0.23795947432518005,
+        "y": 0.18475477397441864,
+        "z": -0.16199374198913574
+      }
+    },
+    {
+      "channel": "m_PositionCurves",
+      "path": "Brick05",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": -0.09586606919765472,
+        "y": 0.8199449777603149,
+        "z": -0.005463634617626667
+      },
+      "valueAtFrame12": {
+        "x": 0.020789770409464836,
+        "y": 0.6248235702514648,
+        "z": -0.005463634617626667
+      }
+    },
+    {
+      "channel": "m_PositionCurves",
+      "path": "Brick06",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": -0.10167865455150604,
+        "y": 0.7985895872116089,
+        "z": -0.053880587220191956
+      },
+      "valueAtFrame12": {
+        "x": -0.13305607438087463,
+        "y": 0.7975240349769592,
+        "z": 0.1331498622894287
+      }
+    },
+    {
+      "channel": "m_PositionCurves",
+      "path": "Brick07",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": 0.017543520778417587,
+        "y": 0.8306372761726379,
+        "z": -0.007683258503675461
+      },
+      "valueAtFrame12": {
+        "x": 0.017543520778417587,
+        "y": 0.30951404571533203,
+        "z": -0.5233095288276672
+      }
+    },
+    {
+      "channel": "m_PositionCurves",
+      "path": "Brick08",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": -0.20882770419120789,
+        "y": 1.0226668119430542,
+        "z": -0.09715525060892105
+      },
+      "valueAtFrame12": {
+        "x": 0.04871392995119095,
+        "y": 0.5705870985984802,
+        "z": -0.3397647440433502
+      }
+    },
+    {
+      "channel": "m_PositionCurves",
+      "path": "Brick09",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": -0.302432656288147,
+        "y": 1.0810188055038452,
+        "z": 0.16215510666370392
+      },
+      "valueAtFrame12": {
+        "x": -0.530913233757019,
+        "y": 0.508901834487915,
+        "z": -0.199634850025177
+      }
+    },
+    {
+      "channel": "m_RotationCurves",
+      "path": "Brick01",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": 0.07187297195196152,
+        "y": -0.8093317747116089,
+        "z": -0.3711152970790863,
+        "w": 0.44954395294189453
+      },
+      "valueAtFrame12": {
+        "x": 0.5402913689613342,
+        "y": -0.32369717955589294,
+        "z": -0.7601162195205688,
+        "w": 0.15977723896503448
+      }
+    },
+    {
+      "channel": "m_RotationCurves",
+      "path": "Brick02",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": -0.0631454735994339,
+        "y": -0.670988142490387,
+        "z": -0.735691487789154,
+        "w": 0.06742113828659058
+      },
+      "valueAtFrame12": {
+        "x": 0.4541360139846802,
+        "y": -0.8396724462509155,
+        "z": 0.2829596996307373,
+        "w": -0.09297563880681992
+      }
+    },
+    {
+      "channel": "m_RotationCurves",
+      "path": "Brick03",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": 0.07187297195196152,
+        "y": -0.8093317747116089,
+        "z": -0.3711152970790863,
+        "w": 0.44954395294189453
+      },
+      "valueAtFrame12": {
+        "x": 0.2784325182437897,
+        "y": 0.33929765224456787,
+        "z": 0.8909866809844971,
+        "w": -0.11616870760917664
+      }
+    },
+    {
+      "channel": "m_RotationCurves",
+      "path": "Brick04",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": -0.49655580520629883,
+        "y": 0.7795692086219788,
+        "z": 0.3812466263771057,
+        "w": -0.018847819417715073
+      },
+      "valueAtFrame12": {
+        "x": 0.03549594059586525,
+        "y": -0.4618959426879883,
+        "z": -0.856540322303772,
+        "w": -0.22744423151016235
+      }
+    },
+    {
+      "channel": "m_RotationCurves",
+      "path": "Brick05",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": 0.49655580520629883,
+        "y": -0.7795692086219788,
+        "z": -0.3812466263771057,
+        "w": 0.018847819417715073
+      },
+      "valueAtFrame12": {
+        "x": 0.14167529344558716,
+        "y": 0.3077474534511566,
+        "z": -0.8912839889526367,
+        "w": -0.301384299993515
+      }
+    },
+    {
+      "channel": "m_RotationCurves",
+      "path": "Brick06",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": 0.06288491189479828,
+        "y": 0.7477663159370422,
+        "z": 0.6292473673820496,
+        "w": -0.2023334503173828
+      },
+      "valueAtFrame12": {
+        "x": -0.5291777849197388,
+        "y": 0.6202853322029114,
+        "z": -0.5201713442802429,
+        "w": 0.2542414367198944
+      }
+    },
+    {
+      "channel": "m_RotationCurves",
+      "path": "Brick07",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": -0.286777526140213,
+        "y": 0.5613644123077393,
+        "z": 0.7747123837471008,
+        "w": -0.04949123039841652
+      },
+      "valueAtFrame12": {
+        "x": -0.1655716598033905,
+        "y": -0.4625268578529358,
+        "z": 0.38626059889793396,
+        "w": 0.7806776762008667
+      }
+    },
+    {
+      "channel": "m_RotationCurves",
+      "path": "Brick08",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": -0.053048025816679,
+        "y": -0.43663159012794495,
+        "z": -0.137222558259964,
+        "w": 0.8875295519828796
+      },
+      "valueAtFrame12": {
+        "x": -0.9644796252250671,
+        "y": -0.03654082491993904,
+        "z": -0.06703832000494003,
+        "w": -0.2528826892375946
+      }
+    },
+    {
+      "channel": "m_RotationCurves",
+      "path": "Brick09",
+      "keyCount": 31,
+      "firstTime": 0.0,
+      "lastTime": 1.0000001192092896,
+      "valueAt0": {
+        "x": 0.523865282535553,
+        "y": -0.7182809710502625,
+        "z": 0.06402895599603653,
+        "w": 0.4533628821372986
+      },
+      "valueAtFrame12": {
+        "x": 0.7724287509918213,
+        "y": 0.36242660880088806,
+        "z": 0.23638562858104706,
+        "w": -0.46488991379737854
+      }
+    }
+  ],
+  "matchedMeshRenderers": [
+    {
+      "name": "Brick01",
+      "classes": [
+        4,
+        23,
+        33
+      ],
+      "originalMesh": {
+        "file": "sharedassets2.assets",
+        "id": 107,
+        "guid": "ced570797f12c3acceeb08ed9911b85e"
+      },
+      "originalMaterials": [
+        {
+          "file": "sharedassets2.assets",
+          "id": 184,
+          "guid": "6e05e1d244a925c85b246cd784990f30"
+        }
+      ]
+    },
+    {
+      "name": "Brick02",
+      "classes": [
+        4,
+        23,
+        33
+      ],
+      "originalMesh": {
+        "file": "sharedassets2.assets",
+        "id": 108,
+        "guid": "bdab6c5c73cfbd7a84fea5eacab864fd"
+      },
+      "originalMaterials": [
+        {
+          "file": "sharedassets2.assets",
+          "id": 225,
+          "guid": "564505abb7ba029f53109fa944ba3352"
+        }
+      ]
+    },
+    {
+      "name": "Brick03",
+      "classes": [
+        4,
+        23,
+        33
+      ],
+      "originalMesh": {
+        "file": "sharedassets2.assets",
+        "id": 161,
+        "guid": "35262f81b41be48a8545e65ba34d97c3"
+      },
+      "originalMaterials": [
+        {
+          "file": "sharedassets2.assets",
+          "id": 197,
+          "guid": "bcf1df22b7fcfe5f695bcc7ad24138b6"
+        }
+      ]
+    },
+    {
+      "name": "Brick04",
+      "classes": [
+        4,
+        23,
+        33
+      ],
+      "originalMesh": {
+        "file": "sharedassets2.assets",
+        "id": 169,
+        "guid": "95ff74c84e9022ab5b07163325295b73"
+      },
+      "originalMaterials": [
+        {
+          "file": "sharedassets2.assets",
+          "id": 197,
+          "guid": "bcf1df22b7fcfe5f695bcc7ad24138b6"
+        }
+      ]
+    },
+    {
+      "name": "Brick05",
+      "classes": [
+        4,
+        23,
+        33
+      ],
+      "originalMesh": {
+        "file": "sharedassets2.assets",
+        "id": 138,
+        "guid": "2f67db3603c1a85c78bdc81a668cdec6"
+      },
+      "originalMaterials": [
+        {
+          "file": "sharedassets2.assets",
+          "id": 184,
+          "guid": "6e05e1d244a925c85b246cd784990f30"
+        }
+      ]
+    },
+    {
+      "name": "Brick06",
+      "classes": [
+        4,
+        23,
+        33
+      ],
+      "originalMesh": {
+        "file": "sharedassets2.assets",
+        "id": 170,
+        "guid": "f3ba532182afd1b85e993e704b091f3b"
+      },
+      "originalMaterials": [
+        {
+          "file": "sharedassets2.assets",
+          "id": 225,
+          "guid": "564505abb7ba029f53109fa944ba3352"
+        }
+      ]
+    },
+    {
+      "name": "Brick07",
+      "classes": [
+        4,
+        23,
+        33
+      ],
+      "originalMesh": {
+        "file": "sharedassets2.assets",
+        "id": 120,
+        "guid": "cdb7d10bfb2bafa126aec889c67b3d7d"
+      },
+      "originalMaterials": [
+        {
+          "file": "sharedassets2.assets",
+          "id": 225,
+          "guid": "564505abb7ba029f53109fa944ba3352"
+        }
+      ]
+    },
+    {
+      "name": "Brick08",
+      "classes": [
+        4,
+        23,
+        33
+      ],
+      "originalMesh": {
+        "file": "sharedassets2.assets",
+        "id": 121,
+        "guid": "773400190cae7013b7ccfbfa87d11341"
+      },
+      "originalMaterials": [
+        {
+          "file": "sharedassets2.assets",
+          "id": 197,
+          "guid": "bcf1df22b7fcfe5f695bcc7ad24138b6"
+        }
+      ]
+    },
+    {
+      "name": "Brick09",
+      "classes": [
+        4,
+        23,
+        33
+      ],
+      "originalMesh": {
+        "file": "sharedassets2.assets",
+        "id": 122,
+        "guid": "9bc51a94e33eb6b0b1c0ce6395babde7"
+      },
+      "originalMaterials": [
+        {
+          "file": "sharedassets2.assets",
+          "id": 225,
+          "guid": "564505abb7ba029f53109fa944ba3352"
+        }
+      ]
+    }
+  ]
+}

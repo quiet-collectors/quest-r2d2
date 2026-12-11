@@ -1,0 +1,27 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "2336db7f3cfa9e565170016a77ff73c2c9c7eb4b538e5439cd539996d722f8e8",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "afd634133819d6274d7c8afd6c43d2a69d0805712b9a6641a95e4ded5fc8ee98",
+  "profile_product": "QuestTestae90f0b495",
+  "executions": [],
+  "input_snapshot_sha256": "b024d600138f56326f6cf57d002cfd3acb6ee71e5df301004558320f4017f3cb",
+  "input_snapshot_unchanged": true,
+  "expected_scores": [
+    12324,
+    12878
+  ],
+  "observations": [
+    "[CampaignUpdate] Anakin mission=1 won=True score=12324",
+    "[CampaignUpdate] Anakin mission=2 won=True score=12878",
+    "[CampaignUpdate] availability m3=AVAILABLE m4=AVAILABLE",
+    "[CampaignUpdate] ship MouseUp level=3 section=8",
+    "[CampaignUpdate] mission card title=MISSION 3 startEnabled=True",
+    "[CampaignUpdate] room=room_19_pl player=Anakin missionIndex=2 spawn=EntitySpawnPointRepublic spawnScene=room_19_pl start=(-0.73, 0.58, -7.08) tutorialVisible=False inputLocked=False",
+    "[CampaignUpdate] gameplaySeconds=3.001295 frames=765 jumpHeight=1.289061 final=(-0.73, 0.58, -7.08) inputLocked=False",
+    "[CampaignUpdate] PASS"
+  ],
+  "exit": 0,
+  "exception_first_frames": {},
+  "log_sha256": "1904c41b6782640d0b6181c3664a248b587f08c341dd5f445306f84695e87a4c"
+}

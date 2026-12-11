@@ -1,0 +1,82 @@
+    private IEnumerator ProfileUpdateProbe()
+    {
+        string expected = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        if (Application.productName != expected || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != expected)
+            throw new Exception("Test profile isolation failed");
+        string profile = System.IO.Path.Combine(Application.persistentDataPath, "campaign.xml");
+        System.IO.Directory.CreateDirectory(Application.persistentDataPath);
+        System.IO.File.Copy(Environment.GetEnvironmentVariable("QUEST_TEST_SEED"), profile, false);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        bool loaded = false;
+        GameObject.Find("BackEnd").GetComponent<BackEnd>().Load((state, message) => loaded = state == CommResult.DONE_OK);
+        while (!loaded) yield return null;
+        yield return new WaitForSecondsRealtime(4f);
+        GuiCharSelManager.instance.SendMessage("selectCharacter", 1, SendMessageOptions.RequireReceiver);
+        var progress = PlayerSession.characterPrg[1].levelProgress;
+        for (int i = 0; i < 2; i++)
+        {
+            int score = int.Parse(Environment.GetEnvironmentVariable("QUEST_TEST_SCORE" + (i + 1)));
+            Debug.Log("[CampaignUpdate] Anakin mission=" + (i + 1) + " won=" + progress[i].won + " score=" + progress[i].levelScore);
+            if (!progress[i].won || progress[i].levelScore != score) { Application.Quit(2); yield break; }
+        }
+        var m3 = LevelUnLockRules.GetLevelStatus(3);
+        var m4 = LevelUnLockRules.GetLevelStatus(4);
+        Debug.Log("[CampaignUpdate] availability m3=" + m3 + " m4=" + m4);
+        if (m3 != LevelStatus.AVAILABLE || m4 != LevelStatus.AVAILABLE) { Application.Quit(2); yield break; }
+        yield return new WaitForSecondsRealtime(2.5f);
+        GuiMainMenuManager.instance.goToSection(5);
+        var grid = GuiLevelGridManager.instance;
+        var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+        var hotspots = typeof(GuiLevelGridManager).GetField("hotspotsEnabled", flags);
+        while (!(bool)hotspots.GetValue(grid) || !grid.GridLevels[2].hotspot.activeInHierarchy) yield return null;
+        var third = grid.GridLevels[2];
+        if (third.levelID != 3 || third.levelStatus != 0) { Application.Quit(3); yield break; }
+        // Supply the event that the real 3D picker delivers to the grid, using
+        // the actual mission-3 ship, then let its own selection and UI handlers run.
+        var pickerType = typeof(Picker3D);
+        var picker = (Picker3D)pickerType.GetField("_instance", System.Reflection.BindingFlags.NonPublic |
+            System.Reflection.BindingFlags.Static).GetValue(null);
+        pickerType.GetField("_dragOutEvent", flags).SetValue(picker, null);
+        pickerType.GetField("_lastEvent", flags).SetValue(picker, new GuiEvent(MouseInteraction.MouseUp, third.hotspot, Vector3.zero));
+        pickerType.GetField("_newEvent", flags).SetValue(picker, true);
+        grid.SendMessage("Update", SendMessageOptions.RequireReceiver);
+        pickerType.GetField("_newEvent", flags).SetValue(picker, false);
+        Debug.Log("[CampaignUpdate] ship MouseUp level=" + GuiLevelSelected.selectedMission + " section=" + GuiMainMenuManager.GetCurrentSection());
+        var card = GuiLevelSelected.instance;
+        while (GuiLevelSelected.selectedMission != 3 || !card.GetComponent<GuiObject>().visible || !card.StartButton.MouseEnabled)
+            yield return null;
+        Debug.Log("[CampaignUpdate] mission card title=" + card.MissionTitle.text + " startEnabled=" + card.StartButton.MouseEnabled);
+        card.StartButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "room_19_pl" || !_player) yield return null;
+        yield return null;
+        bool tutorial = GuiTutorial.instance && GuiTutorial.instance.visible;
+        if (tutorial) GuiTutorial.instance.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        var ps = _player.GetComponent<PlayerStateMaster>();
+        while (ps.inputLocked || ps.currentState.Name != 0) yield return null;
+        var point = GameObject.Find("EntitySpawnPointRepublic");
+        if (!point) { Application.Quit(4); yield break; }
+        Vector3 start = _player.transform.position;
+        Debug.Log("[CampaignUpdate] room=" + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name +
+            " player=" + _player.name + " missionIndex=" + PlayerSession.currentPlayingLevel +
+            " spawn=" + point.name + " spawnScene=" + point.scene.name + " start=" + start +
+            " tutorialVisible=" + tutorial + " inputLocked=" + ps.inputLocked);
+        float gameplayStart = Time.time;
+        int frame = Time.frameCount;
+        float maxY = start.y;
+        // Exercise the same current-state operation that PlayerStateMaster calls on Jump input.
+        ps.currentState.DoJump();
+        while (Time.time - gameplayStart < 3f)
+        {
+            maxY = Mathf.Max(maxY, _player.transform.position.y);
+            yield return null;
+        }
+        Debug.Log("[CampaignUpdate] gameplaySeconds=" + (Time.time - gameplayStart) + " frames=" + (Time.frameCount - frame) +
+            " jumpHeight=" + (maxY - start.y) + " final=" + _player.transform.position + " inputLocked=" + ps.inputLocked);
+        if (PlayerSession.currentPlayingLevel != 2 || ps.inputLocked || maxY - start.y < .1f)
+        { Application.Quit(5); yield break; }
+        Debug.Log("[CampaignUpdate] PASS");
+        Application.Quit();
+    }

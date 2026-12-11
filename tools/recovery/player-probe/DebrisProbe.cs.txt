@@ -1,0 +1,136 @@
+    [Serializable]
+    private class DebrisMeasurement
+    {
+        public string scene, prop, effect, clip, graphics, scannerOwner, scannerClip;
+        public bool allBricksMoved, isPlaying;
+        public int rigidbodies, sampledScanners, scannerNullReferences;
+        public float[] maxPositionDelta = new float[9];
+        public float[] maxRotationDegrees = new float[9];
+        public float maxCenterDistance;
+    }
+
+    private void CaptureBricks(Transform root, Transform[] bricks, string path)
+    {
+        // A separate orthographic camera isolates these same nine original mesh renderers.
+        // Sampling never writes their transforms or animation settings.
+        var target = RenderTexture.GetTemporary(700, 500, 24);
+        var previous = RenderTexture.active;
+        var cameraObject = new GameObject("Photo camera");
+        Camera camera = cameraObject.AddComponent<Camera>();
+        camera.enabled = false;
+        camera.orthographic = true;
+        camera.orthographicSize = 1.8f;
+        camera.aspect = 1.4f;
+        camera.clearFlags = CameraClearFlags.SolidColor;
+        camera.backgroundColor = new Color(.15f,.15f,.15f);
+        camera.cullingMask = 1 << 30;
+        var center = root.position + Vector3.up * .72f;
+        camera.transform.position = center + root.rotation * new Vector3(-2f, 1f, 3f);
+        camera.transform.LookAt(center);
+        camera.targetTexture = target;
+        var layers = Array.ConvertAll(bricks, brick => brick.gameObject.layer);
+        var snapshot = new Texture2D(700, 500, TextureFormat.RGB24, false);
+        try
+        {
+            foreach (Transform brick in bricks) brick.gameObject.layer = 30;
+            camera.Render();
+            RenderTexture.active = target;
+            snapshot.ReadPixels(new Rect(0, 0, 700, 500), 0, 0);
+            snapshot.Apply();
+            System.IO.File.WriteAllBytes(path, snapshot.EncodeToPNG());
+        }
+        finally
+        {
+            for (int i = 0; i < bricks.Length; i++) bricks[i].gameObject.layer = layers[i];
+            camera.targetTexture = null;
+            RenderTexture.active = previous;
+            RenderTexture.ReleaseTemporary(target);
+            Destroy(snapshot);
+            Destroy(cameraObject);
+        }
+    }
+
+    private IEnumerator DebrisProbe()
+    {
+        string scratch = Environment.GetEnvironmentVariable("QUEST_TEST_RESULTS");
+        string product = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        if (Application.productName != product || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != product)
+            throw new Exception("Test profile isolation failed");
+        var sample = new DebrisMeasurement();
+        sample.graphics = SystemInfo.graphicsDeviceType + " / " + SystemInfo.graphicsDeviceName;
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        bool loaded = false;
+        GameObject.Find("BackEnd").GetComponent<BackEnd>().Load((state, message) => { loaded = state == CommResult.DONE_OK; });
+        while (!loaded) yield return null;
+        yield return new WaitForSecondsRealtime(4f);
+        PlayerSession.selectedCharacter = 1;
+        ShowLoadLevelPreloader(0);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "room_8_sp" || !_player) yield return null;
+        yield return null;
+        if (GuiTutorial.instance && GuiTutorial.instance.visible)
+            GuiTutorial.instance.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        while (_player.GetComponent<PlayerStateMaster>().inputLocked) yield return null;
+        BreakableObject chosen = null;
+        float nearest = float.PositiveInfinity;
+        foreach (var prop in UnityEngine.Object.FindObjectsByType<BreakableObject>(FindObjectsSortMode.None))
+        {
+            if (prop.name != "cmputer_2") continue;
+            float distance = (prop.transform.position - _player.transform.position).sqrMagnitude;
+            if (distance < nearest) { chosen = prop; nearest = distance; }
+        }
+        if (chosen == null) throw new Exception("Expected an active authored computer");
+        sample.scene = chosen.gameObject.scene.name;
+        sample.prop = chosen.name;
+        chosen.HitObject(chosen.initialLifeEnery);
+        var effect = GameObject.Find("explosion_generic(Clone)");
+        if (!effect) throw new Exception("Chosen computer did not spawn its original effect");
+        var animation = effect.GetComponent<Animation>();
+        sample.effect = effect.name;
+        sample.clip = animation.clip ? animation.clip.name : "";
+        sample.rigidbodies = effect.GetComponentsInChildren<Rigidbody>().Length;
+        var bricks = new Transform[9];
+        for (int i = 0; i < bricks.Length; i++) bricks[i] = effect.transform.Find("Brick" + (i + 1).ToString("00"));
+        var positions = Array.ConvertAll(bricks, brick => brick.localPosition);
+        var rotations = Array.ConvertAll(bricks, brick => brick.localRotation);
+        CaptureBricks(effect.transform, bricks, System.IO.Path.Combine(scratch, "bricks-0.png"));
+        // Sample by simulation time so synchronous PNG readback cannot skip the result window.
+        Time.captureFramerate = 30;
+        for (int frame = 1; frame <= 21; frame++)
+        {
+            yield return null;
+            sample.isPlaying |= animation.isPlaying;
+            for (int i = 0; i < bricks.Length; i++)
+            {
+                sample.maxPositionDelta[i] = Mathf.Max(sample.maxPositionDelta[i], Vector3.Distance(positions[i], bricks[i].localPosition));
+                sample.maxRotationDegrees[i] = Mathf.Max(sample.maxRotationDegrees[i], Quaternion.Angle(rotations[i], bricks[i].localRotation));
+                for (int j = 0; j < i; j++)
+                    sample.maxCenterDistance = Mathf.Max(sample.maxCenterDistance, Vector3.Distance(bricks[j].position, bricks[i].position));
+            }
+            if (frame == 12) CaptureBricks(effect.transform, bricks, System.IO.Path.Combine(scratch, "bricks-12.png"));
+        }
+        Time.captureFramerate = 0;
+        sample.allBricksMoved = Array.TrueForAll(sample.maxPositionDelta, delta => delta > .05f);
+        Debug.Log("[Debris] clip=" + sample.clip + " moved=" + sample.allBricksMoved);
+        var scenes = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("room_19_pl", UnityEngine.SceneManagement.LoadSceneMode.Additive);
+        yield return scenes;
+        var scannerScene = UnityEngine.SceneManagement.SceneManager.GetSceneByName("room_19_pl");
+        foreach (GameObject root in scannerScene.GetRootGameObjects())
+        foreach (ExplodeLoop loop in root.GetComponentsInChildren<ExplodeLoop>(true))
+        {
+            if (!loop.anim) continue;
+            sample.scannerOwner = loop.anim.name;
+            sample.scannerClip = loop.anim.clip ? loop.anim.clip.name : "";
+            var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            typeof(ExplodeLoop).GetMethod("Start", flags).Invoke(loop, null);
+            try { typeof(ExplodeLoop).GetMethod("Update", flags).Invoke(loop, null); }
+            catch (System.Reflection.TargetInvocationException error) when (error.InnerException is NullReferenceException)
+            { sample.scannerNullReferences++; }
+            sample.sampledScanners++;
+        }
+        System.IO.File.WriteAllText(System.IO.Path.Combine(scratch, "sample.json"), JsonUtility.ToJson(sample, true));
+        Debug.Log("[Debris] complete");
+        Application.Quit();
+    }

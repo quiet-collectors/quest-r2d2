@@ -11,7 +11,7 @@ import uuid
 import xml.etree.ElementTree as ET
 
 
-def main(args):
+def prepare_player(args, probe_file, entry_point, sources=()):
     scratch, project = args.scratch.resolve(), args.project.resolve()
     scratch.mkdir(parents=True, exist_ok=False)
     game = scratch / 'player'
@@ -37,9 +37,9 @@ def main(args):
     original = (project / relative).read_text(encoding='utf-8-sig')
     start = 'private void Start()\n\t{'
     assert original.count(start) == 1 and text.count(relative) == 1
-    method = Path(__file__).with_name('CampaignProbe.cs.txt').read_text(encoding='utf-8')
+    method = Path(__file__).with_name(probe_file).read_text(encoding='utf-8')
     (scratch / 'SceneMasterFG.cs').write_text(original.replace(start, method + '\n\t' + start +
-        '\n\t\tStartCoroutine(CampaignProbe());'), encoding='utf-8')
+        '\n\t\tStartCoroutine(' + entry_point + '());'), encoding='utf-8')
     text = text.replace(relative, (scratch / 'SceneMasterFG.cs').as_posix())
     # -nographics supplies no native font material. Keep the original font
     # metrics and layout, omitting only its unavailable atlas on the Null device.
@@ -50,6 +50,9 @@ def main(args):
     face = face.replace(atlas, 'Atlas = SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null ? null : QuestBitmapFontData.TintAtlas(font);')
     (scratch / 'QuestBitmapText.cs').write_text(face, encoding='utf-8')
     text = text.replace(font, (scratch / 'QuestBitmapText.cs').as_posix())
+    for relative, replacement in sources:
+        assert text.count(relative) == 1, relative
+        text = text.replace(relative, replacement.resolve().as_posix())
     rsp = scratch / 'diagnostic.rsp'
     rsp.write_text(text, encoding='utf-8')
     compiler, = (args.editor.resolve().parent / 'Data/DotNetSdkRoslyn').rglob('csc.dll')
@@ -61,13 +64,22 @@ def main(args):
                'original_game_assembly_sha256': hashlib.sha256((args.player.parent / data.name / 'Managed' / assembly).read_bytes()).hexdigest(),
                'original_globalgamemanagers_sha256': hashlib.sha256((args.player.parent / data.name / 'globalgamemanagers').read_bytes()).hexdigest(),
                'diagnostic_assembly_sha256': hashlib.sha256((scratch / assembly).read_bytes()).hexdigest(),
-               'profile_product': product, 'verify_next': args.verify_next, 'executions': []}
+               'profile_product': product, 'executions': []}
+    return scratch, game, product, receipt
+
+
+def main(args):
+    scratch, game, product, receipt = prepare_player(args, 'CampaignProbe.cs.txt', 'CampaignProbe')
+    receipt['verify_next'] = args.verify_next
+    receipt['render_shadows'] = args.render_shadows
     for mode in ('win', 'reload'):
         env = dict(os.environ, QUEST_TEST_MODE=mode, QUEST_TEST_PRODUCT=product, QUEST_TEST_RESULTS=str(scratch),
-                   QUEST_TEST_NEXT='1' if args.verify_next else '0')
+                   QUEST_TEST_NEXT='1' if args.verify_next else '0',
+                   QUEST_TEST_SHADOWS='1' if args.render_shadows else '0')
         log = scratch / (mode + '.log')
-        result = subprocess.run([str(game / args.player.name), '-batchmode', '-nographics', '-logFile', str(log)],
-                                cwd=game, env=env, timeout=100, creationflags=subprocess.CREATE_NO_WINDOW)
+        graphics = ['-force-d3d11'] if args.render_shadows else ['-nographics']
+        result = subprocess.run([str(game / args.player.name), '-batchmode', *graphics, '-logFile', str(log)],
+                                cwd=game, env=env, timeout=180, creationflags=subprocess.CREATE_NO_WINDOW)
         body = log.read_text(encoding='utf-8', errors='replace')
         lines = [s for s in body.splitlines() if s.startswith('[CampaignTest]')]
         exceptions = re.findall(r'(?m)^\w+Exception:[^\n]*\n(?:  at [^\n]*\n)+', body)
@@ -93,4 +105,5 @@ if __name__ == '__main__':
     for name in ('project', 'editor', 'player', 'scratch'):
         p.add_argument('--' + name, type=Path, required=True)
     p.add_argument('--verify-next', action='store_true', help='Exercise the original results animations, Next and lobby return.')
+    p.add_argument('--render-shadows', action='store_true', help='Capture the real room camera on D3D11 with and without the player shadow.')
     main(p.parse_args())

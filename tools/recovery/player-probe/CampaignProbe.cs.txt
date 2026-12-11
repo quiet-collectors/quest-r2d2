@@ -47,6 +47,11 @@
             yield return null;
         Debug.Log("[CampaignTest] gameplay inputLocked=" + _player.GetComponent<PlayerStateMaster>().inputLocked +
             " timeScale=" + Time.timeScale);
+        if (System.Environment.GetEnvironmentVariable("QUEST_TEST_SHADOWS") == "1")
+        {
+            yield return new WaitForSecondsRealtime(1.0f);
+            CaptureShadowFrames(scratch);
+        }
         ObjDestroyMultiple objective = UnityEngine.Object.FindFirstObjectByType<ObjDestroyMultiple>();
         if (!objective || objective.gameObject.name != "objective_2_destroy") throw new Exception("Authored mission target missing.");
         Debug.Log("[CampaignTest] real room=" + objective.gameObject.scene.name + " player=" + _player.name + " objective=" + objective.name +
@@ -100,4 +105,44 @@
         }
         Debug.Log("[CampaignTest] PASS win");
         Application.Quit();
+    }
+
+    // Both frames use the same camera, pose and simulation time.
+    private void CaptureShadowFrames(string directory)
+    {
+        var projector = _player.GetComponentInChildren<Projector>();
+        if (!projector || !projector.enabled || !gameCamera)
+            throw new Exception("Expected the active player projector and gameplay camera");
+        var cookie = projector.material.GetTexture("_ShadowTex");
+        var falloff = projector.material.GetTexture("_FalloffTex");
+        Debug.Log("[CampaignTest] shadow graphics=" + SystemInfo.graphicsDeviceType +
+            " cookie=" + cookie.name + "/" + cookie.wrapModeU + "/" + cookie.wrapModeV +
+            " falloff=" + falloff.name + "/" + falloff.wrapModeU + "/" + falloff.wrapModeV);
+
+        var frame = RenderTexture.GetTemporary(900, 600, 24, RenderTextureFormat.ARGB32);
+        var pixels = new Texture2D(frame.width, frame.height, TextureFormat.RGB24, false);
+        var oldTarget = gameCamera.targetTexture;
+        var oldActive = RenderTexture.active;
+        try
+        {
+            gameCamera.targetTexture = frame;
+            foreach (bool enabled in new[] {true, false})
+            {
+                projector.enabled = enabled;
+                gameCamera.Render();
+                RenderTexture.active = frame;
+                pixels.ReadPixels(new Rect(0, 0, frame.width, frame.height), 0, 0);
+                pixels.Apply();
+                string path = System.IO.Path.Combine(directory, enabled ? "room-shadow.png" : "room-control.png");
+                System.IO.File.WriteAllBytes(path, ImageConversion.EncodeToPNG(pixels));
+            }
+        }
+        finally
+        {
+            projector.enabled = true;
+            gameCamera.targetTexture = oldTarget;
+            RenderTexture.active = oldActive;
+            RenderTexture.ReleaseTemporary(frame);
+            UnityEngine.Object.Destroy(pixels);
+        }
     }

@@ -1,0 +1,104 @@
+    // Test driver in a separate product. Only transport is simulated. The real
+    // droid AI owns the combat list, the real player and sound manager own playback.
+    private IEnumerator CombatAudioProbe()
+    {
+        string expected = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        if (Application.productName != expected || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != expected)
+            throw new Exception("Test profile isolation failed");
+        bool patched = Environment.GetEnvironmentVariable("QUEST_TEST_MODE") == "restored";
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        bool loaded = false;
+        GameObject.Find("BackEnd").GetComponent<BackEnd>().Load((state, message) => loaded = state == CommResult.DONE_OK);
+        while (!loaded) yield return null;
+        yield return new WaitForSecondsRealtime(4f);
+        PlayerSession.selectedCharacter = 1;
+        ShowLoadLevelPreloader(0);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "room_8_sp" || !_player) yield return null;
+        yield return null;
+        if (GuiTutorial.instance && GuiTutorial.instance.visible)
+            GuiTutorial.instance.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        var ps = _player.GetComponent<PlayerStateMaster>();
+        while (ps.inputLocked) yield return null;
+        var soundList = UnityEngine.Object.FindFirstObjectByType<SoundList>();
+        var prop = soundList.GetSoundProp(SndId.SND_MUSIC_COMBAT_V3LM);
+        var clip = prop.audioClip;
+        var music = (AudioSource)typeof(SoundManager).GetField("_music",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).GetValue(null);
+        Debug.Log("[CombatAudio] clip=" + clip.name + " samples=" + clip.samples + " hz=" + clip.frequency +
+            " channels=" + clip.channels + " state=" + clip.loadState + " volume=" + prop.volume + " loop=" + prop.loop +
+            " spatialBlend=" + music.spatialBlend + " mixerHz=" + AudioSettings.outputSampleRate);
+        Vector3 spawn = _player.transform.position;
+        var enemyList = CharacterManager.GetEnemyList(ps.team);
+        Debug.Log("[CombatAudio] spawn=" + spawn + " registeredEnemies=" + enemyList.Length +
+            " initialActive=" + CombatHandler.instance.activeEnemies.Count + " dsp=" + AudioSettings.dspTime);
+        DroidStateMaster target = null;
+        float nearest = float.MaxValue;
+        foreach (var npc in enemyList)
+        {
+            var sm = npc.GetComponentInChildren<DroidStateMaster>();
+            float distance = Vector3.Distance(npc.transform.position, spawn);
+            if (sm && distance < nearest) { target = sm; nearest = distance; }
+        }
+        if (!target) { Debug.Log("[CombatAudio] FAIL no registered enemy droid"); Application.Quit(2); yield break; }
+        Debug.Log("[CombatAudio] target=" + target.parentGO.name + " position=" + target.parentGO.transform.position +
+            " state=" + target.GetState() + " spawnDistance=" + nearest);
+        float firstAt = 0f;
+        for (int encounter = 1; encounter <= 2; encounter++)
+        {
+            var t = target.parentGO.transform;
+            _player.transform.position = t.position + t.forward * 1.6f;
+            Physics.SyncTransforms();
+            float until = Time.realtimeSinceStartup + 6f;
+            while (CombatHandler.instance.activeEnemies.Count == 0 && Time.realtimeSinceStartup < until) yield return null;
+            float at = Time.realtimeSinceStartup;
+            if (encounter == 1) firstAt = at;
+            Debug.Log("[CombatAudio] encounter=" + encounter + " time=" + at + " active=" + CombatHandler.instance.activeEnemies.Count +
+                " targetState=" + target.GetState() + " player=" + _player.transform.position);
+            if (CombatHandler.instance.activeEnemies.Count == 0) { Debug.Log("[CombatAudio] FAIL no AI engagement"); Application.Quit(3); yield break; }
+            if (encounter == 1 && at + 3.25f >= 30f) { Debug.Log("[CombatAudio] FAIL first encounter outside baseline window"); Application.Quit(6); yield break; }
+            if (encounter == 2 && at - firstAt >= 30f) { Debug.Log("[CombatAudio] FAIL second encounter outside replay window"); Application.Quit(6); yield break; }
+            int checks = 0, firstSample = -1, lastSample = -1;
+            float sourcePeak = 0f, listenerPeak = 0f;
+            float[] samples = new float[1024];
+            until = at + 3.25f;
+            while (Time.realtimeSinceStartup < until)
+            {
+                if (music.clip == clip && music.isPlaying)
+                {
+                    if (firstSample == -1) firstSample = music.timeSamples;
+                    lastSample = music.timeSamples;
+                    music.GetOutputData(samples, 0);
+                    foreach (float sample in samples) sourcePeak = Mathf.Max(sourcePeak, Mathf.Abs(sample));
+                    AudioListener.GetOutputData(samples, 0);
+                    foreach (float sample in samples) listenerPeak = Mathf.Max(listenerPeak, Mathf.Abs(sample));
+                    checks++;
+                }
+                yield return new WaitForSecondsRealtime(.06f);
+            }
+            Debug.Log("[CombatAudio] encounter=" + encounter + " currentClip=" + (music.clip ? music.clip.name : "none") +
+                " playing=" + music.isPlaying + " checks=" + checks + " sampleRange=" + firstSample + ".." + lastSample +
+                " sourcePeak=" + sourcePeak + " listenerPeak=" + listenerPeak + " actualVolume=" + music.volume);
+            if (patched && (lastSample <= firstSample || sourcePeak <= .001f || listenerPeak <= .001f))
+            { Debug.Log("[CombatAudio] FAIL music channel or listener"); Application.Quit(4); yield break; }
+            if (!patched && encounter == 1 && checks != 0)
+            { Debug.Log("[CombatAudio] FAIL baseline played the early cue"); Application.Quit(4); yield break; }
+            if (encounter == 2) break;
+            _player.transform.position = spawn;
+            Physics.SyncTransforms();
+            until = Time.realtimeSinceStartup + 10f;
+            while (CombatHandler.instance.activeEnemies.Count != 0 && Time.realtimeSinceStartup < until) yield return null;
+            Debug.Log("[CombatAudio] withdrew active=" + CombatHandler.instance.activeEnemies.Count + " targetState=" + target.GetState());
+            if (CombatHandler.instance.activeEnemies.Count != 0) { Debug.Log("[CombatAudio] FAIL did not disengage"); Application.Quit(5); yield break; }
+            // Give the original one-shot its full musical phrase; the next entry
+            // follows after it has ended but inside the old 30-second gate.
+            while (Time.realtimeSinceStartup - firstAt < clip.length + 2.25f) yield return null;
+            bool stillPlaying = music.clip == clip && music.isPlaying;
+            Debug.Log("[CombatAudio] before re-entry firstCueStillPlaying=" + stillPlaying);
+            if (stillPlaying) { Debug.Log("[CombatAudio] FAIL first one-shot did not finish"); Application.Quit(6); yield break; }
+        }
+        Debug.Log("[CombatAudio] PASS");
+        Application.Quit();
+    }

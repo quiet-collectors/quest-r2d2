@@ -1,0 +1,23 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "2336db7f3cfa9e565170016a77ff73c2c9c7eb4b538e5439cd539996d722f8e8",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "352542de410e96ce843f0ceda419add6162b1be4abd030d96df4bfe854e310cf",
+  "profile_product": "QuestTest200d6866c5",
+  "executions": [],
+  "game_scripts": "input project",
+  "expectation": "restored",
+  "observations": [
+    "[CombatAudio] clip=MusicCombatV3LM samples=694456 hz=44100 channels=2 state=Loaded volume=70 loop=False spatialBlend=0 mixerHz=48000",
+    "[CombatAudio] spawn=(6.14, -5.82, 1.76) registeredEnemies=24 initialActive=0 dsp=50.5813333333333",
+    "[CombatAudio] target=Battle Droid position=(20.00, -5.79, 16.08) state=Patrol spawnDistance=19.92488",
+    "[CombatAudio] encounter=1 time=24.06887 active=1 targetState=Combat player=(19.93, -5.88, 14.48)",
+    "[CombatAudio] encounter=1 currentClip=MusicCombatV3LM playing=True checks=31 sampleRange=1881..95961 sourcePeak=0.6258804 listenerPeak=0.7720521 actualVolume=0.7",
+    "[CombatAudio] withdrew active=0 targetState=Patrol",
+    "[CombatAudio] before re-entry firstCueStillPlaying=False",
+    "[CombatAudio] encounter=2 time=42.08809 active=1 targetState=Combat player=(19.95, -5.72, 15.11)",
+    "[CombatAudio] encounter=2 currentClip=MusicCombatV3LM playing=True checks=51 sampleRange=2822..143001 sourcePeak=0.6258804 listenerPeak=0.6505632 actualVolume=0.7",
+    "[CombatAudio] PASS"
+  ],
+  "exit": 0
+}

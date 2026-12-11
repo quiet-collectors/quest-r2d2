@@ -1,0 +1,52 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "945add94a131efdacfe89e63ae5c0e3e2d427833abdf8b0bf288701286b4ec5b",
+  "original_globalgamemanagers_sha256": "6fc7c0269ac8a258aa8393ff3bfa91fb77a5ab4846d2fdc4a07c11d0a79f5338",
+  "diagnostic_assembly_sha256": "f5f4ca5bcee712d445981fe614f95514fe30337839684cd547b005c5909dbf56",
+  "profile_product": "QuestTest12484e58b6",
+  "executions": [],
+  "variant": "baseline",
+  "renderedDevice": "Direct3D11 / Intel(R) Iris(R) Xe Graphics",
+  "sample": {
+    "scene": "room_8_sp",
+    "prop": "cmputer_2",
+    "effect": "explosion_generic(Clone)",
+    "clip": "",
+    "graphics": "Direct3D11 / Intel(R) Iris(R) Xe Graphics",
+    "scannerOwner": "ant_sign",
+    "scannerClip": "",
+    "allBricksMoved": false,
+    "isPlaying": false,
+    "rigidbodies": 0,
+    "sampledScanners": 6,
+    "scannerNullReferences": 6,
+    "maxPositionDelta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "maxRotationDegrees": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "maxCenterDistance": 0.47189876437187195
+  },
+  "rawLogSha256": "a714d6d5ba7d6dab6392d18680629d765427ebbd8d8997210baeb453b8f46fc7",
+  "screenshots": {
+    "bricks-0.png": "f80caa9460e25a8edaf58ea9dc85f8a919d138c229ac4fbb717c8b85c75244a0",
+    "bricks-12.png": "0cc4d1101982c1fae03e19b88bce06b75b819a4af5b177c40ac071b335444cae"
+  }
+}

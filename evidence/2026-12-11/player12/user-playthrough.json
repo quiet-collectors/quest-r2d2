@@ -1,0 +1,98 @@
+{
+  "session": "20261211-212645-003-37d778e2",
+  "build": {
+    "executable": "QuestForR2D2.exe",
+    "executableSha256": "281A43F39D6083EAA0F2C2CB496EE53B62B62123DD20C1F52D7A4591CF615AE1",
+    "gameAssemblySha256": "945ADD94A131EFDACFE89E63AE5C0E3E2D427833ABDF8B0BF288701286B4EC5B",
+    "unityPlayerSha256": "B734A6782A712DA6A526084524ED932FD025C59BB752ACDBC90BF06CA4F160C5"
+  },
+  "sessions": [
+    {
+      "run": 1,
+      "processId": 24508,
+      "exitCode": 0,
+      "startUtc": "2026-12-11T18:26:51.3948203Z",
+      "endUtc": "2026-12-11T18:44:36.4480607Z",
+      "logCreated": true,
+      "profileBefore": null,
+      "profileAfter": "B024D600138F56326F6CF57D002CFD3ACB6EE71E5DF301004558320F4017F3CB"
+    },
+    {
+      "run": 2,
+      "processId": 10504,
+      "exitCode": 0,
+      "startUtc": "2026-12-11T18:44:36.6236565Z",
+      "endUtc": "2026-12-11T18:45:21.6639090Z",
+      "logCreated": true,
+      "profileBefore": "B024D600138F56326F6CF57D002CFD3ACB6EE71E5DF301004558320F4017F3CB",
+      "profileAfter": "B024D600138F56326F6CF57D002CFD3ACB6EE71E5DF301004558320F4017F3CB"
+    }
+  ],
+  "runs": [
+    {
+      "number": 1,
+      "logSha256": "561b9fdb8b386344373f827bda1fd058ccc2a4749c6ddb385293c4293834fed2",
+      "campaignAfterSha256": "b024d600138f56326f6cf57d002cfd3acb6ee71e5df301004558320f4017f3cb",
+      "won": [
+        {
+          "character": 1,
+          "mission": 1,
+          "score": 12324,
+          "items": 258,
+          "enemies": 24
+        },
+        {
+          "character": 1,
+          "mission": 2,
+          "score": 12878,
+          "items": 261,
+          "enemies": 19
+        }
+      ],
+      "loadedRooms": [
+        "room_8_sp",
+        "room_4_sp",
+        "room_6_sp",
+        "room_19_pl"
+      ],
+      "exceptions": {
+        "WigDisabler.checkTexture ()": 1,
+        "ExplodeLoop.Update ()": 15672
+      },
+      "networkSamples": 37,
+      "physicalAdaptersUp": [
+        0
+      ],
+      "flashpointListeners": []
+    },
+    {
+      "number": 2,
+      "logSha256": "4d1cb10381a1612e1dbd4028848aa00096c4338ee754428673b9bb902235e978",
+      "campaignAfterSha256": "b024d600138f56326f6cf57d002cfd3acb6ee71e5df301004558320f4017f3cb",
+      "won": [
+        {
+          "character": 1,
+          "mission": 1,
+          "score": 12324,
+          "items": 258,
+          "enemies": 24
+        },
+        {
+          "character": 1,
+          "mission": 2,
+          "score": 12878,
+          "items": 261,
+          "enemies": 19
+        }
+      ],
+      "loadedRooms": [],
+      "exceptions": {},
+      "networkSamples": 3,
+      "physicalAdaptersUp": [
+        0
+      ],
+      "flashpointListeners": []
+    }
+  ],
+  "interpretation": "Player reports completed missions displayed after restart. Both processes exited 0; a fresh campaign reached mission 3, two wins persisted across process exit. Offline kit sampled physical adapter and Flashpoint listener state; it did not probe external routes."
+}
