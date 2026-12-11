@@ -555,9 +555,16 @@ public class GuiResultsWinManager : MonoBehaviour
 		Invoke("showScorePanel", 1f);
 	}
 
+	private static void PlayResultSound(SndId sound)
+	{
+		// The results sequence runs from Invoke, outside rendering callbacks.
+		Camera camera = Camera.main;
+		SoundManager.PlaySound(camera ? camera.transform.position : Vector3.zero, sound);
+	}
+
 	private void showScorePanel()
 	{
-		SoundManager.PlaySound(Camera.current.transform.position, SndId.SND_MISSION_1);
+		PlayResultSound(SndId.SND_MISSION_1);
 		ScorePanelAnim.intermitenceIn(ScorePanelAnim.name);
 		showNextButton();
 		Invoke("showLifeAim", 0.75f);
@@ -565,7 +572,7 @@ public class GuiResultsWinManager : MonoBehaviour
 
 	private void showLifeAim()
 	{
-		SoundManager.PlaySound(Camera.current.transform.position, SndId.SND_MISSION_2_LIFE);
+		PlayResultSound(SndId.SND_MISSION_2_LIFE);
 		LifeScore.playAnimIn();
 		Invoke("showCrystalsAim", aimWaitDuration);
 	}
@@ -578,21 +585,21 @@ public class GuiResultsWinManager : MonoBehaviour
 
 	private void showTimeAim()
 	{
-		SoundManager.PlaySound(Camera.current.transform.position, SndId.SND_MISSION_1);
+		PlayResultSound(SndId.SND_MISSION_1);
 		TimeScore.playAnimIn();
 		Invoke("showSecondLine", 0.75f);
 	}
 
 	private void showSecondLine()
 	{
-		SoundManager.PlaySound(Camera.current.transform.position, SndId.SND_MISSION_1);
+		PlayResultSound(SndId.SND_MISSION_1);
 		SecondLineAnim.intermitenceIn(SecondLineAnim.name);
 		Invoke("showLevelScore", 0.75f);
 	}
 
 	private void showLevelScore()
 	{
-		SoundManager.PlaySound(Camera.current.transform.position, SndId.SND_MISSION_3_TOTAL);
+		PlayResultSound(SndId.SND_MISSION_3_TOTAL);
 		TotalScoreAnim.intermitenceIn(TotalScoreAnim.name);
 		if (PlayerSession.IsThereANewHighscore())
 		{

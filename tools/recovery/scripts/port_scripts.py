@@ -184,6 +184,20 @@ def normalize_source(name, source):
         begin = source.index("\tpublic static Mesh Combine(")
         end = source.index("\tprivate static void Copy(", begin)
         source = source[:begin] + (HERE / "mesh_combine_method.cs.txt").read_text(encoding="utf-8") + "\n" + source[end:]
+    if name == "GuiResultsWinManager":
+        call = "SoundManager.PlaySound(Camera.current.transform.position, "
+        if source.count(call) != 5:
+            raise ValueError("Unexpected victory sound sequence")
+        source = source.replace(call, "PlayResultSound(")
+        helper = """private static void PlayResultSound(SndId sound)
+    {
+        // The results sequence runs from Invoke, outside rendering callbacks.
+        Camera camera = Camera.main;
+        SoundManager.PlaySound(camera ? camera.transform.position : Vector3.zero, sound);
+    }
+
+    """
+        source = source.replace("private void showScorePanel()", helper.replace("    ", "\t") + "private void showScorePanel()")
     if name in ("Particle", "test2"):
         source = source.replace(".particleEmitter", ".GetComponent<QuestLegacyEmitter>()")
     source = source.replace("Application.LoadLevel(", "UnityEngine.SceneManagement.SceneManager.LoadScene(")
