@@ -1,0 +1,39 @@
+{
+  "player": 14,
+  "profile": "separate diagnostic product and company name in app.info and globalgamemanagers",
+  "originalGameAssemblySha256": "929bde84ebcb274eb72828d2186a29b86a9b97133dae4ef120980f9e86a26c93",
+  "markers": [
+    "Initialize engine version: 6000.3.30f1 (2fdaaa454674)",
+    "    Renderer: Intel(R) Iris(R) Xe Graphics (ID=0xa7a0)",
+    "Load New Level: room_8_sp",
+    "OnLevelStart",
+    "Pause timer: False",
+    "Pause timer: True",
+    "Input System module state changed to: ShutdownInProgress.",
+    "Input System module state changed to: Shutdown."
+  ],
+  "managedExceptions": [],
+  "screens": [
+    "window-map.png",
+    "window-mission-card.png",
+    "window-mission1.png"
+  ],
+  "actions": [
+    "normal mouse selection: Anakin, lobby table, mission 1 ship, Start, tutorial Continue",
+    "keyboard pause opened, then application exited"
+  ],
+  "shadowMaterialSource": {
+    "file": "sharedassets1.assets",
+    "pathId": 170,
+    "originalProjectorsUsingThisMaterial": 1256,
+    "prefabs": [
+      "Anakin",
+      "Asajj",
+      "Battle Droid Blue",
+      "ObiWan",
+      "Dooku",
+      "Trooper Gunner",
+      "Trooper Gunner Ally"
+    ]
+  }
+}

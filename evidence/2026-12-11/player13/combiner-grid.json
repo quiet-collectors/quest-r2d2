@@ -1,0 +1,181 @@
+{
+  "authored_grid": {
+    "room_scenes": 22,
+    "other_scene": "Lobby",
+    "size": [
+      15,
+      9,
+      15
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "room_8_sp_combiner_enabled": false,
+    "room_16_pl_tag": "Combine",
+    "excluded_names": [
+      "deep1",
+      "deep2",
+      "deep3"
+    ]
+  },
+  "diagnostic_scope": "Isolated product. RouteProbe selects a mission and requests normal room transitions. Combiner receives passive logging of each original mesh position, old/new cell indices, occupied buckets and final parent origins. Gameplay completion, mesh pixel comparison and rendering are outside this check.",
+  "Player12_IL": "At IL_00cb (ldarg.0) CalculateGrid starts reading grids[pos]. Its flattened-index ldelem.ref is IL_00df.",
+  "generated_combiner_sha256": "e321ae78625d5d71d05a7698683a3395a5088748787d424be5d8fb66738306c0",
+  "player13_unmodified_methods": "Mono.Cecil matched all instruction text, operands and instruction offsets of the listed release and diagnostic methods. Only Init receives observation calls. Additional diagnostic methods read the objects and final grouping.",
+  "player13_matched_il_text_sha256": {
+    "Start": "cbd67aef491d33494e43ef1ed9bf42b85cafecf68ed6c723a157d3ce81cc9e6c",
+    "CellAt": "2f831979d6a5b3aa2d86ccd8a6a0b01829a789c497835aafc8aab3727f4d060e",
+    "CalculateMinMax": "80592f4dfc9cd9992e70777fbe9ae7b000b459499939e31eda686398f12f1f50",
+    "GetGridSize": "16a7e21708842f21cec902460090d0ef7bd20d912a062f4eadfd3b692c055de4",
+    "CalculateGrid": "82c3066d1c8755309bdfabc97dd478fe8866b1e7c2b1a828352d6a07f9f6bfa2",
+    "Rebuild": "10739ddf7a1ac5424e4e98b3f5dc1f136e9c215919ca0a0156fecb305c207a0f",
+    "GetMinMax": "7bb0fa9a54a459a4ffc52f30dc97da35b3fac876f0852084cb809c9649a8879e",
+    "GetGameObjectsByPos": "97241731eb55afd23e7ba1e7da35c9689468be1eb8f5dc105c7e87b396e70038",
+    ".ctor": "662512ec5a894236f684049a0db962e722e5b12bc5982696aaa835696da2a83a"
+  },
+  "runs": {
+    "player12-baseline": {
+      "release_managed_sha256": "2336db7f3cfa9e565170016a77ff73c2c9c7eb4b538e5439cd539996d722f8e8",
+      "instrumented_managed_sha256": "5c6e07c0470c4d7e1cdc941305b86cb929eb54c847a035e692a2348ba3cd8222",
+      "logs": {
+        "extra-1-1.log": {
+          "sha256": "6ae5ef61403891bc02b08afc03a6368fbdf690169f211b3100f57784d4743937",
+          "events": [
+            "[GridSurvey] scene=Lobby tag=Combine objects=748 origin=(-10.0189, -8.3728, -10.0509) max=(14.0139, 4.9936, 12.0057) oldN=(2, 2, 2) capacity=8 newN=(2, 2, 2) cells=7 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=2 firstBad=none",
+            "[GridResult] scene=Lobby groups=5 members=748 inconsistentCellOrAnchor=122",
+            "[GridSurvey] scene=room_8_sp tag=Combine objects=504 origin=(-8.0000, -16.3968, -14.0446) max=(148.6115, 10.1174, 22.2537) oldN=(11, 3, 3) capacity=99 newN=(11, 3, 3) cells=61 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=21 firstBad=none",
+            "[RouteTest] mission=1 room=room_8_sp index=0 hero=Anakin playerY=-5.816798 layer=0 inputLocked=False",
+            "[RouteTest] PASS"
+          ]
+        },
+        "extra-1-4.log": {
+          "sha256": "9294905129fe3a7864c7993674ab58729399d11d4dde3b0d588f15b0361ebcf7",
+          "events": [
+            "[GridSurvey] scene=Lobby tag=Combine objects=748 origin=(-10.0189, -8.3728, -10.0509) max=(14.0139, 4.9936, 12.0057) oldN=(2, 2, 2) capacity=8 newN=(2, 2, 2) cells=7 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=2 firstBad=none",
+            "[GridResult] scene=Lobby groups=5 members=748 inconsistentCellOrAnchor=122",
+            "[GridSurvey] scene=room_1_sp tag=Combine objects=282 origin=(20.2232, -16.9129, -0.0462) max=(124.2196, 6.9115, 19.9573) oldN=(7, 3, 2) capacity=42 newN=(7, 3, 2) cells=26 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=9 firstBad=none",
+            "[GridResult] scene=room_1_sp groups=16 members=282 inconsistentCellOrAnchor=108",
+            "[RouteTest] mission=4 room=room_1_sp index=0 hero=Anakin playerY=2.460091 layer=0 inputLocked=False",
+            "[GridSurvey] scene=room_3_sp tag=Combine objects=112 origin=(-4.0000, -3.8208, -12.0030) max=(92.0000, 6.2677, 16.0000) oldN=(7, 2, 2) capacity=28 newN=(7, 2, 2) cells=13 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=2 firstBad=none",
+            "[GridResult] scene=room_3_sp groups=11 members=112 inconsistentCellOrAnchor=2",
+            "[RouteTest] mission=4 room=room_3_sp index=1 hero=Anakin playerY=1.847864 layer=0 inputLocked=False",
+            "[GridSurvey] scene=room_2_sp tag=Combine objects=159 origin=(-2.0000, -0.0036, -6.0000) max=(123.0000, 10.2129, 9.2222) oldN=(9, 2, 2) capacity=36 newN=(9, 2, 2) cells=11 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=0 firstBad=none",
+            "[GridResult] scene=room_2_sp groups=11 members=159 inconsistentCellOrAnchor=0",
+            "[RouteTest] mission=4 room=room_2_sp index=2 hero=Anakin playerY=0.5799998 layer=0 inputLocked=False",
+            "[RouteTest] PASS"
+          ]
+        },
+        "route.log": {
+          "sha256": "8ecd3eb089473ff5328bd6d26c11b5ab37ba6577dbee5108cb5eeda2fe149458",
+          "events": [
+            "[GridSurvey] scene=Lobby tag=Combine objects=748 origin=(-10.0189, -8.3728, -10.0509) max=(14.0139, 4.9936, 12.0057) oldN=(2, 2, 2) capacity=8 newN=(2, 2, 2) cells=7 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=2 firstBad=none",
+            "[GridResult] scene=Lobby groups=5 members=748 inconsistentCellOrAnchor=122",
+            "[RouteTest] mission=10 room=room_17_pl index=0 hero=ObiWan playerY=0.5799996 layer=0 inputLocked=False",
+            "[RouteTest] mission=10 room=room_20_pl index=1 hero=ObiWan playerY=0.5799991 layer=0 inputLocked=False",
+            "[RouteTest] mission=10 room=room_18_pl index=2 hero=ObiWan playerY=-1.978721 layer=2 inputLocked=False",
+            "[GridSurvey] scene=room_16_pl tag=Combine objects=60 origin=(41.1568, 2.2834, -4.0776) max=(94.7132, 2.2834, -4.0775) oldN=(4, 0, 1) capacity=0 newN=(4, 1, 1) cells=4 oldOutsideAxes=60 oldOutsideArray=60 oldMixedCells=0 firstBad=wall_2@(94.7132, 2.2834, -4.0776) cell=(3, 0, 0) address=3",
+            "  at Combiner.CalculateGrid (System.Int32 pos) [0x000cb] in <9c601cf6277448a8857b4e720e92b8a5>:0 ",
+            "[RouteTest] mission=10 room=room_16_pl index=3 hero=ObiWan playerY=0.5799984 layer=0 inputLocked=False",
+            "[RouteTest] PASS"
+          ]
+        }
+      }
+    },
+    "player12-fixed": {
+      "release_managed_sha256": "2336db7f3cfa9e565170016a77ff73c2c9c7eb4b538e5439cd539996d722f8e8",
+      "instrumented_managed_sha256": "930bb935f383f7da35fc40572d1bab6c24be6fdb8389ab1949b5073fd87f30b3",
+      "logs": {
+        "extra-1-1.log": {
+          "sha256": "2048d39faf0ebb7ac421fa5fcd5a0dda5a504c6d694bb7ee6a2baa2ef8bd4bb2",
+          "events": [
+            "[GridSurvey] scene=Lobby tag=Combine objects=748 origin=(-10.0189, -8.3728, -10.0509) max=(14.0139, 4.9936, 12.0057) oldN=(2, 2, 2) capacity=8 newN=(2, 2, 2) cells=7 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=2 firstBad=none",
+            "[GridResult] scene=Lobby groups=7 members=748 inconsistentCellOrAnchor=0",
+            "[GridSurvey] scene=room_8_sp tag=Combine objects=504 origin=(-8.0000, -16.3968, -14.0446) max=(148.6115, 10.1174, 22.2537) oldN=(11, 3, 3) capacity=99 newN=(11, 3, 3) cells=61 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=21 firstBad=none",
+            "[RouteTest] mission=1 room=room_8_sp index=0 hero=Anakin playerY=-5.816798 layer=0 inputLocked=False",
+            "[RouteTest] PASS"
+          ]
+        },
+        "extra-1-4.log": {
+          "sha256": "d466cf616dafe21733b1f234536942e91b7628c55e47ea5afc3253ab0dde3502",
+          "events": [
+            "[GridSurvey] scene=Lobby tag=Combine objects=748 origin=(-10.0189, -8.3728, -10.0509) max=(14.0139, 4.9936, 12.0057) oldN=(2, 2, 2) capacity=8 newN=(2, 2, 2) cells=7 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=2 firstBad=none",
+            "[GridResult] scene=Lobby groups=7 members=748 inconsistentCellOrAnchor=0",
+            "[GridSurvey] scene=room_1_sp tag=Combine objects=282 origin=(20.2232, -16.9129, -0.0462) max=(124.2196, 6.9115, 19.9573) oldN=(7, 3, 2) capacity=42 newN=(7, 3, 2) cells=26 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=9 firstBad=none",
+            "[GridResult] scene=room_1_sp groups=26 members=282 inconsistentCellOrAnchor=0",
+            "[RouteTest] mission=4 room=room_1_sp index=0 hero=Anakin playerY=2.46009 layer=0 inputLocked=False",
+            "[GridSurvey] scene=room_3_sp tag=Combine objects=112 origin=(-4.0000, -3.8208, -12.0030) max=(92.0000, 6.2677, 16.0000) oldN=(7, 2, 2) capacity=28 newN=(7, 2, 2) cells=13 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=2 firstBad=none",
+            "[GridResult] scene=room_3_sp groups=13 members=112 inconsistentCellOrAnchor=0",
+            "[RouteTest] mission=4 room=room_3_sp index=1 hero=Anakin playerY=1.847864 layer=0 inputLocked=False",
+            "[GridSurvey] scene=room_2_sp tag=Combine objects=159 origin=(-2.0000, -0.0036, -6.0000) max=(123.0000, 10.2129, 9.2222) oldN=(9, 2, 2) capacity=36 newN=(9, 2, 2) cells=11 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=0 firstBad=none",
+            "[GridResult] scene=room_2_sp groups=11 members=159 inconsistentCellOrAnchor=0",
+            "[RouteTest] mission=4 room=room_2_sp index=2 hero=Anakin playerY=0.5799998 layer=0 inputLocked=False",
+            "[RouteTest] PASS"
+          ]
+        },
+        "route.log": {
+          "sha256": "a77a8b4b98553d0d9ae8362dabc1a629509a6d99ffbc1315164d6164879ac4a0",
+          "events": [
+            "[GridSurvey] scene=Lobby tag=Combine objects=748 origin=(-10.0189, -8.3728, -10.0509) max=(14.0139, 4.9936, 12.0057) oldN=(2, 2, 2) capacity=8 newN=(2, 2, 2) cells=7 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=2 firstBad=none",
+            "[GridResult] scene=Lobby groups=7 members=748 inconsistentCellOrAnchor=0",
+            "[RouteTest] mission=10 room=room_17_pl index=0 hero=ObiWan playerY=0.5799996 layer=0 inputLocked=False",
+            "[RouteTest] mission=10 room=room_20_pl index=1 hero=ObiWan playerY=0.5799991 layer=0 inputLocked=False",
+            "[RouteTest] mission=10 room=room_18_pl index=2 hero=ObiWan playerY=-1.978721 layer=2 inputLocked=False",
+            "[GridSurvey] scene=room_16_pl tag=Combine objects=60 origin=(41.1568, 2.2834, -4.0776) max=(94.7132, 2.2834, -4.0775) oldN=(4, 0, 1) capacity=0 newN=(4, 1, 1) cells=4 oldOutsideAxes=60 oldOutsideArray=60 oldMixedCells=0 firstBad=wall_2@(94.7132, 2.2834, -4.0776) cell=(3, 0, 0) address=3",
+            "[GridResult] scene=room_16_pl groups=4 members=60 inconsistentCellOrAnchor=0",
+            "[RouteTest] mission=10 room=room_16_pl index=3 hero=ObiWan playerY=0.5799984 layer=0 inputLocked=False",
+            "[RouteTest] PASS"
+          ]
+        }
+      }
+    },
+    "player13": {
+      "release_managed_sha256": "c3663b0c681d421551a11a118374f5fedb1e5b9b6f39bd069e85d56ec7c0ce83",
+      "instrumented_managed_sha256": "221afbcbb02c1bee6904d30c9c8f061a5a123082ca540e75802b81a362861898",
+      "logs": {
+        "extra-1-1.log": {
+          "sha256": "421fd0729dc9b69b7165952f5c8214cfe94a2455dc0929f4f29dcbe3914898de",
+          "events": [
+            "[GridSurvey] scene=Lobby tag=Combine objects=748 origin=(-10.0189, -8.3728, -10.0509) max=(14.0139, 4.9936, 12.0057) oldN=(2, 2, 2) capacity=8 newN=(2, 2, 2) cells=7 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=2 firstBad=none",
+            "[GridResult] scene=Lobby groups=7 members=748 inconsistentCellOrAnchor=0",
+            "[GridSurvey] scene=room_8_sp tag=Combine objects=504 origin=(-8.0000, -16.3968, -14.0446) max=(148.6115, 10.1174, 22.2537) oldN=(11, 3, 3) capacity=99 newN=(11, 3, 3) cells=61 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=21 firstBad=none",
+            "[RouteTest] mission=1 room=room_8_sp index=0 hero=Anakin playerY=-5.816798 layer=0 inputLocked=False",
+            "[RouteTest] PASS"
+          ]
+        },
+        "extra-1-4.log": {
+          "sha256": "e1a8fa5d83e78d09e93c784baabc0f48fe257538fa58024cfec2845844c1f589",
+          "events": [
+            "[GridSurvey] scene=Lobby tag=Combine objects=748 origin=(-10.0189, -8.3728, -10.0509) max=(14.0139, 4.9936, 12.0057) oldN=(2, 2, 2) capacity=8 newN=(2, 2, 2) cells=7 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=2 firstBad=none",
+            "[GridResult] scene=Lobby groups=7 members=748 inconsistentCellOrAnchor=0",
+            "[GridSurvey] scene=room_1_sp tag=Combine objects=282 origin=(20.2232, -16.9129, -0.0462) max=(124.2196, 6.9115, 19.9573) oldN=(7, 3, 2) capacity=42 newN=(7, 3, 2) cells=26 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=9 firstBad=none",
+            "[GridResult] scene=room_1_sp groups=26 members=282 inconsistentCellOrAnchor=0",
+            "[RouteTest] mission=4 room=room_1_sp index=0 hero=Anakin playerY=2.46009 layer=0 inputLocked=False",
+            "[GridSurvey] scene=room_3_sp tag=Combine objects=112 origin=(-4.0000, -3.8208, -12.0030) max=(92.0000, 6.2677, 16.0000) oldN=(7, 2, 2) capacity=28 newN=(7, 2, 2) cells=13 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=2 firstBad=none",
+            "[GridResult] scene=room_3_sp groups=13 members=112 inconsistentCellOrAnchor=0",
+            "[RouteTest] mission=4 room=room_3_sp index=1 hero=Anakin playerY=1.847864 layer=0 inputLocked=False",
+            "[GridSurvey] scene=room_2_sp tag=Combine objects=159 origin=(-2.0000, -0.0036, -6.0000) max=(123.0000, 10.2129, 9.2222) oldN=(9, 2, 2) capacity=36 newN=(9, 2, 2) cells=11 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=0 firstBad=none",
+            "[GridResult] scene=room_2_sp groups=11 members=159 inconsistentCellOrAnchor=0",
+            "[RouteTest] mission=4 room=room_2_sp index=2 hero=Anakin playerY=0.5799998 layer=0 inputLocked=False",
+            "[RouteTest] PASS"
+          ]
+        },
+        "route.log": {
+          "sha256": "b727ffcb23b46df4a8312979293945bd2b37b9f3fe90ba387a8e2d2f95e598f3",
+          "events": [
+            "[GridSurvey] scene=Lobby tag=Combine objects=748 origin=(-10.0189, -8.3728, -10.0509) max=(14.0139, 4.9936, 12.0057) oldN=(2, 2, 2) capacity=8 newN=(2, 2, 2) cells=7 oldOutsideAxes=0 oldOutsideArray=0 oldMixedCells=2 firstBad=none",
+            "[GridResult] scene=Lobby groups=7 members=748 inconsistentCellOrAnchor=0",
+            "[RouteTest] mission=10 room=room_17_pl index=0 hero=ObiWan playerY=0.5799996 layer=0 inputLocked=False",
+            "[RouteTest] mission=10 room=room_20_pl index=1 hero=ObiWan playerY=0.5799991 layer=0 inputLocked=False",
+            "[RouteTest] mission=10 room=room_18_pl index=2 hero=ObiWan playerY=-1.978721 layer=2 inputLocked=False",
+            "[GridSurvey] scene=room_16_pl tag=Combine objects=60 origin=(41.1568, 2.2834, -4.0776) max=(94.7132, 2.2834, -4.0775) oldN=(4, 0, 1) capacity=0 newN=(4, 1, 1) cells=4 oldOutsideAxes=60 oldOutsideArray=60 oldMixedCells=0 firstBad=wall_2@(94.7132, 2.2834, -4.0776) cell=(3, 0, 0) address=3",
+            "[GridResult] scene=room_16_pl groups=4 members=60 inconsistentCellOrAnchor=0",
+            "[RouteTest] mission=10 room=room_16_pl index=3 hero=ObiWan playerY=0.5799984 layer=0 inputLocked=False",
+            "[RouteTest] PASS"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "lobby": {
+    "stream": "level1",
+    "object": 8077,
+    "hierarchy": "LevelSelection/Proyector/grid",
+    "renderer": 8353,
+    "mesh_filter": 8354
+  },
+  "mesh": {
+    "file": "sharedassets2.assets",
+    "id": 148,
+    "guid": "329f5727cd54e44a3fbe428f66743ab1",
+    "name": "Cylinder03",
+    "vertices": 19,
+    "uv0": 19,
+    "uv1": 0,
+    "colors": 0
+  },
+  "material": {
+    "file": "sharedassets2.assets",
+    "id": 215,
+    "guid": "e6c474e8d1912c2ceae86af3ee6368a2",
+    "name": "projector-grid",
+    "shader": {
+      "m_FileID": 1,
+      "m_PathID": 10
+    },
+    "colors": {
+      "_Color": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 1.0
+      },
+      "_SpecColor": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 1.0
+      },
+      "_Emission": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 0.0
+      },
+      "_TintColor": {
+        "r": 0.4692307710647583,
+        "g": 0.4692307710647583,
+        "b": 0.4692307710647583,
+        "a": 1.0
+      }
+    },
+    "textures": {
+      "_MainTex": 32,
+      "_BumpMap": 80,
+      "_LightMap": 32
+    }
+  },
+  "textures": {
+    "32": {
+      "file": "sharedassets2.assets",
+      "name": "hollogram_grid",
+      "width": 512,
+      "height": 512,
+      "format": "BC1",
+      "mip_bytes": 174776,
+      "sha256": "4c34b64cbcb96e05ad9f1f5310d3cb20dee28258d0eaeb1c71e9bc9522a92cb9",
+      "same_as_recovered": true,
+      "level0_rgba_min_max": [
+        [
+          101,
+          156
+        ],
+        [
+          131,
+          215
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    },
+    "80": {
+      "file": "sharedassets2.assets",
+      "name": " background",
+      "width": 16,
+      "height": 16,
+      "format": "BC1",
+      "mip_bytes": 184,
+      "sha256": "d81bfb50e59a9abbe66f6ae0c6b45c7b9c0bc6eead2cf982118ac4d62b6ffeda",
+      "same_as_recovered": true,
+      "level0_rgba_min_max": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          255,
+          255
+        ]
+      ]
+    }
+  },
+  "builtin_shaders": {
+    "10": {
+      "name": "Illumin-Diffuse",
+      "source_sha256": "f30a623195830d07ecb1ca17757911d3b4a5af84ec81d498624737f6fd931661"
+    },
+    "14": {
+      "name": "Illumin-VertexLit",
+      "source_sha256": "7038f76b20c369f6803bfe10810260c9bf2e26e88b4ed6e4dc2bedb1c407b77c"
+    }
+  },
+  "using_recovered_shader": [
+    "projector-grid.mat"
+  ]
+}

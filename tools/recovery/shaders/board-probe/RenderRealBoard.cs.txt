@@ -1,0 +1,71 @@
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+public static class RenderRealBoard
+{
+    public static void Check()
+    {
+        if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Direct3D11)
+            throw new InvalidOperationException("The board test requires Direct3D 11");
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        var target = new GameObject("grid");
+        target.AddComponent<MeshFilter>().sharedMesh = AssetDatabase.LoadAssetAtPath<Mesh>("Assets/Board/Cylinder03.asset");
+        var material = new Material(AssetDatabase.LoadAssetAtPath<Material>("Assets/Board/projector-grid.mat"));
+        target.AddComponent<MeshRenderer>().sharedMaterial = material;
+
+        // The serialized Lobby parents are translations plus Proyector's uniform 1.2 scale.
+        // Apply those to the original grid's local position, rotation and scale.
+        target.transform.position = new Vector3(
+            -.0049338471f * 1.2f,
+            .45365703f + .261253506f * 1.2f,
+            -3.00000048f - 3.88647175f + .00145793f * 1.2f);
+        target.transform.rotation = new Quaternion(-.65328151f, -.270597994f, -.27059796f, .65328151f);
+        target.transform.localScale = new Vector3(1.2f, 1.1999998f, 1.1999998f);
+
+        // Recreate the recorded Source camera pose after the real map transition.
+        var camera = new GameObject("Source").AddComponent<Camera>();
+        camera.transform.position = new Vector3(.0141f, 2.9178f, -5.1321f);
+        camera.transform.rotation = new Quaternion(-.0009f, .9096f, -.4155f, -.0020f);
+        camera.fieldOfView = 35f;
+        camera.nearClipPlane = .25f;
+        camera.farClipPlane = 1000;
+        camera.renderingPath = RenderingPath.VertexLit;
+        camera.clearFlags = CameraClearFlags.SolidColor;
+        camera.backgroundColor = new Color(.22f, .13f, .11f);
+        var buffer = new RenderTexture(750, 500, 24, RenderTextureFormat.ARGB32);
+        buffer.Create();
+        camera.targetTexture = buffer;
+        var candidate = material.shader;
+        var previous = AssetDatabase.LoadAssetAtPath<Shader>("Assets/FixedBoard.shader");
+        var output = Environment.GetEnvironmentVariable("QUEST_VERTEX_PROBE");
+        try
+        {
+            foreach (var shader in new[] {previous, candidate})
+            {
+                material.shader = shader;
+                camera.Render();
+                RenderTexture.active = buffer;
+                var image = new Texture2D(750, 500, TextureFormat.RGB24, false);
+                image.ReadPixels(new Rect(0, 0, 750, 500), 0, 0);
+                image.Apply();
+                string state = shader == previous ? "surface" : "vertex";
+                Debug.Log("[Map vertex] " + state + " " + camera.actualRenderingPath + " " + shader.name +
+                          " pass=" + material.FindPass("PROJECTOR_VERTEX") + " main=" + material.mainTexture.name +
+                          " mask=" + material.GetTexture("_BumpMap").name + " center=" + image.GetPixel(375, 250));
+                File.WriteAllBytes(Path.Combine(output, state + ".png"), image.EncodeToPNG());
+                UnityEngine.Object.DestroyImmediate(image);
+            }
+        }
+        finally
+        {
+            camera.targetTexture = null;
+            RenderTexture.active = null;
+            buffer.Release();
+            UnityEngine.Object.DestroyImmediate(buffer);
+            UnityEngine.Object.DestroyImmediate(material);
+        }
+    }
+}

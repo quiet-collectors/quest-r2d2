@@ -1,0 +1,195 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "2336db7f3cfa9e565170016a77ff73c2c9c7eb4b538e5439cd539996d722f8e8",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "34ec87d17cd2f56dc6a7d43ed7cc6278248bda86c4011a341fcebdc6ecf5ee4d",
+  "profile_product": "QuestTest7a6b01e6f5",
+  "executions": [
+    {
+      "hero": 1,
+      "mission": 1,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=1 room=room_8_sp index=0 hero=Anakin playerY=-5.816798 layer=0 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": []
+    },
+    {
+      "hero": 0,
+      "mission": 2,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=2 room=room_4_sp index=0 hero=ObiWan playerY=0.58 layer=0 inputLocked=False",
+        "[RouteTest] mission=2 room=room_6_sp index=1 hero=ObiWan playerY=0.58 layer=0 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": []
+    },
+    {
+      "hero": 1,
+      "mission": 3,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=3 room=room_19_pl index=0 hero=Anakin playerY=0.5800006 layer=0 inputLocked=False",
+        "[RouteTest] mission=3 room=room_15_pl index=1 hero=Anakin playerY=0.5799998 layer=0 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": []
+    },
+    {
+      "hero": 0,
+      "mission": 4,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=4 room=room_1_sp index=0 hero=ObiWan playerY=2.460091 layer=0 inputLocked=False",
+        "[RouteTest] mission=4 room=room_3_sp index=1 hero=ObiWan playerY=1.847864 layer=0 inputLocked=False",
+        "[RouteTest] mission=4 room=room_2_sp index=2 hero=ObiWan playerY=0.5799998 layer=0 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": []
+    },
+    {
+      "hero": 1,
+      "mission": 5,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=5 room=room_12_pl index=0 hero=Anakin playerY=0.5800003 layer=0 inputLocked=False",
+        "[RouteTest] mission=5 room=room_21_pl index=1 hero=Anakin playerY=22.31558 layer=0 inputLocked=False",
+        "[RouteTest] mission=5 room=room_14_pl index=2 hero=Anakin playerY=21.20437 layer=0 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": [
+        "RandomColor.Start ()"
+      ]
+    },
+    {
+      "hero": 0,
+      "mission": 6,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=6 room=room_11_sp index=0 hero=ObiWan playerY=5.580001 layer=0 inputLocked=False",
+        "[RouteTest] mission=6 room=room_9_sp index=1 hero=ObiWan playerY=0.58 layer=0 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": []
+    },
+    {
+      "hero": 1,
+      "mission": 7,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=7 room=room_23_sp index=0 hero=Anakin playerY=-1.978719 layer=0 inputLocked=False",
+        "[RouteTest] mission=7 room=room_5_sp index=1 hero=Anakin playerY=3.151297 layer=0 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": []
+    },
+    {
+      "hero": 0,
+      "mission": 8,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=8 room=room_8_sp index=0 hero=ObiWan playerY=-5.816798 layer=1 inputLocked=False",
+        "[RouteTest] mission=8 room=room_3_sp index=1 hero=ObiWan playerY=1.847864 layer=1 inputLocked=False",
+        "[RouteTest] mission=8 room=room_6_sp index=2 hero=ObiWan playerY=0.58 layer=1 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": []
+    },
+    {
+      "hero": 1,
+      "mission": 9,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=9 room=room_14_pl index=0 hero=Anakin playerY=21.20437 layer=1 inputLocked=False",
+        "[RouteTest] mission=9 room=room_19_pl index=1 hero=Anakin playerY=0.5800006 layer=1 inputLocked=False",
+        "[RouteTest] mission=9 room=room_13_pl index=2 hero=Anakin playerY=3.138718 layer=0 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": []
+    },
+    {
+      "hero": 0,
+      "mission": 10,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=10 room=room_17_pl index=0 hero=ObiWan playerY=0.5799996 layer=0 inputLocked=False",
+        "[RouteTest] mission=10 room=room_20_pl index=1 hero=ObiWan playerY=0.5799991 layer=0 inputLocked=False",
+        "[RouteTest] mission=10 room=room_18_pl index=2 hero=ObiWan playerY=-1.978721 layer=2 inputLocked=False",
+        "[RouteTest] mission=10 room=room_16_pl index=3 hero=ObiWan playerY=0.5799984 layer=0 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": [
+        "Combiner.CalculateGrid (System.Int32 pos)"
+      ]
+    },
+    {
+      "hero": 1,
+      "mission": 11,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=11 room=room_13_pl index=0 hero=Anakin playerY=3.138718 layer=1 inputLocked=False",
+        "[RouteTest] mission=11 room=room_18_pl index=1 hero=Anakin playerY=-1.978721 layer=0 inputLocked=False",
+        "[RouteTest] mission=11 room=room_15_pl index=2 hero=Anakin playerY=0.5799998 layer=1 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": []
+    },
+    {
+      "hero": 0,
+      "mission": 12,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=12 room=room_19_pl index=0 hero=ObiWan playerY=0.5800006 layer=2 inputLocked=False",
+        "[RouteTest] mission=12 room=room_21_pl index=1 hero=ObiWan playerY=22.31558 layer=1 inputLocked=False",
+        "[RouteTest] mission=12 room=room_17_pl index=2 hero=ObiWan playerY=0.5799996 layer=1 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": [
+        "RandomColor.Start ()"
+      ]
+    },
+    {
+      "hero": 1,
+      "mission": 13,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=13 room=room_2_sp index=0 hero=Anakin playerY=0.5799998 layer=1 inputLocked=False",
+        "[RouteTest] mission=13 room=room_4_sp index=1 hero=Anakin playerY=0.58 layer=1 inputLocked=False",
+        "[RouteTest] mission=13 room=room_9_sp index=2 hero=Anakin playerY=0.58 layer=1 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": []
+    },
+    {
+      "hero": 0,
+      "mission": 14,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=14 room=room_16_pl index=0 hero=ObiWan playerY=0.5799984 layer=1 inputLocked=False",
+        "[RouteTest] mission=14 room=room_20_pl index=1 hero=ObiWan playerY=0.5799991 layer=1 inputLocked=False",
+        "[RouteTest] mission=14 room=room_18_pl index=2 hero=ObiWan playerY=-1.978721 layer=1 inputLocked=False",
+        "[RouteTest] mission=14 room=room_12_pl index=3 hero=ObiWan playerY=0.5800003 layer=1 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": [
+        "Combiner.CalculateGrid (System.Int32 pos)"
+      ]
+    },
+    {
+      "hero": 1,
+      "mission": 15,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=15 room=room_7_sp index=0 hero=Anakin playerY=0.58 layer=0 inputLocked=False",
+        "[RouteTest] mission=15 room=room_11_sp index=1 hero=Anakin playerY=5.580001 layer=1 inputLocked=False",
+        "[RouteTest] mission=15 room=room_5_sp index=2 hero=Anakin playerY=3.151297 layer=1 inputLocked=False",
+        "[RouteTest] mission=15 room=room_23_sp index=3 hero=Anakin playerY=-1.978719 layer=1 inputLocked=False",
+        "[RouteTest] mission=15 room=room_10_sp index=4 hero=Anakin playerY=0.5800006 layer=0 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": []
+    }
+  ]
+}

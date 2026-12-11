@@ -1,0 +1,61 @@
+    private IEnumerator RenderOriginalBoard()
+    {
+        string path = Environment.GetEnvironmentVariable("QUEST_BOARD_OUTPUT");
+        string expected = Environment.GetEnvironmentVariable("QUEST_BOARD_PRODUCT");
+        if (Application.productName != expected || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != expected)
+            throw new Exception("Board probe requires an isolated product identity.");
+        if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Direct3D11)
+            throw new Exception("Board probe requires a graphical Direct3D 11 device.");
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        var back = GameObject.Find("BackEnd").GetComponent<BackEnd>();
+        bool loaded = false;
+        back.Load((state, message) => { loaded = state == CommResult.DONE_OK; });
+        while (!loaded) yield return null;
+        PlayerSession.selectedCharacter = 1;
+        yield return new WaitForSecondsRealtime(3f);
+        GuiMainMenuManager.instance.goToSection(5);
+        yield return new WaitForSecondsRealtime(4f);
+        Camera camera = Camera.main;
+        GameObject grid = GameObject.Find("LevelSelection/Proyector/grid");
+        if (!camera || !grid) throw new Exception("Original map camera/grid are unavailable");
+        Renderer renderer = grid.GetComponent<Renderer>();
+        Material mat = renderer.sharedMaterial;
+        if (!renderer.enabled || !mat.mainTexture || mat.mainTexture.name != "hollogram_grid")
+            throw new Exception("Unexpected original board material");
+        Debug.Log("[Board probe] renderer=" + SystemInfo.graphicsDeviceType + " object=" + grid.name +
+                  " texture=" + mat.mainTexture.name + " material=" + mat.name + " shader=" + mat.shader.name +
+                  " color=" + mat.color + " old-mask-property=" + mat.HasProperty("_BumpMap") +
+                  " camera=" + camera.name + " renderingPath=" + camera.actualRenderingPath +
+                  " vertexPass=" + mat.FindPass("PROJECTOR_VERTEX") + " position=" + camera.transform.position.ToString("F4") +
+                  " rotation=" + camera.transform.rotation.ToString("F4"));
+        var rt = RenderTexture.GetTemporary(750, 500, 24, RenderTextureFormat.ARGB32);
+        var oldTarget = camera.targetTexture;
+        var oldActive = RenderTexture.active;
+        try
+        {
+            camera.targetTexture = rt;
+            foreach (string state in new[] {"map", "without-grid"})
+            {
+                renderer.enabled = state == "map";
+                camera.Render();
+                RenderTexture.active = rt;
+                var image = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
+                image.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+                image.Apply();
+                System.IO.File.WriteAllBytes(System.IO.Path.Combine(path, state + ".png"), image.EncodeToPNG());
+                Destroy(image);
+            }
+        }
+        finally
+        {
+            renderer.enabled = true;
+            camera.targetTexture = oldTarget;
+            RenderTexture.active = oldActive;
+            RenderTexture.ReleaseTemporary(rt);
+        }
+        Debug.Log("[Board probe] PASS original renderer and same-frame object visibility control");
+        Application.Quit(0);
+    }

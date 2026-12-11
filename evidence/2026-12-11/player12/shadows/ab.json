@@ -1,0 +1,130 @@
+{
+  "test": "The room_8_sp game camera renders twice in the same frame at the authored Anakin spawn. Only his Unity Projector component is disabled in the control. The D3D11 renderer and recovered projected material are used in each isolated player. Count connected patches of at least 45 pixels with a drop of 4 or more in one RGB channel.",
+  "11": {
+    "size": [
+      900,
+      600
+    ],
+    "minimumChannelDarkening": 4,
+    "minimumArea": 45,
+    "connectedRegions": [
+      {
+        "pixels": 2200,
+        "bounds": [
+          412,
+          426,
+          478,
+          476
+        ]
+      },
+      {
+        "pixels": 1914,
+        "bounds": [
+          89,
+          438,
+          157,
+          475
+        ]
+      },
+      {
+        "pixels": 1914,
+        "bounds": [
+          170,
+          438,
+          237,
+          475
+        ]
+      },
+      {
+        "pixels": 1935,
+        "bounds": [
+          251,
+          438,
+          317,
+          475
+        ]
+      },
+      {
+        "pixels": 1974,
+        "bounds": [
+          332,
+          438,
+          398,
+          475
+        ]
+      },
+      {
+        "pixels": 2001,
+        "bounds": [
+          493,
+          438,
+          559,
+          475
+        ]
+      },
+      {
+        "pixels": 2013,
+        "bounds": [
+          574,
+          438,
+          640,
+          475
+        ]
+      },
+      {
+        "pixels": 2040,
+        "bounds": [
+          654,
+          438,
+          722,
+          476
+        ]
+      },
+      {
+        "pixels": 2077,
+        "bounds": [
+          733,
+          438,
+          804,
+          476
+        ]
+      },
+      {
+        "pixels": 153,
+        "bounds": [
+          65,
+          442,
+          78,
+          459
+        ]
+      }
+    ],
+    "sha256": {
+      "room-control.png": "796c52f6daa8746de55aaa836ea5e389d5a6b6c5f8b2390aa2e18df60938c3e3",
+      "room-shadow.png": "de6ed611c6de88d613886b241ec7d9f5665e7e2e546fa611e74c1ba7ea1f1fe8"
+    }
+  },
+  "12": {
+    "size": [
+      900,
+      600
+    ],
+    "minimumChannelDarkening": 4,
+    "minimumArea": 45,
+    "connectedRegions": [
+      {
+        "pixels": 2195,
+        "bounds": [
+          412,
+          426,
+          478,
+          476
+        ]
+      }
+    ],
+    "sha256": {
+      "room-control.png": "566c882c89a9675300ac73d928d32084e4296bd08c57ee5c25cb7c0c93eb85e0",
+      "room-shadow.png": "5fb6b9d9ff6429798861d189987c1fb50de615acaaf5fd4dfb83d0e8ff218a79"
+    }
+  }
+}

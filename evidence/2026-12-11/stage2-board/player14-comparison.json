@@ -1,0 +1,58 @@
+{
+  "viewport_pixels": [
+    750,
+    500
+  ],
+  "flashpoint_c03_crop_xyxy": [
+    255,
+    115,
+    1005,
+    615
+  ],
+  "mask": "strictly black Player11 pixel changed by disabling only the grid Renderer in the same frame",
+  "selected_pixels": 127607,
+  "renders": {
+    "player11": {
+      "file_sha256": "0ce060f1d5111fbef7443dcbf85aafe345f66ea14f7670c72c5c94521cf63892",
+      "blue_pixels_in_mask": 0,
+      "blue_percent_in_mask": 0.0,
+      "median_rgb_in_mask": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_absolute_channel_error_to_flashpoint": 170.994,
+      "player_markers": [
+        "[Board probe] renderer=Direct3D11 object=grid texture=hollogram_grid material=projector-grid shader=QuestR2D2/Builtins/Self-Illumin/Diffuse color=RGBA(0.000, 0.000, 0.000, 1.000) old-mask-property=False camera=Source position=(0.0141, 2.9178, -5.1321) rotation=(-0.0009, 0.9096, -0.4155, -0.0020)",
+        "[Board probe] PASS original renderer and same-frame object visibility control"
+      ]
+    },
+    "candidate": {
+      "file_sha256": "75e8ae346a222e9af3e699641792b0fec2c23eb204540782c0557bff41b3b8c3",
+      "blue_pixels_in_mask": 127258,
+      "blue_percent_in_mask": 99.73,
+      "median_rgb_in_mask": [
+        121.0,
+        163.0,
+        255.0
+      ],
+      "mean_absolute_channel_error_to_flashpoint": 8.719,
+      "player_markers": [
+        "[Board probe] renderer=Direct3D11 object=grid texture=hollogram_grid material=projector-grid shader=QuestR2D2/Builtins/Self-Illumin/Diffuse color=RGBA(0.000, 0.000, 0.000, 1.000) old-mask-property=True camera=Source renderingPath=VertexLit vertexPass=0 position=(0.0141, 2.9178, -5.1321) rotation=(-0.0009, 0.9096, -0.4155, -0.0020)",
+        "[Board probe] briefing section=8 mission=1 selected-marker=1 active-map-markers=15 active-briefing-markers=1 physical-grid-active=True camera=(0.0137, 1.5273, -3.8772)",
+        "[Board probe] PASS original renderer and same-frame object visibility control"
+      ]
+    },
+    "flashpoint": {
+      "file_sha256": "8c66ee4dbd6f377b440064147c5bf5b56bdb6f36e4e99e2dd6216505677743a8",
+      "blue_pixels_in_mask": 121006,
+      "blue_percent_in_mask": 94.83,
+      "median_rgb_in_mask": [
+        120.0,
+        163.0,
+        251.0
+      ],
+      "mean_absolute_channel_error_to_flashpoint": 0.0
+    }
+  }
+}

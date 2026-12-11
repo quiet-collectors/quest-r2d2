@@ -1,0 +1,887 @@
+{
+  "build": "Player 14",
+  "status_at_packaging": "candidate",
+  "archive_sha256": "6076a4bf7c907347dc4baed89ac896b8f7f36c20f300d9d0ccea7c8ce88468ca",
+  "archive_bytes": 84726613,
+  "verified_members": 218,
+  "acceptance_kit_files": [
+    "Profile.ps1",
+    "README.md",
+    "Run-Standalone.ps1",
+    "Start.cmd"
+  ],
+  "files": {
+    "Acceptance/Profile.ps1": {
+      "sha256": "24336f1ddc517ca024b48a502e9b1af4c6d2436662de708240e8614be5d41a8e",
+      "size": 3854
+    },
+    "Acceptance/README.md": {
+      "sha256": "7c91d724b1c0ddbe8990bbe588261c1d397b89a6632b11bb1f79ef2a6c02b9d4",
+      "size": 3741
+    },
+    "Acceptance/Run-Standalone.ps1": {
+      "sha256": "55296e28bc50597efe874b2cfd20a355146cf4a9e77c39b2d54c85e6bccaa626",
+      "size": 4229
+    },
+    "Acceptance/Start.cmd": {
+      "sha256": "80b64d90bf90ae8be5ce3e52d432eab7f3a79b2f955121fb01f45ba09f680ef9",
+      "size": 508
+    },
+    "D3D12/D3D12Core.dll": {
+      "sha256": "625bd40005b1c3708695d5256ecf230d278e6b8edba5a88af70f3d91324f3052",
+      "size": 4725304
+    },
+    "MonoBleedingEdge/EmbedRuntime/MonoPosixHelper.dll": {
+      "sha256": "4d12e373c8015aea0812cb69b29085f1649bb14f1e5f4382ae94e1318997fbe0",
+      "size": 611248
+    },
+    "MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll": {
+      "sha256": "8e191e62d20de4626477bf1e8a48c95c75293a21cc408258bcc983c2e7020594",
+      "size": 7833008
+    },
+    "MonoBleedingEdge/etc/mono/2.0/Browsers/Compat.browser": {
+      "sha256": "8a1082057ac5681dcd4e9c227ed7fb8eb42ac1618963b5de3b65739dd77e2741",
+      "size": 1605
+    },
+    "MonoBleedingEdge/etc/mono/2.0/DefaultWsdlHelpGenerator.aspx": {
+      "sha256": "751861040b69ea63a3827507b7c8da9c7f549dc181c1c8af4b7ca78cc97d710a",
+      "size": 60575
+    },
+    "MonoBleedingEdge/etc/mono/2.0/machine.config": {
+      "sha256": "e91782a27fa39fc6c1d6ee8b08529f5d35052310d0006034b878eb04b8f2af30",
+      "size": 29066
+    },
+    "MonoBleedingEdge/etc/mono/2.0/settings.map": {
+      "sha256": "49c6160f9d54af4270a3b4e997fc4a8301f79b9e2070118fa46ddbcbbc44f9a2",
+      "size": 2622
+    },
+    "MonoBleedingEdge/etc/mono/2.0/web.config": {
+      "sha256": "cf2b54339e069b9e42f7d6795eecbf562c50c1011f4ca8f65f578fe52d97ff92",
+      "size": 11635
+    },
+    "MonoBleedingEdge/etc/mono/4.0/Browsers/Compat.browser": {
+      "sha256": "8a1082057ac5681dcd4e9c227ed7fb8eb42ac1618963b5de3b65739dd77e2741",
+      "size": 1605
+    },
+    "MonoBleedingEdge/etc/mono/4.0/DefaultWsdlHelpGenerator.aspx": {
+      "sha256": "751861040b69ea63a3827507b7c8da9c7f549dc181c1c8af4b7ca78cc97d710a",
+      "size": 60575
+    },
+    "MonoBleedingEdge/etc/mono/4.0/machine.config": {
+      "sha256": "e60aec2c5115d65b3acb3c55ea21576dbd770f579166c017125571e46ae560ed",
+      "size": 33598
+    },
+    "MonoBleedingEdge/etc/mono/4.0/settings.map": {
+      "sha256": "ce1db1ad8a9512073164e3eccdc193f7eda036e1a9733caec4635de21b2865c8",
+      "size": 2622
+    },
+    "MonoBleedingEdge/etc/mono/4.0/web.config": {
+      "sha256": "e38bb8cc68fe5b4edecdfd288d094b9e8ced7629039b2a347682aba0d8bd7492",
+      "size": 18802
+    },
+    "MonoBleedingEdge/etc/mono/4.5/Browsers/Compat.browser": {
+      "sha256": "8a1082057ac5681dcd4e9c227ed7fb8eb42ac1618963b5de3b65739dd77e2741",
+      "size": 1605
+    },
+    "MonoBleedingEdge/etc/mono/4.5/DefaultWsdlHelpGenerator.aspx": {
+      "sha256": "751861040b69ea63a3827507b7c8da9c7f549dc181c1c8af4b7ca78cc97d710a",
+      "size": 60575
+    },
+    "MonoBleedingEdge/etc/mono/4.5/machine.config": {
+      "sha256": "ee950004b576fb28dc85f4b0435ed04bf96612de2e8b53be84d07afe85a0de6c",
+      "size": 34056
+    },
+    "MonoBleedingEdge/etc/mono/4.5/settings.map": {
+      "sha256": "ce1db1ad8a9512073164e3eccdc193f7eda036e1a9733caec4635de21b2865c8",
+      "size": 2622
+    },
+    "MonoBleedingEdge/etc/mono/4.5/web.config": {
+      "sha256": "c4cbddd4fd9347b58cc5a72b36dc4ba1ad2bb699e65869d05cd3fb9865f0d824",
+      "size": 18811
+    },
+    "MonoBleedingEdge/etc/mono/browscap.ini": {
+      "sha256": "4ddd50f31fb968f30bedefc253a46dc3f2890192d05cdaa9e0a64a056eee807e",
+      "size": 311984
+    },
+    "MonoBleedingEdge/etc/mono/config": {
+      "sha256": "5776169973a26a387b8b3e5c0f2301a7ab9a6dd7c7d3efa22a96abc47fbf8662",
+      "size": 3815
+    },
+    "MonoBleedingEdge/etc/mono/mconfig/config.xml": {
+      "sha256": "0c56e34c69124510fa8c19e7b4c2ca6c1c4ff460ae19f798dd0ca035809e396d",
+      "size": 25817
+    },
+    "QuestForR2D2.exe": {
+      "sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+      "size": 667136
+    },
+    "QuestForR2D2_Data/Managed/Assembly-CSharp.dll": {
+      "sha256": "929bde84ebcb274eb72828d2186a29b86a9b97133dae4ef120980f9e86a26c93",
+      "size": 544768
+    },
+    "QuestForR2D2_Data/Managed/Mono.Security.dll": {
+      "sha256": "75f477768ce086cd7e37c9db117bc911f2cff5be8b4d2a1fdb615a2e46e8eb7f",
+      "size": 241152
+    },
+    "QuestForR2D2_Data/Managed/System.ComponentModel.Composition.dll": {
+      "sha256": "ab6897393afcdbedcf81d6d0873d6f146c7094e1ae44a4b9e824ab07b4c47601",
+      "size": 257024
+    },
+    "QuestForR2D2_Data/Managed/System.Configuration.dll": {
+      "sha256": "20a61177f25a5025165410187d79e4f90d2562450dc9b6050b128e1409b811ae",
+      "size": 124928
+    },
+    "QuestForR2D2_Data/Managed/System.Core.dll": {
+      "sha256": "e8548b0b67e0684c11e74211f4a412b18c74b91ee4a00d2b633cfced1fb10460",
+      "size": 1113088
+    },
+    "QuestForR2D2_Data/Managed/System.Data.DataSetExtensions.dll": {
+      "sha256": "1820baedd531ac99586ac678cedf8ab2a75529b16621ca41b991620699072456",
+      "size": 29696
+    },
+    "QuestForR2D2_Data/Managed/System.Data.dll": {
+      "sha256": "d64e1c1efa76cefaac1f676bd865bd0064f4e30456982dd8d86a785ba55dffa9",
+      "size": 2125312
+    },
+    "QuestForR2D2_Data/Managed/System.Drawing.dll": {
+      "sha256": "4a2dc10ccb21d4b596a6f7b09a26f7cff463a35ef4e8f1678d56ebba1b8bfe59",
+      "size": 489984
+    },
+    "QuestForR2D2_Data/Managed/System.EnterpriseServices.dll": {
+      "sha256": "7e168abf96d06314b2b88092f2a6895a90d03c135fc49b4f8b85ef0ba48477c4",
+      "size": 44544
+    },
+    "QuestForR2D2_Data/Managed/System.IO.Compression.FileSystem.dll": {
+      "sha256": "8a720b1831a1b299bf0405085dc3f8e29f23827440bc3e29c3c69f75613750d2",
+      "size": 18432
+    },
+    "QuestForR2D2_Data/Managed/System.IO.Compression.dll": {
+      "sha256": "35a51970b34aaeed585ca1cf8e5052ebcc61ba45ef579b69980f07bebae095a7",
+      "size": 114688
+    },
+    "QuestForR2D2_Data/Managed/System.Net.Http.dll": {
+      "sha256": "22141b322212ccf6c68c8f5bca94def7dceade114cd600aae6a074fb9b54e295",
+      "size": 122880
+    },
+    "QuestForR2D2_Data/Managed/System.Numerics.dll": {
+      "sha256": "12310ac4c85d0b80b7b4153d44408da30b892949a165ea9df561b6ca4217353b",
+      "size": 119296
+    },
+    "QuestForR2D2_Data/Managed/System.Runtime.Serialization.dll": {
+      "sha256": "dee0ded8a333aec2d24d4bd4e62f8a8ef5d2eeb5bf3ac3a7e7b0740b59c35b79",
+      "size": 934400
+    },
+    "QuestForR2D2_Data/Managed/System.Security.dll": {
+      "sha256": "4a4b55aeb7221d932e5321c91827057de164be5a5996ec6998dfe773392c54bf",
+      "size": 320000
+    },
+    "QuestForR2D2_Data/Managed/System.ServiceModel.Internals.dll": {
+      "sha256": "33ec33c70fdf85306994e34670fa2db73b66ed2b465840b25d8f05cd33b1545f",
+      "size": 215040
+    },
+    "QuestForR2D2_Data/Managed/System.Transactions.dll": {
+      "sha256": "0f3c1aae9dd7f00e95c6ddc476b20039c4f7f7801cfbc3918afd8faf52e51c12",
+      "size": 35328
+    },
+    "QuestForR2D2_Data/Managed/System.Xml.Linq.dll": {
+      "sha256": "70818c103493641ca927d989603cdbf53f18bb4e260675d291fa88a79e492fcf",
+      "size": 136704
+    },
+    "QuestForR2D2_Data/Managed/System.Xml.dll": {
+      "sha256": "a6849bf3dd8b0a52d6d9979635de12fb5440ebc26e28dcf3ca854bfe4ecf07fd",
+      "size": 3160064
+    },
+    "QuestForR2D2_Data/Managed/System.dll": {
+      "sha256": "7055157121382c62e458e4e3cce81642af9c17ff7a55d0f5779dc2f54f8d4643",
+      "size": 2641920
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.AIModule.dll": {
+      "sha256": "7b43eb6318288bc54868a28678bd7e79e112b42f66e0ec1b677a0d5aabc1276b",
+      "size": 77232
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.AMDModule.dll": {
+      "sha256": "34120cca902dc5374bedcab51d58d605297d9a31a7ae6b7cfff822609849c643",
+      "size": 21936
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.ARModule.dll": {
+      "sha256": "a52ab06c89786bbd055f0d15702b0e70678d1cfd8de975c51fa4ef10b5f8c381",
+      "size": 25520
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.AccessibilityModule.dll": {
+      "sha256": "46a2abe15f77fc5fd505fb1e25264561e74c9419c6e60d8c61f1d9b50df79605",
+      "size": 51112
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.AdaptivePerformanceModule.dll": {
+      "sha256": "20a23801a4226428c3fe68a849f41da5a8461fd5b5d38b210b463eada82068bf",
+      "size": 125352
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.AndroidJNIModule.dll": {
+      "sha256": "ef86e7f45a092bbb046b0e331d45f296e30416d507183a88b05cfdc4e94311ce",
+      "size": 121776
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.AnimationModule.dll": {
+      "sha256": "e65e4671dede1bf5612fe91da4243380947f23239755fa6427d4b718053177fb",
+      "size": 225704
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.AssetBundleModule.dll": {
+      "sha256": "f9f1343006fc0fd14309c7af0db979429ccd38acb47a97ec509d7ee513aef0f3",
+      "size": 41904
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.AudioModule.dll": {
+      "sha256": "d582f7ab39880b1bd39a4f44aca12e8078a19b2bfd5a6c0934f75923d8dbea1e",
+      "size": 142760
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.ClothModule.dll": {
+      "sha256": "9598e4ceabc6e5cf247ed058b212c159f7540ca44cbf3552f03f215db9737147",
+      "size": 36272
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.ClusterInputModule.dll": {
+      "sha256": "74e2d126938392a96ef712b867743f3a9ac64fc8abb5fb5c3918346f01fc293e",
+      "size": 28072
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.ClusterRendererModule.dll": {
+      "sha256": "753e76710a390723c3c7a5a36d7a698bd7dc284bccb99123e7d4a6fc143a503e",
+      "size": 26536
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.ContentLoadModule.dll": {
+      "sha256": "8c27051744583568513823ba36b3c810d6f4418db8766c1186899adf6e811010",
+      "size": 32688
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.CoreModule.dll": {
+      "sha256": "653ddbfec72564892bd5447925c457d47113b25912f3942cd7690ad7855746a5",
+      "size": 1986472
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.CrashReportingModule.dll": {
+      "sha256": "182ff6fefd878632123978d8e4ce4c717ac7c890a98195e3bc4f51b8be46f9f5",
+      "size": 26536
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.DSPGraphModule.dll": {
+      "sha256": "6052ae9f5eb9fdcf718e6f32761061ac65c29bbc5a8624e066dcaf000e524cc1",
+      "size": 31664
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.DirectorModule.dll": {
+      "sha256": "1ecf9588275fe9870139d26317ce266679a56a3d16d159e6100ec59983077393",
+      "size": 41904
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.GIModule.dll": {
+      "sha256": "dfaeddf4df69dd825520ac30d89469462180a871d427b2c1fb481e8d0a77085c",
+      "size": 24496
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.GameCenterModule.dll": {
+      "sha256": "cefae53fa3fddb2c816a9f5683123baccc03343414f26130644dd95768a0868a",
+      "size": 46000
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.GraphicsStateCollectionSerializerModule.dll": {
+      "sha256": "c331d7a972da2a0ebfa77e14edd77b84f01b477d830c9dffea1ecc73400e107e",
+      "size": 14248
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.GridModule.dll": {
+      "sha256": "d8ea84f0880f7c87be9bc718997a2fa43a2461f6152e10b334a3d1f8c0ffc207",
+      "size": 30632
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.HierarchyCoreModule.dll": {
+      "sha256": "7633ccad29a5434ef240133c6c8ec14eeb155b49ee0c28bd426e103290ca7440",
+      "size": 109480
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.HierarchyModule.dll": {
+      "sha256": "aa767925db2554cdb1075d4a0dc95c6dd873a528b378592c70183352517b1833",
+      "size": 102320
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.HotReloadModule.dll": {
+      "sha256": "87b834dc92e8d698b8e38f614af5af8c65d06a68e6ff6c3ab45486707d382dbc",
+      "size": 24496
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.IMGUIModule.dll": {
+      "sha256": "79e40d12be9badd91a5226cd63ab30aa4e991181fef43d2cd28d4753a942b8c1",
+      "size": 214440
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.IdentifiersModule.dll": {
+      "sha256": "138ffb7d2f17d6b74655ff243a68bbc9331d2b17b4f3fe55918512a19ac37787",
+      "size": 16808
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.ImageConversionModule.dll": {
+      "sha256": "eb96943d043c8e8b11a49e8134911fe1d3324cc16ae4e8c6b61aced7c4102044",
+      "size": 31144
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.InputForUIModule.dll": {
+      "sha256": "abf99e1b480933c70bbc396fff1b9c4a4f841716d79309cd533a459b4dc2b799",
+      "size": 58288
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.InputLegacyModule.dll": {
+      "sha256": "e4d4e56b6faaf27ce02595a4f2959234771b744996326c460247bb1cf91a0b59",
+      "size": 45488
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.InputModule.dll": {
+      "sha256": "9e185cf8c0c2717e6e41bddc628ba6070f6c917d27ce1f106d071f2a63f399dd",
+      "size": 28592
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.InsightsModule.dll": {
+      "sha256": "971cf8c73bf6af57ac51f7b1f66d39748bce20f7bef7ccadd4b5a9b19fa5010f",
+      "size": 14256
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.JSONSerializeModule.dll": {
+      "sha256": "ed71912195c1d30e76b8b580d06775b9280fde8ff05018348eced3f7338e0e6a",
+      "size": 27048
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.LocalizationModule.dll": {
+      "sha256": "dc9d04d3aacde52dd62e0799a64e334d6b4ee4686c3283c86021ca459e5e7108",
+      "size": 27056
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.MarshallingModule.dll": {
+      "sha256": "a28ac2ad96fe75e17092399b25126f79240873574d4ac00af2cc50e3f8ba50cc",
+      "size": 83888
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.MultiplayerModule.dll": {
+      "sha256": "24321b94742c6cd7944dda209f6c8ebe7958ad5103e9b03a2d8ab11ef7a0ebb6",
+      "size": 17832
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.NVIDIAModule.dll": {
+      "sha256": "05b52f52b240c0cfe1b72fa950d861d75cf10ff53a92d0f4fa8035b9f9860205",
+      "size": 40880
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.ParticleSystemModule.dll": {
+      "sha256": "8914ae9d5e4233b5c8e29d4c6db0f0788af51ed094e7d3665cdb12fa154156cc",
+      "size": 172456
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.PerformanceReportingModule.dll": {
+      "sha256": "70097125cb279694eb5c7e869b9d1845d3c80cbd2405c696af84ad4f02566471",
+      "size": 25000
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.Physics2DModule.dll": {
+      "sha256": "5cc1cdc90d18b2b5497c37f3aa5542d7a1165c9f6752ecb77d475963abbd8b6f",
+      "size": 586152
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.PhysicsBackendPhysXModule.dll": {
+      "sha256": "f853e240b0f9036f953da6c87a2cdb6c0474d0a57b442a95b5e338e421d773df",
+      "size": 14248
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.PhysicsModule.dll": {
+      "sha256": "61c389f2cb126641dce60d3b134a09767b6b0e15ccc6c9378bb91b9d358d0db7",
+      "size": 183720
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.PropertiesModule.dll": {
+      "sha256": "4da16b02791a4d9953470ae05a92ce333f55c1e6a56bc3f1e3ad2eb84a07e2cd",
+      "size": 134064
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.RenderAs2DModule.dll": {
+      "sha256": "48efd5de425af1d959d7dfaee95ae28e171eeb84048ff1c74870abee0fae11d8",
+      "size": 25520
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll": {
+      "sha256": "e34e3fea1b97b6907811bbdd7bfaf4d29d92895c2db4750405c38ec7956826af",
+      "size": 24496
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.ScreenCaptureModule.dll": {
+      "sha256": "aa39f4631e3d3a80e0e93a86e4334cc2c1ebf21811d45486bc126834051b37d2",
+      "size": 26544
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.ShaderRuntimeModule.dll": {
+      "sha256": "a5d680f9bd0c4790c675497ed6b779e03aedb9e79f878ec0ae1f25db24ffc818",
+      "size": 25520
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.ShaderVariantAnalyticsModule.dll": {
+      "sha256": "e1ed21213679f47a8a134589637ecdd5297ca337145f6420123f9bb67868b516",
+      "size": 24496
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.SharedInternalsModule.dll": {
+      "sha256": "39a5b17be4244cef57ec2e9d93c0fdac7fc06e7bf119e7bd82f65741cb674924",
+      "size": 38320
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.SpriteMaskModule.dll": {
+      "sha256": "eb971efa2bdcad8b4ae49bb0db83bbbd770de82714faf58626d1d0a10500d037",
+      "size": 28592
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.SpriteShapeModule.dll": {
+      "sha256": "d3e31356ff84e8f9618045d89b9e554e4de95df9255dc01354ef3b4744bfa805",
+      "size": 32680
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.StreamingModule.dll": {
+      "sha256": "918aa96ffd31165646ca862f7c64b77ca5f790ae69bf551bb7056a6d3497cb97",
+      "size": 26032
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.SubstanceModule.dll": {
+      "sha256": "58cbfaacc8e06a25254e78febbe46c49b091fcb21e19f41369bc7ae6645cc712",
+      "size": 29104
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.SubsystemsModule.dll": {
+      "sha256": "1ad7de1f0b7e85009f98f98d3de89eef49dec27e86d0ce02483270432d5cdc62",
+      "size": 42408
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.TLSModule.dll": {
+      "sha256": "ad2904c01371b72dcb1121fcfb9a0fbee63513bca78144e85093da6bc4c814dd",
+      "size": 32168
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.TerrainModule.dll": {
+      "sha256": "9587a744661be73082c59ead3a0883d5f13b702616c74df9dab8e8ee512abe45",
+      "size": 134064
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.TerrainPhysicsModule.dll": {
+      "sha256": "188296aa48159c6e11aa26296ef8440e020c16983ff0eea43e73113c4c8db19f",
+      "size": 25520
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.TextCoreFontEngineModule.dll": {
+      "sha256": "41410452c073e2df022540dce31b7f9945758efc8bad3cfaf8dffb1fb5e5129e",
+      "size": 91560
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.TextCoreTextEngineModule.dll": {
+      "sha256": "0166b0cb55dde507fa01613fe744ee1b6953ceaaa76fb09d9dcbd5820eb4f616",
+      "size": 334760
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.TextRenderingModule.dll": {
+      "sha256": "cee846fb27d82837d288088dc65e4cecf6e9af4f6194ebfd5b3fdf5ff7209087",
+      "size": 39344
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.TilemapModule.dll": {
+      "sha256": "c43fb5d1e2c5ae575a90d9ca2caaa3f27666a1b4630816a7a7b1605148398d36",
+      "size": 58800
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.UIElementsModule.dll": {
+      "sha256": "3d8abed3886d84511b706cd43c22641036d33c8d3e418ddf0a04bd9655f32c3c",
+      "size": 2461616
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.UIModule.dll": {
+      "sha256": "de2490c330f92ffd52bbefedec12862bdcda96dbc6a9e0f25b76ce7a45e6e39c",
+      "size": 50096
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.UmbraModule.dll": {
+      "sha256": "b2b7347c6878f4e50b470d293ce5a6a427840bedf509b419231fcefec4ac75a6",
+      "size": 24496
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.UnityAnalyticsCommonModule.dll": {
+      "sha256": "d2332415df275df2609805ba2b00547ac0eda64dc4b0b9510c5060b3940f073c",
+      "size": 35752
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.UnityAnalyticsModule.dll": {
+      "sha256": "7931eaa10c93bbf82ac82d5cd107e7071018b218b852d4560e4a3425d194662c",
+      "size": 60848
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.UnityConnectModule.dll": {
+      "sha256": "cfeb6cd2d75d2d81f794da29ba79fb4f3c61c9687f566939fa9ad97d9bf804ed",
+      "size": 27568
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.UnityConsentModule.dll": {
+      "sha256": "ffa0292d63a888e46c0ec2ec627cdd3fee762a02ebb40df81aa38cd3ae8aa807",
+      "size": 16296
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.UnityCurlModule.dll": {
+      "sha256": "2ae35032049a4e3f383de668ff6d69ca619ffe49787188e888cf1433d60fd3f2",
+      "size": 26024
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.UnityWebRequestAssetBundleModule.dll": {
+      "sha256": "2958f392349e43b1b719fc8e00e116e465dea16f6d5effb0d8bd5c75905007cc",
+      "size": 28584
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.UnityWebRequestAudioModule.dll": {
+      "sha256": "ff48d3ec018ed91a0f830a3e8c1850b4e371c94f336ab3fe862089274f69bcc8",
+      "size": 28584
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.UnityWebRequestModule.dll": {
+      "sha256": "aa2b7d51d740b1816de6068d2995777bc1d4520e52c99f6fe2f3d7d7a1067bc6",
+      "size": 70064
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.UnityWebRequestTextureModule.dll": {
+      "sha256": "56eb5cde65735bfc99576df5753b634c8da2ff01d4477cf79bb210e265d5fe2b",
+      "size": 27560
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.UnityWebRequestWWWModule.dll": {
+      "sha256": "1c434bca85fdbc14fb2a122f340fc685b395ba3b953ba62397793b3fd9fd9c39",
+      "size": 36776
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.VFXModule.dll": {
+      "sha256": "d1bd0e2567df8748771c90344fa96ffdeb0885f7a0f1511c2233fe89940b79f0",
+      "size": 78256
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.VRModule.dll": {
+      "sha256": "bd90d689d3afacd5a4d6bbb9144a23537771cf9ee94c0ea414a800108ab71511",
+      "size": 31656
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.VectorGraphicsModule.dll": {
+      "sha256": "1e433e76f799cf9f975eb813b3d7bebeaadfd49bda4b28dbec4707960ccdb1d4",
+      "size": 257968
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.VehiclesModule.dll": {
+      "sha256": "4b8a245334599528b1986af1512b4ef15fc99f4829ceced2fa1fa82497e66c09",
+      "size": 31656
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.VideoModule.dll": {
+      "sha256": "1b99d7a96c85fb347c6389a694add7d2339f8ba8a6ffcb2ff1dd67b96b41d36d",
+      "size": 49072
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.VirtualTexturingModule.dll": {
+      "sha256": "715b3b718cb536b205d7070278ed6373be1e07c5fe963c0f2cce4423a8c35560",
+      "size": 42928
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.WindModule.dll": {
+      "sha256": "323cce4bb96547db3f25daa3e4c9f7f74cbbb6e4bdf311c4de9116086e5d9d3a",
+      "size": 26544
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.XRModule.dll": {
+      "sha256": "8abdb1549cb454198fe4ea93e55ed58bd62510b87808f42cf0922a07d8354cc1",
+      "size": 88496
+    },
+    "QuestForR2D2_Data/Managed/UnityEngine.dll": {
+      "sha256": "c0a72211ecf3cb2cd8185f866792c6a66260ed4799886c1ec4ded0e2182fb6f8",
+      "size": 197552
+    },
+    "QuestForR2D2_Data/Managed/eba9dc3acbb3a431f86d8b60d20f4fca.dll": {
+      "sha256": "0d1d3d262a0b115c04e7ccb81cf9763b71cb4fede5f8c6cb054fbc872a1b7090",
+      "size": 10240
+    },
+    "QuestForR2D2_Data/Managed/mscorlib.dll": {
+      "sha256": "7db77b17bc71df253de87136fb3f28162b773ba50ecde99e871c7827cab1d968",
+      "size": 4632064
+    },
+    "QuestForR2D2_Data/Managed/netstandard.dll": {
+      "sha256": "6ae62e082dc494a2433984177f60ca4db5fae69b1f360a8b33754172b310b8c5",
+      "size": 90112
+    },
+    "QuestForR2D2_Data/Resources/unity default resources": {
+      "sha256": "32b58bdb9cf090212b46a8ca7436dcdae89e4ef43e9d55a835233c21d1347734",
+      "size": 5883716
+    },
+    "QuestForR2D2_Data/Resources/unity_builtin_extra": {
+      "sha256": "82c0148f2754cd32a3f084e489ddd506f79a93f57195db6e59bd5f32a4a2e803",
+      "size": 402632
+    },
+    "QuestForR2D2_Data/RuntimeInitializeOnLoads.json": {
+      "sha256": "6a33c1efd5944feb0cb1e012e26b30c3f43fec918e5643e72ab945a9c504ff13",
+      "size": 13
+    },
+    "QuestForR2D2_Data/ScriptingAssemblies.json": {
+      "sha256": "b8e8bdc56b37ddc53df7d39cc0434edd62c8ba8a8f8b8c9ca73bf47245fdf294",
+      "size": 3205
+    },
+    "QuestForR2D2_Data/StreamingAssets/Quest/config.xml": {
+      "sha256": "747c66e2f6033ffbd995428148a63fd64197d02bfe8bc39fa231bbc1312ae418",
+      "size": 25202
+    },
+    "QuestForR2D2_Data/StreamingAssets/Quest/text.png": {
+      "sha256": "06796c7715216646c51455ca69a28257493bed9449dbe28ca49dc1f2b834ea28",
+      "size": 51728
+    },
+    "QuestForR2D2_Data/StreamingAssets/Quest/trivia.xml": {
+      "sha256": "628ba2bbfbc75150b41b8db58d016e255f7fe31826f39465a3ed4967ae74620a",
+      "size": 10482
+    },
+    "QuestForR2D2_Data/app.info": {
+      "sha256": "0cd5a57feb8c16cf31a97be4ae217145c0e7eb8efa7949e28f84c4433e9e79de",
+      "size": 42
+    },
+    "QuestForR2D2_Data/boot.config": {
+      "sha256": "471595f37ab53140a37f8e587c2f8e3b5ae58d41a9a657d489657332e0314243",
+      "size": 156
+    },
+    "QuestForR2D2_Data/globalgamemanagers": {
+      "sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+      "size": 46532
+    },
+    "QuestForR2D2_Data/globalgamemanagers.assets": {
+      "sha256": "16091adc9cd5ad9ffbbba2543d93729bd284805a7df4d5ba701f9c6d992c3e58",
+      "size": 49780
+    },
+    "QuestForR2D2_Data/globalgamemanagers.assets.resS": {
+      "sha256": "39dd38fcd8dd95d41d6d55fe16a448d29fe2c31d9a162c825c24c6d99a893d7a",
+      "size": 2796240
+    },
+    "QuestForR2D2_Data/level0": {
+      "sha256": "f897743b178014194fdb06fd9a8a36cb948430d6684a18452e2eda92d010fc4b",
+      "size": 26240
+    },
+    "QuestForR2D2_Data/level1": {
+      "sha256": "97bc3b6415172a89c376b9affa4b724855a11dbcb77289efa8f9b48547e21986",
+      "size": 112880
+    },
+    "QuestForR2D2_Data/level10": {
+      "sha256": "a132b944abd5e117b36e2c46c76bbf4af011353215f1b2b727407e8e11457ce5",
+      "size": 1294736
+    },
+    "QuestForR2D2_Data/level11": {
+      "sha256": "b51127b54dcbbc51dddd2e207bd19765d0bab737627322e6260a557e0c208e61",
+      "size": 605672
+    },
+    "QuestForR2D2_Data/level12": {
+      "sha256": "65700d43600c5c71af91856a63c794d824f7b404c20809b9b87bff6322d8a101",
+      "size": 1928240
+    },
+    "QuestForR2D2_Data/level13": {
+      "sha256": "a3ae88fe9c3877da86ae40dc1a6e238f6453ded44bd738a545ba00ecbd0b1805",
+      "size": 2505408
+    },
+    "QuestForR2D2_Data/level14": {
+      "sha256": "c9b4311c6cf2550086bea45feebae5fcc39b7919b0add4a06c44881e444bb72f",
+      "size": 578744
+    },
+    "QuestForR2D2_Data/level15": {
+      "sha256": "34b0b59b900d0b7d78e16695d44c50b5f692f73838ac9af5e03184d5d0f872d6",
+      "size": 2116000
+    },
+    "QuestForR2D2_Data/level16": {
+      "sha256": "c7ad748cfe7a92aa816c52337637ae0b58811fb9fa4279530bb1514f3d1aba57",
+      "size": 2758488
+    },
+    "QuestForR2D2_Data/level17": {
+      "sha256": "db4f84b17557f060690d8e09c6166ffec617f52b050395260dc1c5a77571701f",
+      "size": 956352
+    },
+    "QuestForR2D2_Data/level18": {
+      "sha256": "76438bc281a151c272f86753befae93a438cebbdb022174751f3429435e7690c",
+      "size": 864124
+    },
+    "QuestForR2D2_Data/level19": {
+      "sha256": "a757f38349b740682a67fea81be0f8fb6e01fcd0732a89a17ce35e6717d2d7cd",
+      "size": 2529504
+    },
+    "QuestForR2D2_Data/level2": {
+      "sha256": "b18d0dfd7af930f8b430635f61940cc70bb280963dbf921207a2d3a539238ae7",
+      "size": 1673184
+    },
+    "QuestForR2D2_Data/level20": {
+      "sha256": "8c070eb5d9c80f17bbb3a5a3f33e2354ed73fb7a74ce6880f2f5fe3b91176802",
+      "size": 1967344
+    },
+    "QuestForR2D2_Data/level21": {
+      "sha256": "f524b41660ad7aa2d36c4a13a5fe9583ee26b17bca9e721ce150755c318aa1b4",
+      "size": 2438100
+    },
+    "QuestForR2D2_Data/level22": {
+      "sha256": "eb266e2a69f265d131f8ce08e03ef6685dedb4359deb25714cf8ed16435e5878",
+      "size": 764144
+    },
+    "QuestForR2D2_Data/level23": {
+      "sha256": "153d3a9bf132e1746007bbf1319d840d04664db79f07cb3d27667c932f7d6e2e",
+      "size": 2248920
+    },
+    "QuestForR2D2_Data/level24": {
+      "sha256": "112e9c73ebcc474c4680f8d80c15a07ff47da93668d7cfe178deb022172576bf",
+      "size": 1060832
+    },
+    "QuestForR2D2_Data/level25": {
+      "sha256": "40ae59e140496c8c100e838e7a5e443b6ff71076c3701b039343d81ab293a33f",
+      "size": 2770592
+    },
+    "QuestForR2D2_Data/level26": {
+      "sha256": "5b90e8b26eb7afdf676feb7cba1717017a72cceeeafb8db8ee29c6368893f2a4",
+      "size": 2603008
+    },
+    "QuestForR2D2_Data/level3": {
+      "sha256": "8d369d3813ae8992bd8feeeebc1d9fd27471fcb9b428633530a70efcc198b6ed",
+      "size": 47696
+    },
+    "QuestForR2D2_Data/level4": {
+      "sha256": "74e9776897d069b7378d61cd016e68a8353634bdc2ab0a215c47883f0abcb578",
+      "size": 102964
+    },
+    "QuestForR2D2_Data/level5": {
+      "sha256": "0c911cea63221ddc44bcbfd92a1a96b98b9673478dec2c3b509b3862a526e6ee",
+      "size": 2936304
+    },
+    "QuestForR2D2_Data/level6": {
+      "sha256": "1d01ebe3b19377622322234153edf0f4befda7fb592faa40069eff233b84de28",
+      "size": 806176
+    },
+    "QuestForR2D2_Data/level7": {
+      "sha256": "0a957677a18cd3ba44ef9c2b6ad6eb2f25ea4f850ab0ade3f67ed4874117d42d",
+      "size": 1826304
+    },
+    "QuestForR2D2_Data/level8": {
+      "sha256": "6b83713ccd0d0ba6195a726d6d5997e28cdb1f8315216a3287a49deec031ea00",
+      "size": 1029448
+    },
+    "QuestForR2D2_Data/level9": {
+      "sha256": "ab0fda0a2a71c618b7579831c96fe11088ef828f56e97d24307ad2b12b3a89b1",
+      "size": 1825952
+    },
+    "QuestForR2D2_Data/resources.assets": {
+      "sha256": "ff694ff0604a44dcbd134805c318046e1f251b3a34d01a44ae7dfa0417d944ef",
+      "size": 61896
+    },
+    "QuestForR2D2_Data/resources.assets.resS": {
+      "sha256": "1f417d76245c77744a6310b5b4a6d2da9f2b3c7bbc10aa833ff3b512fc9b0465",
+      "size": 258224
+    },
+    "QuestForR2D2_Data/sharedassets0.assets": {
+      "sha256": "ea31157dc19b79b73d34802f6b0236ffcbea4b11be15b27f500360db69214c1f",
+      "size": 970576
+    },
+    "QuestForR2D2_Data/sharedassets0.assets.resS": {
+      "sha256": "80f4ef495431541815b04cf2c11b2a8329b218bef2e2d77b85a682a3fb343f9a",
+      "size": 1291088
+    },
+    "QuestForR2D2_Data/sharedassets0.resource": {
+      "sha256": "1aacaf7eda782ebb41dae4eca669112287e0e5492949634454d2f05987f6044e",
+      "size": 126272
+    },
+    "QuestForR2D2_Data/sharedassets1.assets": {
+      "sha256": "f2409760a6f7c944b37d674df411a809bd22fe962c44f2470b5710f997ab5c49",
+      "size": 2435808
+    },
+    "QuestForR2D2_Data/sharedassets1.assets.resS": {
+      "sha256": "19dd3a7cf749c299fe98d30690d8eda4cab91be2e31a5ab2186b3519a6a5a4e5",
+      "size": 4732800
+    },
+    "QuestForR2D2_Data/sharedassets1.resource": {
+      "sha256": "07e6199a275c867c4e9217887bef6326acedb75933714287bb1f7e67f38b7564",
+      "size": 35151360
+    },
+    "QuestForR2D2_Data/sharedassets10.assets": {
+      "sha256": "2ed56e477e611b542edee5227d7879206177447c8ed66ab53b64b2326bf2bc01",
+      "size": 1814780
+    },
+    "QuestForR2D2_Data/sharedassets10.assets.resS": {
+      "sha256": "f6c3726c8e219cd3240a36ba5591aa2ba92103bec45b47b5d81b02107bcebdee",
+      "size": 98400
+    },
+    "QuestForR2D2_Data/sharedassets11.assets": {
+      "sha256": "4acb121598d857682829be52f8c901ffcbaee0582ae7b86125f0b47a61002de2",
+      "size": 801696
+    },
+    "QuestForR2D2_Data/sharedassets12.assets": {
+      "sha256": "b965c5769b691a4c5a7bcff1eb965c20d6566f2b680de019da68f99efbfe1de2",
+      "size": 1530380
+    },
+    "QuestForR2D2_Data/sharedassets13.assets": {
+      "sha256": "b43ff64b2e8e7013fcee0e7803f4724dfb44cc57bc00f268dba43f2c435c8afa",
+      "size": 2959648
+    },
+    "QuestForR2D2_Data/sharedassets13.assets.resS": {
+      "sha256": "6cf3c34ec445fa818ca7e8e053a9f3f62f3b12be60d6726da036c8983bce1b5e",
+      "size": 232240
+    },
+    "QuestForR2D2_Data/sharedassets14.assets": {
+      "sha256": "7ebb562cd5486792fbd984892aa39e275533aff8479df6d8578f732f73ea9035",
+      "size": 816488
+    },
+    "QuestForR2D2_Data/sharedassets15.assets": {
+      "sha256": "686bb5cbbada978f8318906815da04ca30bc3107f2cb18f46feeb581986e563b",
+      "size": 1069268
+    },
+    "QuestForR2D2_Data/sharedassets16.assets": {
+      "sha256": "8d4e0f22a2aa2d52a6a8eeb6ec69e11873b18e050e98ed977acc01e7caae771d",
+      "size": 2079920
+    },
+    "QuestForR2D2_Data/sharedassets17.assets": {
+      "sha256": "97fddbcf69e16e0fcbac9bba837dfaf234cb909a32d6a3ffeffa3d2ffae86375",
+      "size": 1489416
+    },
+    "QuestForR2D2_Data/sharedassets18.assets": {
+      "sha256": "79ad2d6e12db565c77f60d1d6b546a4f5715cf170b54abe344712d4f37819387",
+      "size": 1321708
+    },
+    "QuestForR2D2_Data/sharedassets19.assets": {
+      "sha256": "1da24a040fda9eb3d51e0163796426efac255df1daec5b311e9c44648127393b",
+      "size": 1452560
+    },
+    "QuestForR2D2_Data/sharedassets2.assets": {
+      "sha256": "9df576986975e422a8a0d7a50174bba3d7b785917e15e49ea024ee895c29ec89",
+      "size": 5386476
+    },
+    "QuestForR2D2_Data/sharedassets2.assets.resS": {
+      "sha256": "842e78e9db0ac1fcfc4add6f0726631deed3550e9f1ba94055c5b0891816d274",
+      "size": 3410816
+    },
+    "QuestForR2D2_Data/sharedassets20.assets": {
+      "sha256": "be7716d5dc84e3459b9f1953914a968794e7d357e43d92a2330ca403e1ed6f05",
+      "size": 1798084
+    },
+    "QuestForR2D2_Data/sharedassets20.assets.resS": {
+      "sha256": "427fc51af352f87f5d07146a80b34f1c1b317dece331f5c64a4e467da96d5988",
+      "size": 884800
+    },
+    "QuestForR2D2_Data/sharedassets21.assets": {
+      "sha256": "b443edac9a891e087de4b61f180897032b0d6d02073b9daa057319ce80cb7f34",
+      "size": 2837916
+    },
+    "QuestForR2D2_Data/sharedassets21.assets.resS": {
+      "sha256": "d73491676a51b628216ff7beae9ce0f1234ec770e572109c5ff699aa162e7028",
+      "size": 393280
+    },
+    "QuestForR2D2_Data/sharedassets22.assets": {
+      "sha256": "65a94074d57ec6c6f174939861bd7d6d178b2d2f1abb41546ba07c45fb6a1117",
+      "size": 977416
+    },
+    "QuestForR2D2_Data/sharedassets23.assets": {
+      "sha256": "bc4d6db7d032fcb9a74d77bd5690e97aa5d88a752fc345cffc95da913cc73960",
+      "size": 1633224
+    },
+    "QuestForR2D2_Data/sharedassets24.assets": {
+      "sha256": "9c5aa9bb539c972b4e393ea1398f0f9af6eff2a34d71610ca2ebc452092d1e06",
+      "size": 2426984
+    },
+    "QuestForR2D2_Data/sharedassets25.assets": {
+      "sha256": "dcbde09ea2b02688cd44213f31c6c2aff72dad9a9a1ef37c5822e782aed1535e",
+      "size": 2764768
+    },
+    "QuestForR2D2_Data/sharedassets25.assets.resS": {
+      "sha256": "b0be3ee70e030d822b09134f9fe7219af5202032118af6b74adef5362c0cb190",
+      "size": 278624
+    },
+    "QuestForR2D2_Data/sharedassets26.assets": {
+      "sha256": "8aa21acb984d3cfb54be0214865fbd2d4cac222a0c03e668e5bf9551704cbbd5",
+      "size": 2675936
+    },
+    "QuestForR2D2_Data/sharedassets3.assets": {
+      "sha256": "886eb60f690e94f50f4435921914f93db2aca80642b55cb4bf2d3272847d97f2",
+      "size": 1296
+    },
+    "QuestForR2D2_Data/sharedassets3.assets.resS": {
+      "sha256": "fe71ed3a0eb8897793aab2b307774778bdaab3a083f2077f4a2b787241ac3040",
+      "size": 16544
+    },
+    "QuestForR2D2_Data/sharedassets4.assets": {
+      "sha256": "7c19c08fe92a411a003acc0f6f002147ed38454037989052c6e678b1ee952a19",
+      "size": 2648
+    },
+    "QuestForR2D2_Data/sharedassets4.assets.resS": {
+      "sha256": "b4aed2e7a8fb50c52e6dea80420acb075bf0fc758cca41b9831353cec3541ebb",
+      "size": 237664
+    },
+    "QuestForR2D2_Data/sharedassets5.assets": {
+      "sha256": "ae08747df3ca527a1e9081d82314fa76f558f5864acd373bf3cc48b70a0f40c6",
+      "size": 4302552
+    },
+    "QuestForR2D2_Data/sharedassets5.assets.resS": {
+      "sha256": "77cb5eed71dd3ce36ad44a3e82b2cfeaa34636775c6dee76a71a006f3a113c6c",
+      "size": 1156000
+    },
+    "QuestForR2D2_Data/sharedassets6.assets": {
+      "sha256": "be89636d1c9eab72a099f84894627ff1a267b025e49223fd5e40cccda9980e8b",
+      "size": 1811172
+    },
+    "QuestForR2D2_Data/sharedassets6.assets.resS": {
+      "sha256": "92c9d323de4f12a20f2e7fbf50049786a9cb13fd7fec3bf434fe5470295ac94d",
+      "size": 1720736
+    },
+    "QuestForR2D2_Data/sharedassets7.assets": {
+      "sha256": "609e34cf370bb9722bc2eb5365eef032b1e8d205799a09ee1360a8f46feac525",
+      "size": 2102864
+    },
+    "QuestForR2D2_Data/sharedassets7.assets.resS": {
+      "sha256": "2fe37eb60cde5429d8dccc8a3ce9c93c85a109b70bf5d4bac49bd67124a8365a",
+      "size": 265216
+    },
+    "QuestForR2D2_Data/sharedassets8.assets": {
+      "sha256": "5c1c99d40062096abef0d726c0cc1a22165816c91cdab835c8304c3052085382",
+      "size": 2055932
+    },
+    "QuestForR2D2_Data/sharedassets8.assets.resS": {
+      "sha256": "ef98c0de107bf7ea37febeee8771721c336465170cbdff555e0fa8e94978b5cb",
+      "size": 1196304
+    },
+    "QuestForR2D2_Data/sharedassets9.assets": {
+      "sha256": "d537cf3f342d293b4f24cd6954c9151fc412f8d951ef934916002caade5a3b20",
+      "size": 1572896
+    },
+    "QuestForR2D2_Data/sharedassets9.assets.resS": {
+      "sha256": "fe02ba92cb7ebf9f93750cdab7fc663430f833b1b445c8e3e633441cd5dc99b1",
+      "size": 469808
+    },
+    "UnityCrashHandler64.exe": {
+      "sha256": "72d4068b60949674045c2e07469e2eb6553aed1c85f5df60bcc2b8423562f184",
+      "size": 1669552
+    },
+    "UnityPlayer.dll": {
+      "sha256": "b734a6782a712da6a526084524ed932fd025c59bb752acdbc90bf06ca4f160c5",
+      "size": 36913584
+    }
+  }
+}

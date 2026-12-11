@@ -1,0 +1,46 @@
+{
+  "missionsPerFaction": {
+    "republic": {
+      "missions": 15,
+      "visits": 43
+    },
+    "separatists": {
+      "missions": 15,
+      "visits": 43
+    }
+  },
+  "totalMissionRoutes": 30,
+  "totalRoomStarts": 86,
+  "distinctRooms": [
+    "room_10_sp",
+    "room_11_sp",
+    "room_12_pl",
+    "room_13_pl",
+    "room_14_pl",
+    "room_15_pl",
+    "room_16_pl",
+    "room_17_pl",
+    "room_18_pl",
+    "room_19_pl",
+    "room_1_sp",
+    "room_20_pl",
+    "room_21_pl",
+    "room_23_sp",
+    "room_2_sp",
+    "room_3_sp",
+    "room_4_sp",
+    "room_5_sp",
+    "room_6_sp",
+    "room_7_sp",
+    "room_8_sp",
+    "room_9_sp"
+  ],
+  "characters": [
+    "Anakin",
+    "Asajj",
+    "Dooku",
+    "ObiWan"
+  ],
+  "managedExceptions": 0,
+  "scope": "Each faction route starts in a separate process of a diagnostic copy. A test selects the level and requests the authored next-room transition. SceneMasterFG enables the original room branch and gameplay camera, spawns the selected hero, starts room scripts and physics. The test samples the first 2.5 seconds of active-room time. This does not play out combat, solve doors, finish missions or validate every objective."
+}

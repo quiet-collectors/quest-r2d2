@@ -1,0 +1,14 @@
+{
+  "test": "same-frame original mesh, material, textures, and vertex-lit camera with only the shader changed",
+  "renderer": "Direct3D 11.0 [level 11.1]",
+  "editor": "6000.3.30f1 (2fdaaa454674)",
+  "runs": 2,
+  "second_run_source": "tools/recovery/shaders/board-probe/render_material.py, new project without Library",
+  "markers": [
+    "[Map vertex] surface VertexLit QuestR2D2/Diagnostic/FixedBoard pass=-1 main=hollogram_grid mask= background center=RGBA(0.000, 0.000, 0.000, 1.000)",
+    "[Map vertex] vertex VertexLit QuestR2D2/Builtins/Self-Illumin/Diffuse pass=0 main=hollogram_grid mask= background center=RGBA(0.506, 0.710, 1.000, 1.000)"
+  ],
+  "surface_only_sha256": "b3ea9e8889a5d93ee60fce6985e321ff2c3b633fccc6c1657529002799cbdf3a",
+  "explicit_vertex_sha256": "caa9ed559e756746401519cb4611faecfcf108d9c26812b18c01a9d1c8203e5d",
+  "matching_png_sha256_in_both_runs": true
+}

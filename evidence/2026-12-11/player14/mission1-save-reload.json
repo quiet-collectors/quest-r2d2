@@ -1,0 +1,54 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "929bde84ebcb274eb72828d2186a29b86a9b97133dae4ef120980f9e86a26c93",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "6e382f64b1291af014c86878d39b187afefeb944dcfb6ff9915bfd7e8ed90277",
+  "profile_product": "QuestTest4aba133010",
+  "executions": [
+    {
+      "mode": "win",
+      "exit": 0,
+      "observations": [
+        "[CampaignTest] isolatedProduct=QuestTest4aba133010 mode=win",
+        "[CampaignTest] splash loaded, advance to lobby",
+        "[CampaignTest] backendLoad=DONE_OK",
+        "[CampaignTest] read won=False score=0 m1=AVAILABLE m2=AVAILABLE m3=LOCKED",
+        "[CampaignTest] dispatched authored Tutorial Continue button MouseUp",
+        "[CampaignTest] gameplay inputLocked=False timeScale=1",
+        "[CampaignTest] shadow graphics=Direct3D11 cookie=Shadow/Clamp/Clamp falloff=Falloff/Clamp/Clamp",
+        "[CampaignTest] real room=room_8_sp player=Anakin objective=objective_2_destroy authoredParts=5 hp=250",
+        "[CampaignTest] real objectiveComplete=True",
+        "[CampaignTest] simulated player entrance into Teleport missionComplete=True",
+        "[CampaignTest] real win screen=GUIResults score=1941 won=True filePresent=True",
+        "[CampaignTest] results Next visible=true enabled=true total=1941",
+        "[CampaignTest] Next returned to scene=Lobby section=GRID",
+        "[CampaignTest] PASS win"
+      ],
+      "exception_first_frames": []
+    },
+    {
+      "mode": "reload",
+      "exit": 0,
+      "observations": [
+        "[CampaignTest] isolatedProduct=QuestTest4aba133010 mode=reload",
+        "[CampaignTest] splash loaded, advance to lobby",
+        "[CampaignTest] backendLoad=DONE_OK",
+        "[CampaignTest] read won=True score=1941 m1=AVAILABLE m2=AVAILABLE m3=LOCKED",
+        "[CampaignTest] PASS reload"
+      ],
+      "exception_first_frames": []
+    }
+  ],
+  "verify_next": true,
+  "render_shadows": true,
+  "identical_profile_bytes": true,
+  "profile_sha256": "706ad9244a87c47fab3b1fcf3fea446dc2256955bfc1c4cef809094d1a06141f",
+  "anakin_mission_1": {
+    "id": "0",
+    "won": "1",
+    "scr": "1941",
+    "bt": "0",
+    "ic": "0",
+    "ek": "0"
+  }
+}

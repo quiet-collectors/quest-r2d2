@@ -1,0 +1,59 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "929bde84ebcb274eb72828d2186a29b86a9b97133dae4ef120980f9e86a26c93",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "ab37ebb58bddd404a00dd66992f7a809be5fc713e82fb8e291221f1ed659af9f",
+  "profile_product": "QuestTestd759a9aa6d",
+  "executions": [],
+  "variant": "restored",
+  "renderedDevice": "Direct3D11 / Intel(R) Iris(R) Xe Graphics",
+  "sample": {
+    "scene": "room_8_sp",
+    "prop": "cmputer_2",
+    "effect": "explosion_generic(Clone)",
+    "clip": "Take 001",
+    "graphics": "Direct3D11 / Intel(R) Iris(R) Xe Graphics",
+    "scannerOwner": "ant_sign",
+    "scannerClip": "Take 001",
+    "allBricksMoved": true,
+    "isPlaying": true,
+    "rigidbodies": 0,
+    "sampledScanners": 6,
+    "scannerNullReferences": 0,
+    "maxPositionDelta": [
+      0.8356941342353821,
+      0.8579003214836121,
+      1.3509113788604736,
+      0.7243464589118958,
+      0.8083385229110718,
+      0.9352151155471802,
+      1.0137585401535034,
+      1.1171931028366089,
+      1.1774619817733765
+    ],
+    "maxRotationDegrees": [
+      158.1727294921875,
+      179.40145874023438,
+      172.1820068359375,
+      169.56065368652344,
+      170.1685791015625,
+      177.57955932617188,
+      174.44699096679688,
+      179.73419189453125,
+      174.11842346191406
+    ],
+    "maxCenterDistance": 2.1666245460510254
+  },
+  "releaseSourceOverrides": {
+    "Assets/Recovered/Scripts/CSharp/Combiner.cs": "e321ae78625d5d71d05a7698683a3395a5088748787d424be5d8fb66738306c0",
+    "Assets/Recovered/Scripts/CSharp/PlayerStateMaster.cs": "92550d4a9d5a96f5be3d4c08fc5fb9466de08ad2603bf9f37c6031787d61862b",
+    "Assets/Recovered/Scripts/CSharp/RandomColor.cs": "7919d72c74cae7eff11f9cae636c975821f2691f221e6120ddd928fa0a04d3bc",
+    "Assets/Recovered/Scripts/CSharp/SoundManager.cs": "51e4990f68ea527b058220c1e986f128914911f68468af3344e417db67c987cc",
+    "Assets/Recovered/Scripts/CSharp/WigDisabler.cs": "e4dbb7dda67ae5822a1cfcbc9f745d321f8f2a8dd1dc9ec49cd9356c2924682d"
+  },
+  "rawLogSha256": "ca03751168545b746defbd86c895b0d6522bf8ff6eac76c535ab963a3c05d2f4",
+  "screenshots": {
+    "bricks-0.png": "a3690af4ae2ecf8f0ad88d895c367a9ac2767757d8213ad8b76daee5cdc5fb92",
+    "bricks-12.png": "c5522b9398cce42b2a629940e073bf5f5238b084648db0e1bcc5de2d1a2bb6f5"
+  }
+}

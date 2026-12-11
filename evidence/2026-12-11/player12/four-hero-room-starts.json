@@ -1,0 +1,64 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "2336db7f3cfa9e565170016a77ff73c2c9c7eb4b538e5439cd539996d722f8e8",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "a693a915a7a1ac62a4dca0776b97771b6dca4267973e9653f4a08661275f59cd",
+  "profile_product": "QuestTest5315ecf64c",
+  "executions": [
+    {
+      "hero": 0,
+      "mission": 10,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=10 room=room_17_pl index=0 hero=ObiWan playerY=0.5799996 layer=0 inputLocked=False",
+        "[RouteTest] mission=10 room=room_20_pl index=1 hero=ObiWan playerY=0.5799991 layer=0 inputLocked=False",
+        "[RouteTest] mission=10 room=room_18_pl index=2 hero=ObiWan playerY=-1.978721 layer=2 inputLocked=False",
+        "[RouteTest] mission=10 room=room_16_pl index=3 hero=ObiWan playerY=0.5799984 layer=0 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": [
+        "Combiner.CalculateGrid (System.Int32 pos)"
+      ]
+    },
+    {
+      "hero": 1,
+      "mission": 15,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=15 room=room_7_sp index=0 hero=Anakin playerY=0.58 layer=0 inputLocked=False",
+        "[RouteTest] mission=15 room=room_11_sp index=1 hero=Anakin playerY=5.580001 layer=1 inputLocked=False",
+        "[RouteTest] mission=15 room=room_5_sp index=2 hero=Anakin playerY=3.151297 layer=1 inputLocked=False",
+        "[RouteTest] mission=15 room=room_23_sp index=3 hero=Anakin playerY=-1.978719 layer=1 inputLocked=False",
+        "[RouteTest] mission=15 room=room_10_sp index=4 hero=Anakin playerY=0.5800006 layer=0 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": []
+    },
+    {
+      "hero": 2,
+      "mission": 4,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=4 room=room_2_sp index=0 hero=Asajj playerY=10.79288 layer=0 inputLocked=False",
+        "[RouteTest] mission=4 room=room_3_sp index=1 hero=Asajj playerY=1.847859 layer=0 inputLocked=False",
+        "[RouteTest] mission=4 room=room_1_sp index=2 hero=Asajj playerY=0.5641252 layer=0 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": []
+    },
+    {
+      "hero": 3,
+      "mission": 15,
+      "exit": 0,
+      "log": [
+        "[RouteTest] mission=15 room=room_10_sp index=0 hero=Dooku playerY=8.256157 layer=0 inputLocked=False",
+        "[RouteTest] mission=15 room=room_23_sp index=1 hero=Dooku playerY=3.138712 layer=1 inputLocked=False",
+        "[RouteTest] mission=15 room=room_5_sp index=2 hero=Dooku playerY=7.020127 layer=1 inputLocked=False",
+        "[RouteTest] mission=15 room=room_11_sp index=3 hero=Dooku playerY=5.580001 layer=1 inputLocked=False",
+        "[RouteTest] mission=15 room=room_7_sp index=4 hero=Dooku playerY=-8.375497 layer=0 inputLocked=False",
+        "[RouteTest] PASS"
+      ],
+      "exceptions": []
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+    // Select a campaign route in an isolated profile, then use the game's
+    // ordinary room transitions. Objectives, combat and doors are not automated.
+    private IEnumerator RouteProbe()
+    {
+        string product = System.Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        if (Application.productName != product || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != product)
+            throw new Exception("Test profile isolation failed");
+        int hero = int.Parse(System.Environment.GetEnvironmentVariable("QUEST_ROUTE_HERO"));
+        int mission = int.Parse(System.Environment.GetEnvironmentVariable("QUEST_ROUTE_MISSION"));
+        Application.targetFrameRate = 30;
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return new WaitForSecondsRealtime(4f);
+        PlayerSession.selectedCharacter = hero;
+        var route = (PlayerSession.GetSelectedCharacterTeam() == Team.REPUBLIC ? Levels.RoomsRep : Levels.RoomsSep)[mission-1];
+        int loaded = 0;
+        OnRoomLoaded += delegate { loaded++; };
+        ShowLoadLevelPreloader(mission - 1);
+        for (int i = 0; i < route.Length; i++)
+        {
+            float start = Time.realtimeSinceStartup;
+            while (loaded < i + 1 && Time.realtimeSinceStartup - start < 30f) yield return null;
+            string actual = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if (loaded != i + 1 || actual != route[i].name || !_player || !gameCamera.enabled)
+                throw new Exception("Room bootstrap failed: " + actual + " expected " + route[i].name);
+            if (GuiTutorial.instance && GuiTutorial.instance.visible)
+                GuiTutorial.instance.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+            yield return new WaitForSecondsRealtime(2.5f);
+            var controller = _player.GetComponent<CharacterController>();
+            if (!controller || !controller.enabled || !_player.activeInHierarchy)
+                throw new Exception("Inactive character " + _player.name);
+            Debug.Log("[RouteTest] mission=" + mission + " room=" + actual + " index=" + i +
+                " hero=" + _player.name + " playerY=" + _player.transform.position.y +
+                " layer=" + route[i].layer + " inputLocked=" + _player.GetComponent<PlayerStateMaster>().inputLocked);
+            if (i + 1 < route.Length) SwitchToNextRoom();
+        }
+        Debug.Log("[RouteTest] PASS");
+        Application.Quit();
+    }

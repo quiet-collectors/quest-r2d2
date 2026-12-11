@@ -1,0 +1,41 @@
+{
+  "basis": "hashes of every file in the clean cooked Player13 and Player14 distribution directories before diagnostic instrumentation",
+  "player13_files": 214,
+  "player14_files": 214,
+  "player14_bytes": 233199846,
+  "byte_identical_files": 212,
+  "only_in_player13": [],
+  "only_in_player14": [],
+  "changed_files": {
+    "QuestForR2D2_Data/Managed/Assembly-CSharp.dll": {
+      "player13_sha256": "c3663b0c681d421551a11a118374f5fedb1e5b9b6f39bd069e85d56ec7c0ce83",
+      "player14_sha256": "929bde84ebcb274eb72828d2186a29b86a9b97133dae4ef120980f9e86a26c93"
+    },
+    "QuestForR2D2_Data/boot.config": {
+      "player13_sha256": "633ab08a71dda462f23e2fc44c1165a84e6dc75297024b12064eec1697e36596",
+      "player14_sha256": "471595f37ab53140a37f8e587c2f8e3b5ae58d41a9a657d489657332e0314243"
+    }
+  },
+  "groups": {
+    "packed scenes": {
+      "count": 27,
+      "matching_previous": 27,
+      "size_bytes": 40377356
+    },
+    "shared assets and resource streams": {
+      "count": 42,
+      "matching_previous": 42,
+      "size_bytes": 67476732
+    },
+    "streaming assets": {
+      "count": 3,
+      "matching_previous": 3,
+      "size_bytes": 87412
+    },
+    "managed assemblies": {
+      "count": 105,
+      "matching_previous": 104,
+      "size_bytes": 27376456
+    }
+  }
+}
