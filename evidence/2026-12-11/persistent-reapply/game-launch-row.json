@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "status": "installed",
+  "prepared_utc": "2026-12-11T12:17:46.732017+00:00",
+  "database": "D:\\Flashpoint\\Data\\flashpoint.sqlite",
+  "before": {
+    "id": 158789,
+    "gameId": "d66ca361-8381-2257-70e7-1157e1ef6bd2",
+    "title": "Data Pack",
+    "dateAdded": "2024-03-24T13:01:36.243804Z",
+    "sha256": "a1e36ee241918a9fd69095d0dedfc250e2d06377ef00cb21973372e79146e0d6",
+    "crc32": 0,
+    "presentOnDisk": 1,
+    "path": "d66ca361-8381-2257-70e7-1157e1ef6bd2-1711285296243.zip",
+    "size": 12184792,
+    "parameters": null,
+    "applicationPath": "FPSoftware\\startUnity.bat",
+    "launchCommand": "2.x http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html"
+  },
+  "after": {
+    "id": 158789,
+    "gameId": "d66ca361-8381-2257-70e7-1157e1ef6bd2",
+    "title": "Data Pack",
+    "dateAdded": "2024-03-24T13:01:36.243804Z",
+    "sha256": "a1e36ee241918a9fd69095d0dedfc250e2d06377ef00cb21973372e79146e0d6",
+    "crc32": 0,
+    "presentOnDisk": 1,
+    "path": "d66ca361-8381-2257-70e7-1157e1ef6bd2-1711285296243.zip",
+    "size": 12184792,
+    "parameters": null,
+    "applicationPath": "FPSoftware\\FlashpointSecurePlayer.exe",
+    "launchCommand": "quest_r2d2_fixed http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/Launcher.html"
+  },
+  "backup_scope": "Exact game_data row; rollback only these two launch fields",
+  "closed_process_check": {
+    "checked_utc": "2026-12-11T12:17:46.712108+00:00",
+    "flashpoint_root": "D:\\Flashpoint",
+    "closed": true,
+    "process_count": 300
+  },
+  "installed_utc": "2026-12-11T12:17:46.740107+00:00"
+}

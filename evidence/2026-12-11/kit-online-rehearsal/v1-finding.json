@@ -1,0 +1,11 @@
+{
+  "run": "Online kit rehearsal 1",
+  "result": "Stopped before Flashpoint launch",
+  "kit_manifest_sha256": "8847948abfa89e30fc9b3d682ec77a74b1c62823ca840ff023e172b7e5feae96",
+  "source_session": "20261211-151923-230782",
+  "cause_observed_by_operator": "The child collector printed a Cyrillic output path to a cp1252 stream. The Python parent used -X utf8 but the child did not inherit that command-line flag.",
+  "technical_effect": "Child exited during collector startup and the wrapper stopped before requesting game launch.",
+  "network_condition": "ONLINE; before-launch aggregate counts showed one up physical adapter and two default IPv4 routes.",
+  "cold_run_counted": false,
+  "offline_run_counted": false
+}

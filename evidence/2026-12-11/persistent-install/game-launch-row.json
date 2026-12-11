@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "installed",
+  "status": "rolled_back",
   "prepared_utc": "2026-12-11T12:08:24.315785+00:00",
   "database": "D:\\Flashpoint\\Data\\flashpoint.sqlite",
   "before": {
@@ -38,5 +38,6 @@
     "closed": true,
     "process_count": 293
   },
-  "installed_utc": "2026-12-11T12:08:24.327578+00:00"
+  "installed_utc": "2026-12-11T12:08:24.327578+00:00",
+  "rolled_back_utc": "2026-12-11T12:17:13.193904+00:00"
 }

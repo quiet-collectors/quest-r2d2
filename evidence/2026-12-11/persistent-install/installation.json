@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "installed",
+  "status": "rolled_back",
   "created_utc": "2026-12-11T12:08:15.836120+00:00",
   "flashpoint_root": "D:\\Flashpoint",
   "destination": "D:\\Flashpoint\\FPSoftware\\QuestR2D2",
@@ -376,5 +376,8 @@
   "full_database_backup": "C:\\Users\\mr_al\\Documents\\Codex\\2026-12-11\\lego-star-wars-the-quest-for\\work\\environment\\flashpoint-before-quest-d3d11.sqlite",
   "scope": "Candidate integration; acceptance requires independent cold/runtime tests",
   "template_sha256": "64bd7f7758f70202c408c0aac09c0c2afe83734b3f261ea0534e3d1e843417a5",
-  "installed_utc": "2026-12-11T12:08:24.353377+00:00"
+  "installed_utc": "2026-12-11T12:08:24.353377+00:00",
+  "rollback_backup_directory": "D:\\Flashpoint\\FPSoftware\\QuestR2D2-backups\\20261211T121713222426Z",
+  "rolled_back_utc": "2026-12-11T12:17:13.233490+00:00",
+  "backup_directory": "D:\\Flashpoint\\FPSoftware\\QuestR2D2-backups\\20261211T121713222426Z"
 }

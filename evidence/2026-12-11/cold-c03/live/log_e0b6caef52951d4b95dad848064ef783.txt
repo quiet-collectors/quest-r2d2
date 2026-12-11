@@ -1,0 +1,363 @@
+261211 15:21:24 ------------------------------------------------------------
+261211 15:21:24 Instance starting, version 2.6.1f3_31223
+261211 15:21:24 Datafile http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/LegoStarWars-QuestForR2D2-1.7.3c-en.unity3d?config=config.xml&starWarText=text.png&trivia=trivia.xml&be=Info&retUrl=&obiwanURL=&anakinURL=&asajjURL=&dookuURL=
+web: player version 2.6.1f3
+Direct3D:
+    Version:  Direct3D 9.0c [dgvdumd.dll 17479.2.8.7]
+    Renderer: Intel(R) Iris(R) Xe Graphics (dgVoodoo DX API Layer)
+    Vendor:   REFERENCE
+    VRAM:     1024 MB
+web: load mono
+web: start, src=LegoStarWars-QuestForR2D2-1.7.3c-en.unity3d?config=config.xml&starWarText=text.png&trivia=trivia.xml&be=Info&retUrl=&obiwanURL=&anakinURL=&asajjURL=&dookuURL= abs=http://files.maskofdestiny.com/LEGO/gms/download/StarWars/QuestForR2-D2.zip/QuestForR2-D2/LegoStarWars-QuestForR2D2-1.7.3c-en.unity3d?config=config.xml&starWarText=text.png&trivia=trivia.xml&be=Info&retUrl=&obiwanURL=&anakinURL=&asajjURL=&dookuURL=
+Player: init engine
+ web: sucessfully initialized
+261211 15:21:25 loader: start ok
+web: parent window change: 3270802 1500x1000
+261211 15:21:25 Times: download 0.4 load 0.9
+Default GameObject BitMask: Entities already registered
+ 
+(Filename: ..\..\Runtime\BaseClasses\Tags.cpp Line: 150)
+
+desktop: 2520x1680 120Hz; virtual: 2520x1680 at 0,0
+      Warning. Strings not loaded yet. (trying to get one)
+UnityEngine.Debug:Log(Object)
+Strings:Get(StringConsts)
+LocalizeText:setText()
+LocalizeText:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Warning. Strings not loaded yet. (trying to get one)
+UnityEngine.Debug:Log(Object)
+Strings:Get(StringConsts)
+LocalizeText:setText()
+LocalizeText:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Loading XML file from parameter (config.xml)
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+       Start Load Trivia (trivia.xml)
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:LoadTrivia()
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Should load PNG: text.png
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:LoadStarWarsText()
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+_starWarsTextWWW.progress is 1
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Load Splash
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+     Total Object count 2674 (Before unload 1548)
+Cannot find the sound TriviaMouseOver on the array list of sounds.
+UnityEngine.Debug:LogWarning(Object)
+SoundList:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Cannot find the sound TriviaRight on the array list of sounds.
+UnityEngine.Debug:LogWarning(Object)
+SoundList:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Cannot find the sound TriviaWrong on the array list of sounds.
+UnityEngine.Debug:LogWarning(Object)
+SoundList:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+<getloginurl send> <root method="getloginurl"></root>
+UnityEngine.Debug:Log(Object)
+LegoBackEndGetURLs:GetURLsStart(String)
+LegoBackEndGetURLs:GetURLs(String, LegoBackEndCallbackStr)
+LegoBackEnd:GetURLs(LegoBackEndCallbackStr)
+GuiSplashManager:onSplashGone()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Star Wars Text setted. 1.5
+UnityEngine.Debug:Log(Object)
+StarWarsTextDynamicSetter:Start()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+       Total Object count 15300 (Before unload 15160)
+[BackEnd][getURLs] Error: True
+UnityEngine.Debug:Log(Object)
+LegoBackEndCommand:Update()
+LegoBackEnd:Update()
+BackEnd:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Total Object count 15321 (Before unload 15321)
+Create the object mainGUI because I cannot find it
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:ShowLoadLevelPreloader(Int32)
+GuiMainMenuManager:onLevelLoadingShown(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Disable Lobby
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:OnLobbyMusicDisabled()
+SoundManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+level progress: 1
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:OnLobbyMusicDisabled()
+SoundManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Instancing room scene: room_8_sp
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:showLoadedRoom()
+SceneMasterFG:StartNextLevel()
+SceneMasterFG:OnLobbyMusicDisabled()
+SoundManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Load New Level: room_8_sp
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:instScene()
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+  Total Object count 33566 (Before unload 32666)
+
+
+-----------------------------------------------------------------------------
+ UNSECURED:
+Cell[,]::Address(int,int)
+
+
+
+
+-----------------------------------------------------------------------------
+ UNSECURED:
+Cell[,]::Get(int,int)
+
+
+NullReferenceException: Object reference not set to an instance of an object
+WigDisabler.checkTexture () 
+WigDisabler.OnEnable () 
+UnityEngine.GameObject:set_active(Boolean)
+UnityEngine.GameObject:set_active(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+SceneMasterFG:playerCharacterOnSpawnPoint(Transform)
+SceneMasterFG:roomSceneGoActive()
+SceneMasterFG:Update()
+ 
+(Filename:  Line: -1)
+
+ScoreManager Reset
+UnityEngine.Debug:Log(Object)
+ScoreManager:Reset()
+SceneMasterFG:roomSceneGoActive()
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+OnLevelStart
+UnityEngine.Debug:Log(Object)
+PlayerStateMaster:OnLevelStart()
+SceneMasterFG:roomSceneGoActive()
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Pause timer: False
+UnityEngine.Debug:Log(Object)
+ScoreManager:PauseTimer(Boolean)
+PlayerStateMaster:OnTutorialClose()
+GuiTutorial:continueButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Pause timer: True
+UnityEngine.Debug:Log(Object)
+ScoreManager:PauseTimer(Boolean)
+GuiMaster:OnPause(Object)
+System.MulticastDelegate:invoke_void_object(Object)
+Options:set_OnPause(Boolean)
+Options:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Pause timer: False
+UnityEngine.Debug:Log(Object)
+ScoreManager:PauseTimer(Boolean)
+GuiMaster:OnResume(Object)
+System.MulticastDelegate:invoke_void_object(Object)
+Options:set_OnPause(Boolean)
+GuiPauseManager:goToMMYesInputButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Destroy mainGUI
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:ReturnToLobby()
+GuiPauseManager:goToMMYesInputButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Total Object count 15553 (Before unload 16507)
+Create the object mainGUI because I cannot find it
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:ShowLoadLevelPreloader(Int32)
+GuiMainMenuManager:onLevelLoadingShown(Object, Int32)
+CustomTimerEx:UpdateTimer(Single)
+IntervalEx:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Disable Lobby
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:OnLobbyMusicDisabled()
+SoundManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+level progress: 1
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:OnLobbyMusicDisabled()
+SoundManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Instancing room scene: room_4_sp
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:showLoadedRoom()
+SceneMasterFG:StartNextLevel()
+SceneMasterFG:OnLobbyMusicDisabled()
+SoundManager:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Load New Level: room_4_sp
+UnityEngine.Debug:Log(Object)
+SceneMasterFG:instScene()
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Total Object count 12287 (Before unload 11763)
+Should recover material
+UnityEngine.Debug:Log(Object)
+WigDisabler:checkTexture()
+WigDisabler:OnEnable()
+UnityEngine.GameObject:set_active(Boolean)
+UnityEngine.GameObject:set_active(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+UnityEngine.GameObject:SetActiveRecursively(Boolean)
+SceneMasterFG:playerCharacterOnSpawnPoint(Transform)
+SceneMasterFG:roomSceneGoActive()
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+ScoreManager Reset
+UnityEngine.Debug:Log(Object)
+ScoreManager:Reset()
+SceneMasterFG:roomSceneGoActive()
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+OnLevelStart
+UnityEngine.Debug:Log(Object)
+PlayerStateMaster:OnLevelStart()
+SceneMasterFG:roomSceneGoActive()
+SceneMasterFG:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Pause timer: False
+UnityEngine.Debug:Log(Object)
+ScoreManager:PauseTimer(Boolean)
+PlayerStateMaster:OnTutorialClose()
+GuiTutorial:continueButtonHandle(Object, MouseEventArgs)
+GuiObject:MouseUp()
+GuiObject:CheckMouseInput()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiObjectContainer:GuiDraw()
+GuiParameters:OnGUI()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+Pause timer: True
+UnityEngine.Debug:Log(Object)
+ScoreManager:PauseTimer(Boolean)
+GuiMaster:OnPause(Object)
+System.MulticastDelegate:invoke_void_object(Object)
+Options:set_OnPause(Boolean)
+Options:Update()
+ 
+(Filename: ..\..\Runtime\Export\Generated\BaseClass.cpp Line: 1783)
+
+261211 15:28:46 Closing plugin window
+web: shutdown player
+Cleanup player

@@ -1,6 +1,6 @@
 # Status — 2026-12-11
 
-Stage 1 acceptance is in progress. One of three cold launches of the persistent repair passed the ship → briefing → playable mission route. Stage 2 awaits full Stage 1 acceptance.
+All three cold launches of the installed graphics repair passed ship selection → mission card → Start → playable level. Asajj entered mission 2 and Anakin entered mission 1. C03 succeeded after a live rollback and fresh reinstallation. Stage 1 still requires a recorded mission victory, return to the lobby after that victory and launch of another mission while disconnected from the Internet. Stage 2 awaits those results.
 
 ## Runtime observation: baseline B01
 
@@ -9,7 +9,7 @@ On the user's Windows machine, the original game was launched through Flashpoint
 - Ship click: 2026-12-11 14:17:16.968 Europe/Moscow (11:17:16.968 UTC).
 - Windows Application Error 1000: 14:17:17.907, plugin-container.exe, exception `0xc0000005`, `mono-1-vc.dll + 0xf2b3`.
 - Gray screen observed and captured at 14:17:30.162.
-- An earlier user run at 13:12:42 crashed at the same module offset. This establishes a repeatable native crash; the underlying managed method is still unknown.
+- An earlier user run at 13:12:42 crashed at the same module offset. T02 subsequently identified the initiating graphics fault.
 - The backend error appeared before character selection and was bypassed using the game's Continue without saving button. Its relationship to the crash remains unproven.
 
 ## Verified inputs and environment
@@ -25,6 +25,8 @@ Trace01 was installed through the verified override mechanism. Both HTTP respons
 ## Runtime observation: T02
 
 The first-chance debugger found a native null read in **SysWOW64/dxilconv.dll+0x34855**, 0.296 seconds after the ship click (14:40:49.613 → 14:40:49.909 MSK). Its frame chain runs through D3D12Core → d3d9on12 → d3d9. This precedes the 0.5-second scheduled mission-card callback. The previous Mono crash is plausibly secondary exception reporting, not established faulty game logic. The backend remains unchanged. See `evidence/2026-12-11/t02-native/T02_NATIVE_FINDINGS.md`. Raw memory/dump stays local.
+
+Three native stack frames identify the same 876-byte pixel shader as the converter input. Its texture multiplication and the associated vertex program match the original `Glass` shader. The exact material instance and reason for the converter's null read remain inferences. See `evidence/2026-12-11/t02-shader/README.md`.
 
 ## Runtime observation: T03
 
@@ -46,6 +48,23 @@ Plugin PID 7872 ran from `D:/Flashpoint/FPSoftware/QuestR2D2/Browser`. Its loade
 
 After C01 closed, the diagnostic template was archived at 15:12:51 MSK. The archived bytes matched the original T03 receipt. In a separate rolled-back test fixture, fresh extraction from the vendor ZIP and reinstallation reproduced all 90 immutable file hashes, the template hash and the expected active row. See `evidence/2026-12-11/persistent-install-validation/clean-reapplication.json`.
 
-## Acceptance remaining
+## C02 and C03
 
-Two further cold launches, mission completion and return to lobby, and an offline run remain. T04 covered Anakin/mission 1 in the original game on the temporary host. C01 covered Asajj/mission 2 on the persistent host. Repeat Anakin on the persistent host and collect the completion route. The clean fixture confirmed reproducible installation on disk. A live clean reapplication followed by another cold launch can also verify the resulting game behavior.
+| Cold launch | Character and mission | Ship click (MSK) | Start (MSK) | Observed result |
+| --- | --- | --- | --- | --- |
+| C02 | Anakin, mission 1 | 15:15:19.910 | 15:15:29.870 | Briefing displayed, level loaded, jump and pause responded. |
+| C03 | Anakin, mission 1 | 15:24:09.395 | 15:25:54.669 | Briefing displayed after fresh installation. Z jumped and P opened pause. Leaving the mission from pause returned to the map. |
+
+Each `runtime-check.json` records the game's original ZIP, five ZIP-backed HTTP payloads, original loaded Unity modules, local wrapper hash and active D3D11 renderer. The plugin PIDs were 22388 in C02 and 3348 in C03. The `live` directories hold the Unity logs and module snapshots. Screenshots show the card, level and input response. The C03 `SceneMasterFG:ReturnToLobby()` call came from the pause menu. The remaining return-to-lobby criterion follows a mission victory. See `evidence/2026-12-11/cold-c02` and `evidence/2026-12-11/cold-c03`.
+
+In that same C03 session, after **Abandon Mission → Yes**, Anakin selected mission 2 at 15:27:36.997 and pressed Start at 15:28:08.005. Its tutorial and level appeared, and pause responded. This verifies a second mission launch after abandonment in an online session. Victory and the corresponding offline route remain pending. The game and Flashpoint were closed afterward.
+
+## Live rollback and clean reapplication
+
+Between C02 and C03 the actual installation was rolled back. The original active launch row was checked at 15:17:28 MSK. The first host/profile was preserved at `D:/Flashpoint/FPSoftware/QuestR2D2-backups/20261211T121713222426Z`. A fresh extraction of the pinned dgVoodoo ZIP and the original browser files produced the same 90 immutable file hashes and template SHA-256 `64bd7f7758f70202c408c0aac09c0c2afe83734b3f261ea0534e3d1e843417a5`. The reapplied installation was checked at 15:18:50 MSK. C03 then exercised it through the ordinary game entry. See `evidence/2026-12-11/persistent-reapply/reproducibility.json`.
+
+**Current installation receipt:** `evidence/2026-12-11/persistent-reapply/installation.json`. Its adjacent `game-launch-row.json` owns the current row restoration. The older `persistent-install/installation.json` records the completed first rollback.
+
+## Remaining acceptance run
+
+Close the game and Flashpoint, disconnect external network connections and double-click `Start-Offline-Test.cmd` in the delivered `Проверка-игры` folder. If Flashpoint displays Home, select **The Quest for R2-D2** and press **Play**. Choose **Continue without saving**, play as Anakin, complete mission 1, return to the lobby and start another available mission. Record the second mission and its controls. Close the game and wait for the capture to finish before reconnecting. The kit writes the Unity log, modules, ZIP response hashes and adapter/route counts in `Результаты/<timestamp>`. Record the player's observation of the offline interval and victory along with those files. Kit sources and packaging instructions are in `tools/acceptance`.

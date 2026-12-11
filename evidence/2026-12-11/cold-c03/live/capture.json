@@ -1,0 +1,19 @@
+{
+  "ended_utc": "2026-12-11T12:29:01.719449+00:00",
+  "reason": "observed_game_closed",
+  "label": "cold-c03",
+  "observed_pids": [
+    3348
+  ],
+  "module_snapshots": [
+    3348
+  ],
+  "logs": {
+    "log_e0b6caef52951d4b95dad848064ef783.txt": {
+      "sha256": "486017978418cc9656ea108c0afb5b63f82d0621c16377e90dc0b91d8f8e7ff1",
+      "size": 11885,
+      "last_copied_utc": "2026-12-11T12:28:46.865233+00:00"
+    }
+  },
+  "acceptance_status": "Not assessed; review gameplay and offline observations separately"
+}

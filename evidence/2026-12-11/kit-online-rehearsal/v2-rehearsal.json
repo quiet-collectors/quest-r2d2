@@ -1,0 +1,18 @@
+{
+  "run": "C03 online kit rehearsal",
+  "network_condition": "ONLINE",
+  "offline_criterion_met": false,
+  "kit_manifest_sha256": "36f7e05faa6bcd79687fd47c496bfa557de8a592b333c0d406ab8764697fb517",
+  "source_session": "20261211-152044-762594",
+  "launcher_request_utc": "2026-12-11T12:20:48.396450+00:00",
+  "game_host_observed_utc": "2026-12-11T12:21:28.621794+00:00",
+  "capture_ended_utc": "2026-12-11T12:29:09.123143+00:00",
+  "capture_reason": "observed_game_closed",
+  "five_original_hashes_and_zip_members_match": true,
+  "pid_count": 1,
+  "module_snapshot_count": 1,
+  "unity_log_count": 1,
+  "network_at_start_and_end": "1 up physical adapter and 2 IPv4 default routes",
+  "network_at_host_observed": "CIM snapshot timed out. Online rehearsal confirmed at start/end and by the operator.",
+  "gameplay_evidence": "See cold-c03 for observed character, mission, input and game outcome."
+}

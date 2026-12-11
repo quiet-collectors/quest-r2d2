@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-11T15:19:12.984587+03:00",
+  "prior_install_commit": "c9ec4160ad8c406b86c1cad535004b75d894a98b",
+  "first_status": "rolled_back",
+  "second_status": "installed",
+  "immutable_file_set_and_hashes_equal": true,
+  "immutable_file_count": 90,
+  "template_sha256_identical": "64bd7f7758f70202c408c0aac09c0c2afe83734b3f261ea0534e3d1e843417a5",
+  "clean_candidate_vendor_sha256": "9afa493396feec7108f42a2d97661eef96bbaac5addf0dfb5cfbc3001cd76a0a",
+  "after_rollback_row_state": "original",
+  "installed_check_at_utc": "2026-12-11T12:18:50.423976+00:00",
+  "all_owned_files_match": true,
+  "original_pack_and_runtime_match": true,
+  "game_data_row_verified": true,
+  "scope": "Game-specific rollback and install from freshly prepared pinned files plus original browser. Runtime C03 is recorded separately.",
+  "rollback_archive": "D:\\Flashpoint\\FPSoftware\\QuestR2D2-backups\\20261211T121713222426Z",
+  "prior_profile_directory_preserved": true,
+  "actual_archived_and_reapplied_files_rehashed": 90,
+  "actual_archived_and_reapplied_templates_rehashed": true,
+  "reprepared_candidate": {
+    "D3D9.dll": "060cb161eb7a0c608a520185f0b334db325ad71d69016bc26060c9d5b9651f7d",
+    "dgVoodoo.conf": "0475551fd3dea34ace41bf445e116241fba471ee27b0f703ab13bf4b97a1f617"
+  }
+}

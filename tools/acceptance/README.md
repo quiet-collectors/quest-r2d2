@@ -1,0 +1,9 @@
+# Portable offline acceptance kit
+
+Run `python tools/acceptance/build_kit.py <output-directory>` to prepare the Windows kit, then `Start-Offline-Test.cmd --dry-run` from the generated directory to verify file hashes and Python syntax. The builder copies the reusable launcher and documentation together with the existing scoped collector and module inspector from `tools/environment`. The kit requires the installed game-specific host and a 64-bit Python 3.8+ interpreter on PATH. It contains only scripts, documentation and their manifest.
+
+For a real session, follow `Инструкция.txt`. The double-click entry checks for prior Flashpoint/game processes, samples aggregate network-adapter/default-route counts and starts the collector before requesting the original game entry from the installed Flashpoint Launcher. The user can open the game card in the launcher if the URI only displays the library. The wrapper waits four minutes for the game host, then stops the collector if the launch failed. The game collector stops eight seconds after it sees the game host exit, or at its two-hour limit.
+
+Each session writes a fresh timestamped results directory beside the kit. After the scoped collector observes the game and its Unity log, five read-only HTTP probes use a direct TCP connection to `127.0.0.1:22500`. They record SHA-256, byte count and the ZIP member name from `Zipsvr_filename`, comparing with the original game package. The URL in the HTTP request is the local proxy's lookup key. No response body is stored. The technical report records what was observed and leaves mission completion, lobby return and disconnection to the person playing.
+
+The requested ordinary launch entry is `flashpoint://run/d66ca361-8381-2257-70e7-1157e1ef6bd2`. `session.json` records its request time and the game host observation. The package does not modify existing game files, local profiles, networking or firewall policy.

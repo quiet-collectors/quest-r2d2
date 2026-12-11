@@ -76,9 +76,9 @@ def main():
                 # Retry until Unity and the graphics layer have finished loading.
                 if pid not in snapshots:
                     target = out / f"modules-{pid}.json"
-                    result = subprocess.run([sys.executable, str(HERE / "snapshot_modules.py"),
+                    result = subprocess.run([sys.executable, "-X", "utf8", str(HERE / "snapshot_modules.py"),
                                              "--pid", str(pid), "--expected-exe", str(expected),
-                                             "--out", str(target)], capture_output=True, text=True, timeout=25)
+                                             "--out", str(target)], capture_output=True, encoding="utf-8", errors="replace", timeout=25)
                     if result.returncode == 0:
                         payload = json.loads(target.read_text(encoding="utf-8"))
                         names = {r["name"].lower() for r in payload["modules"]}

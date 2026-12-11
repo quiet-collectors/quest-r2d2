@@ -30,7 +30,11 @@ this inspection:
   `gameData.launchCommand` when active data exists. The database helper changes
   only those columns of the original active data row 158789 for this game.
 
-Actual mount, loaded modules and renderer must still be verified per cold run.
+In live cold runs C02 and C03 this command opened Flashpoint Home. Opening the
+game's ordinary card and choosing Play (or double-clicking its tile) launched
+the expected persistent host. Do this if Home is all that appears; there is no
+need to paste the original game URL into a browser. The per-run evidence in
+`evidence/2026-12-11/cold-c0{1,2,3}` records the mount, loaded modules and renderer.
 The upstream [Flashpoint FAQ](https://flashpointarchive.org/faq) documents CLIFp
 as an alternative for creating shortcuts; CLIFp is not needed for this installed
 Launcher's native `run` handler.

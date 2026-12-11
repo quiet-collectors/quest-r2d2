@@ -24,13 +24,12 @@ There are no global executable mappings and no changes to other game rows.
 
 ## Install and verify
 
-Close Flashpoint and all of its games first. The process guard also detects the
-earlier out-of-tree diagnostic Unity host. Run from this repository root:
+On a clean copy of this exact Flashpoint version, close Flashpoint and all of its games first. Use a **new local receipt** for a new installation; the historical receipts committed in `evidence` describe the tested machine. The process guard also detects the earlier out-of-tree diagnostic Unity host. Run from this repository root:
 
 ```powershell
 python .\tools\graphics\prepare_d3d11_candidate.py
-python .\tools\graphics\manage_persistent_install.py --mode install --flashpoint-root 'D:\Flashpoint' --receipt '.\evidence\2026-12-11\persistent-install\installation.json'
-python .\tools\graphics\manage_persistent_install.py --mode check --flashpoint-root 'D:\Flashpoint' --receipt '.\evidence\2026-12-11\persistent-install\installation.json'
+python .\tools\graphics\manage_persistent_install.py --mode install --flashpoint-root 'D:\Flashpoint' --receipt '.\work\quest-install\installation.json'
+python .\tools\graphics\manage_persistent_install.py --mode check --flashpoint-root 'D:\Flashpoint' --receipt '.\work\quest-install\installation.json'
 ```
 
 The first command prepares two pinned files without network access. The install
@@ -58,10 +57,10 @@ offline run, and clean reapplication remain the acceptance gates.
 
 ## Roll back without deleting user data
 
-After closing Flashpoint and the game:
+After closing Flashpoint and the game, use **the exact receipt of the active installation**. For the new installation in the example above:
 
 ```powershell
-python .\tools\graphics\manage_persistent_install.py --mode rollback --flashpoint-root 'D:\Flashpoint' --receipt '.\evidence\2026-12-11\persistent-install\installation.json'
+python .\tools\graphics\manage_persistent_install.py --mode rollback --flashpoint-root 'D:\Flashpoint' --receipt '.\work\quest-install\installation.json'
 ```
 
 The helper first restores only the two launch columns when the current row
@@ -72,6 +71,4 @@ rollback is safe, including an interruption between the two file moves.
 Changed/unowned task templates cause a refusal for inspection rather than an
 overwrite. Rollback does not restore the entire database over later user work.
 
-The separate temporary `quest_r2d2_graphics_host` template and work host from
-diagnostic T03/T04 are not owned by this persistent installer. They can be
-removed/archived only with their own receipts after the diagnostics conclude.
+On the tested machine, the first persistent installation was rolled back and replayed from the pinned inputs. Its **active** receipt is `evidence/2026-12-11/persistent-reapply/installation.json`. The earlier `persistent-install/installation.json` is retired. The temporary `quest_r2d2_graphics_host` template from T03/T04 was separately archived after C01. The first dedicated browser profile and the original full database backup were retained.
