@@ -7,7 +7,7 @@ Play Three Melons’ original 2010 game through Flashpoint, or pick up the campa
 | | Windows x64 | Flashpoint Infinity |
 |---|---|---|
 | Choose this for | Local saves and a quick start | The original Unity Web Player experience |
-| Download | [Windows Setup · 80.8 MiB](https://github.com/quiet-collectors/quest-r2d2/releases/download/r14/QuestForR2D2-Windows-Setup.exe) | [Flashpoint Setup · 22.5 MiB](https://github.com/quiet-collectors/quest-r2d2/releases/download/r14/QuestForR2D2-Flashpoint-Setup.exe) |
+| Download | [Windows Setup · 80.8 MiB](https://github.com/quiet-collectors/quest-r2d2/releases/download/ver.0.14/QuestForR2D2-Windows-Setup.exe) | [Flashpoint Setup · 22.5 MiB](https://github.com/quiet-collectors/quest-r2d2/releases/download/ver.0.14/QuestForR2D2-Flashpoint-Setup.exe) |
 | Launch | Open `QuestForR2D2.exe` | Select **Play** on the game's Flashpoint card |
 | Progress | Wins, best scores and upgrades saved locally per character | Guest play through **Continue without saving** |
 | Status | **The Windows port (ver. 0.14) is still in development** | Original game with a graphics fix for mission selection |
@@ -16,7 +16,7 @@ Both installers run on 64-bit Windows. Under **Assets**, choose one of the two f
 
 ## Windows setup
 
-1. Download and run [QuestForR2D2-Windows-Setup.exe](https://github.com/quiet-collectors/quest-r2d2/releases/download/r14/QuestForR2D2-Windows-Setup.exe).
+1. Download and run [QuestForR2D2-Windows-Setup.exe](https://github.com/quiet-collectors/quest-r2d2/releases/download/ver.0.14/QuestForR2D2-Windows-Setup.exe).
 2. Keep the Desktop default or click **Browse** to choose a parent folder with about 225 MB free. Select **Install**.
 3. Click **Open folder**, then double-click **QuestForR2D2.exe**. For later sessions, open the same executable inside the new `QuestForR2D2` folder. Keep `UnityPlayer.dll`, `MonoBleedingEdge` and `QuestForR2D2_Data` beside it.
 
@@ -40,7 +40,7 @@ This edition runs the original Unity Web Player inside Flashpoint’s own browse
 
 1. Install **Flashpoint Infinity 14.0.3 for Windows** in a writable folder such as `C:\Flashpoint`. Include **Unity** support. The initial Flashpoint installation requires an internet connection. [Official Flashpoint downloads](https://flashpointarchive.org/downloads)
 2. Open Flashpoint once. In **Games**, search for **The Quest for R2-D2** and confirm the LEGO Star Wars entry appears. The setup includes the game pack, so you can leave the card unopened. Close all games, Flashpoint and Flashpoint Manager.
-3. Run [QuestForR2D2-Flashpoint-Setup.exe](https://github.com/quiet-collectors/quest-r2d2/releases/download/r14/QuestForR2D2-Flashpoint-Setup.exe). Click **Browse** and choose the top-level Flashpoint folder. It contains `Data`, `FPSoftware`, `Launcher` and `version.txt`.
+3. Run [QuestForR2D2-Flashpoint-Setup.exe](https://github.com/quiet-collectors/quest-r2d2/releases/download/ver.0.14/QuestForR2D2-Flashpoint-Setup.exe). Click **Browse** and choose the top-level Flashpoint folder. It contains `Data`, `FPSoftware`, `Launcher` and `version.txt`.
 4. Select **Install**. Wait for **Installed and verified**, then close Setup. Reopen Flashpoint, find the same game and click **Play**.
 5. At the login prompt, choose **Continue without saving**. This guest session works offline once the local files are in place. Use the Windows port if you want to resume after closing the game. [See the prompt](evidence/2026-12-11/baseline-b01/01-guest-error.png)
 

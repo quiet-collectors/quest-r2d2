@@ -1,12 +1,12 @@
 ## Choose one installer
 
-**[Windows x64 · 80.8 MiB](https://github.com/quiet-collectors/quest-r2d2/releases/download/r14/QuestForR2D2-Windows-Setup.exe)** — the easiest way to play and keep your progress. **The Windows port (ver. 0.14) is still in development.**
+**[Windows x64 · 80.8 MiB](https://github.com/quiet-collectors/quest-r2d2/releases/download/ver.0.14/QuestForR2D2-Windows-Setup.exe)** — the easiest way to play and keep your progress. **The Windows port (ver. 0.14) is still in development.**
 
 1. Run Windows Setup. Keep the Desktop default or choose a parent folder and click **Install**.
 2. Select **Open folder** and double-click **QuestForR2D2.exe**. Keep the whole folder together.
 3. On your next visit, choose the same character to resume the local campaign.
 
-**[Flashpoint · 22.5 MiB](https://github.com/quiet-collectors/quest-r2d2/releases/download/r14/QuestForR2D2-Flashpoint-Setup.exe)** — the original Unity Web Player game with the mission-selection graphics fix.
+**[Flashpoint · 22.5 MiB](https://github.com/quiet-collectors/quest-r2d2/releases/download/ver.0.14/QuestForR2D2-Flashpoint-Setup.exe)** — the original Unity Web Player game with the mission-selection graphics fix.
 
 1. Install [Flashpoint Infinity 14.0.3 for Windows](https://flashpointarchive.org/downloads) with Unity support. Open it once, find **The Quest for R2-D2** and close all Flashpoint windows.
 2. Run Flashpoint Setup. Choose the folder containing `Data`, `FPSoftware` and `Launcher`, then click **Install**. The game pack is included.

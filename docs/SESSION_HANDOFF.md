@@ -2,9 +2,9 @@
 
 ## Distribution
 
-The public r14 release uses `ver. 0.14` for Windows. The installer title is `The Quest for R2-D2 (ver. 0.14)`. Future Windows builds follow the same naming rule in [AGENTS.md](../AGENTS.md). Use the [current Windows installer check](../evidence/2026-12-12/windows-setup.json) for the updated executable and the original 11 December checks for Flashpoint and the earlier installer.
+The public release for Windows ver. 0.14 uses the Git tag `ver.0.14`. The installer title is `The Quest for R2-D2 (ver. 0.14)`. Future Windows builds follow the same naming rule in [AGENTS.md](../AGENTS.md). Use the [current Windows installer check](../evidence/2026-12-12/windows-setup.json) for the updated executable and the original 11 December checks for Flashpoint and the earlier installer.
 
-Use the [release page](https://github.com/quiet-collectors/quest-r2d2/releases/latest) to share both installers. The two r14 installers and the updated English [installation guide](../README.md) cover Windows x64 ver. 0.14 and the original Unity Web Player game in Flashpoint Infinity 14.0.3. See [packaging commands](../tools/release/README.md), [release copy](../releases/r14.md) and [installer checks and hashes](../evidence/2026-12-11/installers/verification.json). Next portability check is a second PC with a clean Infinity 14.0.3 catalog.
+Use the [release page](https://github.com/quiet-collectors/quest-r2d2/releases/latest) to share both installers. The two installers and the English [installation guide](../README.md) cover Windows x64 ver. 0.14 and the original Unity Web Player game in Flashpoint Infinity 14.0.3. See [packaging commands](../tools/release/README.md), [release copy](../releases/ver.0.14.md) and [installer checks and hashes](../evidence/2026-12-11/installers/verification.json). Next portability check is a second PC with a clean Infinity 14.0.3 catalog.
 
 The original live installation passed a read-only check after the row helpers changed. Keep using `evidence/2026-12-11/persistent-reapply/installation.json` there. GUI installations use `FPSoftware/QuestR2D2-install` under the selected root. The installer verifies the active pack by UUID and original metadata across different local database IDs and refuses unrelated existing hosts.
 
