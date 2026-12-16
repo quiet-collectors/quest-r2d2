@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-16",
+  "release": "ver.0.15",
+  "file": "QuestForR2D2-Windows-Setup.exe",
+  "bytes": 84743680,
+  "title": "The Quest for R2-D2 (ver. 0.15)",
+  "file_version": "0.15.0.0",
+  "setup_sha256": "bc5256f837a52521aafabdacb3f1b666989bb5575b03e8e74f7a13d85691591b",
+  "embedded_zip_sha256": "0c85b74c72aa54070a12fc06fed91d42b571cc47a3f9e020c1069afab212bec6",
+  "verified_files": 218,
+  "unicode_path": true,
+  "ready": "The Quest for R2-D2 (ver. 0.15) is ready. Open QuestForR2D2.exe in the game folder to play.",
+  "repeat": "The Quest for R2-D2 (ver. 0.15) is already installed. All game files match.",
+  "other_copy_preserved": true,
+  "checks": "Windows Setup --install handler, separate local fixtures. All installed file names, sizes and SHA-256 verified against distribution.json."
+}

@@ -1,8 +1,16 @@
-# Status — 2026-12-12
+# Status — 2026-12-16
 
-## Windows and Flashpoint installers
+## Windows ver. 0.15
 
-The 12 December Windows installer identifies the game as **The Quest for R2-D2 (ver. 0.14)**. The title, first installation and repeat installation use the same label from the release manifest. Both runs verified all 218 game files against the existing Windows distribution. [Current Windows Setup checks](../evidence/2026-12-12/windows-setup.json)
+[Release ver. 0.15](https://github.com/quiet-collectors/quest-r2d2/releases/tag/ver.0.15) fixes the early appearance of Anakin and Asajj. The texture's default-size calculation used to undo the zero starting scale. [Frame comparisons](OPENING_SEQUENCE.md) show the original 0.75-second entrance, a clean opening and a working skip in both 960 × 600 and 1920 × 1080 windows. The generator reproduced all 932 generated files. The [installed game](../evidence/2026-12-16/windows/window.json) reached Asajj's second mission via character select, the table, the ship and **Start**.
+
+The [mission 1 test](../evidence/2026-12-16/windows/mission1-save-reload.json) drove the objective handlers, returned to the grid and recovered the same score after restart. A [private campaign copy](../evidence/2026-12-16/windows/profile-update.json) retained two earlier wins and entered mission 3. The live campaign remained byte-identical. Full campaign coverage is still pending.
+
+[Windows Setup](../evidence/2026-12-16/windows/windows-setup.json) passed first installation, repeat verification of all 218 files and preservation of a different copy. The Flashpoint installer is unchanged. [Both asset downloads](../evidence/2026-12-16/windows/downloads.json) matched their local SHA-256 values.
+
+## Windows and Flashpoint installers in ver. 0.14
+
+The 12 December Windows installer identifies the game as **The Quest for R2-D2 (ver. 0.14)**. The title, first installation and repeat installation use the same label from the release manifest. Both runs verified all 218 game files against the existing Windows distribution. [ver. 0.14 Windows Setup checks](../evidence/2026-12-12/windows-setup.json)
 
 [Release ver. 0.14](https://github.com/quiet-collectors/quest-r2d2/releases/tag/ver.0.14) pairs the Windows port (ver. 0.14, in development) with a separate Flashpoint Infinity 14.0.3 installer. Both downloaded assets matched their tested SHA-256 values. The Windows installation matched all 218 portable files. A second run verified them and a different existing copy was preserved. The Flashpoint installer passed install, repeat install and restore in isolated databases for a downloaded and an uncached game. It refused a custom command. These tests cover installation on the test PC. The gameplay runs below cover the original repair and ver. 0.14 separately. [11 December setup verification](../evidence/2026-12-11/installers/verification.json)
 

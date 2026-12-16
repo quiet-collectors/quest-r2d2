@@ -2,6 +2,10 @@
 
 The original Flashpoint game passed the Stage 1 acceptance run. The standalone port targets the Unity 6000.3.30f1 Windows x64 editor and the built-in render pipeline on Direct3D 11. Use the Flashpoint game for side-by-side comparison at character selection, the lobby table, mission briefing, first mission, victory screen and return to the lobby.
 
+## Windows ver. 0.15
+
+The [opening sequence](OPENING_SEQUENCE.md) now keeps the character art at zero size until the original elastic entrance. Both the full animation and early skip reached the lobby on Direct3D 11. The [installed game](../evidence/2026-12-16/windows/window.json) reached the first playable room of Asajj's second mission. The [portable ZIP](../releases/windows/README.md) and [setup checks](../evidence/2026-12-16/windows/windows-setup.json) cover the same 218 files.
+
 ## Windows ver. 0.14
 
 Windows ver. 0.14 restores the blue grid beneath the planet map, a single projected player shadow, the original flying bricks after a computer breaks, and music when an enemy enters combat. The unmodified release GUI reached Anakin's map, opened the briefing, started mission 1 and paused in the room. A private copy of the user's campaign loaded both prior wins and opened mission 3. An independent mission 1 test won, used Next to return to the grid, and reloaded 1,941 points in a fresh process. [Release GUI](../evidence/2026-12-11/player14/playable-window.json) · [Map and briefing](HOLOGRAPHIC_MAP.md) · [Shadow measurement](../evidence/2026-12-11/player14/shadow-measurement.json) · [Brick motion](../evidence/2026-12-11/player14/debris.json) · [Combat mix](../evidence/2026-12-11/player14/combat-music.json) · [Existing campaign](../evidence/2026-12-11/player14/profile-update.json) · [Save and reload](../evidence/2026-12-11/player14/mission1-save-reload.json)
@@ -30,7 +34,9 @@ The command uses a new directory under `work` for each output and retains its ba
 
 ## Build from the source ZIP
 
-The earlier ver. 0.11 source ZIP underwent a fresh Unity 6000.3.30f1 build after importing all 16,505 assets. The 27 packed scenes and executable matched ver. 0.11 byte-for-byte. The current ver. 0.14 source ZIP has 33,773 CRC- and SHA-verified files, and all 44 files changed since that earlier archive match the actual ver. 0.14 build inputs. [ver. 0.11 clean build](../evidence/2026-12-11/clean-source-zip/verified.json) · [ver. 0.14 source parity](../evidence/2026-12-11/player14/source-build-parity.json)
+The earlier ver. 0.11 source ZIP underwent a fresh Unity 6000.3.30f1 build after importing all 16,505 assets. The 27 packed scenes and executable matched ver. 0.11 byte-for-byte. The ver. 0.14 source ZIP has 33,773 CRC- and SHA-verified files, and all 44 files changed since that earlier archive match the actual ver. 0.14 build inputs. [ver. 0.11 clean build](../evidence/2026-12-11/clean-source-zip/verified.json) · [ver. 0.14 source parity](../evidence/2026-12-11/player14/source-build-parity.json)
+
+The [ver. 0.15 source ZIP](../evidence/2026-12-16/windows/source-archive.json) has 33,773 CRC- and SHA-verified members. Both changed scripts matched the [imported build project](../evidence/2026-12-16/windows/source-build-parity.json).
 
 Extract the archive into a writable directory. Its project root is the `QuestForR2D2` folder containing `Assets`, `Packages` and `ProjectSettings`. From the Git checkout, the same wrapper accepts an extracted project:
 
