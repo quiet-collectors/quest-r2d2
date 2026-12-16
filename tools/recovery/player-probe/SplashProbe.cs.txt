@@ -1,0 +1,60 @@
+    // Injected only into the private diagnostic copy of SceneMasterFG.
+    private IEnumerator SplashProbe()
+    {
+        var product = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        if (Application.productName != product || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != product)
+            throw new Exception("Test profile isolation failed");
+        var folder = Environment.GetEnvironmentVariable("QUEST_TEST_RESULTS");
+        var skip = Environment.GetEnvironmentVariable("QUEST_TEST_SKIP") == "1";
+        var end = new WaitForEndOfFrame();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        var intro = UnityEngine.Object.FindFirstObjectByType<GuiSplashManager>();
+        var layers = Array.FindAll(intro.GetComponentsInChildren<GuiTexture>(true),
+            g => g.texture && g.texture.name == "splash_characters");
+        if (layers.Length != 1) throw new Exception("Unexpected number of character layers: " + layers.Length);
+        var art = layers[0];
+        var size = art.GetComponent<AnimSizeFromTo>();
+        var clock = Time.time;
+        var frames = new System.Text.StringBuilder("frame,seconds,width,height,drawWidth,drawHeight,tweening\n");
+        bool early = false, before = false, during = false, clicked = false;
+        Debug.Log("[Intro] " + SystemInfo.graphicsDeviceType + " " + Screen.width + "x" + Screen.height);
+        while (true)
+        {
+            yield return end;
+            float elapsed = Time.time - clock;
+            frames.AppendFormat(System.Globalization.CultureInfo.InvariantCulture,
+                "{0},{1:F4},{2},{3},{4:F2},{5:F2},{6}\n", Time.frameCount, elapsed, art.width, art.height,
+                art.finalRect.width, art.finalRect.height, size.tweening ? 1 : 0);
+            string shot = null;
+            if (!early && elapsed >= 0.55f) { shot = "early"; early = true; }
+            if (!skip && !before && elapsed >= 4.4f) { shot = "before"; before = true; }
+            if (!skip && !during && size.tweening && art.width > 150 && art.width < 700)
+            { shot = "during"; during = true; }
+            if (elapsed >= (skip ? 1.65f : 6.6f)) shot = "end";
+            if (shot != null)
+            {
+                var image = new Texture2D(Screen.width, Screen.height, TextureFormat.RGB24, false);
+                image.ReadPixels(new Rect(0, 0, Screen.width, Screen.height), 0, 0);
+                image.Apply();
+                System.IO.File.WriteAllBytes(System.IO.Path.Combine(folder, shot + ".png"), image.EncodeToPNG());
+                Destroy(image);
+            }
+            if (skip && !clicked && elapsed >= .85f)
+            {
+                if (!intro.continueButton.MouseEnabled) throw new Exception("Skip disabled");
+                intro.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+                clicked = true;
+            }
+            if (shot == "end") break;
+        }
+        System.IO.File.WriteAllText(System.IO.Path.Combine(folder, "frames.csv"), frames.ToString());
+        if (!intro.continueButton.MouseEnabled) throw new Exception("Continue disabled");
+        intro.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        var crawl = intro.scrollText.GetComponent<GuiTextScrollManager>();
+        while (!crawl.isActiveAndEnabled || !crawl.continueButton.MouseEnabled) yield return null;
+        crawl.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return new WaitForSecondsRealtime(1f);
+        Debug.Log("[Intro] reached " + lobby);
+        Application.Quit();
+    }

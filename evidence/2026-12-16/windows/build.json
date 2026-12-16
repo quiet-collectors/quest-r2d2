@@ -1,0 +1,20 @@
+{
+  "build": "ver. 0.15",
+  "editor": "6000.3.30f1 (2fdaaa454674)",
+  "target": "Windows x64 Mono / D3D11",
+  "editor_log_sha256": "47dbcffe76ef2dd3db7222653f14dad5afa822310a85f0fc0cab67c3c513b0e9",
+  "exit": 0,
+  "result": "Success",
+  "generated_files_compared": 932,
+  "generated_mismatches": 0,
+  "changed_distribution_files": [
+    "QuestForR2D2_Data/Managed/Assembly-CSharp.dll",
+    "QuestForR2D2_Data/boot.config"
+  ],
+  "boot_config_changes": [
+    "build-guid"
+  ],
+  "identical_distribution_files": 216,
+  "comparison_build": "ver. 0.14",
+  "negative_result": "The batch-mode control returned a stale IMGUI rectangle and reported a ReadPixels error. Captures and measurements here are from actual rendered windows."
+}

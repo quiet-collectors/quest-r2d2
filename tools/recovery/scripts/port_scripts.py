@@ -26,6 +26,30 @@ def normalize_source(name, source):
                                 "pos = new Vector3(x, y, z);")
     if name == "GuiObject":
         source = source.replace("public Vector2 pivot = pivot;", "public Vector2 pivot;")
+    if name == "GuiTexture":
+        start = source.index("\tprotected virtual void Awake()")
+        end = source.index("\tpublic override void GuiDraw()", start)
+        source = source[:start] + """	private bool sizeInitialized;
+
+	protected virtual void Awake()
+	{
+		EnsureInitialSize();
+	}
+
+	// Either component can wake first. A zero applied by the size animation
+	// is an intentional scale, no longer a request for the texture dimensions.
+	internal void EnsureInitialSize()
+	{
+		if (sizeInitialized || texture == null) return;
+		sizeInitialized = true;
+		if (width == 0) width = texture.width;
+		if (height == 0) height = texture.height;
+	}
+
+""" + source[end:]
+    if name == "AnimSizeFromTo":
+        start = source.index("\t\toriginalWidth = obj.width;")
+        source = source[:start] + "\t\tif (obj is GuiTexture image) image.EnsureInitialSize();\n" + source[start:]
     if name == "PlayerStateMaster":
         begin = source.index("\t\tfloat num = CombatHandler.instance.activeEnemies.Count;")
         end = source.index("\n\tpublic void Update()", begin)

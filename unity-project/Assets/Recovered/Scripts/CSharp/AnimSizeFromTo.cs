@@ -60,6 +60,7 @@ public class AnimSizeFromTo : Tweenable
 		tweening = false;
 		obj = (GuiObject)base.gameObject.GetComponent(typeof(GuiObject));
 		t = new Tween(this);
+		if (obj is GuiTexture image) image.EnsureInitialSize();
 		originalWidth = obj.width;
 		originalHeight = obj.height;
 		if (modifiedOnStart)

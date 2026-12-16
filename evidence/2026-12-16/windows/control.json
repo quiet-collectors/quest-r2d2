@@ -1,0 +1,39 @@
+{
+  "build": "ver. 0.14",
+  "original_game_assembly_sha256": "929bde84ebcb274eb72828d2186a29b86a9b97133dae4ef120980f9e86a26c93",
+  "diagnostic_assembly_sha256": "44e1e9cb3f3b9f0bd745754690cc781f347a97162cce76bdaef624dfe7efba0e",
+  "trace": "Logged width and height on entry to the two Awake methods on Characters in the private diagnostic copy.",
+  "execution": {
+    "mode": "baseline",
+    "events": [
+      "[Intro] AnimSizeFromTo.Awake width=730 height=433",
+      "[Intro] GuiTexture.Awake width=0 height=0",
+      "[Intro] Direct3D11 960x600",
+      "[Intro] reached Lobby"
+    ],
+    "frames": 783,
+    "early_frames": 544,
+    "hidden_early_frames": 0,
+    "initial_size": [
+      730.0,
+      433.0
+    ],
+    "tween_seconds": [
+      4.7366,
+      5.4866
+    ],
+    "maximum_width": 1002.0,
+    "final_size": [
+      730.0,
+      433.0
+    ],
+    "frames_sha256": "13d095883e862dbfe8abcc0e0b5c1b418a2533414ebcab03a4cd99ef15e2ac6b",
+    "log_sha256": "8b99a02954d19163e0578d96ed34cc95e1be32d832b28bdc7de402bbdfbba6ea",
+    "images": {
+      "before.png": "c1a20f8f35cab59370d78da487a32df7070a214719306b91f8f5659d845d042b",
+      "during.png": "de135f01add9d0a0f7ad65a11cab603f8d001c5edaf1620f2fbf3bf772401276",
+      "early.png": "e44701492ab25b41e086091432b7f2b3748773a8dc54ace452b1d48eec395de0",
+      "end.png": "715f2ace0d1c343c3e937d81d9ed7821be8fa79d846139ba8cf66c298c1ae9ea"
+    }
+  }
+}

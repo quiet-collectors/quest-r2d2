@@ -1,0 +1,30 @@
+{
+  "build": "ver. 0.15",
+  "date": "2026-12-16",
+  "os": "Windows 11 26H2 26300.10253 x64",
+  "driver": "31.0.101.4502",
+  "method": "Window inspection and clicks in a copy of Windows Setup output. Only the company and product identifiers changed for profile isolation. No diagnostic assembly in this run.",
+  "changed_files": [
+    "QuestForR2D2_Data/app.info",
+    "QuestForR2D2_Data/globalgamemanagers"
+  ],
+  "game_assembly_sha256": "869a3f6d25de0433c3f12947cebfa43050adb8ebaf71e1dcc0a3e5ae55ac0b2a",
+  "log_sha256": "222fd7a4c0faf7509d1381b22f1e1b9a89cefee73a5da5e0fbede8e75b6440c5",
+  "log_markers": [
+    "Initialize engine version: 6000.3.30f1 (2fdaaa454674)",
+    "Version:  Direct3D 11.0 [level 11.1]",
+    "Renderer: Intel(R) Iris(R) Xe Graphics (ID=0xa7a0)",
+    "Load Splash",
+    "Get Grid Status",
+    "Instancing room scene: room_4_sp",
+    "Load New Level: room_4_sp",
+    "Input System module state changed to: Shutdown."
+  ],
+  "observations": [
+    "Stars, then title logo, then R2-D2 and light before the characters.",
+    "Anakin and Asajj on the final Click to Continue frame.",
+    "Continue, opening crawl, Click to Skip Intro, character select, Asajj, Continue.",
+    "Table grid, second ship, Mission 2 briefing, Start, tutorial, Continue, Asajj in the first playable room."
+  ],
+  "scope": "Stopped after entering the first room. The other gameplay checks used separate instrumented copies."
+}
