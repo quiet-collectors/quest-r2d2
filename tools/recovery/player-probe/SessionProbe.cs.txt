@@ -1,0 +1,51 @@
+    // The production guard runs in Awake. Reaching Start in either duplicate is a failure.
+    private IEnumerator SessionProbe()
+    {
+        string expected = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        string mode = Environment.GetEnvironmentVariable("QUEST_TEST_MODE");
+        string scratch = Environment.GetEnvironmentVariable("QUEST_TEST_RESULTS");
+        var folder = new System.IO.DirectoryInfo(Application.persistentDataPath);
+        Debug.Log("[SessionProbe] start " + mode);
+        if (Application.productName != expected || folder.Name != expected ||
+            folder.Parent.Name != "Quest R2D2 Integration" || !expected.StartsWith("QuestTest") ||
+            (mode != "owner" && mode != "after-exit" && mode != "after-kill"))
+        {
+            Application.Quit(5);
+            yield break;
+        }
+        string save = System.IO.Path.Combine(folder.FullName, "campaign.xml");
+        if (mode == "owner")
+            System.IO.File.Copy(Environment.GetEnvironmentVariable("QUEST_TEST_SEED"), save, false);
+
+        // Verify the seeded mission through the game's ordinary campaign loader.
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        bool loaded = false;
+        GameObject.Find("BackEnd").GetComponent<BackEnd>().Load((state, message) => loaded = state == CommResult.DONE_OK);
+        while (!loaded) yield return null;
+        var mission = PlayerSession.characterPrg[1].levelProgress[0];
+        Debug.Log($"[SessionProbe] won={mission.won} score={mission.levelScore}");
+        if (!mission.won || mission.levelScore != int.Parse(Environment.GetEnvironmentVariable("QUEST_TEST_SCORE")))
+        {
+            Application.Quit(6);
+            yield break;
+        }
+
+        string signal = System.IO.Path.Combine(scratch, mode);
+        System.IO.File.WriteAllText(signal + ".tmp", folder.FullName);
+        System.IO.File.Move(signal + ".tmp", signal + ".ready");
+        float deadline = Time.realtimeSinceStartup + 180f;
+        while (!System.IO.File.Exists(signal + ".stop"))
+        {
+            if (Time.realtimeSinceStartup >= deadline)
+            {
+                Application.Quit(7);
+                yield break;
+            }
+            yield return new WaitForSecondsRealtime(.1f);
+        }
+        Debug.Log("[SessionProbe] normal exit");
+        Application.Quit(0);
+    }

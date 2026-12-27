@@ -303,7 +303,7 @@ public class BattleDroid : MonoBehaviour, IAvatar, IDamageable
 			return;
 		}
 		int lifeEnergy = _lifeEnergy;
-		_lifeEnergy = Mathf.Clamp(_lifeEnergy - Convert.ToInt32(damage), 0, 100);
+		_lifeEnergy = Mathf.Clamp(_lifeEnergy - Convert.ToInt32(damage), 0, initialLifeEnery);
 		if (_lifeEnergy == 0)
 		{
 			_stateMaster.Die();

@@ -69,6 +69,21 @@ public class Strings : MonoBehaviour
 			Debug.Log("Warning. Strings not loaded yet. (trying to get one)");
 			return "";
 		}
+		switch (stringId)
+		{
+		case StringConsts.ROUND_TIME:
+			return "MISSIONS WON WITH THIS CHARACTER";
+		case StringConsts.LS_GLOBAL_SCORE:
+			return "LOCAL LIGHT SIDE SCORE";
+		case StringConsts.DS_GLOBAL_SCORE:
+			return "LOCAL DARK SIDE SCORE";
+		case StringConsts.LS_GLOBAL_PERC:
+			return "LIGHT SIDE SHARE OF LOCAL POINTS";
+		case StringConsts.DS_GLOBAL_PERC:
+			return "DARK SIDE SHARE OF LOCAL POINTS";
+		case StringConsts.GRID_HELP_TEXT:
+			return "SELECT AN UNLOCKED SHIP OR PLANET TO OPEN THE MISSION BRIEFING.\n\nMISSIONS SHOWS HOW MANY LEVELS YOU HAVE WON WITH THIS CHARACTER.\n\nTHE BLUE AND RED SCORES ADD UP YOUR BEST RESULTS ON COMPLETED MISSIONS FOR EACH SIDE. THE PERCENTAGES SHOW EACH SIDE'S SHARE OF THE LOCAL TOTAL.";
+		}
 		try
 		{
 			return _strs[(int)stringId];

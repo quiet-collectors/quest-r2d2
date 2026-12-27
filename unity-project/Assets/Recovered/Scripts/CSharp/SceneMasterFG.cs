@@ -84,8 +84,48 @@ public class SceneMasterFG : MonoBehaviour
 
 	public static event RoomLoadingHandler OnRoomUnloaded;
 
+	// Keep the handle rooted for the lifetime of this process. The lock file
+	// stays in place. Windows releases the handle even on abnormal exit.
+	private static System.IO.FileStream campaignSession;
+	private bool campaignBlocked;
+
+	private bool TryOpenCampaign()
+	{
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+		if (campaignSession == null)
+		{
+			try
+			{
+				string folder = Application.persistentDataPath;
+				System.IO.Directory.CreateDirectory(folder);
+				campaignSession = new System.IO.FileStream(
+					System.IO.Path.Combine(folder, "campaign.session.lock"),
+					System.IO.FileMode.OpenOrCreate, System.IO.FileAccess.ReadWrite, System.IO.FileShare.None);
+				Debug.Log("[CampaignSession] acquired");
+			}
+			catch (Exception error) when (error is System.IO.IOException || error is UnauthorizedAccessException)
+			{
+				Debug.LogWarning("[CampaignSession] blocked (" + error.GetType().Name + ")");
+				return false;
+			}
+		}
+#endif
+		return true;
+	}
+
 	private void Awake()
 	{
+		if (!TryOpenCampaign())
+		{
+			campaignBlocked = true;
+			if (preloaderObj != null) preloaderObj.SetActive(false);
+			if (Application.isBatchMode)
+			{
+				enabled = false;
+				Application.Quit(19);
+			}
+			return;
+		}
 		_instance = this;
 		UnityEngine.Object.DontDestroyOnLoad(this);
 		_errorCounter = 0;
@@ -93,6 +133,7 @@ public class SceneMasterFG : MonoBehaviour
 
 	private void Start()
 	{
+		if (campaignBlocked) return;
 		_loadingConfigFile = false;
 		_loadingStarWarsText = false;
 		if (preloaderObj != null)
@@ -125,6 +166,15 @@ public class SceneMasterFG : MonoBehaviour
 
 	private void OnGUI()
 	{
+		if (campaignBlocked)
+		{
+			float x = Screen.width * 0.5f;
+			float y = Screen.height * 0.5f;
+			GUI.Box(new Rect(x - 195, y - 54, 390, 108),
+				"This campaign is already open or unavailable.\nClose the other copy of the game or check folder access.");
+			if (GUI.Button(new Rect(x - 55, y + 6, 110, 32), "Quit")) Application.Quit(19);
+			return;
+		}
 		if (_error != string.Empty && _errorCounter >= 20)
 		{
 			Rect position = new Rect(10f, 10f, 600f, 22f);
@@ -136,6 +186,7 @@ public class SceneMasterFG : MonoBehaviour
 
 	private void Update()
 	{
+		if (campaignBlocked) return;
 		if (_error != string.Empty && _errorCounter >= 20)
 		{
 			return;

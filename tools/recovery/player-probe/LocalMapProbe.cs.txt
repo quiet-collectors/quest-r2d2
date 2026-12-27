@@ -1,0 +1,104 @@
+    private static void CheckMapTooltip(GuiObject target, StringConsts id)
+    {
+        if (!target.isActiveAndEnabled || !target.visible || !target.MouseEnabled)
+            throw new Exception("Inactive map hover target " + id);
+        var tip = GuiTooltip.instance;
+        target.SendMessage("MouseOver", SendMessageOptions.RequireReceiver);
+        string text = tip.GetComponentInChildren<GuiLabel>().text;
+        if (!tip.visible || string.IsNullOrEmpty(text) || text != Strings.Get(id))
+            throw new Exception("Missing map tooltip " + id);
+        Debug.Log("[LocalMap] " + id + "=" + text);
+        target.SendMessage("MouseOut", SendMessageOptions.RequireReceiver);
+        if (tip.visible) throw new Exception("Stuck map tooltip " + id);
+    }
+
+    private static void CaptureMapFrame(string name)
+    {
+        var image = new Texture2D(Screen.width, Screen.height, TextureFormat.RGB24, false);
+        image.ReadPixels(new Rect(0, 0, Screen.width, Screen.height), 0, 0);
+        image.Apply();
+        string folder = Environment.GetEnvironmentVariable("QUEST_TEST_RESULTS");
+        System.IO.File.WriteAllBytes(System.IO.Path.Combine(folder, "map-" + name + ".png"), image.EncodeToPNG());
+        Destroy(image);
+    }
+
+    private IEnumerator LocalMapProbe()
+    {
+        Application.logMessageReceived += (message, trace, type) => {
+            if (type == LogType.Exception) Application.Quit(4);
+        };
+        string product = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        if (Application.productName != product || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != product)
+            throw new Exception("Test profile isolation failed");
+        Application.runInBackground = true;
+        Application.targetFrameRate = 30;
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        var intro = UnityEngine.Object.FindFirstObjectByType<GuiSplashManager>();
+        while (!intro.continueButton.MouseEnabled) yield return null;
+        yield return new WaitForSecondsRealtime(1f);
+        intro.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        yield return new WaitForSecondsRealtime(1f);
+        intro.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        var crawl = intro.scrollText.GetComponent<GuiTextScrollManager>();
+        while (!crawl.isActiveAndEnabled || !crawl.continueButton.MouseEnabled) yield return null;
+        crawl.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return new WaitForSecondsRealtime(4f);
+        GuiCharSelManager.instance.SendMessage("selectCharacter", 1, SendMessageOptions.RequireReceiver);
+        yield return new WaitForSecondsRealtime(2.5f);
+        GuiMainMenuManager.instance.goToSection(5);
+        var grid = GuiLevelGridManager.instance;
+        var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+        var hotspots = typeof(GuiLevelGridManager).GetField("hotspotsEnabled", flags);
+        while (!(bool)hotspots.GetValue(grid) || !grid.GridLevels[0].hotspot.activeInHierarchy) yield return null;
+        yield return new WaitForSecondsRealtime(2f);
+
+        var hero = PlayerSession.characterPrg[PlayerSession.selectedCharacter];
+        int previous = 0;
+        foreach (int count in new int[] { 0, 2, 15 })
+        {
+            // The first reading uses the unmodified map. Later ones simulate wins on this profile.
+            for (int level = previous + 1; level <= count; level++) hero.SetLevelWon(level);
+            if (count != 0) grid.forceRefreshGrid();
+            previous = count;
+            // Wait past the old one-second timer refresh before matching the rendered counter.
+            yield return new WaitForSecondsRealtime(1.3f);
+            yield return new WaitForEndOfFrame();
+            CaptureMapFrame(count.ToString());
+            if (GuiMainMenuManager.GetCurrentSection() != 5 || !(bool)hotspots.GetValue(grid)
+                || !grid.RoundDays.isActiveAndEnabled || !grid.RoundDays.visible
+                || !grid.RoundHours.isActiveAndEnabled || !grid.RoundHours.visible
+                || grid.RoundDays.text != "MISSIONS" || grid.RoundHours.text != count + " / 15")
+                throw new Exception("Incorrect local mission display: " + grid.RoundDays.text + " " + grid.RoundHours.text);
+            var mins = grid.RoundMins.Parent;
+            if (mins.isActiveAndEnabled && mins.visible)
+                foreach (var label in mins.GetComponentsInChildren<GuiLabel>())
+                    if (label.isActiveAndEnabled && label.visible && !string.IsNullOrWhiteSpace(label.text))
+                        throw new Exception("Minutes still displayed: " + label.text);
+            foreach (var label in grid.RoundHours.Parent.GetComponentsInChildren<GuiLabel>())
+                if (label != grid.RoundHours && label.isActiveAndEnabled && label.visible && !string.IsNullOrWhiteSpace(label.text))
+                    throw new Exception("Hours still displayed: " + label.text);
+            Debug.Log("[LocalMap] " + grid.RoundDays.text + "=" + grid.RoundHours.text + " timeUnitsHidden=True");
+            if (count != 0) continue;
+
+            CheckMapTooltip(grid.RoundHours.Parent.Parent, StringConsts.ROUND_TIME);
+            CheckMapTooltip(grid.LsGlobalScore.Parent, StringConsts.LS_GLOBAL_SCORE);
+            CheckMapTooltip(grid.DsGlobalScore.Parent, StringConsts.DS_GLOBAL_SCORE);
+            CheckMapTooltip(grid.LsGlobalPerc.Parent, StringConsts.LS_GLOBAL_PERC);
+            CheckMapTooltip(grid.DsGlobalPerc.Parent, StringConsts.DS_GLOBAL_PERC);
+            grid.HelpButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+            yield return new WaitForSecondsRealtime(1.5f);
+            yield return new WaitForEndOfFrame();
+            CaptureMapFrame("help");
+            var popup = GuiHelpPopup.instance;
+            string help = Strings.Get(StringConsts.GRID_HELP_TEXT);
+            var body = Array.Find(popup.GetComponentsInChildren<GuiLabel>(), l => l.text == help);
+            if ((bool)hotspots.GetValue(grid) || !popup.bt1.MouseEnabled || !body || !body.visible || !body.enabled)
+                throw new Exception("Map Help did not show the localized body");
+            Debug.Log("[LocalMap] HELP=" + help.Replace("\n", " "));
+            popup.bt1.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+            while (!(bool)hotspots.GetValue(grid)) yield return null;
+        }
+        Debug.Log("[LocalMap] PASS");
+        Application.Quit();
+    }

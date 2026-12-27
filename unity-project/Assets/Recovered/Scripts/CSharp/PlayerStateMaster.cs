@@ -128,6 +128,8 @@ public class PlayerStateMaster : MonoBehaviour, IDamageable
 
 	private int _reHealCounter;
 
+	public bool CanReHeal => _reHealCounter < MAX_REHEAL_NUM;
+
 	private float _triggerMusicAccumTime;
 
 	private float _nextMusicInterval;
@@ -443,7 +445,7 @@ public class PlayerStateMaster : MonoBehaviour, IDamageable
 			break;
 		}
 		case "REHEAL":
-			if (_reHealCounter < 3)
+			if (CanReHeal)
 			{
 				lifeEnergy = _maxEnergy;
 				GuiMaster.instance.TopHud.energyTo(lifeEnergy);

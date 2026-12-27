@@ -86,6 +86,12 @@ public class CheatMaster : MonoBehaviour
 
 	public bool CheckCheat(string cheat)
 	{
+		return CheckCheat(cheat, out _);
+	}
+
+	public bool CheckCheat(string cheat, out bool healLimitReached)
+	{
+		healLimitReached = false;
 		Debug.Log("CHEAT : " + cheat);
 		GameObject gameObject = GameObject.FindGameObjectWithTag("Player");
 		if (gameObject != null)
@@ -93,6 +99,11 @@ public class CheatMaster : MonoBehaviour
 			PlayerStateMaster playerStateMaster = gameObject.GetComponent(typeof(PlayerStateMaster)) as PlayerStateMaster;
 			if (playerStateMaster != null)
 			{
+				if (cheat == REHEAL && !playerStateMaster.CanReHeal)
+				{
+					healLimitReached = true;
+					return false;
+				}
 				if (playerStateMaster.team == Team.REPUBLIC)
 				{
 					if (brightCheats.Contains(cheat))

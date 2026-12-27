@@ -51,14 +51,11 @@ public class GuiLevelGridManager : MonoBehaviour
 
 	public static GuiLevelGridManager instance;
 
-	private float _accumTime;
-
 	private BackEnd _be;
 
 	private void Awake()
 	{
 		instance = this;
-		_accumTime = 0f;
 		GameObject gameObject = GameObject.Find("BackEnd");
 		if (gameObject != null)
 		{
@@ -164,6 +161,19 @@ public class GuiLevelGridManager : MonoBehaviour
 		DsGlobalPercGroup = DsGlobalPerc.Parent;
 		LsGlobalPercGroup = LsGlobalPerc.Parent;
 		TimeGroup = RoundHours.Parent.Parent;
+		// Reuse the original panel and tooltip area for the local campaign.
+		RoundMins.Parent.enabled = false;
+		foreach (GuiLabel label in RoundHours.Parent.GetComponentsInChildren<GuiLabel>(true))
+		{
+			if (label != RoundHours) label.enabled = false;
+		}
+		RoundHours.Parent.HorizontalPositioning = GuiObject.HorizontalPosition.Center;
+		RoundHours.Parent.x = 0;
+		RoundHours.Parent.width = TimeGroup.width;
+		RoundHours.HorizontalPositioning = GuiObject.HorizontalPosition.Center;
+		RoundHours.x = 0;
+		RoundHours.width = TimeGroup.width;
+		RoundHours.GUIStyle.alignment = TextAnchor.MiddleCenter;
 		DsGlobalScoreGroup.MouseEvent += DsGlobalScoreHandle;
 		DsGlobalPercGroup.MouseEvent += DsGlobalPercHandle;
 		LsGlobalScoreGroup.MouseEvent += LsGlobalScoreHandle;
@@ -251,15 +261,6 @@ public class GuiLevelGridManager : MonoBehaviour
 		{
 			return;
 		}
-		_accumTime += Time.deltaTime;
-		if (_accumTime >= 1f)
-		{
-			Grid.UpdateTimer();
-			RoundDays.text = Grid.GetLeftTimeInDays();
-			RoundHours.text = Grid.GetLeftTimeHours();
-			RoundMins.text = Grid.GetLeftTimeMins();
-			_accumTime = 0f;
-		}
 		if (!hotspotsEnabled)
 		{
 			return;
@@ -310,11 +311,12 @@ public class GuiLevelGridManager : MonoBehaviour
 		DsGlobalScore.text = Grid.GetTotalDarkSideScore().ToString();
 		LsGlobalPerc.text = Grid.GetTotalLightSidePerc() + "%";
 		DsGlobalPerc.text = Grid.GetTotalDarkSidePerc() + "%";
-		RoundDays.text = Grid.GetLeftTimeInDays();
-		RoundHours.text = Grid.GetLeftTimeHours();
-		RoundMins.text = Grid.GetLeftTimeMins();
+		RoundDays.text = "MISSIONS";
+		RoundHours.text = "";
 		if (PlayerSession.selectedCharacter != -1)
 		{
+			CharacterProgress hero = PlayerSession.characterPrg[PlayerSession.selectedCharacter];
+			RoundHours.text = hero.GetWonLevelCount() + " / " + hero.levelProgress.Length;
 			for (int i = 0; i < GridLevels.Length; i++)
 			{
 				GridLevels[i].scoreLightSide = Grid.GetLightSideScoreForLevel(i);

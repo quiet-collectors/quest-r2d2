@@ -1,0 +1,153 @@
+    // Only the diagnostic copy compiles this driver into SceneMasterFG.
+    [Serializable]
+    private class BattleRoom
+    {
+        public string scene;
+        public int mission, step, ordinary, above100, allies, allyHP, allyAfterHit;
+        public int livingBefore, livingAfter, killsBefore, killsAfter, itemDelta, pointDelta;
+        public float percentBefore, percentAfter;
+        public bool enemyControl;
+    }
+
+    private static int CheckBattleDamage(BattleDroid unit, GameObject attacker)
+    {
+        int before = unit.GetEnergy();
+        if (before != unit.initialLifeEnery || before <= 20)
+            throw new Exception("Expected a fresh target: " + unit.name + " HP " + before);
+        unit.Hit(attacker, 20f);
+        if (unit.GetEnergy() != before - 20)
+            throw new Exception(unit.name + " HP " + before + " -> " + unit.GetEnergy() + " after a 20 HP hit");
+        return before;
+    }
+
+    private IEnumerator CheckBattleRoom(int hero, int mission, int step, Levels.LevelNameAndLayer room)
+    {
+        Team team = PlayerStateMaster.instance.team;
+        var progress = PlayerSession.characterPrg[hero].levelProgress[mission - 1];
+        var enemies = CharacterManager.GetEnemyList(team);
+        var row = new BattleRoom { scene = room.name, mission = mission, step = step, livingBefore = enemies.Length };
+        if (enemies.Length != room.totalNumberOfEnemies || enemies.Length == 0)
+            throw new Exception("Unexpected starting roster in " + room.name);
+        BattleDroid target = null;
+        foreach (GameObject enemy in enemies)
+        {
+            var unit = enemy.GetComponent<BattleDroid>();
+            int hp = CheckBattleDamage(unit, _player);
+            if (hp > 100) row.above100++;
+            else row.ordinary++;
+            if (!target || hp > target.initialLifeEnery) target = unit;
+        }
+
+        row.killsBefore = ScoreManager.GetTotalEnemiesKilledCount();
+        int items = ScoreManager.GetTotalItemsCount();
+        int points = ScoreManager.GetTotalItemsFinalScore();
+        row.percentBefore = 100f * progress.GetAccuracy(items, row.killsBefore);
+        // Inspect only deltas: a room jump may retain the preceding room's totals.
+        row.enemyControl = mission == 2 || mission == 4;
+        if (row.enemyControl)
+        {
+            target.Hit(_player, target.GetEnergy() + 1);
+            if (!target.IsDead() || target.GetEnergy() != 0) throw new Exception("Overkill did not clamp to zero");
+            target.Hit(_player, 20f); // A repeated hit cannot score a second time.
+        }
+        else
+        {
+            foreach (var prop in UnityEngine.Object.FindObjectsByType<BreakableObject>(FindObjectsSortMode.None))
+                if (prop.gem && prop.GetComponent<Collider>() && prop.gem.GetComponent<BattleDroid>() &&
+                    prop.gem.GetComponent<LegoCharacterProps>().team == team)
+                    prop.HitObject(prop.initialLifeEnery);
+            yield return new WaitForSeconds(.7f);
+            foreach (var ally in CharacterManager.GetCharacterList(team))
+            {
+                var unit = ally.GetComponent<BattleDroid>();
+                if (!unit || !unit.isActiveAndEnabled) continue;
+                if (CharacterManager.IsAnEnemy(team, ally)) throw new Exception("Invalid ally fixture");
+                row.allyHP = CheckBattleDamage(unit, enemies[0]);
+                row.allyAfterHit = unit.GetEnergy();
+                unit.Hit(enemies[0], row.allyAfterHit);
+                if (!unit.IsDead()) throw new Exception("Ally survived lethal damage");
+                row.allies++;
+            }
+        }
+
+        // Allow the enemy's blue diamond to finish its own scoring animation.
+        yield return new WaitForSeconds(.85f);
+        row.livingAfter = CharacterManager.GetEnemyList(team).Length;
+        row.killsAfter = ScoreManager.GetTotalEnemiesKilledCount();
+        row.itemDelta = ScoreManager.GetTotalItemsCount() - items;
+        row.pointDelta = ScoreManager.GetTotalItemsFinalScore() - points;
+        row.percentAfter = 100f * progress.GetAccuracy(ScoreManager.GetTotalItemsCount(), row.killsAfter);
+        Debug.Log("[BattleRoom] " + JsonUtility.ToJson(row));
+    }
+
+    private IEnumerator BattleHealthProbe()
+    {
+        Application.logMessageReceived += (message, trace, type) => { if (type == LogType.Exception) Application.Quit(4); };
+        string product = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        if (Application.productName != product || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != product)
+            throw new Exception("Test profile isolation failed");
+        int hero = int.Parse(Environment.GetEnvironmentVariable("QUEST_TEST_HERO"));
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        bool loaded = false;
+        GameObject.Find("BackEnd").GetComponent<BackEnd>().Load((state, msg) => loaded = state == CommResult.DONE_OK);
+        while (!loaded) yield return null;
+        yield return new WaitForSecondsRealtime(4f);
+        PlayerSession.selectedCharacter = hero;
+        var routes = hero == 1 ? Levels.RoomsRep : Levels.RoomsSep;
+        int visits = 0;
+        OnRoomLoaded += delegate { visits++; };
+        ShowLoadLevelPreloader(0);
+        while (visits == 0) yield return null;
+        Time.captureFramerate = 30;
+        // Revisit the audit's five rooms. Start mission 3 at room 1 to reset the score
+        // through normal game logic before measuring its win screen in room 2.
+        foreach (var visit in new[] { (1,1), (2,2), (4,3), (5,1), (5,3), (3,1), (3,2) })
+        {
+            int mission = visit.Item1, step = visit.Item2;
+            var room = routes[mission - 1][step - 1];
+            if (mission != 1)
+            {
+                int previous = visits;
+                OnRoomUnloaded?.Invoke();
+                uninitCurrentRoom();
+                _currentLevel = mission - 1;
+                _currentRoomIdx = step - 1;
+                _loadingScene = room.name;
+                _doingLevel = true;
+                _callInstScene = true;
+                while (visits == previous) yield return null;
+            }
+            yield return null;
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != room.name)
+                throw new Exception("Wrong scene for " + room.name);
+            if (GuiTutorial.instance && GuiTutorial.instance.visible)
+                GuiTutorial.instance.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+            yield return new WaitForSeconds(.35f);
+            if (mission != 1 && !(mission == 3 && step == 1))
+                yield return CheckBattleRoom(hero, mission, step, room);
+        }
+
+        Time.captureFramerate = 0;
+        var objective = UnityEngine.Object.FindFirstObjectByType<ObjBuild>();
+        objective.StartBuilding();
+        while (!objective.IsBuilt()) yield return null;
+        yield return new WaitForSecondsRealtime(1.25f);
+        if (!IsFinalRoom() || CharacterManager.GetEnemyList(PlayerStateMaster.instance.team).Length != 17)
+            throw new Exception("Expected all 17 mission 3 enemies alive");
+        var exit = UnityEngine.Object.FindFirstObjectByType<TeleportToNextRoom>();
+        exit.SendMessage("OnTriggerEnter", _player.GetComponent<CharacterController>(), SendMessageOptions.RequireReceiver);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != missionComplete || !GuiResultsWinManager.instance)
+            yield return null;
+        yield return new WaitForSecondsRealtime(6f);
+        var result = GuiResultsWinManager.instance;
+        var won = PlayerSession.characterPrg[hero].levelProgress[2];
+        if (!won.won || won.enemiesKilled != 0 || won.itemsCollected != 0 || result.AccuracyLabel.text != "0 %" ||
+            won.levelScore <= 0 || won.levelScore.ToString() != result.TotalScoreLabel.text)
+            throw new Exception("Unexpected mission 3 result " + result.AccuracyLabel.text + " kills=" + won.enemiesKilled);
+        Debug.Log("[BattleWin] hero=" + hero + " mission=3 enemiesAlive=17 kills=" + won.enemiesKilled +
+            " items=" + won.itemsCollected + " completion=" + result.AccuracyLabel.text + " score=" + won.levelScore);
+        Application.Quit();
+    }

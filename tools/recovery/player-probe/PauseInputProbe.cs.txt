@@ -1,0 +1,130 @@
+    // Only the two input reads in the disposable test assembly use these methods.
+    static bool testP;
+    static string down;
+    public static bool ConsumePauseInput()
+    {
+        bool pressed = testP;
+        testP = false;
+        return pressed;
+    }
+    public static bool SimulatedDown(string key) => key == down;
+
+    private IEnumerator PauseInputProbe()
+    {
+        Application.logMessageReceived += (message, trace, kind) => {
+            if (kind == LogType.Exception) Application.Quit(4);
+        };
+        void Require(bool valid, string label)
+        {
+            if (!valid) throw new Exception("[PauseInput] " + label);
+        }
+        string expected = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        if (Application.productName != expected || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != expected)
+            throw new Exception("Test profile isolation failed");
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        bool loaded = false;
+        GameObject.Find("BackEnd").GetComponent<BackEnd>().Load((state, message) => loaded = state == CommResult.DONE_OK);
+        while (!loaded) yield return null;
+        yield return new WaitForSecondsRealtime(4f);
+        PlayerSession.selectedCharacter = 1;
+        ShowLoadLevelPreloader(0);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "room_8_sp" || !_player) yield return null;
+        yield return null;
+        if (GuiTutorial.instance && GuiTutorial.instance.visible)
+            GuiTutorial.instance.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        var ps = _player.GetComponent<PlayerStateMaster>();
+        while (ps.inputLocked) yield return null;
+        yield return new WaitForSecondsRealtime(1.1f);
+        var menu = GuiPauseManager.instance;
+        void Click(GuiObject button) => button.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        IEnumerator PressP(bool expectPaused)
+        {
+            testP = true;
+            yield return null;
+            Require(!testP && Options.OnPause == expectPaused && menu.showingPause == expectPaused &&
+                    Time.timeScale == (expectPaused ? 0f : 1f), "Unexpected P behaviour");
+        }
+
+        KeyCombo right = null;
+        foreach (var combo in ps.GetComponentsInChildren<KeyCombo>())
+            if (combo.ID == 1) right = combo;
+        Require(right && string.Join(",", right.comboKeys) == "right,right,x", "Right dash binding");
+        IEnumerator Pattern(string label, bool paused, bool sendKeys, bool expectDash)
+        {
+            // Control the frame spacing of the genuine, unpaused rapid sequence.
+            if (expectDash) Time.captureFramerate = 60;
+            yield return null;
+            ps.currentState.Attack();
+            float limit = Time.realtimeSinceStartup + 2f;
+            while (ps.currentState.Name != PlayerStateMaster.COMBO && Time.realtimeSinceStartup < limit)
+                yield return null;
+            Require(ps.currentState.Name == PlayerStateMaster.COMBO, "Start saber attack");
+            if (paused) yield return PressP(true);
+            var start = ps.transform.position;
+            int peak = 0;
+            foreach (var key in right.comboKeys)
+            {
+                down = sendKeys ? key : null;
+                yield return null;
+                down = null;
+                peak = Mathf.Max(peak, right.currentKey);
+                if (paused) yield return new WaitForSecondsRealtime(sendKeys ? 1.15f : .15f);
+            }
+            if (paused) yield return PressP(false);
+            bool seen = false;
+            float deadline = Time.time + 1.4f;
+            while (Time.time < deadline)
+            {
+                if (ps.currentState.Name == PlayerStateMaster.DASH) seen = true;
+                yield return null;
+            }
+            if (expectDash) Time.captureFramerate = 0;
+            var delta = ps.transform.position - start;
+            Debug.Log($"[PauseInput] {label} peak={peak} dash={seen} delta={delta}");
+            Require(seen == expectDash && (expectDash ? delta.x > .3f :
+                    peak == 0 && Mathf.Abs(delta.x) < .1f && Mathf.Abs(delta.z) < .1f), label);
+        }
+        yield return Pattern("quiet-pause", true, false, false);
+        yield return Pattern("paused-right-right-x", true, true, false);
+        yield return Pattern("live-right-right-x", false, true, true);
+
+        for (int attempt = 1; attempt <= 4; attempt++)
+        {
+            ps.Hit(_player, 13);
+            yield return new WaitForSecondsRealtime(.15f);
+            Require(ps.lifeEnergy == 87, "Damage before REHEAL");
+            yield return PressP(true);
+            Click(menu.cheatsButton);
+            yield return null;
+            Require(menu.cheatsPanel.visible && !menu.pAvailable, "P blocked while entering code");
+            yield return PressP(true);
+            if (attempt == 1)
+            {
+                menu.cheatInputField.text = "INVALID";
+                Click(menu.cheatsInputButton);
+                yield return null;
+                Require(menu.cheatsMessage.text == Strings.Get(StringConsts.CHEATCODE_WRONG) &&
+                        ps.lifeEnergy == 87, "Bad code");
+                yield return new WaitForSecondsRealtime(2.1f);
+                Require(menu.cheatsPanel.visible && !menu.pAvailable && menu.cheatsInputButton.MouseEnabled,
+                        "Bad code should allow retry");
+                Debug.Log("[PauseInput] invalid-code retry=True");
+            }
+            menu.cheatInputField.text = "REHEAL";
+            Click(menu.cheatsInputButton);
+            yield return null;
+            string result = menu.cheatsMessage.text;
+            Require(result == (attempt == 4 ? "REHEAL LIMIT REACHED" : Strings.Get(StringConsts.CHEATCODE_ACTIVATED))
+                    && ps.lifeEnergy == (attempt == 4 ? 87 : 100), $"REHEAL #{attempt} feedback={result} hp={ps.lifeEnergy}");
+            yield return new WaitForSecondsRealtime(2.1f);
+            Require(!menu.cheatsPanel.visible && menu.pAvailable && Options.OnPause, "Auto-close restores P");
+            yield return PressP(false);
+            Debug.Log($"[PauseInput] REHEAL #{attempt} hp={ps.lifeEnergy} message={result} resumed=True");
+            yield return new WaitForSecondsRealtime(1.45f);
+        }
+        Debug.Log("[PauseInput] PASS");
+        Application.Quit(0);
+    }

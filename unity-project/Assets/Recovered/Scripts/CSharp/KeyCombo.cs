@@ -43,6 +43,15 @@ public class KeyCombo : MonoBehaviour
 
 	public void Update()
 	{
+		if (Options.OnPause)
+		{
+			// Input still runs while the combo's game-time clock is stopped.
+			currentKey = 0;
+			comboComplete = false;
+			currentCooldown = cooldown;
+			currentResetCooldown = resetCooldown;
+			return;
+		}
 		if (!comboComplete && Input.GetKeyDown(comboKeys[currentKey]))
 		{
 			currentCooldown = cooldown;

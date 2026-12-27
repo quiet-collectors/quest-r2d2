@@ -452,9 +452,10 @@ public class GuiPauseManager : MonoBehaviour
 		SoundManager.PlaySound(gameCamera.transform.position, SndId.SND_GUI_MOUSE_CLICK);
 		BroadcastMessage("comeFromColor", cheatsInputButton.name, SendMessageOptions.DontRequireReceiver);
 		resetCheatsId = Interval.SetInterval(1.5f, resetCheatsField);
-		if (CheatMaster.instance.CheckCheat(cheatInputField.text))
+		bool accepted = CheatMaster.instance.CheckCheat(cheatInputField.text, out bool healLimitReached);
+		if (accepted || healLimitReached)
 		{
-			cheatsMessage.text = Strings.Get(StringConsts.CHEATCODE_ACTIVATED);
+			cheatsMessage.text = healLimitReached ? "REHEAL LIMIT REACHED" : Strings.Get(StringConsts.CHEATCODE_ACTIVATED);
 			hideCheatsId = Interval.SetInterval(1.5f, hideCheats);
 		}
 		else
@@ -510,10 +511,8 @@ public class GuiPauseManager : MonoBehaviour
 
 	private void hideCheats(object sender, EventArgs args)
 	{
-		cheatsButton.visible = true;
-		cheatsPanel.visible = false;
 		Interval.ClearInterval(hideCheatsId);
-		GuiParameters.allowFullScreen = true;
+		hideCheats();
 	}
 
 	public void showPause()

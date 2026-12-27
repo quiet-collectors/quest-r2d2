@@ -60,23 +60,23 @@ public class DroidDeath : MonoBehaviour, IState
 			fallInPieces();
 		}
 		_shadowProjector = _sm.parentGO.GetComponentInChildren(typeof(Projector)) as Projector;
-		switch (_sm.droidType)
-		{
-		case DroidStateMaster.DroidType.Simple:
-			ScoreManager.AddBasicEnemy();
-			break;
-		case DroidStateMaster.DroidType.Blue:
-			ScoreManager.AddBlueEnemy();
-			break;
-		case DroidStateMaster.DroidType.Red:
-			ScoreManager.AddRedEnemy();
-			break;
-		case DroidStateMaster.DroidType.Super:
-			ScoreManager.AddSuperEnemy();
-			break;
-		}
 		if (PlayerStateMaster.instance.team != _sm.GetTeam())
 		{
+			switch (_sm.droidType)
+			{
+			case DroidStateMaster.DroidType.Simple:
+				ScoreManager.AddBasicEnemy();
+				break;
+			case DroidStateMaster.DroidType.Blue:
+				ScoreManager.AddBlueEnemy();
+				break;
+			case DroidStateMaster.DroidType.Red:
+				ScoreManager.AddRedEnemy();
+				break;
+			case DroidStateMaster.DroidType.Super:
+				ScoreManager.AddSuperEnemy();
+				break;
+			}
 			Object.Instantiate(_sm.blueDiamond, _sm.parentGO.transform.position, Quaternion.identity);
 		}
 	}
