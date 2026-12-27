@@ -1,0 +1,43 @@
+{
+  "method": "Live Direct3D 11 window at 960 x 600. Initial sequence, automated menu button handlers, map and help. The second capture also checks auto-close of an accepted code and resume via button.",
+  "map": {
+    "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+    "original_game_assembly_sha256": "7b73e0aede81a94a88314eefbbf4b2ee81c7d94ca443d70e99c3db5748c564d6",
+    "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+    "diagnostic_assembly_sha256": "495624956bdbba5f5dba8a7c1ced809c91ca4aa3db759a205af329c9b35036ff",
+    "executions": [],
+    "observations": [
+      "[MapAudit] boot natural path, backendLoggedIn=True",
+      "[MapAudit] elapsed=1.209984 frames=99 section=5 timer=7 DAYS 0h 0m visible=True raw=604800 base=0 hot=True",
+      "[MapAudit] elapsed=4.229841 frames=300 section=5 timer=7 DAYS 0h 0m visible=True raw=604800 base=0 hot=False",
+      "[MapAudit] elapsed=8.220346 frames=540 section=5 timer=7 DAYS 0h 0m visible=True raw=604800 base=0 hot=True",
+      "[MapAudit] elapsed=34.21957 frames=2664 section=5 timer=7 DAYS 0h 0m visible=True raw=604800 base=0 hot=True",
+      "[MapAudit] elapsed=72.21886 frames=5973 section=5 timer=7 DAYS 0h 0m visible=True raw=604800 base=0 hot=True"
+    ]
+  },
+  "pause": {
+    "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+    "original_game_assembly_sha256": "7b73e0aede81a94a88314eefbbf4b2ee81c7d94ca443d70e99c3db5748c564d6",
+    "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+    "diagnostic_assembly_sha256": "8b03ae0c6b121899b82217f7834a8064807de7492e81248905f3b7abc3070191",
+    "executions": [],
+    "observations": [
+      "[MapAudit] boot natural path, backendLoggedIn=True",
+      "[MapAudit] elapsed=1.296402 section=5 timer=7 DAYS 0h 0m visible=True raw=604800 base=0 hot=True",
+      "[MapAudit] elapsed=4.260178 section=5 timer=7 DAYS 0h 0m visible=True raw=604800 base=0 hot=False",
+      "[MapAudit] elapsed=8.22752 section=5 timer=7 DAYS 0h 0m visible=True raw=604800 base=0 hot=True",
+      "[MapAudit] elapsed=13.37814 section=5 timer=7 DAYS 0h 0m visible=True raw=604800 base=0 hot=True",
+      "[MapAudit] open pause=True timeScale=0 available=True enabled=True cheats=False main=True msg=",
+      "[MapAudit] input pause=True timeScale=0 available=False enabled=True cheats=True main=True msg=",
+      "[MapAudit] submit pause=True timeScale=0 available=False enabled=True cheats=True main=True msg=CHEAT CODE ENABLED !",
+      "[MapAudit] closed pause=True timeScale=0 available=False enabled=True cheats=False main=True msg=",
+      "[MapAudit] check pause=True timeScale=0 available=False enabled=True cheats=False main=True msg=",
+      "[MapAudit] resume pause=False timeScale=1 available=False enabled=True cheats=False main=False msg="
+    ]
+  },
+  "frame_sha256": {
+    "map0.png": "7222f65a3c40d218a14f31961d749632c63e5a98c7d057c08a424c970aa380f5",
+    "map3.png": "21be1c89f1d79a97058b624f3e9d9acc99d16fe56659902442c890d90ebefdfc",
+    "map71.png": "ebd908a28797e0c1a717f87e4c7c4bec50579a12024c447ff61f3eefda0e8931"
+  }
+}

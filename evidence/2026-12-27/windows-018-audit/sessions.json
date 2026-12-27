@@ -1,0 +1,141 @@
+{
+  "overlapping": {
+    "diagnostic_sha256": "d671401ebc47d9a0b9ddb47df038c774e8fa499d91226c474cdbf1031f81c3da",
+    "runs": {
+      "A": {
+        "log_sha256": "9a203f2c43481e3591e2f54c3e326141d6e658c8b99de5f0ada5a2beec9f5440",
+        "observations": [
+          "[Audit18] entry mode=A score=0 won=False medal=NONE",
+          "[Audit18] simulated 230 small crystal pickups and 24 enemies",
+          "[Audit18] mode=A hi=8844 ui=8844 accuracy=100 % multiplier=x3 savedMedal=GOLD Next=True onDisk=True"
+        ]
+      },
+      "B": {
+        "log_sha256": "5f15901742d9376178c0ff49a14fa14d0a739cc257b5c13940716eb164b634da",
+        "observations": [
+          "[Audit18] entry mode=B score=0 won=False medal=NONE",
+          "[Audit18] mode=B hi=1944 ui=1944 accuracy=0 % multiplier=x1 savedMedal=BRONZE Next=True onDisk=True"
+        ]
+      },
+      "reload": {
+        "log_sha256": "3136b1b3065f4a244632b0a698ae71e673a6727ed23eeb72ca92723bc4435bc4",
+        "observations": [
+          "[Audit18] reload score=1944 won=True rank=INITIATE medal=BRONZE",
+          "[Audit18] WARRIOR=APPRENTICE start=INITIATE",
+          "[Audit18] wonThrough=1 rank=INITIATE",
+          "[Audit18] wonThrough=2 rank=INITIATE",
+          "[Audit18] wonThrough=3 rank=KNIGHT",
+          "[Audit18] wonThrough=4 rank=KNIGHT",
+          "[Audit18] wonThrough=5 rank=COMMANDER",
+          "[Audit18] wonThrough=6 rank=COMMANDER",
+          "[Audit18] wonThrough=7 rank=GENERAL",
+          "[Audit18] wonThrough=8 rank=GENERAL",
+          "[Audit18] wonThrough=9 rank=MASTER",
+          "[Audit18] wonThrough=10 rank=MASTER",
+          "[Audit18] wonThrough=11 rank=MASTER",
+          "[Audit18] wonThrough=12 rank=MASTER",
+          "[Audit18] wonThrough=13 rank=GRAND MASTER",
+          "[Audit18] wonThrough=14 rank=GRAND MASTER",
+          "[Audit18] wonThrough=15 rank=GRAND MASTER"
+        ]
+      }
+    },
+    "scores": {
+      "A.xml": {
+        "id": "0",
+        "won": "1",
+        "scr": "8844",
+        "bt": "0",
+        "ic": "230",
+        "ek": "24"
+      },
+      "B.xml": {
+        "id": "0",
+        "won": "1",
+        "scr": "1944",
+        "bt": "0",
+        "ic": "0",
+        "ek": "0"
+      },
+      "B.bak": {
+        "id": "0",
+        "won": "1",
+        "scr": "8844",
+        "bt": "0",
+        "ic": "230",
+        "ek": "24"
+      }
+    },
+    "backup_matches_first": true
+  },
+  "sequential": {
+    "diagnostic_sha256": "cbd8d3079b38ef793526c04fd43a9a63e826ac92ac67c6ae56987b997bf4281d",
+    "runs": {
+      "A": {
+        "log_sha256": "0ad735e364a455a24f528f8da23a098293767f3502f0a210d22687b57dbf1183",
+        "observations": [
+          "[Audit18] entry mode=A score=0 won=False medal=NONE",
+          "[Audit18] simulated 230 small crystal pickups and 24 enemies",
+          "[Audit18] mode=A hi=8843 ui=8843 accuracy=100 % multiplier=x3 savedMedal=GOLD Next=True onDisk=True"
+        ]
+      },
+      "B": {
+        "log_sha256": "74d39fac25bbf80eb0ff57b4a67e058982dfa0a5e43abc8e162741742b24512c",
+        "observations": [
+          "[Audit18] entry mode=B score=8843 won=True medal=GOLD",
+          "[Audit18] mode=B hi=8843 ui=1943 accuracy=0 % multiplier=x1 savedMedal=GOLD Next=True onDisk=True"
+        ]
+      },
+      "reload": {
+        "log_sha256": "4c01f37a4cad8701224ea60af2c893ddf9236c0c7c1877981749b310d1a42582",
+        "observations": [
+          "[Audit18] reload score=8843 won=True rank=INITIATE medal=GOLD",
+          "[Audit18] WARRIOR=APPRENTICE start=INITIATE",
+          "[Audit18] wonThrough=1 rank=INITIATE",
+          "[Audit18] wonThrough=2 rank=INITIATE",
+          "[Audit18] wonThrough=3 rank=KNIGHT",
+          "[Audit18] wonThrough=4 rank=KNIGHT",
+          "[Audit18] wonThrough=5 rank=COMMANDER",
+          "[Audit18] wonThrough=6 rank=COMMANDER",
+          "[Audit18] wonThrough=7 rank=GENERAL",
+          "[Audit18] wonThrough=8 rank=GENERAL",
+          "[Audit18] wonThrough=9 rank=MASTER",
+          "[Audit18] wonThrough=10 rank=MASTER",
+          "[Audit18] wonThrough=11 rank=MASTER",
+          "[Audit18] wonThrough=12 rank=MASTER",
+          "[Audit18] wonThrough=13 rank=GRAND MASTER",
+          "[Audit18] wonThrough=14 rank=GRAND MASTER",
+          "[Audit18] wonThrough=15 rank=GRAND MASTER"
+        ]
+      }
+    },
+    "scores": {
+      "A.xml": {
+        "id": "0",
+        "won": "1",
+        "scr": "8843",
+        "bt": "0",
+        "ic": "230",
+        "ek": "24"
+      },
+      "B.xml": {
+        "id": "0",
+        "won": "1",
+        "scr": "8843",
+        "bt": "0",
+        "ic": "230",
+        "ek": "24"
+      },
+      "B.bak": {
+        "id": "0",
+        "won": "1",
+        "scr": "8843",
+        "bt": "0",
+        "ic": "230",
+        "ek": "24"
+      }
+    },
+    "backup_matches_first": true
+  },
+  "method": "Private profiles per pair. B loaded before A in the overlap test. In both pairs A won first with simulated counts of 230 basic crystals and 24 kills. B then won with zero pickups and kills. Objective damage and exit simulated, game results logic wrote XML. The cold process also queried a fresh in-memory CharacterProgress for successive wins 1 to 15."
+}

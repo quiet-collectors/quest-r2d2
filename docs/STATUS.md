@@ -8,6 +8,14 @@ A [normal win](../evidence/2026-12-27/windows-018/mission1-save-reload.json) ret
 
 [Both GitHub downloads](../evidence/2026-12-27/windows-018/downloads.json) matched their local hashes. [Downloaded Windows Setup](../evidence/2026-12-27/windows-018/downloaded-setup.json) verified 218 installed files and preserved a different copy. The Flashpoint game and installer are unchanged.
 
+### Follow-up audit of the released Windows game
+
+The [new Russian report](../output/pdf/Quest-R2D2-Windows-018-Audit-RU.pdf) records eight observations in isolated copies of ver. 0.18. The [test setup](../evidence/2026-12-27/windows-018-audit/scope.json) used automated interactions. The [room survey](../evidence/2026-12-27/windows-018-audit/routes.json) loaded 43 entries per faction across 22 scenes. This does not cover a full manual campaign. No gameplay changes were made.
+
+- [Overlapping sessions](../evidence/2026-12-27/windows-018-audit/sessions.json) replaced 8,844 points and gold with 1,944 and bronze. Closing the first copy before launching the second preserved the best result in a separate control pair. The same tests recorded an unreachable APPRENTICE rank.
+- [Damage](../evidence/2026-12-27/windows-018-audit/damage.json) exceeded the requested 20 on 33 of 191 hostile NPCs. All 33 started above 100 HP. [An allied casualty in mission 3](../evidence/2026-12-27/windows-018-audit/mission3.json) changed completion from 0% to 3% with all 17 hostiles alive. Both matched runs scored 1,937.
+- [Pause and code entry](../evidence/2026-12-27/windows-018-audit/pause.json) reproduced a buffered dash during an interrupted attack, a blocked P key after code entry and a fourth REHEAL confirmation with no healing. [Map and menu checks](../evidence/2026-12-27/windows-018-audit/interface.json) captured a static seven-day round display in the local campaign.
+
 ## Windows ver. 0.17
 
 [Release ver. 0.17](https://github.com/quiet-collectors/quest-r2d2/releases/tag/ver.0.17) preserves pending music across pause. The Master slider now updates both ambient loops without restarting them. The [audio checks](AUDIO_PAUSE.md) cover mute during the transition, pause in the middle of a track and leaving the room during both combat and objective fades. The [scoring script](../evidence/2026-12-27/windows-017/source-build-parity.json) is byte-identical to ver. 0.16.

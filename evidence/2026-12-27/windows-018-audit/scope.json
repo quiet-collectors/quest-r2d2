@@ -1,0 +1,7 @@
+{
+  "release": "ver. 0.18",
+  "commit": "6fda8fe36db4234f0d22c6be3f90ca85af429e81",
+  "archive_sha256": "e8ce0addf344cd7f83619e4e24c6b5db2ab85afeceb5a4279ec5ea41fb6d10b4",
+  "assembly_sha256": "7b73e0aede81a94a88314eefbbf4b2ee81c7d94ca443d70e99c3db5748c564d6",
+  "methodology": "Isolated Windows player copies with separate product IDs, Unity 6000.3.30f1. Diagnostic builds use matching player sources with coroutine drivers. Input events and selected conditions are simulated. UI round measurements used Direct3D 11. Other cases ran headless. Tests never opened the live profile for play."
+}

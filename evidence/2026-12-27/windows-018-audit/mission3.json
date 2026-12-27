@@ -1,0 +1,62 @@
+{
+  "run-sealed": {
+    "case": "sealed",
+    "exit": 0,
+    "observations": [
+      "[Compare] build=objective_4_build clip=force team=REPUBLIC",
+      "[Compare] allyFinal=none dead=False",
+      "[Compare] built=True actualEnemies=17 killCounter=0 crystals=0 boxes=0",
+      "[Compare] case=sealed win=True kills=0 items=0 display=0 % medal=BRONZE score=1937 total=1937"
+    ],
+    "sha": "977eec97e34d2dfbe9e697a9707c15eb9c6f34e99e0919523d7f90fbfa7f0861",
+    "exceptions": 0,
+    "diagnostic_sha256": "e0fe111fd8047f12f254147cdeee1c41d6a74dac9df2a7b7d529cb3c5f9227c0"
+  },
+  "run-natural": {
+    "case": "natural",
+    "exit": 0,
+    "observations": [
+      "[Compare] box=box_a unit=Trooper Gunner Ally xyz=(64.53, 0.00, 7.46)",
+      "[Compare] start scene=room_15_pl hostile=False lives=3 unitHP=400 enemies=17 count=0",
+      "[Compare] build=objective_4_build clip=force team=REPUBLIC",
+      "[Compare] allyHealth=400 elapsed=1.239777E-05",
+      "[Compare] allyHealth=40 elapsed=1.355269",
+      "[Compare] allyHealth=0 elapsed=2.075532",
+      "[Compare] allyFinal=0 dead=True",
+      "[Compare] built=True actualEnemies=17 killCounter=1 crystals=0 boxes=1",
+      "[Compare] case=natural win=True kills=1 items=0 display=3 % medal=BRONZE score=1937 total=1937"
+    ],
+    "sha": "dee918a1e4b0420f6c4f627f85825aa3b76bcb181d142fcf88a18eb8b6936134",
+    "exceptions": 0,
+    "diagnostic_sha256": "6fcac68a42a7980c789144f356f4e74bbf9fd3e49e6bacf6aa17f7781470e448"
+  },
+  "out-control": {
+    "case": "control",
+    "exit": 0,
+    "observations": [
+      "[Compare] box=box_a unit=Trooper Gunner Ally xyz=(64.53, 0.00, 7.46)",
+      "[Compare] start scene=room_15_pl hostile=False lives=3 unitHP=400 enemies=17 count=0",
+      "[Compare] build=objective_4_build clip=force team=REPUBLIC",
+      "[Compare] built=True actualEnemies=17 killCounter=1 crystals=0 boxes=1",
+      "[Compare] case=control win=True kills=1 items=0 display=3 % medal=BRONZE score=1936 total=1936"
+    ],
+    "sha": "e56101822e7244bae17b87f76b4b08a5ea4b9c4437f72c16e86ece34c5b8d062",
+    "exceptions": 0,
+    "diagnostic_sha256": "ee2fbaf79d53ec7f33e13fd1420ccc49cb4ff46dad06898a5823be8c0de0b761"
+  },
+  "out-loss": {
+    "case": "loss",
+    "exit": 0,
+    "observations": [
+      "[Compare] box=box_a unit=Trooper Gunner Ally xyz=(64.53, 0.00, 7.46)",
+      "[Compare] start scene=room_15_pl hostile=False lives=3 unitHP=400 enemies=17 count=0",
+      "[Compare] build=objective_4_build clip=force team=REPUBLIC",
+      "[Compare] built=True actualEnemies=17 killCounter=1 crystals=0 boxes=1",
+      "[Compare] case=loss win=True kills=1 items=0 display=3 % medal=BRONZE score=1936 total=1936"
+    ],
+    "sha": "f0f9d12cc87380073e6bf80cbc8db71276b04229870b349e0e5f45ffa5e4eddd",
+    "exceptions": 0,
+    "diagnostic_sha256": "9c26964aa3aa822844f8d355ad0b243d998310c078f5fd0635c6c460d53e24ad"
+  },
+  "method": "Anakin mission 3. Fresh profiles. Automated room switch, crate damage where applicable, building and exit via game handlers. run-sealed left the crate closed. run-natural opened it and watched an ally fight without injecting any damage to characters. In the exploratory out-control run the ally was also released without injected damage but the counter already rose, so we added the sealed case and explicit HP tracking. out-loss dealt lethal damage to that ally via Hit. Counts and text were read from level progress and the results UI in the running game."
+}
