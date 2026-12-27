@@ -1,0 +1,11 @@
+{
+  "source_commit": "7e7546898fca7b7717a873036b94ccc397a50aac",
+  "source_archive_sha256": "1df4b901a9fd9ebcc415784c5c3c46fa5fc8841cde6f85edf8495cce1cff733e",
+  "comparison": "Compared all project inputs changed since ver. 0.15 with the import used for the Windows build. Separately regenerated all recovered scripts and metadata.",
+  "matching_import_sha256": {
+    "Assets/Recovered/Scripts/CSharp/BreakableObject.cs": "5d24cb84c9b413ff14fa3804133d4695441181a06d822ca43e55e3d073c5a19b",
+    "Assets/Recovered/Scripts/CSharp/Combo.cs": "30e73c4cdde84be3ce7fce5d413affd466fe1e52c515bfde34e12dc8633c0106"
+  },
+  "regenerated_files_matching": 932,
+  "different": []
+}

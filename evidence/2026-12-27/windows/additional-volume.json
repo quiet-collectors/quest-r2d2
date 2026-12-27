@@ -1,0 +1,20 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "869a3f6d25de0433c3f12947cebfa43050adb8ebaf71e1dcc0a3e5ae55ac0b2a",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "fd96d671d140bf733ed8d4424fc2e199696be37dd2a687f0e018e27aee8456ec",
+  "profile_product": "QuestTest303b1c82f6",
+  "executions": [],
+  "mode": "volume",
+  "exit": 0,
+  "observations": [
+    "[Optional] room time=11.17125 active=0 pending=0 pause=False master=1 bg=ShipInteriorLoop bgPlaying=True bgVol=0.2 bgSample=137356 cue=SND_MUSIC_EXPLORATION_BRIGHT_SIDE_V2 track=MusicExplorationBrightSideV3 trackPlaying=True trackVol=0.7 sample=136415 claimsCombat=False",
+    "[Optional] sliderMin time=11.17872 active=0 pending=0 pause=True master=0 bg=ShipInteriorLoop bgPlaying=False bgVol=0.2 bgSample=137356 cue=SND_MUSIC_EXPLORATION_BRIGHT_SIDE_V2 track=MusicExplorationBrightSideV3 trackPlaying=False trackVol=0 sample=136415 claimsCombat=False",
+    "[Optional] Options visible=True min=0",
+    "[Optional] resumed time=11.6007 active=0 pending=0 pause=False master=0 bg=ShipInteriorLoop bgPlaying=True bgVol=0.2 bgSample=156172 cue=SND_MUSIC_EXPLORATION_BRIGHT_SIDE_V2 track=MusicExplorationBrightSideV3 trackPlaying=True trackVol=0 sample=155231 claimsCombat=False",
+    "[Optional] later time=11.8317 active=0 pending=0 pause=False master=0 bg=ShipInteriorLoop bgPlaying=True bgVol=0.2 bgSample=165580 cue=SND_MUSIC_EXPLORATION_BRIGHT_SIDE_V2 track=MusicExplorationBrightSideV3 trackPlaying=True trackVol=0 sample=164639 claimsCombat=False",
+    "[Optional] explicitBackgroundReplay time=12.08458 active=0 pending=0 pause=False master=0 bg=ShipInteriorLoop bgPlaying=True bgVol=0 bgSample=12230 cue=SND_MUSIC_EXPLORATION_BRIGHT_SIDE_V2 track=MusicExplorationBrightSideV3 trackPlaying=True trackVol=0 sample=176870 claimsCombat=False",
+    "[Optional] DONE"
+  ],
+  "log_sha256": "9827ac31a842652790cc10c26bad3ecadf984093264d65b1d7d93d02470a7a38"
+}

@@ -1,0 +1,23 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "869a3f6d25de0433c3f12947cebfa43050adb8ebaf71e1dcc0a3e5ae55ac0b2a",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "e1e21028e0c5dea4e3ee479e4e2bc567da65edd24a4e4eb93aa4b967a9237dbe",
+  "profile_product": "QuestTest779a6993fa",
+  "executions": [],
+  "mode": "score",
+  "exit": 0,
+  "observations": [
+    "[Optional] room time=10.96483 active=0 pending=0 pause=False master=1 bg=ShipInteriorLoop bgPlaying=True bgVol=0.2 bgSample=135475 cue=SND_MUSIC_EXPLORATION_BRIGHT_SIDE_V2 track=MusicExplorationBrightSideV3 trackPlaying=True trackVol=0.7 sample=135475 claimsCombat=False",
+    "[Optional] simulatedSeconds=60 timer=19:00 timeScore=1140",
+    "[Optional] simulatedSeconds=60.25 timer=19:00 timeScore=1139",
+    "[Optional] simulatedSeconds=1199.95 timer=00:01 timeScore=0",
+    "[Optional] simulatedSeconds=1200 timer=00:00 timeScore=0",
+    "[Optional] simulatedSeconds=1201 timer=00:00 timeScore=-1",
+    "[Optional] simulatedSeconds=1205.25 timer=00:00 timeScore=-5",
+    "[Optional] completedObjective=True",
+    "[Optional] win=True resultTime=00:00 timePoints=-6 crystalPoints=0 lifePoints=750 total=744 stored=744 secondsAtResult=1206.276",
+    "[Optional] DONE"
+  ],
+  "log_sha256": "d7b6f6e6460cb8cba52c4d1228e4cd7d39737cf983b56e605a2e542f9818c817"
+}

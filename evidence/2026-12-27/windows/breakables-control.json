@@ -1,0 +1,571 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "869a3f6d25de0433c3f12947cebfa43050adb8ebaf71e1dcc0a3e5ae55ac0b2a",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "0791d665d86229d0bf342c49be0541922352cfb7c284703c35fdf7126eacf1bd",
+  "profile_product": "QuestTestf6d9ad8bf6",
+  "executions": [
+    {
+      "team": "Republic",
+      "hero": 1,
+      "visits": 43,
+      "effects": 701,
+      "log_sha256": "2029ddb465299747750100ef23c6ec9773c5b0e5cc01f48ac42035ed40d1f90b",
+      "managed_exceptions": 0
+    },
+    {
+      "team": "Separatists",
+      "hero": 2,
+      "visits": 43,
+      "effects": 707,
+      "log_sha256": "eb4a5921b846be1042cd218457ebcfdb64a05b87611f9fbbd2181d68864b306c",
+      "managed_exceptions": 0
+    }
+  ],
+  "source_overrides": {},
+  "control": true,
+  "visits_by_room": {
+    "room_10_sp": 2,
+    "room_11_sp": 4,
+    "room_12_pl": 4,
+    "room_13_pl": 4,
+    "room_14_pl": 4,
+    "room_15_pl": 4,
+    "room_16_pl": 4,
+    "room_17_pl": 4,
+    "room_18_pl": 6,
+    "room_19_pl": 6,
+    "room_1_sp": 2,
+    "room_20_pl": 4,
+    "room_21_pl": 4,
+    "room_23_sp": 4,
+    "room_2_sp": 4,
+    "room_3_sp": 4,
+    "room_4_sp": 4,
+    "room_5_sp": 4,
+    "room_6_sp": 4,
+    "room_7_sp": 2,
+    "room_8_sp": 4,
+    "room_9_sp": 4
+  },
+  "scope": "Per room visit, apply lethal damage to active collidable BreakableObjects and to each ObjDestroyMultiple hub. Also follow linked ObjDestroy antennas. The driver selects room indices directly and retains game-side activation. No traversal, aiming, non-colliding visors or standalone decorative trim.",
+  "clock": "30 simulation frames per second. Sample motion to frame 20, source visibility and rock drops at frame 7, first brick material alpha at frame 75, surviving clones at frame 113.",
+  "effects": 1408,
+  "branches": {
+    "direct": 1380,
+    "part": 26,
+    "linked": 2
+  },
+  "distinct_names": 39,
+  "variants": [
+    {
+      "prop": "alien_plant1",
+      "mesh": "alien_plant1",
+      "effect": "explosion_generic(Clone)",
+      "samples": 56,
+      "survivors": 0
+    },
+    {
+      "prop": "anthena_1",
+      "mesh": "anthena_1",
+      "effect": "explosion_generic(Clone)",
+      "samples": 32,
+      "survivors": 0
+    },
+    {
+      "prop": "anthena_2_box",
+      "mesh": "anthena_2_box",
+      "effect": "explosion_generic(Clone)",
+      "samples": 28,
+      "survivors": 0
+    },
+    {
+      "prop": "barricade",
+      "mesh": "barricade",
+      "effect": "explosion_generic(Clone)",
+      "samples": 44,
+      "survivors": 0
+    },
+    {
+      "prop": "base_5",
+      "mesh": "base_5",
+      "effect": "explosion_generic(Clone)",
+      "samples": 24,
+      "survivors": 0
+    },
+    {
+      "prop": "bone1",
+      "mesh": "bone1",
+      "effect": "explosion_generic(Clone)",
+      "samples": 52,
+      "survivors": 0
+    },
+    {
+      "prop": "box_a",
+      "mesh": "box_a",
+      "effect": "explosion_generic(Clone)",
+      "samples": 35,
+      "survivors": 0
+    },
+    {
+      "prop": "box_a",
+      "mesh": "box_a Instance",
+      "effect": "explosion_generic(Clone)",
+      "samples": 90,
+      "survivors": 0
+    },
+    {
+      "prop": "cmputer_1",
+      "mesh": "cmputer_1",
+      "effect": "explosion_generic(Clone)",
+      "samples": 156,
+      "survivors": 0
+    },
+    {
+      "prop": "cmputer_2",
+      "mesh": "cmputer_2",
+      "effect": "explosion_generic(Clone)",
+      "samples": 102,
+      "survivors": 0
+    },
+    {
+      "prop": "colums_simple01",
+      "mesh": "colums_simple01",
+      "effect": "explosion_generic(Clone)",
+      "samples": 320,
+      "survivors": 0
+    },
+    {
+      "prop": "holographic_board_base",
+      "mesh": "holographic_board_base",
+      "effect": "explosion_generic(Clone)",
+      "samples": 53,
+      "survivors": 0
+    },
+    {
+      "prop": "locker",
+      "mesh": "locker",
+      "effect": "explosion_generic(Clone)",
+      "samples": 60,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_2_base",
+      "mesh": "obj_2_base",
+      "effect": "explosion_generic(Clone)",
+      "samples": 3,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_2_panel_big",
+      "mesh": "obj_2_panel_big",
+      "effect": "explosion_generic(Clone)",
+      "samples": 3,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_2_tube_1",
+      "mesh": "obj_2_tube_1",
+      "effect": "explosion_generic(Clone)",
+      "samples": 3,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_2_tube_2",
+      "mesh": "obj_2_tube_2",
+      "effect": "explosion_generic(Clone)",
+      "samples": 3,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_2_tube_3",
+      "mesh": "obj_2_tube_3",
+      "effect": "explosion_generic(Clone)",
+      "samples": 3,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_3_tube_fxs",
+      "mesh": "",
+      "effect": "explosion_generic(Clone)",
+      "samples": 1,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_3_tubebig1",
+      "mesh": "obj_3_tubebig1",
+      "effect": "explosion_generic(Clone)",
+      "samples": 1,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_3_tubebig2",
+      "mesh": "obj_3_tubebig2",
+      "effect": "explosion_generic(Clone)",
+      "samples": 1,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_3_tubesmall1",
+      "mesh": "obj_3_tubesmall1",
+      "effect": "explosion_generic(Clone)",
+      "samples": 1,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_3_tubesmall2",
+      "mesh": "obj_3_tubesmall2",
+      "effect": "explosion_generic(Clone)",
+      "samples": 1,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_3_tubesmall_fxs",
+      "mesh": "",
+      "effect": "explosion_generic(Clone)",
+      "samples": 1,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_4_base",
+      "mesh": "obj_4_base",
+      "effect": "explosion_generic_rb(Clone)",
+      "samples": 1,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_4_circlebig",
+      "mesh": "obj_4_circlebig",
+      "effect": "explosion_generic_rb(Clone)",
+      "samples": 1,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_4_circlesmall",
+      "mesh": "obj_4_circlesmall",
+      "effect": "explosion_generic_rb(Clone)",
+      "samples": 1,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_4_medium",
+      "mesh": "obj_4_medium",
+      "effect": "explosion_generic_rb(Clone)",
+      "samples": 1,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_4_top",
+      "mesh": "obj_4_top",
+      "effect": "explosion_generic_rb(Clone)",
+      "samples": 1,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_5_ant",
+      "mesh": "obj_5_antz",
+      "effect": "explosion_generic_rb(Clone)",
+      "samples": 2,
+      "survivors": 2
+    },
+    {
+      "prop": "obj_5_box",
+      "mesh": "obj_5_box",
+      "effect": "explosion_generic_rb(Clone)",
+      "samples": 6,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_6_pc",
+      "mesh": "obj_6_pc",
+      "effect": "explosion_generic(Clone)",
+      "samples": 4,
+      "survivors": 0
+    },
+    {
+      "prop": "obj_6_pc_2",
+      "mesh": "obj_6_pc_2",
+      "effect": "explosion_generic(Clone)",
+      "samples": 2,
+      "survivors": 0
+    },
+    {
+      "prop": "objective_1_panel",
+      "mesh": "objective_panel",
+      "effect": "explosion_generic(Clone)",
+      "samples": 12,
+      "survivors": 0
+    },
+    {
+      "prop": "panel_1",
+      "mesh": "panel_1",
+      "effect": "explosion_generic(Clone)",
+      "samples": 52,
+      "survivors": 0
+    },
+    {
+      "prop": "panel_2",
+      "mesh": "panel_2",
+      "effect": "explosion_generic(Clone)",
+      "samples": 70,
+      "survivors": 0
+    },
+    {
+      "prop": "panel_breakable",
+      "mesh": "Custom Mesh",
+      "effect": "explosion_generic(Clone)",
+      "samples": 22,
+      "survivors": 0
+    },
+    {
+      "prop": "rock",
+      "mesh": "rock",
+      "effect": "explosion_generic(Clone)",
+      "samples": 12,
+      "survivors": 12
+    },
+    {
+      "prop": "strecher",
+      "mesh": "strecher",
+      "effect": "explosion_generic(Clone)",
+      "samples": 24,
+      "survivors": 0
+    },
+    {
+      "prop": "tube_1",
+      "mesh": "tube_1",
+      "effect": "explosion_generic(Clone)",
+      "samples": 124,
+      "survivors": 0
+    }
+  ],
+  "all_nine_bricks_moved": true,
+  "rock_drops": 12,
+  "survivors": 14,
+  "rock_and_antenna_cases": [
+    {
+      "room": "room_12_pl",
+      "type": "direct",
+      "prop": "rock",
+      "mesh": "rock",
+      "effect": "explosion_generic(Clone)",
+      "mission": 5,
+      "layer": 0,
+      "moving": 9,
+      "bricks": 9,
+      "sourceHidden": true,
+      "gemAtRock": true,
+      "survived": true,
+      "fadeAlpha": 1.0,
+      "team": "Republic"
+    },
+    {
+      "room": "room_13_pl",
+      "type": "direct",
+      "prop": "rock",
+      "mesh": "rock",
+      "effect": "explosion_generic(Clone)",
+      "mission": 9,
+      "layer": 0,
+      "moving": 9,
+      "bricks": 9,
+      "sourceHidden": true,
+      "gemAtRock": true,
+      "survived": true,
+      "fadeAlpha": 1.0,
+      "team": "Republic"
+    },
+    {
+      "room": "room_17_pl",
+      "type": "direct",
+      "prop": "rock",
+      "mesh": "rock",
+      "effect": "explosion_generic(Clone)",
+      "mission": 10,
+      "layer": 0,
+      "moving": 9,
+      "bricks": 9,
+      "sourceHidden": true,
+      "gemAtRock": true,
+      "survived": true,
+      "fadeAlpha": 1.0,
+      "team": "Republic"
+    },
+    {
+      "room": "room_16_pl",
+      "type": "linked",
+      "prop": "obj_5_ant",
+      "mesh": "obj_5_antz",
+      "effect": "explosion_generic_rb(Clone)",
+      "mission": 10,
+      "layer": 0,
+      "moving": 9,
+      "bricks": 9,
+      "sourceHidden": true,
+      "gemAtRock": false,
+      "survived": true,
+      "fadeAlpha": 1.0,
+      "team": "Republic"
+    },
+    {
+      "room": "room_13_pl",
+      "type": "direct",
+      "prop": "rock",
+      "mesh": "rock",
+      "effect": "explosion_generic(Clone)",
+      "mission": 11,
+      "layer": 1,
+      "moving": 9,
+      "bricks": 9,
+      "sourceHidden": true,
+      "gemAtRock": true,
+      "survived": true,
+      "fadeAlpha": 1.0,
+      "team": "Republic"
+    },
+    {
+      "room": "room_17_pl",
+      "type": "direct",
+      "prop": "rock",
+      "mesh": "rock",
+      "effect": "explosion_generic(Clone)",
+      "mission": 12,
+      "layer": 1,
+      "moving": 9,
+      "bricks": 9,
+      "sourceHidden": true,
+      "gemAtRock": true,
+      "survived": true,
+      "fadeAlpha": 1.0,
+      "team": "Republic"
+    },
+    {
+      "room": "room_12_pl",
+      "type": "direct",
+      "prop": "rock",
+      "mesh": "rock",
+      "effect": "explosion_generic(Clone)",
+      "mission": 14,
+      "layer": 1,
+      "moving": 9,
+      "bricks": 9,
+      "sourceHidden": true,
+      "gemAtRock": true,
+      "survived": true,
+      "fadeAlpha": 1.0,
+      "team": "Republic"
+    },
+    {
+      "room": "room_12_pl",
+      "type": "direct",
+      "prop": "rock",
+      "mesh": "rock",
+      "effect": "explosion_generic(Clone)",
+      "mission": 5,
+      "layer": 0,
+      "moving": 9,
+      "bricks": 9,
+      "sourceHidden": true,
+      "gemAtRock": true,
+      "survived": true,
+      "fadeAlpha": 1.0,
+      "team": "Separatists"
+    },
+    {
+      "room": "room_13_pl",
+      "type": "direct",
+      "prop": "rock",
+      "mesh": "rock",
+      "effect": "explosion_generic(Clone)",
+      "mission": 9,
+      "layer": 0,
+      "moving": 9,
+      "bricks": 9,
+      "sourceHidden": true,
+      "gemAtRock": true,
+      "survived": true,
+      "fadeAlpha": 1.0,
+      "team": "Separatists"
+    },
+    {
+      "room": "room_17_pl",
+      "type": "linked",
+      "prop": "obj_5_ant",
+      "mesh": "obj_5_antz",
+      "effect": "explosion_generic_rb(Clone)",
+      "mission": 10,
+      "layer": 0,
+      "moving": 9,
+      "bricks": 9,
+      "sourceHidden": true,
+      "gemAtRock": false,
+      "survived": true,
+      "fadeAlpha": 1.0,
+      "team": "Separatists"
+    },
+    {
+      "room": "room_17_pl",
+      "type": "direct",
+      "prop": "rock",
+      "mesh": "rock",
+      "effect": "explosion_generic(Clone)",
+      "mission": 10,
+      "layer": 0,
+      "moving": 9,
+      "bricks": 9,
+      "sourceHidden": true,
+      "gemAtRock": true,
+      "survived": true,
+      "fadeAlpha": 1.0,
+      "team": "Separatists"
+    },
+    {
+      "room": "room_13_pl",
+      "type": "direct",
+      "prop": "rock",
+      "mesh": "rock",
+      "effect": "explosion_generic(Clone)",
+      "mission": 11,
+      "layer": 1,
+      "moving": 9,
+      "bricks": 9,
+      "sourceHidden": true,
+      "gemAtRock": true,
+      "survived": true,
+      "fadeAlpha": 1.0,
+      "team": "Separatists"
+    },
+    {
+      "room": "room_17_pl",
+      "type": "direct",
+      "prop": "rock",
+      "mesh": "rock",
+      "effect": "explosion_generic(Clone)",
+      "mission": 12,
+      "layer": 1,
+      "moving": 9,
+      "bricks": 9,
+      "sourceHidden": true,
+      "gemAtRock": true,
+      "survived": true,
+      "fadeAlpha": 1.0,
+      "team": "Separatists"
+    },
+    {
+      "room": "room_12_pl",
+      "type": "direct",
+      "prop": "rock",
+      "mesh": "rock",
+      "effect": "explosion_generic(Clone)",
+      "mission": 14,
+      "layer": 1,
+      "moving": 9,
+      "bricks": 9,
+      "sourceHidden": true,
+      "gemAtRock": true,
+      "survived": true,
+      "fadeAlpha": 1.0,
+      "team": "Separatists"
+    }
+  ]
+}

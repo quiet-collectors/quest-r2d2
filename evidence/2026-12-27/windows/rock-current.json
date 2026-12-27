@@ -1,0 +1,24 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "d0e09b311560a5104e053a377fa02e73c61caee5dbd03ceccf636103351604b4",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "0b0b35d6a4d42db2c1221437c0ecf5c44d794e7d7ec839b7040f6cdda9ff874b",
+  "profile_product": "QuestTest154ed46ddc",
+  "executions": [],
+  "control": false,
+  "scope": "Mission 5 room_12_pl. Apply 5 x 10 damage with 0.4 s intervals. Freeze scaled time for 3.4 real seconds at 0.4 s. Check fade at 2.5 s and pickup at 4 s. The frames use a separate camera inside the original room.",
+  "events": [
+    "[Rock] frozen time=0 distance=0",
+    "[Rock] hit5 ownerHidden pausePassed",
+    "[Rock] alpha=0.500",
+    "[Rock] survivors=0 gems=1"
+  ],
+  "source_overrides": {},
+  "log_sha256": "e57f22b198085423a8ca99ced584a5af11c1c86609f0623f0c39a5ca59e6b578",
+  "frames": {
+    "intact.png": "3f0344395f4605f8ccd4bd57c212f557dbb141a6f52e19af626815f2119fc776",
+    "moving.png": "cfbcf09704064d832c32e529c1d9dbaed94fa26cfc46dd4d4cd1630ae7a190c0",
+    "fading.png": "ee5f54a6946f0ced15e0140deaadba50e33636a877335f3d8dfc17f6ad5c4b77",
+    "after.png": "4dd98e102a7fdf1d652d71b724d2b3a02c6dba50ba62479c199459e5de36a368"
+  }
+}

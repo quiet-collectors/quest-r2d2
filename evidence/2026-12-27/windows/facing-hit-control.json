@@ -1,0 +1,38 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "d0e09b311560a5104e053a377fa02e73c61caee5dbd03ceccf636103351604b4",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "db1385f6d0d024596b4b2b2dd9b1d3c7b36c1eb82ebc5e14cadb96b1315af200",
+  "profile_product": "QuestTestd2dc9a3b3a",
+  "executions": [
+    {
+      "hero": 1,
+      "trials": {
+        "rightC": {
+          "spin_peak_degrees": 162.424,
+          "residual_degrees": 162.424,
+          "residual_offset": 0.26536,
+          "minimum_rig_dot_on_aligned_run": -0.9947,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        }
+      },
+      "args": [
+        "-batchmode",
+        "-force-d3d11"
+      ],
+      "frames_sha256": "33917284b32dce3e3d7401eba7ab24e2a9e9f256cab51d81ec000befe6ab82ca",
+      "log_sha256": "5ef490872832bc88392e05a6a047cfad77e8e092803920da5e42c6567d5cd978"
+    }
+  ],
+  "contact": "[Facing] droid contacts=1 energy=100 -> 0",
+  "source_combo_before_input_substitution": "9f6b746cd38bc594e7c8e0f48df297169dcc1a28258a20b1983a2fd259f7dfc7"
+}

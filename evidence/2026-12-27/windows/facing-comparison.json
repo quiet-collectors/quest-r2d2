@@ -1,0 +1,21 @@
+{
+  "method": "Compare recorded values at matched case and frame in Direct3D 11. The input driver sets a 10 ms simulation step. Values use the precision of the CSV traces.",
+  "rows": 899,
+  "control": "control-frames.csv",
+  "current": "current-frames.csv",
+  "differing_rows_by_column": {
+    "case": 0,
+    "frame": 0,
+    "state": 0,
+    "clip": 0,
+    "clipTime": 2,
+    "angle": 141,
+    "offset": 141,
+    "controllerDot": 0,
+    "rigDot": 119,
+    "x": 0,
+    "z": 0,
+    "damage": 0,
+    "halo": 0
+  }
+}

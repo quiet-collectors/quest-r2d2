@@ -1,0 +1,83 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "d0e09b311560a5104e053a377fa02e73c61caee5dbd03ceccf636103351604b4",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "3d7ae0a3e47f1bcc2080f8f0e1d2f2fe90a874528c38b070a3e277cbd40d3128",
+  "profile_product": "QuestTestd8186fd546",
+  "executions": [
+    {
+      "hero": 1,
+      "trials": {
+        "fullA": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo01_1a",
+            "combo01_2a",
+            "combo01_3a",
+            "combo01_3b"
+          ],
+          "dash_collider_active": false
+        },
+        "fullB": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo02_1a",
+            "combo02_2a",
+            "combo02_3a",
+            "combo02_3b"
+          ],
+          "dash_collider_active": false
+        },
+        "fullC": {
+          "spin_peak_degrees": 166.354,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "combo03_3b"
+          ],
+          "dash_collider_active": false
+        },
+        "rightC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        }
+      },
+      "args": [
+        "-force-d3d11",
+        "-screen-fullscreen",
+        "0",
+        "-screen-width",
+        "960",
+        "-screen-height",
+        "600"
+      ],
+      "frames_sha256": "50bc6c17ca3f30d09c3afe20aaa7f3614468a68967a1d9a153eca5fccabf3b1b",
+      "log_sha256": "301e6aae303e61a445dbfbe176cf7ceff16c70f4daaf8dad07978f4da2d51ee6"
+    }
+  ]
+}
