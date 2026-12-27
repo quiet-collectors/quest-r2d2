@@ -8,7 +8,14 @@ public class SoundManager : MonoBehaviour
 
 	private static SoundManager _instance;
 
+	// The menu can still click even with all seven gameplay sources paused.
+	private const int PauseMenuChannel = CHANNELS;
+
 	private static AudioSource[] _fx;
+
+	private static float[] _fxLevel;
+
+	private static bool[] _pausedFx;
 
 	private static AudioSource _music;
 
@@ -41,6 +48,22 @@ public class SoundManager : MonoBehaviour
 	private static float _backgroundLevel = 1f;
 
 	private static SoundProp _pendingMusic;
+
+	// Store authored gain including fade progress independently of both sliders.
+	private static void SetFxLevel(int index, float level)
+	{
+		_fxLevel[index] = level;
+		_fx[index].volume = level * FxVolume * MasterVolume;
+	}
+
+	private static void ApplyFxVolume()
+	{
+		if (_fx == null) return;
+		for (int i = 0; i < _fx.Length; i++)
+		{
+			if (_fx[i]) SetFxLevel(i, _fxLevel[i]);
+		}
+	}
 
 	private static void ApplyMusicVolume()
 	{
@@ -75,7 +98,8 @@ public class SoundManager : MonoBehaviour
 		}
 		else
 		{
-			fade.audioSrc.volume = level;
+			int index = Array.IndexOf(_fx, fade.audioSrc);
+			if (index >= 0) SetFxLevel(index, level);
 		}
 	}
 
@@ -88,6 +112,7 @@ public class SoundManager : MonoBehaviour
 		set
 		{
 			ConfigParams.masterVolume = value;
+			ApplyFxVolume();
 			ApplyMusicVolume();
 			ApplyBackgroundVolume();
 		}
@@ -128,10 +153,7 @@ public class SoundManager : MonoBehaviour
 		set
 		{
 			ConfigParams.fxVolume = value;
-			for (int i = 0; i < 7; i++)
-			{
-				_fx[i].volume = value * MasterVolume;
-			}
+			ApplyFxVolume();
 		}
 	}
 
@@ -147,8 +169,10 @@ public class SoundManager : MonoBehaviour
 		_music.playOnAwake = false;
 		_background = base.gameObject.AddComponent(typeof(AudioSource)) as AudioSource;
 		_background.playOnAwake = false;
-		_fx = new AudioSource[7];
-		for (int i = 0; i < 7; i++)
+		_fx = new AudioSource[CHANNELS + 1];
+		_fxLevel = new float[_fx.Length];
+		_pausedFx = new bool[CHANNELS];
+		for (int i = 0; i < _fx.Length; i++)
 		{
 			_fx[i] = base.gameObject.AddComponent(typeof(AudioSource)) as AudioSource;
 			_fx[i].playOnAwake = false;
@@ -211,7 +235,12 @@ public class SoundManager : MonoBehaviour
 		{
 			_background.Pause();
 			_music.Pause();
-			foreach (AudioSource fx in _fx) fx.Pause();
+			for (int i = 0; i < CHANNELS; i++)
+			{
+				// isPlaying becomes false on pause. Keep those channels reserved.
+				_pausedFx[i] = _fx[i].isPlaying;
+				if (_pausedFx[i]) _fx[i].Pause();
+			}
 			return;
 		}
 
@@ -223,7 +252,11 @@ public class SoundManager : MonoBehaviour
 		}
 		_background.UnPause();
 		_music.UnPause();
-		foreach (AudioSource fx in _fx) fx.UnPause();
+		for (int i = 0; i < CHANNELS; i++)
+		{
+			if (_pausedFx[i]) _fx[i].UnPause();
+			_pausedFx[i] = false;
+		}
 	}
 
 	public static void PlayBackground(SndId sndId)
@@ -390,11 +423,10 @@ public class SoundManager : MonoBehaviour
 
 	public static int PlaySound(SndId sndId)
 	{
-		if (Camera.current != null)
-		{
-			return PlaySound(Camera.current.transform.position, sndId);
-		}
-		return -1;
+		// Map selection runs in Update, outside the rendering callback.
+		if (!_instance) return -1;
+		Camera camera = Camera.current ? Camera.current : Camera.main;
+		return PlaySound(camera ? camera.transform.position : _instance.transform.position, sndId);
 	}
 
 	public static int PlaySound(Vector3 pos, SndId sndId)
@@ -424,54 +456,46 @@ public class SoundManager : MonoBehaviour
 		return -1;
 	}
 
-	private static void playThisSoundOnSource(int idx, SoundProp sp, Vector3 pos)
+	private static void playThisSoundOnSource(int idx, SoundProp sp, Vector3 pos, float level = 1f)
 	{
-		_fx[idx].Stop();
+		StopSound(idx);
 		_fx[idx].clip = sp.audioClip;
 		_fx[idx].loop = sp.loop;
-		_fx[idx].volume = FxVolume * MasterVolume * ((float)sp.volume / 100f);
+		SetFxLevel(idx, level * sp.volume / 100f);
 		_fx[idx].transform.position = pos;
 		_fx[idx].Play();
 	}
 
 	private static int getChannelIdx(SoundProp sp)
 	{
-		for (int i = 0; i < 7; i++)
+		if (_paused && (sp.id == SndId.SND_GUI_MOUSE_CLICK || sp.id == SndId.SND_GUI_MOUSE_OVER))
 		{
-			if (_fx[i].clip != null)
-			{
-				if (!_fx[i].isPlaying && _fx[i].clip != sp.audioClip)
-				{
-					return i;
-				}
-				continue;
-			}
-			return i;
+			return PauseMenuChannel;
 		}
-		for (int j = 0; j < 7; j++)
+
+		int lowerPriority = -1;
+		int equalPriority = -1;
+		for (int i = 0; i < CHANNELS; i++)
 		{
-			SoundProp soundPropByName = _soundList.getSoundPropByName(_fx[j].clip.name);
-			if (sp.priority > soundPropByName.priority)
-			{
-				return j;
-			}
+			if (_pausedFx[i]) continue;
+			if (!_fx[i].isPlaying || !_fx[i].clip) return i;
+			SoundProp current = _soundList.getSoundPropByName(_fx[i].clip.name);
+			if (current == null) continue;
+			if (sp.priority > current.priority && lowerPriority < 0) lowerPriority = i;
+			if (sp.priority == current.priority && equalPriority < 0) equalPriority = i;
 		}
-		for (int k = 0; k < 7; k++)
-		{
-			SoundProp soundPropByName2 = _soundList.getSoundPropByName(_fx[k].clip.name);
-			if (sp.priority == soundPropByName2.priority)
-			{
-				return k;
-			}
-		}
-		return -1;
+		return lowerPriority >= 0 ? lowerPriority : equalPriority;
 	}
 
 	public static void StopSound(int channelIdx)
 	{
-		if (channelIdx != -1 && channelIdx < 7 && _fx[channelIdx] != null && _fx[channelIdx].clip != null)
+		if (_fx == null || channelIdx < 0 || channelIdx >= _fx.Length || !_fx[channelIdx]) return;
+		if (channelIdx < CHANNELS) _pausedFx[channelIdx] = false;
+		_fx[channelIdx].Stop();
+		// A fade for an old clip must never silence a new occupant of the same slot.
+		for (int i = _asFades.Count - 1; i >= 0; i--)
 		{
-			_fx[channelIdx].Stop();
+			if (((FadeAudioSource)_asFades[i]).audioSrc == _fx[channelIdx]) _asFades.RemoveAt(i);
 		}
 	}
 
@@ -480,7 +504,7 @@ public class SoundManager : MonoBehaviour
 		FadeAudioSource fadeAudioSource = new FadeAudioSource();
 		fadeAudioSource.initialTime = Time.realtimeSinceStartup;
 		fadeAudioSource.accumTime = 0f;
-		fadeAudioSource.initialVolume = _fx[channelIdx].volume;
+		fadeAudioSource.initialVolume = _fxLevel[channelIdx];
 		fadeAudioSource.targetVolume = 0f;
 		fadeAudioSource.audioSrc = _fx[channelIdx];
 		fadeAudioSource.fadeInSecs = inSecs;
@@ -498,19 +522,13 @@ public class SoundManager : MonoBehaviour
 		int channelIdx = getChannelIdx(soundProp);
 		if (channelIdx != -1)
 		{
-			if (Camera.current != null)
-			{
-				_fx[channelIdx].transform.position = Camera.current.transform.position;
-			}
-			_fx[channelIdx].clip = soundProp.audioClip;
-			_fx[channelIdx].loop = soundProp.loop;
-			_fx[channelIdx].volume = 0f;
-			_fx[channelIdx].Play();
+			Vector3 position = Camera.current ? Camera.current.transform.position : _instance.transform.position;
+			playThisSoundOnSource(channelIdx, soundProp, position, 0f);
 			FadeAudioSource fadeAudioSource = new FadeAudioSource();
 			fadeAudioSource.initialTime = Time.realtimeSinceStartup;
 			fadeAudioSource.accumTime = 0f;
 			fadeAudioSource.initialVolume = 0f;
-			fadeAudioSource.targetVolume = FxVolume * MasterVolume * ((float)soundProp.volume / 100f);
+			fadeAudioSource.targetVolume = soundProp.volume / 100f;
 			fadeAudioSource.audioSrc = _fx[channelIdx];
 			fadeAudioSource.fadeInSecs = inSecs;
 			if (cbfn != null)
@@ -531,6 +549,7 @@ public class SoundManager : MonoBehaviour
 	{
 		StopMusic();
 		StopBackground();
+		for (int i = 0; i < CHANNELS; i++) StopSound(i);
 		_asFades.Clear();
 		_fadeOutAllSoundsCallback = null;
 		_fadingAllSounds = false;
@@ -547,12 +566,9 @@ public class SoundManager : MonoBehaviour
 		{
 			_music.Stop();
 		}
-		for (int i = 0; i < 7; i++)
+		if (_fx != null)
 		{
-			if (_fx != null && _fx[i] != null)
-			{
-				_fx[i].Stop();
-			}
+			for (int i = 0; i < _fx.Length; i++) StopSound(i);
 		}
 	}
 
@@ -566,7 +582,7 @@ public class SoundManager : MonoBehaviour
 		_asFades.Clear();
 		FadeOutMusic(inSecs, null);
 		FadeOutBackground(inSecs, null);
-		for (int i = 0; i < 7; i++)
+		for (int i = 0; i < _fx.Length; i++)
 		{
 			if (_fx[i].isPlaying)
 			{

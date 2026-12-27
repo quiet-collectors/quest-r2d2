@@ -95,54 +95,43 @@ public class GuiR2Progress : GuiObjectContainer
 		Invoke("hideArrow", 0f);
 	}
 
+	// The offline launcher has no original data pages. Keep the completion
+	// reward in the game and use only this character's saved results.
+	private string GetMissionRecord()
+	{
+		CharacterProgress hero = PlayerSession.characterPrg[characterNum];
+		int gold = 0;
+		int score = 0;
+		foreach (LevelProgress level in hero.levelProgress)
+		{
+			if (level.GetAchievementType() == AchievementType.GOLD)
+			{
+				gold++;
+			}
+			score += level.levelScore;
+		}
+		return $"{Characters.GetFirstName(characterNum)} {Characters.GetLastName(characterNum)}\n" +
+			$"MISSIONS {hero.GetWonLevelCount()}/15\nGOLD {gold}/15\nSCORE {score}";
+	}
+
 	private void progressHandle(object sender, MouseEventArgs args)
 	{
+		bool right = characterNum == 0 || characterNum == 2;
 		switch (args.Type)
 		{
 		case MouseInteraction.MouseOver:
 		case MouseInteraction.DragOver:
-			if (gameCompleted)
-			{
-				if (characterNum == 1 || characterNum == 3)
-				{
-					GuiTooltip.instance.showTooltip(Strings.Get(StringConsts.BLUEPRINT_DESC), rightFromCursor: false);
-				}
-				else
-				{
-					GuiTooltip.instance.showTooltip(Strings.Get(StringConsts.BLUEPRINT_DESC), rightFromCursor: true);
-				}
-			}
-			else if (characterNum == 1 || characterNum == 3)
-			{
-				GuiTooltip.instance.showTooltip(Strings.Get(StringConsts.PROGRESS_DESC), rightFromCursor: false);
-			}
-			else
-			{
-				GuiTooltip.instance.showTooltip(Strings.Get(StringConsts.PROGRESS_DESC), rightFromCursor: true);
-			}
+			GuiTooltip.instance.showTooltip(gameCompleted ? "CLICK TO VIEW MISSION RECORD" :
+				Strings.Get(StringConsts.PROGRESS_DESC), right);
 			break;
 		case MouseInteraction.MouseOut:
 		case MouseInteraction.DragOut:
 			GuiTooltip.instance.hideTooltip();
 			break;
 		case MouseInteraction.MouseUp:
-			if (gameCompleted)
+			if (gameCompleted && characterNum >= 0 && characterNum < PlayerSession.characterPrg.Length)
 			{
-				switch (characterNum)
-				{
-				case 0:
-					Application.OpenURL(ConfigParams.ObiWanDataPage);
-					break;
-				case 1:
-					Application.OpenURL(ConfigParams.AnakinDataPage);
-					break;
-				case 2:
-					Application.OpenURL(ConfigParams.AsajjDataPage);
-					break;
-				case 3:
-					Application.OpenURL(ConfigParams.DookuDataPage);
-					break;
-				}
+				GuiTooltip.instance.showTooltip(GetMissionRecord(), right);
 			}
 			break;
 		}

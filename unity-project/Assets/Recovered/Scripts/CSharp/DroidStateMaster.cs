@@ -188,6 +188,12 @@ public class DroidStateMaster : StateMaster
 		}
 		if (GetState() != "Death")
 		{
+			// A pit or BERSERKER can trigger death without lethal damage.
+			// Publish it to objective and targeting queries before awarding the kill.
+			if (_parentGO.TryGetComponent(out BattleDroid droid))
+			{
+				droid.MarkDead();
+			}
 			ChangeState("Death");
 		}
 	}

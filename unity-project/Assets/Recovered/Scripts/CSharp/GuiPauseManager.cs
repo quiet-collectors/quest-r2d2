@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class GuiPauseManager : MonoBehaviour
@@ -75,9 +74,10 @@ public class GuiPauseManager : MonoBehaviour
 
 	public bool pAvailable;
 
-	private int resetCheatsId;
+	// Feedback belongs to the current code panel. Closing it cancels both actions.
+	private float cheatFeedbackUntil = float.PositiveInfinity;
 
-	private int hideCheatsId;
+	private bool closeAfterFeedback;
 
 	private GameObject gameCamera;
 
@@ -433,14 +433,9 @@ public class GuiPauseManager : MonoBehaviour
 		}
 	}
 
-	public void resetCheatsField(object sender, EventArgs args)
-	{
-		resetCheatsField();
-		Interval.ClearInterval(resetCheatsId);
-	}
-
 	public void resetCheatsField()
 	{
+		cheatFeedbackUntil = float.PositiveInfinity;
 		cheatsMessage.text = "";
 		cheatInputField.text = "";
 		cheatsInputButton.MouseEnabled = true;
@@ -451,12 +446,12 @@ public class GuiPauseManager : MonoBehaviour
 	{
 		SoundManager.PlaySound(gameCamera.transform.position, SndId.SND_GUI_MOUSE_CLICK);
 		BroadcastMessage("comeFromColor", cheatsInputButton.name, SendMessageOptions.DontRequireReceiver);
-		resetCheatsId = Interval.SetInterval(1.5f, resetCheatsField);
+		cheatFeedbackUntil = Time.realtimeSinceStartup + 1.5f;
 		bool accepted = CheatMaster.instance.CheckCheat(cheatInputField.text, out bool healLimitReached);
-		if (accepted || healLimitReached)
+		closeAfterFeedback = accepted || healLimitReached;
+		if (closeAfterFeedback)
 		{
 			cheatsMessage.text = healLimitReached ? "REHEAL LIMIT REACHED" : Strings.Get(StringConsts.CHEATCODE_ACTIVATED);
-			hideCheatsId = Interval.SetInterval(1.5f, hideCheats);
 		}
 		else
 		{
@@ -503,16 +498,11 @@ public class GuiPauseManager : MonoBehaviour
 
 	private void hideCheats()
 	{
+		cheatFeedbackUntil = float.PositiveInfinity;
 		cheatsButton.visible = true;
 		cheatsPanel.visible = false;
 		GuiParameters.allowFullScreen = true;
 		pAvailable = true;
-	}
-
-	private void hideCheats(object sender, EventArgs args)
-	{
-		Interval.ClearInterval(hideCheatsId);
-		hideCheats();
 	}
 
 	public void showPause()
@@ -546,6 +536,7 @@ public class GuiPauseManager : MonoBehaviour
 
 	public void hidePause()
 	{
+		hideCheats();
 		Black.visible = false;
 		Title.visible = false;
 		Mission.visible = false;
@@ -561,6 +552,11 @@ public class GuiPauseManager : MonoBehaviour
 
 	private void Update()
 	{
+		if (Time.realtimeSinceStartup >= cheatFeedbackUntil)
+		{
+			resetCheatsField();
+			if (closeAfterFeedback) hideCheats();
+		}
 		if (cheatsPanel.visible && cheatsInputButton.MouseEnabled && Input.GetKeyDown(KeyCode.Return))
 		{
 			insertCheatcode();

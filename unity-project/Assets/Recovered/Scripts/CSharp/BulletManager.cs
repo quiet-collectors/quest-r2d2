@@ -84,10 +84,14 @@ public class BulletManager : MonoBehaviour
 		{
 			if (array[i].IsOnAir() && Vector3.Distance(pos, array[i].GetBulletPos()) < distance)
 			{
-				float num = Vector2Util.GetAngleBetweenVectors(v, array[i].GetBulletDirXZ()) - 180f;
-				if (num <= angle)
+				// The shot travels towards the player. Compare its reverse bearing
+				// with the facing direction, allowing roundoff at the edge of the cone.
+				Vector2 incoming = -array[i].GetBulletDirXZ();
+				Transform owner = array[i].GetOwnerTransform();
+				if (owner && v.sqrMagnitude > 0f && incoming.sqrMagnitude > 0f
+					&& Vector2.Angle(v, incoming) <= angle + 0.001f)
 				{
-					bulletOwnerT = array[i].GetOwnerTransform();
+					bulletOwnerT = owner;
 					Vector3 pos2 = bulletOwnerT.position - pos;
 					pos2 = Vector3Util.ApplyRandonOnAngleY(pos2, 45, 1f - hitProb);
 					pos2.Normalize();

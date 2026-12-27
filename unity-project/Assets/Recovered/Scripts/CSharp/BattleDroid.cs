@@ -349,6 +349,11 @@ public class BattleDroid : MonoBehaviour, IAvatar, IDamageable
 		return _hitPoint2;
 	}
 
+	internal void MarkDead()
+	{
+		_lifeEnergy = 0;
+	}
+
 	public bool IsDead()
 	{
 		return (float)_lifeEnergy == 0f;

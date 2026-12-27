@@ -23,7 +23,8 @@ public class EnergyChargerProgress : MonoBehaviour
 	{
 		if (lights != null)
 		{
-			int num = Convert.ToInt32(energy * (float)lights.Length / maxEnergy);
+			float fraction = maxEnergy > 0f ? Mathf.Clamp01(energy / maxEnergy) : 0f;
+			int num = Convert.ToInt32(fraction * lights.Length);
 			for (int i = 0; i < num; i++)
 			{
 				lights[i].GetComponent<Renderer>().material.color = lightOn;

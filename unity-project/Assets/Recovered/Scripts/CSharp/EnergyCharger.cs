@@ -20,9 +20,7 @@ public class EnergyCharger : MonoBehaviour
 
 	private PlayerStateMaster _psm;
 
-	private float _initialEnergyLeft;
-
-	private float _initialLifeEnergy;
+	private Collider _occupant;
 
 	private GuiHudManager _hudManager;
 
@@ -32,11 +30,6 @@ public class EnergyCharger : MonoBehaviour
 	{
 		_insideCharger = false;
 		_eneryLeft = eneryCharge;
-		GameObject gameObject = GameObject.FindGameObjectWithTag("Player");
-		if (gameObject != null)
-		{
-			_psm = gameObject.GetComponent(typeof(PlayerStateMaster)) as PlayerStateMaster;
-		}
 		if (marker != null)
 		{
 			marker.SetActiveRecursively(state: true);
@@ -59,84 +52,75 @@ public class EnergyCharger : MonoBehaviour
 		{
 			return;
 		}
-		if (_psm == null)
+		if (!_occupant || !_psm || _psm.IsDead() || _psm.lifeEnergy >= _psm.GetMaxEnergy())
 		{
-			GameObject gameObject = GameObject.FindGameObjectWithTag("Player");
-			if (gameObject != null)
-			{
-				_psm = gameObject.GetComponent(typeof(PlayerStateMaster)) as PlayerStateMaster;
-			}
+			StopCharging();
+			return;
 		}
-		if (_psm == null)
+		if (Options.OnPause || Time.deltaTime <= 0f)
 		{
 			return;
 		}
-		float num = Time.deltaTime * 100f / totalChargeInSecs;
-		_eneryLeft -= num;
-		energyChargerProg.SetChargerLevel(_eneryLeft, eneryCharge);
-		_psm.lifeEnergy = (int)Mathf.Floor(_initialLifeEnergy + (_initialEnergyLeft - _eneryLeft));
-		_psm.lifeEnergy = (int)Mathf.Clamp(_psm.lifeEnergy, 0f, _psm.GetMaxEnergy());
-		energyTo(_psm.lifeEnergy);
-		if ((float)_psm.lifeEnergy == _psm.GetMaxEnergy())
+
+		// Only transfer whole points crossed this frame. The station keeps
+		// fractional progress, and hits and pickups still affect current health.
+		int remaining = Mathf.CeilToInt(_eneryLeft);
+		int missing = (int)_psm.GetMaxEnergy() - _psm.lifeEnergy;
+		float step = totalChargeInSecs > 0f ? Time.deltaTime * 100f / totalChargeInSecs : _eneryLeft;
+		int reserve = Mathf.Max(0, remaining - missing);
+		_eneryLeft = Mathf.Max(reserve, _eneryLeft - step);
+		int gained = remaining - Mathf.CeilToInt(_eneryLeft);
+		if (gained > 0)
 		{
-			_insideCharger = false;
-			chargerOn.SetActiveRecursively(state: false);
-			if (_eneryLeft <= 0f)
-			{
-				marker.SetActiveRecursively(state: false);
-			}
-			stopEnergyGain();
-			SoundManager.StopSound(_soundChannelIdx);
+			_psm.lifeEnergy += gained;
+			energyTo(_psm.lifeEnergy);
 		}
-		else if (_eneryLeft <= 0f)
+		energyChargerProg.SetChargerLevel(_eneryLeft, eneryCharge);
+		if (_eneryLeft <= 0f || _psm.lifeEnergy >= _psm.GetMaxEnergy())
 		{
-			_eneryLeft = 0f;
-			energyChargerProg.SetChargerLevel(_eneryLeft, eneryCharge);
-			_insideCharger = false;
-			chargerOn.SetActiveRecursively(state: false);
-			chargerOff.SetActiveRecursively(state: false);
-			marker.SetActiveRecursively(state: false);
-			SoundManager.StopSound(_soundChannelIdx);
-			stopEnergyGain();
+			StopCharging();
 		}
 	}
 
 	private void OnTriggerEnter(Collider c)
 	{
-		if (c.gameObject.tag != "Player" || !(_eneryLeft > 0f))
+		if (_insideCharger || _eneryLeft <= 0f || !c.CompareTag("Player")
+			|| !c.TryGetComponent(out PlayerStateMaster player) || player.IsDead()
+			|| player.lifeEnergy >= player.GetMaxEnergy())
 		{
 			return;
 		}
-		if (_psm == null)
-		{
-			GameObject gameObject = GameObject.FindGameObjectWithTag("Player");
-			if (gameObject != null)
-			{
-				_psm = gameObject.GetComponent(typeof(PlayerStateMaster)) as PlayerStateMaster;
-			}
-		}
-		if (_psm != null && (float)_psm.lifeEnergy < _psm.GetMaxEnergy())
-		{
-			chargerOff.SetActiveRecursively(state: false);
-			chargerOn.SetActiveRecursively(state: true);
-			_insideCharger = true;
-			_initialEnergyLeft = _eneryLeft;
-			_initialLifeEnergy = _psm.lifeEnergy;
-			_soundChannelIdx = SoundManager.PlaySound(_psm.gameObject.transform.position, SndId.SND_ENERGY_CHARGER_LOOP);
-			startEnergyGain();
-		}
+		_psm = player;
+		_occupant = c;
+		_insideCharger = true;
+		chargerOff.SetActiveRecursively(state: false);
+		chargerOn.SetActiveRecursively(state: true);
+		_soundChannelIdx = SoundManager.PlaySound(player.transform.position, SndId.SND_ENERGY_CHARGER_LOOP);
+		startEnergyGain();
 	}
 
 	private void OnTriggerExit(Collider c)
 	{
-		_insideCharger = false;
-		chargerOn.SetActiveRecursively(state: false);
-		if (_eneryLeft > 0f)
+		if (_insideCharger && c == _occupant)
 		{
-			chargerOff.SetActiveRecursively(state: true);
+			StopCharging();
+		}
+	}
+
+	private void StopCharging()
+	{
+		_insideCharger = false;
+		_occupant = null;
+		_psm = null;
+		chargerOn.SetActiveRecursively(state: false);
+		chargerOff.SetActiveRecursively(state: _eneryLeft > 0f);
+		if (_eneryLeft <= 0f && marker != null)
+		{
+			marker.SetActiveRecursively(state: false);
 		}
 		stopEnergyGain();
 		SoundManager.StopSound(_soundChannelIdx);
+		_soundChannelIdx = -1;
 	}
 
 	private GuiHudManager getGuiHudManager()

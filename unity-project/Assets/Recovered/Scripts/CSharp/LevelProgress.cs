@@ -154,6 +154,22 @@ public class LevelProgress
 		return (GetItemsAccuracy() + GetEnemiesAccuracy()) / 2f;
 	}
 
+	// Count whole percentage points exactly. Rounding up can advertise an
+	// unearned medal, while flooring a float can drop a whole point at 23%.
+	public int GetAccuracyPercent(int items, int enemies)
+	{
+		var rooms = team == Team.REPUBLIC ? Levels.RoomsRep[levelIdx] : Levels.RoomsSep[levelIdx];
+		long itemTotal = 0, enemyTotal = 0;
+		foreach (var room in rooms)
+		{
+			itemTotal += room.totalNumberOfItems;
+			enemyTotal += room.totalNumberOfEnemies;
+		}
+		if (itemTotal == 0 || enemyTotal == 0) return 0;
+		long percent = 50 * (items * enemyTotal + enemies * itemTotal) / (itemTotal * enemyTotal);
+		return (int)Math.Min(100, percent);
+	}
+
 	public float GetMultiplier()
 	{
 		switch (GetAchievementType())
@@ -208,8 +224,6 @@ public class LevelProgress
 		{
 			PlayerSession.SetUnlockFlag(0);
 			levelScore = levelTotalScore;
-			itemsCollected = ScoreManager.GetTotalItemsCount();
-			enemiesKilled = ScoreManager.GetTotalEnemiesKilledCount();
 			Debug.Log("[Lvl Progress] New highscore!");
 		}
 		else
@@ -255,6 +269,15 @@ public class LevelProgress
 		for (int j = 0; j < 4; j++)
 		{
 			array2[j] = PlayerSession.IsCharacterAvailable(j);
+		}
+		// Keep the best winning pair apart from the points record. Update it
+		// after the rank snapshot so a replay that earns gold can promote us.
+		int items = ScoreManager.GetTotalItemsCount();
+		int enemies = ScoreManager.GetTotalEnemiesKilledCount();
+		if (!won || GetAccuracy(items, enemies) > GetAccuracy())
+		{
+			itemsCollected = items;
+			enemiesKilled = enemies;
 		}
 		won = true;
 		bool[] array3 = new bool[15];

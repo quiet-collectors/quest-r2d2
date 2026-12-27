@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "tools/recovery/offline"))
 from portable_sources import adapt
 from port_pause19 import port_pause19
 from port_windows19 import port_windows19
+from port_windows22 import port_windows22
 
 
 def guid(family, class_name):
@@ -525,7 +526,7 @@ def normalize_source(name, source):
     # asynchronous download phase in a standalone Windows player.
     source = re.sub(r"Application\.GetStreamProgressForLevel\(([\w.]+)\)",
                     r"(Application.CanStreamedLevelBeLoaded(\1) ? 1f : 0f)", source)
-    return port_windows19(name, port_pause19(name, source))
+    return port_windows22(name, port_windows19(name, port_pause19(name, source)))
 
 
 def write_shader(out, shader_name, text):

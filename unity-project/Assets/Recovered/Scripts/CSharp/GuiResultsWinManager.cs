@@ -330,15 +330,12 @@ public class GuiResultsWinManager : MonoBehaviour
 		CrystalScore.score.text = ScoreManager.GetTotalItemsFinalScore().ToString();
 		TimeScore.count.text = ScoreManager.GetTimer();
 		TimeScore.score.text = ScoreManager.GetTimeScore().ToString();
-		float accuracy = PlayerSession.characterPrg[PlayerSession.selectedCharacter].levelProgress[PlayerSession.currentPlayingLevel].GetAccuracy(ScoreManager.GetTotalItemsCount(), ScoreManager.GetTotalEnemiesKilledCount());
-		AchievementType achievementType = PlayerSession.characterPrg[PlayerSession.selectedCharacter].levelProgress[PlayerSession.currentPlayingLevel].GetAchievementType(accuracy);
-		int num = Convert.ToInt32(accuracy * 100f);
-		if (num > 100)
-		{
-			num = 100;
-		}
-		AccuracyLabel.text = $"{num} %";
-		MultiplierLabel.text = "x" + PlayerSession.characterPrg[PlayerSession.selectedCharacter].levelProgress[PlayerSession.currentPlayingLevel].GetMultiplier(achievementType);
+		var level = PlayerSession.characterPrg[PlayerSession.selectedCharacter].levelProgress[PlayerSession.currentPlayingLevel];
+		int items = ScoreManager.GetTotalItemsCount();
+		int enemies = ScoreManager.GetTotalEnemiesKilledCount();
+		AchievementType achievementType = level.GetAchievementType(level.GetAccuracy(items, enemies));
+		AccuracyLabel.text = $"{level.GetAccuracyPercent(items, enemies)} %";
+		MultiplierLabel.text = "x" + level.GetMultiplier(achievementType);
 		switch (achievementType)
 		{
 		default:
