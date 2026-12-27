@@ -2,6 +2,10 @@
 
 The original Flashpoint game passed the Stage 1 acceptance run. The standalone port targets the Unity 6000.3.30f1 Windows x64 editor and the built-in render pipeline on Direct3D 11. Use the Flashpoint game for side-by-side comparison at character selection, the lobby table, mission briefing, first mission, victory screen and return to the lobby.
 
+## Windows ver. 0.19
+
+[Windows checks](WINDOWS_019.md) cover the campaign session lock, droid health and kill credit, pause input, REHEAL and the offline map. Regenerate with `port_scripts.py`, which uses `port_windows19.py` and `port_pause19.py`. The [save guide (Russian PDF)](../output/pdf/Quest-R2D2-Saves-RU.pdf) covers local backup and transfer.
+
 ## Windows ver. 0.18
 
 The [time bonus checks](TIME_BONUS.md) compare the original, previous and current game assemblies and exercise the win screen across a restart. The sole Unity project change is the zero floor in `ScoreManager.GetTimeScore`. The [portable ZIP](../releases/windows/README.md) and [downloaded installer](../evidence/2026-12-27/windows-018/downloaded-setup.json) contain the same 218 files.
@@ -48,7 +52,7 @@ The command uses a new directory under `work` for each output and retains its ba
 
 The earlier ver. 0.11 source ZIP underwent a fresh Unity 6000.3.30f1 build after importing all 16,505 assets. The 27 packed scenes and executable matched ver. 0.11 byte-for-byte. The ver. 0.14 source ZIP has 33,773 CRC- and SHA-verified files, and all 44 files changed since that earlier archive match the actual ver. 0.14 build inputs. [ver. 0.11 clean build](../evidence/2026-12-11/clean-source-zip/verified.json) · [ver. 0.14 source parity](../evidence/2026-12-11/player14/source-build-parity.json)
 
-The [ver. 0.18 source ZIP](../evidence/2026-12-27/windows-018/source-archive.json) has 33,773 CRC- and SHA-verified members. The scoring script matches the [imported build project](../evidence/2026-12-27/windows-018/source-build-parity.json).
+The [ver. 0.19 source ZIP](../evidence/2026-12-27/windows-019/source-archive.json) has 33,773 CRC- and SHA-verified members. The nine changed scripts match the [imported build project](../evidence/2026-12-27/windows-019/source-build-parity.json).
 
 Extract the archive into a writable directory. Its project root is the `QuestForR2D2` folder containing `Assets`, `Packages` and `ProjectSettings`. From the Git checkout, the same wrapper accepts an extracted project:
 

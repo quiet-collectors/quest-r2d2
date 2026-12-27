@@ -27,16 +27,13 @@
             if (!linked.Contains(prop)) prop.HitObject(prop.initialLifeEnery);
             rows.Add(new Breakage { source = prop, type = linked.Contains(prop) ? "linked" : "direct" });
         }
-        bool objectiveAudio = UnityEngine.Object.FindFirstObjectByType<ObjDestroy>() != null;
         foreach (var hub in UnityEngine.Object.FindObjectsByType<ObjDestroyMultiple>(FindObjectsSortMode.None))
         {
-            objectiveAudio = true;
             hub.HitObject(hub.initialLifeEnery);
             // The actual parts list excludes static trim such as obj_4_feet.
             foreach (var part in hub.parts)
                 rows.Add(new Breakage { source = part.GetComponent<ObjDestroyBreakablePart>(), type = "part" });
         }
-        float deadline = Time.realtimeSinceStartup + 1.1f;
         // Linked antennas are broken from ObjDestroy.NotifyPanelDestroy on the next Update.
         yield return null;
         foreach (var row in rows)
@@ -99,9 +96,6 @@
             Debug.Log("[Breakage] " + JsonUtility.ToJson(row));
         }
         Debug.Log("[BreakageRoom] " + room + " " + mission + " " + layer + " " + rows.Count);
-        // Objective music callbacks use wall time and must finish before unloading this room.
-        if (objectiveAudio)
-            while (Time.realtimeSinceStartup < deadline) yield return null;
     }
 
     private IEnumerator BreakablesProbe()
@@ -137,6 +131,9 @@
             {
                 // Jump directly between room entries, keeping the actual room and side activation.
                 int previous = visits;
+                // Match SwitchToNextRoom before our direct jump. An elapsed-time
+                // guess can leave a callback pointing at a destroyed objective.
+                SoundManager.FadeOutAll(1f, null);
                 OnRoomUnloaded?.Invoke();
                 uninitCurrentRoom();
                 _currentLevel = level;

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "Existing x86 desktop CLR RoundTrip.exe test using original game serialization and current CampaignProfileStore.cs. Synthetic profiles. No Unity player, operating system identity switch, network disconnection or physical USB drive tested.",
+  "phase_count": 4,
+  "profiles": [
+    4,
+    60
+  ],
+  "method": "Passed a Saves folder beside a temporary test executable. Seeded and advanced campaign and reloaded in separate processes. Copied campaign.xml and campaign.xml.bak to another writable directory with its own copy of the test executable, reloaded in a fourth process. Only XML files moved.",
+  "mission_scores": [
+    12349,
+    5310
+  ],
+  "store_sha256": "7552903e561fba34833b905a7da20bb49c51f094d5c7c274a5f64851461076ea",
+  "primary_sha256": "f9a21c399db26ee4fa7c92142e1deb5ef12f5c94bff624e279b5067077a926c5",
+  "backup_sha256": "48d0e03462d40a91fcc49a08cfa1a16e6fa5d853895204480e3ba636dffa3ffd",
+  "same_primary_after_reload": true,
+  "existing_game_uses_this_location": false
+}

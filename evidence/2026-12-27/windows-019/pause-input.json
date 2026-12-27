@@ -1,0 +1,25 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "d4f4b0f993d843bed8ee9c6c191236bfa41d9eb52bf3c502db7e093cf7b1001e",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "94dfd327dc11ec92e34309846d66522b57f9c0f5f3f0e80322d3b2c008be1b83",
+  "profile_product": "QuestTest9a68146007",
+  "executions": [
+    {
+      "exit": 0,
+      "observations": [
+        "[PauseInput] quiet-pause peak=0 dash=False delta=(0.00, 0.00, 0.00)",
+        "[PauseInput] paused-right-right-x peak=0 dash=False delta=(0.00, 0.00, 0.00)",
+        "[PauseInput] live-right-right-x peak=2 dash=True delta=(3.80, 0.00, 0.00)",
+        "[PauseInput] invalid-code retry=True",
+        "[PauseInput] REHEAL #1 hp=100 message=CHEAT CODE ENABLED ! resumed=True",
+        "[PauseInput] REHEAL #2 hp=100 message=CHEAT CODE ENABLED ! resumed=True",
+        "[PauseInput] REHEAL #3 hp=100 message=CHEAT CODE ENABLED ! resumed=True",
+        "[PauseInput] REHEAL #4 hp=87 message=REHEAL LIMIT REACHED resumed=True",
+        "[PauseInput] PASS"
+      ],
+      "exception_count": 0,
+      "log_sha256": "3a838399b3162dd2ed6f45170f69104be43eedf79630fcedf0832796baa36168"
+    }
+  ]
+}

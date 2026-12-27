@@ -1,5 +1,11 @@
 # Status — 2026-12-27
 
+## Windows ver. 0.19
+
+[Release ver. 0.19](https://github.com/quiet-collectors/quest-r2d2/releases/tag/ver.0.19) addresses items 1–6 and 8 in the [follow-up audit](#follow-up-audit-of-the-released-windows-game). See [results and reproduction commands](WINDOWS_019.md). Two simultaneous launches can no longer load the same campaign in this version. Strong droids keep their configured health, ally losses give no enemy credit, and a pause discards pending combo input. P resumes play after code entry closes. REHEAL reports its limit. The map counts missions won by the selected hero. The rank in item 7 and the separate ×3 label are untouched.
+
+The [Russian save guide](../output/pdf/Quest-R2D2-Saves-RU.pdf) explains the local files, test limits and transfer procedure. The Windows profile path and XML schema have not changed. [Install checks](../evidence/2026-12-27/windows-019/downloaded-setup.json) cover both a repeat install and a different existing copy. [GitHub asset hashes](../evidence/2026-12-27/windows-019/downloads.json) cover Windows and the unchanged Flashpoint setup.
+
 ## Windows ver. 0.18
 
 [Release ver. 0.18](https://github.com/quiet-collectors/quest-r2d2/releases/tag/ver.0.18) keeps the time bonus at zero after 20 minutes. This Windows-only change preserves existing best scores. The [comparison](TIME_BONUS.md) covers 3,611 elapsed times and two automated wins with simulated elapsed time. The previous build saved 847 points. Both the new build and an installed copy saved and reloaded 855.

@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "source": "tools/recovery/offline/test_dispatch.py and CheckDispatch.cs",
+  "scope": "Windows x86 desktop CLR. The test supplies a folder via a Unity Application stub. Processes get only OS and temporary directory variables. The test did not change the signed-in Windows account, disconnect networking, or run a Unity player.",
+  "environment_keys": [
+    "SystemRoot",
+    "TEMP",
+    "TMP",
+    "WINDIR"
+  ],
+  "phases": [
+    "save fresh in A",
+    "reload in A",
+    "copy only campaign.xml to B and reload in B"
+  ],
+  "process_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "legacy_PlayerPrefs_stub": "Both methods would throw if called.",
+  "backend_IsLoggedIn_asserted": true,
+  "loader_uses_microsoft_provider": false,
+  "sources_compared": [
+    {
+      "file": "BackEnd.cs",
+      "project_sha256": "7fd71a6f7ff6bc6b5dc3adf9f63a55d6db9b7f6b9f6d0c564a6978543926cb87",
+      "reference_matches_normalized_source": true
+    },
+    {
+      "file": "LegoBackEnd.cs",
+      "project_sha256": "2f4a8f0da6806f22f924eae723d824acd49491e1aaaaa88a55c1288ab54c5eac",
+      "reference_matches_normalized_source": true
+    },
+    {
+      "file": "Grid.cs",
+      "project_sha256": "844144656dfd28e53b0ccf3a9a5f6dafd5988b381a19bf42d00f75281a82ff93",
+      "reference_matches_normalized_source": true
+    },
+    {
+      "file": "PlayerSession.cs",
+      "project_sha256": "1526af8271dbcf2d0a4afb332ca66d8454b8bb7ad23d00ff5fffa34c5e918360",
+      "reference_matches_normalized_source": true
+    }
+  ],
+  "slot_score": 12349,
+  "profile_sha256": "d9e3554bd21af666cabb17ae1e5bc8b72db58f8cfb817fcc95838f66e0a5e44b",
+  "copied_xml_identical": true
+}

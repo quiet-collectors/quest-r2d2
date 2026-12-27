@@ -1,0 +1,19 @@
+{
+  "source_commit": "969f04a9200f68f6f873692d1ba515d286d0ba8a",
+  "source_archive_sha256": "c3be1ded8db519fce4849081ab5473bac512b3950980451547659fb5bf7d9a53",
+  "comparison": "Verified all nine modified project files against the imported player build and regenerated scripts.",
+  "matching_import_sha256": {
+    "Assets/Recovered/Scripts/CSharp/BattleDroid.cs": "db096eed2ea2b1c95cf1be0758849feae3240c49df6e68060c2709f76e2356e3",
+    "Assets/Recovered/Scripts/CSharp/CheatMaster.cs": "a5a8bb7cd383ba477d619b9c306898385f341d6af58a932b775e1e91d2df74f4",
+    "Assets/Recovered/Scripts/CSharp/DroidDeath.cs": "d70c31012dbfd9f94c6c2994747f5b6f977f653d5bad81160b26b56c1a8294f3",
+    "Assets/Recovered/Scripts/CSharp/GuiLevelGridManager.cs": "ed63d8f32eed1a10d957452a41656edd59477f17bf1d8e9f3c4b8c85e315e212",
+    "Assets/Recovered/Scripts/CSharp/GuiPauseManager.cs": "d07e7a7334c8eded4e06b4276c9e1cdb0aff922e77f2f701e0e207cc5c1305bf",
+    "Assets/Recovered/Scripts/CSharp/KeyCombo.cs": "86f3890f780e3634edce202797066f7cc48fa273d0986b95d3383249d275e645",
+    "Assets/Recovered/Scripts/CSharp/PlayerStateMaster.cs": "684336aca1f2ed113afb69ea0c5a2a07944d9b575763d378bddec6a38edf6534",
+    "Assets/Recovered/Scripts/CSharp/SceneMasterFG.cs": "9960ace0e4c5779aad4c314dad03d371c04c5c094b8993a19bc8be31e37cf159",
+    "Assets/Recovered/Scripts/CSharp/Strings.cs": "455c8bf40d403062e52430c8fd7cfe3157b98a7a4312ec898f9403a01b0d85fe"
+  },
+  "regenerated_files_matching": 932,
+  "unchanged_rank_source_sha256": "a8456ae68e543ac1ccb271a8b656c02df6178f9fa2f1392753a90206888cf0cc",
+  "different": []
+}

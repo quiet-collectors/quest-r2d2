@@ -1,0 +1,80 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "d4f4b0f993d843bed8ee9c6c191236bfa41d9eb52bf3c502db7e093cf7b1001e",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "7d9df37640d1bea20cdcddc219052da8342c7b8f5eedc7a950ab674ff171117f",
+  "profile_product": "QuestTest545be85364",
+  "executions": [
+    {
+      "mode": "duplicate-same",
+      "installation": "player",
+      "exit": 19,
+      "acquired": false,
+      "blocked": true,
+      "initialized": false,
+      "observations": [],
+      "exception_count": 0,
+      "log_sha256": "85e9c32e282ff23aff9f67ea7e8ed08094ed0756737cbd5f3eeb9b75e7a407df"
+    },
+    {
+      "mode": "duplicate-other",
+      "installation": "other",
+      "exit": 19,
+      "acquired": false,
+      "blocked": true,
+      "initialized": false,
+      "observations": [],
+      "exception_count": 0,
+      "log_sha256": "8bd58c63dc5ccd991ebbb6471a1620aa855080549a970fc34657b80c1499cdb1"
+    },
+    {
+      "mode": "owner",
+      "installation": "player",
+      "exit": 0,
+      "acquired": true,
+      "blocked": false,
+      "initialized": true,
+      "observations": [
+        "[SessionProbe] start owner",
+        "[SessionProbe] won=True score=1944",
+        "[SessionProbe] normal exit"
+      ],
+      "exception_count": 0,
+      "log_sha256": "e8ab6e3ff9476071daf3af78cae39ffa3c0c5e4668cda8409c6495308e794e11"
+    },
+    {
+      "mode": "after-exit",
+      "installation": "player",
+      "exit": 1,
+      "acquired": true,
+      "blocked": false,
+      "initialized": true,
+      "observations": [
+        "[SessionProbe] start after-exit",
+        "[SessionProbe] won=True score=1944"
+      ],
+      "exception_count": 0,
+      "log_sha256": "81e084a8803c908f92c1811c38b99bac8d5e62e04c75198f6c8507d79f998037"
+    },
+    {
+      "mode": "after-kill",
+      "installation": "player",
+      "exit": 0,
+      "acquired": true,
+      "blocked": false,
+      "initialized": true,
+      "observations": [
+        "[SessionProbe] start after-kill",
+        "[SessionProbe] won=True score=1944",
+        "[SessionProbe] normal exit"
+      ],
+      "exception_count": 0,
+      "log_sha256": "875998c5fb0cb7d46d0593087205950a8f4e252fd7cc4da9a239bea62ee5dde3"
+    }
+  ],
+  "other_game_assembly_sha256": "d4f4b0f993d843bed8ee9c6c191236bfa41d9eb52bf3c502db7e093cf7b1001e",
+  "profile_sha256": "a465c6d28d91fb39828d6656cdbc85ec9860e559361978164825d85092d84458",
+  "expected_score": 1944,
+  "unchanged_campaign": true,
+  "passed": true
+}

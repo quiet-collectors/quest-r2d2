@@ -1,0 +1,16 @@
+{
+  "driver": "BreakablesProbe.cs.txt before the ver. 0.19 diagnostic adjustment",
+  "result": "FAIL during a forced scene change before the full sweep completed",
+  "original_log_sha256": "9048211a97acacf1e44b2d0d4088907ba8b2b5061160440545719a81e7e4416b",
+  "last_completed_room": "[BreakageRoom] room_16_pl 10 0 13",
+  "effects_recorded": 403,
+  "survivors_recorded": 0,
+  "exception": [
+    "NullReferenceException: Object reference not set to an instance of an object.",
+    "  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x00018] in <2aeb862caf4344a4b0a00bbffc86d9b3>:0 ",
+    "  at UnityEngine.Component.get_transform () [0x00006] in <2aeb862caf4344a4b0a00bbffc86d9b3>:0 ",
+    "  at ObjDestroy.OnAllSoundsStopped () [0x00000] in <8a2f6101aaac48f6894769827f036b79>:0 ",
+    "  at SoundManager.Update () [0x000ff] in <8a2f6101aaac48f6894769827f036b79>:0 "
+  ],
+  "follow_up": "See breakables-retry.json for the unmodified driver, breakables.json for the driver with SwitchToNextRoom audio cleanup."
+}
