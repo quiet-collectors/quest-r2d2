@@ -2,6 +2,10 @@
 
 The original Flashpoint game passed the Stage 1 acceptance run. The standalone port targets the Unity 6000.3.30f1 Windows x64 editor and the built-in render pipeline on Direct3D 11. Use the Flashpoint game for side-by-side comparison at character selection, the lobby table, mission briefing, first mission, victory screen and return to the lobby.
 
+## Windows ver. 0.22
+
+See [the audit fixes and checks](WINDOWS_022.md). Regenerate from the same recovered source tree. The Windows changes are applied after the ver. 0.19 transformations.
+
 ## Windows ver. 0.21
 
 [Rank verification](APPRENTICE.md) covers the promotion after winning mission 1, the priority of higher ranks and loading existing profiles. Only the second mission 5 condition in `CharacterProgress` changed. Reproduce the fix with `port_scripts.py` and keep the original Web Player files intact.
@@ -60,7 +64,7 @@ The command uses a new directory under `work` for each output and retains its ba
 
 The earlier ver. 0.11 source ZIP underwent a fresh Unity 6000.3.30f1 build after importing all 16,505 assets. The 27 packed scenes and executable matched ver. 0.11 byte-for-byte. The ver. 0.14 source ZIP has 33,773 CRC- and SHA-verified files, and all 44 files changed since that earlier archive match the actual ver. 0.14 build inputs. [ver. 0.11 clean build](../evidence/2026-12-11/clean-source-zip/verified.json) · [ver. 0.14 source parity](../evidence/2026-12-11/player14/source-build-parity.json)
 
-The [ver. 0.21 source ZIP](../evidence/2026-12-27/windows-021/source-archive.json) has 33,773 CRC- and SHA-verified members. The changed script matches the [imported build project](../evidence/2026-12-27/windows-021/source-build-parity.json).
+The [ver. 0.22 source ZIP](../evidence/2026-12-28/windows-022/source-archive.json) has 33,773 verified members. The ten updated scripts match the [imported build project](../evidence/2026-12-28/windows-022/parity.json).
 
 Extract the archive into a writable directory. Its project root is the `QuestForR2D2` folder containing `Assets`, `Packages` and `ProjectSettings`. From the Git checkout, the same wrapper accepts an extracted project:
 

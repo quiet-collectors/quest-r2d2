@@ -1,0 +1,51 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "a45c3505ab1d92c3d895ab61febf1efb9b6e5caa1cf0f33b15065318d3878159",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "5694e14c89a49ac8b634be0226a248de1565c46fa0371b60e5751fd9d06189e9",
+  "profile_product": "QuestTestdac098e6d9",
+  "executions": [
+    {
+      "mode": "null",
+      "observations": [
+        "[Check] hero=0 wins=14 icon=False tooltip=HOW CLOSE YOU ARE TO DOWNLOAD R2-D2'S DATA WITH THIS CHARACTER",
+        "[Check] hero=1 wins=14 icon=False tooltip=HOW CLOSE YOU ARE TO DOWNLOAD R2-D2'S DATA WITH THIS CHARACTER",
+        "[Check] hero=2 wins=14 icon=False tooltip=HOW CLOSE YOU ARE TO DOWNLOAD R2-D2'S DATA WITH THIS CHARACTER",
+        "[Check] hero=3 wins=14 icon=False tooltip=HOW CLOSE YOU ARE TO DOWNLOAD R2-D2'S DATA WITH THIS CHARACTER",
+        "[Check] hero=0 wins=15 icon=True tooltip=OBI-WAN KENOBI MISSIONS 15/15 GOLD 0/15 SCORE 1200",
+        "[Check] hero=1 wins=15 icon=True tooltip=ANAKIN SKYWALKER MISSIONS 15/15 GOLD 0/15 SCORE 1201",
+        "[Check] hero=2 wins=15 icon=True tooltip=ASAJJ VENTRESS MISSIONS 15/15 GOLD 0/15 SCORE 1202",
+        "[Check] hero=3 wins=15 icon=True tooltip=DOOKU THE COUNT MISSIONS 15/15 GOLD 0/15 SCORE 1203",
+        "[Check] hero=0 wins=14 icon=False tooltip=HOW CLOSE YOU ARE TO DOWNLOAD R2-D2'S DATA WITH THIS CHARACTER",
+        "[Check] hero=1 wins=14 icon=False tooltip=HOW CLOSE YOU ARE TO DOWNLOAD R2-D2'S DATA WITH THIS CHARACTER",
+        "[Check] hero=2 wins=14 icon=False tooltip=HOW CLOSE YOU ARE TO DOWNLOAD R2-D2'S DATA WITH THIS CHARACTER",
+        "[Check] hero=3 wins=14 icon=False tooltip=HOW CLOSE YOU ARE TO DOWNLOAD R2-D2'S DATA WITH THIS CHARACTER",
+        "[Check] renderer=Null level=1 status=0 enabled=True",
+        "[Check] selected=1 voices=1 cameraNull=True",
+        "[Check] card=MISSION 1 enabled=True",
+        "[Check] done"
+      ]
+    },
+    {
+      "mode": "render",
+      "observations": [
+        "[Check] hero=0 wins=14 icon=False tooltip=HOW CLOSE YOU ARE TO DOWNLOAD R2-D2'S DATA WITH THIS CHARACTER",
+        "[Check] hero=1 wins=14 icon=False tooltip=HOW CLOSE YOU ARE TO DOWNLOAD R2-D2'S DATA WITH THIS CHARACTER",
+        "[Check] hero=2 wins=14 icon=False tooltip=HOW CLOSE YOU ARE TO DOWNLOAD R2-D2'S DATA WITH THIS CHARACTER",
+        "[Check] hero=3 wins=14 icon=False tooltip=HOW CLOSE YOU ARE TO DOWNLOAD R2-D2'S DATA WITH THIS CHARACTER",
+        "[Check] hero=0 wins=15 icon=True tooltip=OBI-WAN KENOBI MISSIONS 15/15 GOLD 0/15 SCORE 1200",
+        "[Check] hero=1 wins=15 icon=True tooltip=ANAKIN SKYWALKER MISSIONS 15/15 GOLD 0/15 SCORE 1201",
+        "[Check] hero=2 wins=15 icon=True tooltip=ASAJJ VENTRESS MISSIONS 15/15 GOLD 0/15 SCORE 1202",
+        "[Check] hero=3 wins=15 icon=True tooltip=DOOKU THE COUNT MISSIONS 15/15 GOLD 0/15 SCORE 1203",
+        "[Check] hero=0 wins=14 icon=False tooltip=HOW CLOSE YOU ARE TO DOWNLOAD R2-D2'S DATA WITH THIS CHARACTER",
+        "[Check] hero=1 wins=14 icon=False tooltip=HOW CLOSE YOU ARE TO DOWNLOAD R2-D2'S DATA WITH THIS CHARACTER",
+        "[Check] hero=2 wins=14 icon=False tooltip=HOW CLOSE YOU ARE TO DOWNLOAD R2-D2'S DATA WITH THIS CHARACTER",
+        "[Check] hero=3 wins=14 icon=False tooltip=HOW CLOSE YOU ARE TO DOWNLOAD R2-D2'S DATA WITH THIS CHARACTER",
+        "[Check] renderer=Direct3D11 level=1 status=0 enabled=True",
+        "[Check] selected=1 voices=1 cameraNull=True",
+        "[Check] card=MISSION 1 enabled=True",
+        "[Check] done"
+      ]
+    }
+  ]
+}

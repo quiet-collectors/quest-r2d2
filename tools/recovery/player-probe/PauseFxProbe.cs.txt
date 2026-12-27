@@ -1,0 +1,136 @@
+    // Mission 1, injected only into an isolated Windows diagnostic copy.
+    private IEnumerator PauseFxProbe()
+    {
+        Application.logMessageReceived += (message, trace, type) =>
+        {
+            if (type == LogType.Exception) Application.Quit(3);
+        };
+        void Require(bool value, string detail)
+        {
+            if (!value) throw new Exception("[PauseFX] " + detail);
+        }
+        string expected = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        Require(Application.productName == expected &&
+                new System.IO.DirectoryInfo(Application.persistentDataPath).Name == expected, "Test identity");
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        bool loaded = false;
+        GameObject.Find("BackEnd").GetComponent<BackEnd>().Load((state, msg) => loaded = state == CommResult.DONE_OK);
+        while (!loaded) yield return null;
+        yield return new WaitForSecondsRealtime(4f);
+        PlayerSession.selectedCharacter = 1;
+        ShowLoadLevelPreloader(0);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "room_8_sp" || !_player) yield return null;
+        yield return null;
+        void Click(GuiObject button) => button.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        if (GuiTutorial.instance && GuiTutorial.instance.visible) Click(GuiTutorial.instance.continueButton);
+        var ps = _player.GetComponent<PlayerStateMaster>();
+        while (ps.inputLocked) yield return null;
+        yield return new WaitForSecondsRealtime(1f);
+
+        // Fill every gameplay channel, then exercise the genuine pause menu controls.
+        var menu = GuiPauseManager.instance;
+        const int count = SoundManager.CHANNELS;
+        var held = new int[count];
+        for (int i = 0; i < count; i++) SoundManager.StopSound(i);
+        for (int i = 0; i < count; i++)
+        {
+            var snd = i % 2 == 0 ? SndId.SND_PLASMA_ELEVATOR_LOOP : SndId.SND_ENERGY_CHARGER_LOOP;
+            Require(SoundManager.PlaySound(Vector3.up, snd) == i, "Fill slot " + i);
+        }
+        void Inspect(string phase, bool paused, float master, float fx)
+        {
+            Require(Mathf.Approximately(SoundManager.MasterVolume, master) &&
+                    Mathf.Approximately(SoundManager.FxVolume, fx), phase + " sliders");
+            for (int i = 0; i < count; i++)
+            {
+                var src = SoundManager.GetChannelById(i);
+                string name = i % 2 == 0 ? "PlasmaElevatorLoop" : "EnergyChargeLoopV2";
+                float gain = i % 2 == 0 ? .6f : .7f;
+                Require(src.clip.name == name && src.loop && src.isPlaying != paused, phase + " channel " + i);
+                Require(Mathf.Approximately(src.volume, master * fx * gain), phase + " gain " + i);
+                if (phase == "held") held[i] = src.timeSamples;
+                else if (paused) Require(src.timeSamples == held[i], phase + " frozen position " + i);
+            }
+            Debug.Log(FormattableString.Invariant($"[PauseFX] {phase} channels={count} master={master} fx={fx} paused={paused} elevator={SoundManager.GetChannelById(0).volume} charger={SoundManager.GetChannelById(1).volume}"));
+        }
+        yield return new WaitForSecondsRealtime(.35f);
+        Inspect("live", false, 1, 1);
+        Options.OnPause = true;
+        yield return new WaitForSecondsRealtime(.15f);
+        Inspect("held", true, 1, 1);
+        Click(menu.optionsButton);
+        Require(menu.optionsPanel.visible, "Options failed to open");
+        var click = SoundManager.GetChannelById(count);
+        Require(click.clip && click.clip.name == "GUI_Mouse Click" && click.isPlaying, "Missing menu click");
+        yield return null;
+        yield return null;
+        Inspect("options", true, 1, 1);
+        IEnumerator Sliders(string phase, float master, float fx)
+        {
+            menu.masterSlider.currentValue = master;
+            menu.fxSlider.currentValue = fx;
+            yield return null;
+            yield return null;
+            Inspect(phase, true, master, fx);
+            Require(Mathf.Approximately(click.volume, .7f * master * fx), phase + " menu click gain");
+        }
+        yield return Sliders("muteMaster", 0, 1);
+        yield return Sliders("muteFx", 1, 0);
+        yield return Sliders("half", .5f, .5f);
+        yield return Sliders("restore", 1, 1);
+        Click(menu.optionsBackButton);
+        Click(menu.resumeButton);
+        yield return new WaitForSecondsRealtime(.22f);
+        Inspect("resume", false, 1, 1);
+        for (int i = 0; i < count; i++)
+        {
+            Require(SoundManager.GetChannelById(i).timeSamples != held[i], "Channel did not advance " + i);
+        }
+        // Slider changes must scale the current fade, even at zero gain.
+        SoundManager.FadeOutSound(0, 2f, null);
+        yield return new WaitForSecondsRealtime(.4f);
+        Options.OnPause = true;
+        var elevator = SoundManager.GetChannelById(0);
+        float level = elevator.volume;
+        Require(level > 0 && level < .6f, "Fade not in progress");
+        SoundManager.MasterVolume = 0;
+        Require(elevator.volume == 0, "Master mute");
+        SoundManager.MasterVolume = .5f;
+        Require(Mathf.Approximately(elevator.volume, level * .5f), "Master restore");
+        SoundManager.MasterVolume = 1;
+        Require(Mathf.Approximately(elevator.volume, level), "Fade progress");
+        Debug.Log(FormattableString.Invariant($"[PauseFX] fade before={level} restored={elevator.volume}"));
+
+        // Old callbacks used to erase the first characters of the next code.
+        foreach (string code in new[] { "INVALID", "REHEAL" })
+        {
+            Click(menu.cheatsButton);
+            menu.cheatInputField.text = code;
+            Click(menu.cheatsInputButton);
+            string expectedText = code == "INVALID" ? Strings.Get(StringConsts.CHEATCODE_WRONG) : Strings.Get(StringConsts.CHEATCODE_ACTIVATED);
+            Require(menu.cheatsMessage.text == expectedText && !menu.cheatInputField.Editable, "Feedback " + code);
+            yield return new WaitForSecondsRealtime(.25f);
+            Click(menu.optionsButton);
+            yield return null;
+            Click(menu.optionsBackButton);
+            yield return null;
+            Click(menu.cheatsButton);
+            menu.cheatInputField.text = "BIG";
+            yield return new WaitForSecondsRealtime(1.65f);
+            Require(menu.cheatsPanel.visible && menu.cheatInputField.Editable && !menu.pAvailable &&
+                    menu.cheatInputField.text == "BIG", "Stale timer " + code);
+            Debug.Log($"[PauseFX] after-{code} text={menu.cheatInputField.text} visible={menu.cheatsPanel.visible} editable={menu.cheatInputField.Editable}");
+            Click(menu.optionsButton);
+            Click(menu.optionsBackButton);
+        }
+        SoundManager.AbandonRoomAudio();
+        Options.OnPause = false;
+        yield return null;
+        for (int i = 0; i < count; i++)
+            Require(!SoundManager.GetChannelById(i).isPlaying, "Resumed an abandoned loop " + i);
+        Debug.Log("[PauseFX] PASS");
+        Application.Quit();
+    }

@@ -1,0 +1,253 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "a45c3505ab1d92c3d895ab61febf1efb9b6e5caa1cf0f33b15065318d3878159",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "a67b7048924cc79998e80c1aaa41b82329640ad6ae891ecea6d8fce2a3dadec3",
+  "profile_product": "QuestTesta5a6fb8f3e",
+  "executions": [
+    {
+      "mode": "lossFirst",
+      "exit": 0,
+      "observations": [
+        "cold won=False best=0 medal=NONE items=0 enemies=0 prefix=GIFTED",
+        "attempt items=205 enemies=24 lives=-1",
+        "loss points=6150",
+        "after won=False best=6150 medal=NONE items=0 enemies=0 prefix=GIFTED",
+        "PASS lossFirst"
+      ],
+      "campaign_sha256": "c5a232116a6b3f60f4528319106863479049f8a5163d3e84d3178ff49fad1f94",
+      "mission": {
+        "id": "0",
+        "won": "0",
+        "scr": "6150",
+        "bt": "0",
+        "ic": "0",
+        "ek": "0"
+      }
+    },
+    {
+      "mode": "low",
+      "exit": 0,
+      "observations": [
+        "cold won=False best=6150 medal=NONE items=0 enemies=0 prefix=GIFTED",
+        "attempt items=91 enemies=24 lives=1",
+        "result points=2980 percent=69 % medal=BRONZE rank=True",
+        "after won=True best=6150 medal=BRONZE items=91 enemies=24 prefix=GIFTED",
+        "PASS low"
+      ],
+      "campaign_sha256": "22ff624447ad4d2e8a800eac9a7b80bfebc8b6ed7f629901d2f9e23c518ac33c",
+      "mission": {
+        "id": "0",
+        "won": "1",
+        "scr": "6150",
+        "bt": "0",
+        "ic": "91",
+        "ek": "24"
+      }
+    },
+    {
+      "mode": "edge",
+      "exit": 0,
+      "observations": [
+        "cold won=True best=6150 medal=BRONZE items=91 enemies=24 prefix=GIFTED",
+        "attempt items=92 enemies=24 lives=1",
+        "result points=3010 percent=70 % medal=SILVER rank=False",
+        "after won=True best=6150 medal=SILVER items=92 enemies=24 prefix=GIFTED",
+        "PASS edge"
+      ],
+      "campaign_sha256": "7cb4275a0ef64d7d75dd0476b47ee84cc6b2e5dd58d1020b5bb5eef960b38539",
+      "mission": {
+        "id": "0",
+        "won": "1",
+        "scr": "6150",
+        "bt": "0",
+        "ic": "92",
+        "ek": "24"
+      }
+    },
+    {
+      "mode": "notquite",
+      "exit": 0,
+      "observations": [
+        "cold won=True best=6150 medal=SILVER items=92 enemies=24 prefix=GIFTED",
+        "attempt items=206 enemies=24 lives=1",
+        "result points=6430 percent=94 % medal=SILVER rank=False",
+        "after won=True best=6430 medal=SILVER items=206 enemies=24 prefix=GIFTED",
+        "PASS notquite"
+      ],
+      "campaign_sha256": "cb4259859ecf5a7a80338f4d44f044c51424ebd25ccb89a1009d19fc56296ef2",
+      "mission": {
+        "id": "0",
+        "won": "1",
+        "scr": "6430",
+        "bt": "0",
+        "ic": "206",
+        "ek": "24"
+      }
+    },
+    {
+      "mode": "gold",
+      "exit": 0,
+      "observations": [
+        "cold won=True best=6430 medal=SILVER items=206 enemies=24 prefix=GIFTED",
+        "attempt items=207 enemies=24 lives=1",
+        "result points=6460 percent=95 % medal=GOLD rank=False",
+        "after won=True best=6460 medal=GOLD items=207 enemies=24 prefix=GIFTED",
+        "PASS gold"
+      ],
+      "campaign_sha256": "436f41f1cf04d7ca3a756c986e3067e8f4b761c145b927e5e5dc2a479dd1f4e0",
+      "mission": {
+        "id": "0",
+        "won": "1",
+        "scr": "6460",
+        "bt": "0",
+        "ic": "207",
+        "ek": "24"
+      }
+    },
+    {
+      "mode": "lossLow",
+      "exit": 0,
+      "observations": [
+        "cold won=True best=6460 medal=GOLD items=207 enemies=24 prefix=GIFTED",
+        "attempt items=205 enemies=18 lives=-1",
+        "loss points=6150",
+        "after won=True best=6460 medal=GOLD items=207 enemies=24 prefix=GIFTED",
+        "PASS lossLow"
+      ],
+      "campaign_sha256": "436f41f1cf04d7ca3a756c986e3067e8f4b761c145b927e5e5dc2a479dd1f4e0",
+      "mission": {
+        "id": "0",
+        "won": "1",
+        "scr": "6460",
+        "bt": "0",
+        "ic": "207",
+        "ek": "24"
+      }
+    },
+    {
+      "mode": "lossHigh",
+      "exit": 0,
+      "observations": [
+        "cold won=True best=6460 medal=GOLD items=207 enemies=24 prefix=GIFTED",
+        "attempt items=220 enemies=18 lives=-1",
+        "loss points=6600",
+        "after won=True best=6600 medal=GOLD items=207 enemies=24 prefix=GIFTED",
+        "PASS lossHigh"
+      ],
+      "campaign_sha256": "ae2632c16a3620b9313959fedde23ab97d1751ab133f378ebeb07830e7123b62",
+      "mission": {
+        "id": "0",
+        "won": "1",
+        "scr": "6600",
+        "bt": "0",
+        "ic": "207",
+        "ek": "24"
+      }
+    },
+    {
+      "mode": "faster",
+      "exit": 0,
+      "observations": [
+        "cold won=True best=6600 medal=GOLD items=207 enemies=24 prefix=GIFTED",
+        "attempt items=207 enemies=22 lives=3",
+        "result points=6960 percent=90 % medal=SILVER rank=False",
+        "after won=True best=6960 medal=GOLD items=207 enemies=24 prefix=GIFTED",
+        "PASS faster"
+      ],
+      "campaign_sha256": "b21780b45afcee28511381744f531872d48fd61c5f1ec18e2cf0024b5a881b4a",
+      "mission": {
+        "id": "0",
+        "won": "1",
+        "scr": "6960",
+        "bt": "0",
+        "ic": "207",
+        "ek": "24"
+      }
+    },
+    {
+      "mode": "repeat",
+      "exit": 0,
+      "observations": [
+        "cold won=True best=6960 medal=GOLD items=207 enemies=24 prefix=GIFTED",
+        "attempt items=207 enemies=24 lives=1",
+        "result points=6460 percent=95 % medal=GOLD rank=False",
+        "after won=True best=6960 medal=GOLD items=207 enemies=24 prefix=GIFTED",
+        "PASS repeat"
+      ],
+      "campaign_sha256": "b21780b45afcee28511381744f531872d48fd61c5f1ec18e2cf0024b5a881b4a",
+      "mission": {
+        "id": "0",
+        "won": "1",
+        "scr": "6960",
+        "bt": "0",
+        "ic": "207",
+        "ek": "24"
+      }
+    },
+    {
+      "mode": "promote6",
+      "exit": 0,
+      "observations": [
+        "cold won=True best=6960 medal=GOLD items=207 enemies=24 prefix=GIFTED",
+        "before won=True best=6960 medal=SILVER items=207 enemies=22 prefix=GIFTED",
+        "attempt items=207 enemies=24 lives=1",
+        "result points=6460 percent=95 % medal=GOLD rank=True",
+        "after won=True best=6960 medal=GOLD items=207 enemies=24 prefix=TALENTED",
+        "promotion visible=True prefix=TALENTED title=COMMANDER",
+        "PASS promote6"
+      ],
+      "campaign_sha256": "f6dcdfe23d45e390e36ec87f6dfc942c5fb2f066cc562baeed936dca5e1819f6",
+      "mission": {
+        "id": "0",
+        "won": "1",
+        "scr": "6960",
+        "bt": "0",
+        "ic": "207",
+        "ek": "24"
+      }
+    },
+    {
+      "mode": "promote13",
+      "exit": 0,
+      "observations": [
+        "cold won=True best=6960 medal=GOLD items=207 enemies=24 prefix=TALENTED",
+        "before won=True best=6960 medal=SILVER items=207 enemies=22 prefix=TALENTED",
+        "attempt items=207 enemies=24 lives=1",
+        "result points=6460 percent=95 % medal=GOLD rank=True",
+        "after won=True best=6960 medal=GOLD items=207 enemies=24 prefix=EXPERIENCED",
+        "promotion visible=True prefix=EXPERIENCED title=GRAND MASTER",
+        "PASS promote13"
+      ],
+      "campaign_sha256": "0146c2c142daffb6c74eb6c08f47f23f77910d16b6bb8f0fcf07ebe1bbc3c788",
+      "mission": {
+        "id": "0",
+        "won": "1",
+        "scr": "6960",
+        "bt": "0",
+        "ic": "207",
+        "ek": "24"
+      }
+    },
+    {
+      "mode": "reload",
+      "exit": 0,
+      "observations": [
+        "cold won=True best=6960 medal=GOLD items=207 enemies=24 prefix=EXPERIENCED",
+        "pairs=687244 justBelow70=72 exactly70=59 justBelow95=18 exactly95=14",
+        "PASS reload"
+      ],
+      "campaign_sha256": "0146c2c142daffb6c74eb6c08f47f23f77910d16b6bb8f0fcf07ebe1bbc3c788",
+      "mission": {
+        "id": "0",
+        "won": "1",
+        "scr": "6960",
+        "bt": "0",
+        "ic": "207",
+        "ek": "24"
+      }
+    }
+  ],
+  "scope": "Anakin mission 1 with controlled counts, time, lives and exit trigger. Game Over triggered directly. For promotions seed the other golds and a silver replay in memory before completing the objective.",
+  "passed": true
+}

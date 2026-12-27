@@ -1,0 +1,67 @@
+{
+  "profile_product": "QuestTestf8c97d52b6",
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "a45c3505ab1d92c3d895ab61febf1efb9b6e5caa1cf0f33b15065318d3878159",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "b9406bd22fdf1d2fd15f270a609a3d7714175cc5cdfddb8f18dad91f52dda3a6",
+  "executions": [
+    {
+      "mode": "normal",
+      "events": [
+        "[Intro] Direct3D11 960x600",
+        "[Intro] reached Lobby"
+      ],
+      "frames": 745,
+      "early_frames": 522,
+      "hidden_early_frames": 522,
+      "initial_size": [
+        0.0,
+        0.0
+      ],
+      "tween_seconds": [
+        4.7367,
+        5.4867
+      ],
+      "maximum_width": 833.0,
+      "final_size": [
+        730.0,
+        433.0
+      ],
+      "frames_sha256": "8d45f87d57fe0f63a7420b8f4bc7525a359036d842bb2ae2ec0f7b6a25528382",
+      "log_sha256": "0f46ad6b6de1941eefc0d739f3e34b7fce67613f25bbecd8c1e8460d87f18ad2",
+      "images": {
+        "before.png": "be344273ae503c3d3f5ed4fcbce1604e9c34384b27172754833dbac10f608452",
+        "during.png": "45d1584b27527ae109bee607c12e627aec8c96062fc1d197242142744a45c2ac",
+        "early.png": "1535d4b3206c737971b3f8b49581e0adac8843a0e4979438876eba73616906b7",
+        "end.png": "d89ad26220318dc26eec14409105fe39da0dc993f1d1a245ad00fd5e213472bb"
+      }
+    },
+    {
+      "mode": "skip",
+      "events": [
+        "[Intro] Direct3D11 960x600",
+        "[Intro] reached Lobby"
+      ],
+      "frames": 190,
+      "early_frames": 93,
+      "hidden_early_frames": 93,
+      "initial_size": [
+        0.0,
+        0.0
+      ],
+      "tween_seconds": null,
+      "maximum_width": 730.0,
+      "final_size": [
+        730.0,
+        433.0
+      ],
+      "frames_sha256": "1f9bebe6869103a9e2db0d37e2bf905e6b27ebc3c91e6f334b599a71ed9da66b",
+      "log_sha256": "9ec802ecb346821776174a7d3aa94ef4919cb8d4631ab053c83b1c1f02de3c6e",
+      "images": {
+        "early.png": "1535d4b3206c737971b3f8b49581e0adac8843a0e4979438876eba73616906b7",
+        "end.png": "225c3c7a3baf81df5250a0557e1c99f7a67542606b1da75a086023c825344c00"
+      }
+    }
+  ],
+  "retest": "Initial normal run reached Lobby but exceeded the 80s process timeout on a busy drive. Both paths rerun with a 210s process timeout, unchanged probe and measurements."
+}

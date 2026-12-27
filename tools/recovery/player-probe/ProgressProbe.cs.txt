@@ -1,0 +1,207 @@
+    // Evaluate every in-range pair of counts for each faction's fifteen authored
+    // missions. Use integer inequalities as an independent check on float cutoffs.
+    private static void CheckProgressBoundaries()
+    {
+        int tested = 0, nearSilver = 0, nearGold = 0, exactSilver = 0, exactGold = 0;
+        foreach (Team team in new[] { Team.REPUBLIC, Team.SEPARATIST })
+        {
+            var missions = team == Team.REPUBLIC ? Levels.RoomsRep : Levels.RoomsSep;
+            for (int index = 0; index < missions.Length; index++)
+            {
+                int crystals = 0, enemies = 0;
+                foreach (var room in missions[index])
+                {
+                    crystals += room.totalNumberOfItems;
+                    enemies += room.totalNumberOfEnemies;
+                }
+                if (crystals <= 0 || enemies <= 0) throw new Exception("Missing mission totals");
+                var progress = new LevelProgress(team, index) { won = true };
+                for (int i = 0; i <= crystals; i++)
+                {
+                    for (int k = 0; k <= enemies; k++)
+                    {
+                        long sum = (long)i * enemies + (long)k * crystals;
+                        long maximum = 2L * crystals * enemies;
+                        var expected = 100 * sum >= 95 * maximum ? AchievementType.GOLD :
+                            100 * sum >= 70 * maximum ? AchievementType.SILVER : AchievementType.BRONZE;
+                        if (100 * sum == 70 * maximum) exactSilver++;
+                        if (100 * sum == 95 * maximum) exactGold++;
+                        if (100 * sum < 70 * maximum && 10000 * sum >= 6999 * maximum) nearSilver++;
+                        if (100 * sum < 95 * maximum && 10000 * sum >= 9499 * maximum) nearGold++;
+                        int display = progress.GetAccuracyPercent(i, k);
+                        if (progress.GetAchievementType(progress.GetAccuracy(i, k)) != expected ||
+                            display * maximum > 100 * sum || (display + 1) * maximum <= 100 * sum)
+                            throw new Exception($"Invalid threshold {team} mission={index + 1} counts={i}/{k}");
+                        tested++;
+                    }
+                }
+                if (progress.GetAccuracyPercent(crystals + 100, enemies) != 100)
+                    throw new Exception("Over-target percentage was not capped");
+            }
+        }
+        Debug.Log($"[Progress] pairs={tested} justBelow70={nearSilver} exactly70={exactSilver} justBelow95={nearGold} exactly95={exactGold}");
+    }
+
+    // Test driver compiled only into the isolated executable's game assembly.
+    // SceneMasterFG, the objective, exit, win UI and BackEnd keep their normal methods.
+    private IEnumerator ProgressProbe()
+    {
+        Application.logMessageReceived += (m, st, t) => { if (t == LogType.Exception) Application.Quit(3); };
+        string mode = System.Environment.GetEnvironmentVariable("QUEST_TEST_MODE");
+        string expected = System.Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        string profile = System.IO.Path.Combine(LegoBackEnd.CampaignDirectory, "campaign.xml");
+        if (Application.productName != expected || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != expected)
+            throw new Exception("Test profile isolation failed");
+        Debug.Log("[CampaignTest] isolatedProduct=" + Application.productName + " mode=" + mode);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash)
+            yield return null;
+        Debug.Log("[CampaignTest] splash loaded, advance to lobby");
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        var backend = GameObject.Find("BackEnd").GetComponent<BackEnd>();
+        bool loaded = false;
+        backend.Load((state, message) => { loaded = state == CommResult.DONE_OK; Debug.Log("[CampaignTest] backendLoad=" + state); });
+        while (!loaded) yield return null;
+        // Let the lobby's own creation and menu tween callbacks finish.
+        yield return new WaitForSecondsRealtime(4f);
+        PlayerSession.selectedCharacter = 1;
+        var level = PlayerSession.characterPrg[1].levelProgress[0];
+
+        void Report(string text) => Debug.Log("[Progress] " + text);
+        var character = PlayerSession.characterPrg[1];
+        string Snapshot() => $"won={level.won} best={level.levelScore} medal={level.GetAchievementType()} items={level.itemsCollected} enemies={level.enemiesKilled} prefix={character.GetRankPrefix()}";
+        Report("cold " + Snapshot());
+        if (mode == "reload")
+        {
+            CheckProgressBoundaries();
+            Report("PASS " + mode);
+            Application.Quit();
+            yield break;
+        }
+        ShowLoadLevelPreloader(0);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "room_8_sp" || !_player) yield return null;
+        yield return null;
+        if (GuiTutorial.instance && GuiTutorial.instance.visible)
+        {
+            GuiTutorial.instance.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+            Debug.Log("[CampaignTest] dispatched authored Tutorial Continue button MouseUp");
+        }
+        float unlockStart = Time.realtimeSinceStartup;
+        while (_player.GetComponent<PlayerStateMaster>().inputLocked && Time.realtimeSinceStartup - unlockStart < 15f)
+            yield return null;
+        Debug.Log("[CampaignTest] gameplay inputLocked=" + _player.GetComponent<PlayerStateMaster>().inputLocked +
+            " timeScale=" + Time.timeScale);
+
+        yield return new WaitForSecondsRealtime(.4f);
+        // A fixed zero time bonus and explicit lives make the test scores deterministic.
+        typeof(ScoreManager).GetField("secondsPass", System.Reflection.BindingFlags.NonPublic |
+            System.Reflection.BindingFlags.Static).SetValue(null, 1201f);
+        bool loss = mode.StartsWith("loss");
+        bool promotion = mode.StartsWith("promote");
+        PlayerStateMaster.instance.lives = loss ? -1 : (mode == "faster" ? 3 : 1);
+        int items = 207;
+        int kills = 24;
+        switch (mode)
+        {
+            case "lossFirst": items = 205; break;
+            case "low": items = 91; break;
+            case "edge": items = 92; break;
+            case "notquite": items = 206; break;
+            case "gold": break;
+            case "lossLow": items = 205; kills = 18; break;
+            case "lossHigh": items = 220; kills = 18; break;
+            case "faster": kills = 22; break;
+            case "repeat": break;
+            case "promote6":
+            case "promote13":
+                // Replay mission 1 with five or twelve other golds already earned.
+                // A prior silver and higher points record must not hide a promotion.
+                int threshold = mode == "promote6" ? 6 : 13;
+                if (!level.won || level.levelScore != 6960) throw new Exception("Missing previous replay");
+                level.enemiesKilled = 22;
+                for (int i = 1; i < threshold; i++)
+                {
+                    var other = character.levelProgress[i];
+                    other.won = true;
+                    other.levelScore = 1950;
+                    other.itemsCollected = other.enemiesKilled = 0;
+                    foreach (var room in Levels.RoomsRep[i])
+                    {
+                        other.itemsCollected += room.totalNumberOfItems;
+                        other.enemiesKilled += room.totalNumberOfEnemies;
+                    }
+                }
+                string before = threshold == 6 ? "GIFTED" : "TALENTED";
+                if (character.GetRankPrefix() != before || level.GetAchievementType() != AchievementType.SILVER)
+                    throw new Exception("Invalid pre-promotion setup");
+                Report("before " + Snapshot());
+                break;
+            default: throw new Exception("Invalid mode");
+        }
+        for (int i = 0; i < items; i++) ScoreManager.AddSmallCrystal();
+        for (int i = 0; i < kills; i++) ScoreManager.AddBasicEnemy();
+        Report($"attempt items={items} enemies={kills} lives={PlayerStateMaster.instance.lives}");
+        if (loss)
+        {
+            SceneMasterFG.LoadGameOver();
+            while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != gameOver) yield return null;
+            yield return new WaitForSecondsRealtime(3f);
+            if (!UnityEngine.Object.FindFirstObjectByType<GuiResultsLooseManager>() || ScoreManager.WasLevelWon())
+                throw new Exception("Expected GameOver");
+            Report("loss points=" + ScoreManager.GetLevelTotalScore());
+            Report("after " + Snapshot());
+            Report("PASS " + mode);
+            Application.Quit();
+            yield break;
+        }
+        ObjDestroyMultiple objective = UnityEngine.Object.FindFirstObjectByType<ObjDestroyMultiple>();
+        if (!objective || objective.gameObject.name != "objective_2_destroy") throw new Exception("Authored mission target missing.");
+        Debug.Log("[CampaignTest] real room=" + objective.gameObject.scene.name + " player=" + _player.name + " objective=" + objective.name +
+            " authoredParts=" + objective.parts.Length + " hp=" + objective.initialLifeEnery);
+        // Simulate damage at the breakable panels' public game entry point.
+        // Travel, aiming, attacks by enemies and manual sword input are not simulated.
+        for (int i = 0; i < objective.parts.Length && !objective.IsObjectiveDone(); i++)
+        {
+            var part = objective.parts[i].GetComponent<ObjDestroyBreakablePart>();
+            if (part != null) part.HitObject((float)objective.initialLifeEnery / objective.parts.Length + 1);
+            yield return new WaitForSecondsRealtime(.4f);
+        }
+        if (!objective.IsObjectiveDone()) throw new Exception("Actual objective did not complete.");
+        Debug.Log("[CampaignTest] real objectiveComplete=" + LevelData.objectiveComplete);
+        var exit = UnityEngine.Object.FindFirstObjectByType<TeleportToNextRoom>();
+        if (!exit || !SceneMasterFG.IsFinalRoom()) throw new Exception("Expected first mission exit trigger.");
+        // Submit the same collision message delivered when the player enters this authored trigger.
+        exit.SendMessage("OnTriggerEnter", _player.GetComponent<CharacterController>(), SendMessageOptions.RequireReceiver);
+        Debug.Log("[CampaignTest] simulated player entrance into " + exit.name + " missionComplete=" + LevelData.missionComplete);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != missionComplete) yield return null;
+        while (!GuiResultsWinManager.instance || !System.IO.File.Exists(profile)) yield return null;
+        Debug.Log("[CampaignTest] real win screen=" + GuiResultsWinManager.instance.name + " score=" + level.levelScore
+            + " won=" + level.won + " filePresent=" + System.IO.File.Exists(profile));
+        if (!level.won || level.levelScore <= 0) throw new Exception("Results screen did not commit victory.");
+
+        yield return new WaitForSecondsRealtime(1.8f);
+        var results = GuiResultsWinManager.instance;
+        string medal = results.Achievement.texture == results.Gold ? "GOLD"
+            : results.Achievement.texture == results.Silver ? "SILVER"
+            : results.Achievement.texture == results.Bronce ? "BRONZE" : "UNKNOWN";
+        int[] flags = (int[])typeof(GuiResultsWinManager).GetField("currentUnlocks",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(results);
+        bool rank = flags != null && Array.IndexOf(flags, 4) >= 0;
+        Report($"result points={results.TotalScoreLabel.text} percent={results.AccuracyLabel.text} medal={medal} rank={rank}");
+        Report("after " + Snapshot());
+        if (promotion)
+        {
+            yield return new WaitForSecondsRealtime(4.5f);
+            if (!results.NextButton.visible || !results.NextButton.MouseEnabled)
+                throw new Exception("Missing Next");
+            results.NextButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+            yield return new WaitForSecondsRealtime(3f);
+            var panel = results.rankUnlock;
+            if (!rank || !panel.visible || panel.RankPrefix.text != character.GetRankPrefix())
+                throw new Exception("Replay promotion missing from results panel");
+            Report("promotion visible=True prefix=" + panel.RankPrefix.text + " title=" + panel.RankName.text);
+        }
+        Report("PASS " + mode);
+        Application.Quit();
+    }

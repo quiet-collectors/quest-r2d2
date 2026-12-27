@@ -1,0 +1,47 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "a45c3505ab1d92c3d895ab61febf1efb9b6e5caa1cf0f33b15065318d3878159",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "87aeb1c84c699aebb4f3b6e20d2e53bcb4715554f50873ac425fb3f59f01abdd",
+  "profile_product": "QuestTest7c4ead97df",
+  "executions": [
+    {
+      "mode": "-nographics",
+      "exit": 0,
+      "observations": [
+        "[PauseFX] live channels=7 master=1 fx=1 paused=False elevator=0.6 charger=0.7",
+        "[PauseFX] held channels=7 master=1 fx=1 paused=True elevator=0.6 charger=0.7",
+        "[PauseFX] options channels=7 master=1 fx=1 paused=True elevator=0.6 charger=0.7",
+        "[PauseFX] muteMaster channels=7 master=0 fx=1 paused=True elevator=0 charger=0",
+        "[PauseFX] muteFx channels=7 master=1 fx=0 paused=True elevator=0 charger=0",
+        "[PauseFX] half channels=7 master=0.5 fx=0.5 paused=True elevator=0.15 charger=0.175",
+        "[PauseFX] restore channels=7 master=1 fx=1 paused=True elevator=0.6 charger=0.7",
+        "[PauseFX] resume channels=7 master=1 fx=1 paused=False elevator=0.6 charger=0.7",
+        "[PauseFX] fade before=0.4817265 restored=0.4817265",
+        "[PauseFX] after-INVALID text=BIG visible=True editable=True",
+        "[PauseFX] after-REHEAL text=BIG visible=True editable=True",
+        "[PauseFX] PASS"
+      ],
+      "log_sha256": "91e9661d05f5974ab959d2ddcad7980e40eaf6911ef494d3aa9e6a977b50adda"
+    },
+    {
+      "mode": "-force-d3d11",
+      "exit": 0,
+      "observations": [
+        "[PauseFX] live channels=7 master=1 fx=1 paused=False elevator=0.6 charger=0.7",
+        "[PauseFX] held channels=7 master=1 fx=1 paused=True elevator=0.6 charger=0.7",
+        "[PauseFX] options channels=7 master=1 fx=1 paused=True elevator=0.6 charger=0.7",
+        "[PauseFX] muteMaster channels=7 master=0 fx=1 paused=True elevator=0 charger=0",
+        "[PauseFX] muteFx channels=7 master=1 fx=0 paused=True elevator=0 charger=0",
+        "[PauseFX] half channels=7 master=0.5 fx=0.5 paused=True elevator=0.15 charger=0.175",
+        "[PauseFX] restore channels=7 master=1 fx=1 paused=True elevator=0.6 charger=0.7",
+        "[PauseFX] resume channels=7 master=1 fx=1 paused=False elevator=0.6 charger=0.7",
+        "[PauseFX] fade before=0.4811789 restored=0.4811789",
+        "[PauseFX] after-INVALID text=BIG visible=True editable=True",
+        "[PauseFX] after-REHEAL text=BIG visible=True editable=True",
+        "[PauseFX] PASS"
+      ],
+      "log_sha256": "caafeb32fa7bc2ca83ad26f060673381ed0b735a0869fe83bebefc4de7cfe9fa"
+    }
+  ]
+}

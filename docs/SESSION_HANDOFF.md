@@ -2,9 +2,9 @@
 
 ## Distribution
 
-The public Windows release uses the Git tag `ver.0.21`. Windows Setup displays `The Quest for R2-D2 (ver. 0.21)`. Follow [AGENTS.md](../AGENTS.md) for version labels. Both full [asset downloads](../evidence/2026-12-27/windows-021/downloads.json) matched the tested installers. The [Windows setup check](../evidence/2026-12-27/windows-021/windows-setup.json) includes 218 files, repeat installation and preservation of a different copy.
+The public Windows release uses the Git tag `ver.0.22`. Windows Setup displays `The Quest for R2-D2 (ver. 0.22)`. Follow [AGENTS.md](../AGENTS.md) for version labels. Both full [asset downloads](../evidence/2026-12-28/windows-022/downloads.json) matched the tested installers. The [Windows setup check](../evidence/2026-12-28/windows-022/windows-setup.json) includes 218 files, repeat installation and preservation of a different copy.
 
-Share the [release page](https://github.com/quiet-collectors/quest-r2d2/releases/latest) or [installation guide](../README.md). The [release notes](../releases/ver.0.21.md) cover both installers. Flashpoint Setup is identical to the previous release. See [packaging commands](../tools/release/README.md) and [original Flashpoint checks](../evidence/2026-12-11/installers/verification.json). The next portability check is a second PC with a clean Infinity 14.0.3 catalog.
+Share the [release page](https://github.com/quiet-collectors/quest-r2d2/releases/latest) or [installation guide](../README.md). The [release notes](../releases/ver.0.22.md) cover both installers. Flashpoint Setup is identical to the previous release. See [packaging commands](../tools/release/README.md) and [original Flashpoint checks](../evidence/2026-12-11/installers/verification.json). The next portability check is a second PC with a clean Infinity 14.0.3 catalog.
 
 The original live installation passed a read-only check after the row helpers changed. Keep using `evidence/2026-12-11/persistent-reapply/installation.json` there. GUI installations use `FPSoftware/QuestR2D2-install` under the selected root. The installer verifies the active pack by UUID and original metadata across different local database IDs and refuses unrelated existing hosts.
 
@@ -13,6 +13,8 @@ The original live installation passed a read-only check after the row helpers ch
 Stage 1 is accepted. Three independent cold starts, clean reinstallation, both starting sides and an offline victory → lobby → second mission all passed on the user's Windows machine. Use the existing Flashpoint game as the playability reference while recovering the Unity project, standalone Windows build and local saves. Begin with [STATUS](STATUS.md).
 
 ## Modern Windows project
+
+Windows ver. 0.22 covers the [14 Windows findings](WINDOWS_022.md). Reproduce from the checkout on D. Use work/build-022 with the matching ../player-import-data. Use disposable products only. Preserve independent points and best winning counts in the existing save format. No automatic restoration of previously lost medals is possible from a record that no longer contains them. Next, test an ordinary campaign through the last mission, especially deflection balance and the visibility of the local mission record at different resolutions. Keep Flashpoint unchanged.
 
 Windows ver. 0.21 awards APPRENTICE for a win in mission 1. See [rank checks](APPRENTICE.md) for the library comparison, the promotion panel and the upgrade test. Mission 2 alone keeps INITIATE. Do not convert existing saves or lower an earned rank.
 
@@ -30,13 +32,13 @@ Windows ver. 0.16 fixes the interrupted spin and lingering debris. See [reproduc
 
 Windows ver. 0.15 restores [the timed character entrance](OPENING_SEQUENCE.md). Keep `GuiTexture.EnsureInitialSize` and its call from `AnimSizeFromTo` in sync with `tools/recovery/scripts/port_scripts.py`. Use the windowed `test_splash.py` for the full intro and early skip. Batch mode produced stale GUI geometry. The release DLL was also exercised in a [private copy of the installed game](../evidence/2026-12-16/windows/window.json) through Asajj's mission 2 tutorial.
 
-The [Windows Git LFS ZIP](../evidence/2026-12-27/windows-021/distribution.json) contains 218 verified files, is 84,729,630 bytes and has SHA-256 `8f87d18567adc819f5276598a86c76200a0de28d6ee58316f22036f90d863a4a`. The [editable project ZIP](../evidence/2026-12-27/windows-021/source-archive.json) in `outputs/Проект-Unity` is 58,743,413 bytes, contains 33,773 files and has SHA-256 `fe632d18242cd0d38055d4cd7023e58dd816f63ebc875da468ca037e77d7cf96`. The single changed script at source commit `5937212b8cd44cecfd7d56036b1693d1af8fbf5e` [matches the imported build input](../evidence/2026-12-27/windows-021/source-build-parity.json).
+The [Windows Git LFS ZIP](../evidence/2026-12-28/windows-022/distribution.json) contains 218 verified files, is 84,730,291 bytes and has SHA-256 `fef5aa1280d2707e01742183cf664052df6e79ac96e396169b45c82d20980255`. The [editable project ZIP](../evidence/2026-12-28/windows-022/source-archive.json) in `outputs/Проект-Unity` is 58,745,036 bytes, contains 33,773 files and has SHA-256 `24ef0d4c542842c4f44df9801b1d8224d4b59330fdf23b0a22f36146f33d9c12`. The ten updated scripts at source commit `829bceac42f4393f84145995d9967288b0e4c155` [match the import and regeneration](../evidence/2026-12-28/windows-022/parity.json).
 
 The stage 2 checkout is `unity-project`, targeting Unity 6000.3.30f1 revision `2fdaaa454674`. The modern Windows build command and player acceptance route are in [MODERN_WINDOWS](MODERN_WINDOWS.md). The editor and Windows Mono player modules have been obtained from the archive digest in `manifests/recovery/editor.json`. The current user's official licensing client lists Unity Personal and editor/headless entitlements. Real player verification requires the executable, surrounding data and a win followed by a full restart and campaign reload.
 
 ## Windows build workspace
 
-The earlier ver. 0.11 source archive passed a clean Unity 6000.3.30f1 build. The rebuilt executable and all 27 packed scenes matched ver. 0.11. The source ZIP build instructions also apply to ver. 0.21. [Clean build instructions](MODERN_WINDOWS.md#build-from-the-source-zip)
+The earlier ver. 0.11 source archive passed a clean Unity 6000.3.30f1 build. The rebuilt executable and all 27 packed scenes matched ver. 0.11. The source ZIP build instructions also apply to ver. 0.22. [Clean build instructions](MODERN_WINDOWS.md#build-from-the-source-zip)
 
 The local editor is `../unity-editor/unpacked/Editor/Unity.exe` relative to this checkout. `../player-import-data` is the isolated Editor import copy. The first Windows build attempt with the full compiler runtime logs to `work/editor-build-20261211-191534-248.log`. Its target is `../standalone-test-01`. The real editor compiled and loaded the UnityScript, main game and Editor assemblies. For import errors use the Unity log and the exact asset path. The earlier attempts and editor archive checks are recorded in `evidence/2026-12-11/stage2-editor`. Compare game acceptance to `bcba129` and the managed-code checkpoint `960c5b5`.
 

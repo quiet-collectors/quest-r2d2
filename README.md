@@ -7,18 +7,18 @@ Play Three Melons’ original 2010 game through Flashpoint, or pick up the campa
 | | Windows x64 | Flashpoint Infinity |
 |---|---|---|
 | Choose this for | Local saves and a quick start | The original Unity Web Player experience |
-| Download | [Windows Setup · 80.8 MiB](https://github.com/quiet-collectors/quest-r2d2/releases/download/ver.0.21/QuestForR2D2-Windows-Setup.exe) | [Flashpoint Setup · 22.5 MiB](https://github.com/quiet-collectors/quest-r2d2/releases/download/ver.0.21/QuestForR2D2-Flashpoint-Setup.exe) |
+| Download | [Windows Setup · 80.8 MiB](https://github.com/quiet-collectors/quest-r2d2/releases/download/ver.0.22/QuestForR2D2-Windows-Setup.exe) | [Flashpoint Setup · 22.5 MiB](https://github.com/quiet-collectors/quest-r2d2/releases/download/ver.0.22/QuestForR2D2-Flashpoint-Setup.exe) |
 | Launch | Open `QuestForR2D2.exe` | Select **Play** on the game's Flashpoint card |
 | Progress | Wins, scores and upgrades in `Saves` beside the game | Guest play through **Continue without saving** |
-| Status | **The Windows port (ver. 0.21) is still in development** | Original game with a graphics fix for mission selection |
+| Status | **The Windows port (ver. 0.22) is still in development** | Original game with a graphics fix for mission selection |
 
 Both installers run on 64-bit Windows. Under **Assets**, choose one of the two files ending in **Setup.exe**. GitHub’s **Source code** archives are for developers.
 
-**New in [Windows ver. 0.21](https://github.com/quiet-collectors/quest-r2d2/releases/tag/ver.0.21)** — finish mission 1 to earn **APPRENTICE**. An existing win counts automatically. Heroes who already have a higher rank keep it.
+**New in [Windows ver. 0.22](https://github.com/quiet-collectors/quest-r2d2/releases/tag/ver.0.22)** — keep your best medal when replaying a level, even if you set a new points record or lose. Finish all 15 missions with a hero and click the blueprint to see their campaign record.
 
 ## Windows setup
 
-1. Download and run [QuestForR2D2-Windows-Setup.exe](https://github.com/quiet-collectors/quest-r2d2/releases/download/ver.0.21/QuestForR2D2-Windows-Setup.exe).
+1. Download and run [QuestForR2D2-Windows-Setup.exe](https://github.com/quiet-collectors/quest-r2d2/releases/download/ver.0.22/QuestForR2D2-Windows-Setup.exe).
 2. Keep the Desktop default or click **Browse** to choose a writable parent folder with about 225 MB free. Select **Install**. Use a new folder for an upgrade.
 3. Click **Open folder**. If you already have a portable `Saves` folder, copy it beside `QuestForR2D2.exe` before first launch. Then double-click **QuestForR2D2.exe**. Keep the entire folder together.
 
@@ -44,7 +44,7 @@ This edition runs the original Unity Web Player inside Flashpoint’s own browse
 
 1. Install **Flashpoint Infinity 14.0.3 for Windows** in a writable folder such as `C:\Flashpoint`. Include **Unity** support. The initial Flashpoint installation requires an internet connection. [Official Flashpoint downloads](https://flashpointarchive.org/downloads)
 2. Open Flashpoint once. In **Games**, search for **The Quest for R2-D2** and confirm the LEGO Star Wars entry appears. The setup includes the game pack, so you can leave the card unopened. Close all games, Flashpoint and Flashpoint Manager.
-3. Run [QuestForR2D2-Flashpoint-Setup.exe](https://github.com/quiet-collectors/quest-r2d2/releases/download/ver.0.21/QuestForR2D2-Flashpoint-Setup.exe). Click **Browse** and choose the top-level Flashpoint folder. It contains `Data`, `FPSoftware`, `Launcher` and `version.txt`.
+3. Run [QuestForR2D2-Flashpoint-Setup.exe](https://github.com/quiet-collectors/quest-r2d2/releases/download/ver.0.22/QuestForR2D2-Flashpoint-Setup.exe). Click **Browse** and choose the top-level Flashpoint folder. It contains `Data`, `FPSoftware`, `Launcher` and `version.txt`.
 4. Select **Install**. Wait for **Installed and verified**, then close Setup. Reopen Flashpoint, find the same game and click **Play**.
 5. At the login prompt, choose **Continue without saving**. This guest session works offline once the local files are in place. Use the Windows port if you want to resume after closing the game. [See the prompt](evidence/2026-12-11/baseline-b01/01-guest-error.png)
 
@@ -74,12 +74,12 @@ This edition runs the original Unity Web Player inside Flashpoint’s own browse
 
 ## Tested versions
 
-We tested Flashpoint on 11 December 2026 and the latest Windows build on 27 December 2026. Other hardware and Flashpoint distributions may behave differently.
+We tested Flashpoint on 11 December 2026 and the latest Windows build on 28 December 2026. Other hardware and Flashpoint distributions may behave differently.
 
 | Component | Tested configuration |
 |---|---|
 | Test PC | Windows 11 x64 26H2, builds 26300.10251 (Flashpoint) and 26300.10253 (Windows port) · Intel Iris Xe, driver 31.0.101.4502 |
-| Windows game | ver. 0.21 · Unity 6000.3.30f1 (`2fdaaa454674`) · x86-64 Mono · Direct3D 11 |
+| Windows game | ver. 0.22 · Unity 6000.3.30f1 (`2fdaaa454674`) · x86-64 Mono · Direct3D 11 |
 | Flashpoint | Infinity 14.0.3 “Kingfisher” · Launcher 14.0.3 · standard `Data\Games` folder and local proxy `127.0.0.1:22500` |
 | Flashpoint host | SecurePlayer 2.2.5.0 · Flashpoint Navigator x86 52.9.2022.07.25 |
 | Web Player | Unity Web Player 2.6.1f3, build 31223 · 32-bit loader and player DLLs 2.6.1.31223 |
@@ -89,7 +89,7 @@ We tested Flashpoint on 11 December 2026 and the latest Windows build on 27 Dece
 
 **Flashpoint** passed three cold launches, including one after restoring and reinstalling the fix. In a disconnected session, the player completed mission 1, returned to the lobby and entered mission 2. [Offline playthrough](evidence/2026-12-11/offline-acceptance/assessment.json)
 
-**Windows ver. 0.21** passed [rank checks](docs/APPRENTICE.md) for all four heroes. We verified the promotion screen, the badge and a cold reload after a mission 1 victory. The [portable save guide](docs/WINDOWS_020.md) covers imports, transfers and backups. A full manual campaign playthrough is still pending.
+**Windows ver. 0.22** passed [automated checks](docs/WINDOWS_022.md) covering mission objectives, healing, saber reflection, menu sounds, medals and promotions. See the [portable save guide](docs/WINDOWS_020.md) for imports, transfers and backups. A full manual campaign playthrough is still pending.
 
 ## Project files
 

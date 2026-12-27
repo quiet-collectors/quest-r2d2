@@ -1,0 +1,326 @@
+{
+  "runner": "python -B tools/recovery/player-probe/test_combat22.py --project ../player-import-data --editor ../unity-editor/unpacked/Editor/Unity.exe --player work/build-022/QuestForR2D2.exe --scratch work/qa022/combat-new",
+  "probe_sha256": "3ef2bb00c5d6cbcfea7b65e0e7295d3a8253fd7c4fa53c4138532309feac34bb",
+  "diagnostic_runs": [
+    {
+      "id": 1,
+      "diagnostic_assembly_sha256": "3c22365a85c451e0fd64f3a384a91f4e1587e0167bcc3a0b52069b44de9b4a38",
+      "isolated": true
+    },
+    {
+      "id": 2,
+      "diagnostic_assembly_sha256": "d31e139fac62ade78f6ee8c2c8c5cc158494bcb750e2c7fe45763b49746fa7c5",
+      "isolated": true
+    }
+  ],
+  "executions": [
+    {
+      "mode": "enemy-normal",
+      "exit": 0,
+      "observations": [
+        "[Combat22] isolated profile enemy-normal",
+        "[Combat22] scene=room_4_sp",
+        "[Combat22] scene=room_6_sp",
+        "[Combat22] gameplay input ready",
+        "[Combat22] Asajj mission 2 before=19",
+        "[Combat22] first trooper hp=100",
+        "[Combat22] nonlethal control",
+        "[Combat22] one dead, hp=0",
+        "[Combat22] repeat death counted once",
+        "[Combat22] kills=19 active=19 objective=True",
+        "[Combat22] kills=19 active=0 objective=True",
+        "[Combat22] kills=19 active=0 objective=True",
+        "[Combat22] PASS enemy-normal"
+      ],
+      "exception_count": 0,
+      "log_sha256": "80ca48ba705d881d335077cab82900d6377274d58904a7d5b92edaa8d3c56774",
+      "diagnostic_run": 1
+    },
+    {
+      "mode": "enemy-bers1",
+      "exit": 0,
+      "observations": [
+        "[Combat22] isolated profile enemy-bers1",
+        "[Combat22] scene=room_4_sp",
+        "[Combat22] scene=room_6_sp",
+        "[Combat22] gameplay input ready",
+        "[Combat22] Asajj mission 2 before=19",
+        "[Combat22] first trooper hp=100",
+        "[Combat22] BERSERKER enabled",
+        "[Combat22] one dead, hp=0",
+        "[Combat22] repeat death counted once",
+        "[Combat22] kills=19 active=19 objective=True",
+        "[Combat22] kills=19 active=0 objective=True",
+        "[Combat22] kills=19 active=0 objective=True",
+        "[Combat22] PASS enemy-bers1"
+      ],
+      "exception_count": 0,
+      "log_sha256": "38dbeb4f2413ebd8dfce189a1249e10e665e73dedd8790e169bae3e8063dedda",
+      "diagnostic_run": 1
+    },
+    {
+      "mode": "enemy-bers35",
+      "exit": 0,
+      "observations": [
+        "[Combat22] isolated profile enemy-bers35",
+        "[Combat22] scene=room_4_sp",
+        "[Combat22] scene=room_6_sp",
+        "[Combat22] gameplay input ready",
+        "[Combat22] Asajj mission 2 before=19",
+        "[Combat22] first trooper hp=100",
+        "[Combat22] BERSERKER enabled",
+        "[Combat22] one dead, hp=0",
+        "[Combat22] repeat death counted once",
+        "[Combat22] kills=19 active=19 objective=True",
+        "[Combat22] kills=19 active=0 objective=True",
+        "[Combat22] kills=19 active=0 objective=True",
+        "[Combat22] PASS enemy-bers35"
+      ],
+      "exception_count": 0,
+      "log_sha256": "8b1cb4abf2805f38c685f3599c0349abad307c3ab2886989fff6fad49ea2d1e9",
+      "diagnostic_run": 1
+    },
+    {
+      "mode": "enemy-pit",
+      "exit": 0,
+      "observations": [
+        "[Combat22] isolated profile enemy-pit",
+        "[Combat22] scene=room_4_sp",
+        "[Combat22] scene=room_6_sp",
+        "[Combat22] gameplay input ready",
+        "[Combat22] Asajj mission 2 before=19",
+        "[Combat22] first trooper hp=100",
+        "[Combat22] one dead, hp=0",
+        "[Combat22] repeat death counted once",
+        "[Combat22] kills=19 active=19 objective=True",
+        "[Combat22] kills=19 active=0 objective=True",
+        "[Combat22] kills=19 active=0 objective=True",
+        "[Combat22] PASS enemy-pit"
+      ],
+      "exception_count": 0,
+      "log_sha256": "fae4017724a4c4467a8bee984406598487ec0db609ac434253de14bb40bbb725",
+      "diagnostic_run": 1
+    },
+    {
+      "mode": "enemy-pitmove",
+      "exit": 0,
+      "observations": [
+        "[Combat22] isolated profile enemy-pitmove",
+        "[Combat22] scene=room_4_sp",
+        "[Combat22] scene=room_6_sp",
+        "[Combat22] gameplay input ready",
+        "[Combat22] Asajj mission 2 before=19",
+        "[Combat22] first trooper hp=100",
+        "[Combat22] physics enabled",
+        "[Combat22] one dead, hp=0",
+        "[Combat22] repeat death counted once",
+        "[Combat22] kills=19 active=19 objective=True",
+        "[Combat22] kills=19 active=0 objective=True",
+        "[Combat22] kills=19 active=0 objective=True",
+        "[Combat22] PASS enemy-pitmove"
+      ],
+      "exception_count": 0,
+      "log_sha256": "c7436114ca342862ff84ec5f787a2476684d9ca6ee5c4e4d50c0d3378703d2be",
+      "diagnostic_run": 1
+    },
+    {
+      "mode": "station",
+      "exit": 0,
+      "observations": [
+        "[Combat22] isolated profile station",
+        "[Combat22] scene=room_8_sp",
+        "[Combat22] gameplay input ready",
+        "[Combat22] station and eight lamps",
+        "[Combat22] station channel=0",
+        "[Combat22] enter hp=23 sound=EnergyChargeLoopV2 playing=True",
+        "[Combat22] paused",
+        "[Combat22] continue hp=24 sound=EnergyChargeLoopV2 playing=True",
+        "[Combat22] later hp=37 sound=EnergyChargeLoopV2 playing=True",
+        "[Combat22] health still rising",
+        "[Combat22] PASS station"
+      ],
+      "exception_count": 0,
+      "log_sha256": "de2caea6d557ed82933938a4454d8e1636844bcfbacbdc55a9ebe7ef6b56d8c8",
+      "diagnostic_run": 1
+    },
+    {
+      "mode": "options",
+      "exit": 0,
+      "observations": [
+        "[Combat22] isolated profile options",
+        "[Combat22] scene=room_8_sp",
+        "[Combat22] gameplay input ready",
+        "[Combat22] station and eight lamps",
+        "[Combat22] station channel=0",
+        "[Combat22] enter hp=31 sound=EnergyChargeLoopV2 playing=True",
+        "[Combat22] paused",
+        "[Combat22] continue hp=33 sound=EnergyChargeLoopV2 playing=True",
+        "[Combat22] later hp=42 sound=EnergyChargeLoopV2 playing=True",
+        "[Combat22] health still rising",
+        "[Combat22] PASS options"
+      ],
+      "exception_count": 0,
+      "log_sha256": "028b88d3de90975e09621c9f862e9b2d6ac3e2af4f35c65095d53621a5a817b0",
+      "diagnostic_run": 1
+    },
+    {
+      "mode": "limits",
+      "exit": 0,
+      "observations": [
+        "[Combat22] isolated profile limits",
+        "[Combat22] scene=room_8_sp",
+        "[Combat22] gameplay input ready",
+        "[Combat22] station and eight lamps",
+        "[Combat22] dt=0.0167 hp=30 left=0.4444444 active=True",
+        "[Combat22] bounded last tick",
+        "[Combat22] player leaves hp=30 left=0.4444444 active=False",
+        "[Combat22] fractional re-entry hp=31 left=0 active=False",
+        "[Combat22] dt=0.2000 hp=31 left=0 active=False",
+        "[Combat22] bounded last tick",
+        "[Combat22] dt=0.2500 hp=31 left=0 active=False",
+        "[Combat22] bounded last tick",
+        "[Combat22] one missing hp=100 left=99 active=False",
+        "[Combat22] full health retained unused reserve",
+        "[Combat22] lethal hit hp=0 left=99 active=False",
+        "[Combat22] REPUBLIC angle=-90 reflected=False",
+        "[Combat22] REPUBLIC angle=-46 reflected=False",
+        "[Combat22] REPUBLIC angle=-45 reflected=True",
+        "[Combat22] REPUBLIC angle=-30 reflected=True",
+        "[Combat22] REPUBLIC angle=0 reflected=True",
+        "[Combat22] REPUBLIC angle=30 reflected=True",
+        "[Combat22] REPUBLIC angle=45 reflected=True",
+        "[Combat22] REPUBLIC angle=46 reflected=False",
+        "[Combat22] REPUBLIC angle=60 reflected=False",
+        "[Combat22] REPUBLIC angle=90 reflected=False",
+        "[Combat22] REPUBLIC angle=135 reflected=False",
+        "[Combat22] REPUBLIC angle=180 reflected=False",
+        "[Combat22] SEPARATIST angle=-90 reflected=False",
+        "[Combat22] SEPARATIST angle=-46 reflected=False",
+        "[Combat22] SEPARATIST angle=-45 reflected=True",
+        "[Combat22] SEPARATIST angle=-30 reflected=True",
+        "[Combat22] SEPARATIST angle=0 reflected=True",
+        "[Combat22] SEPARATIST angle=30 reflected=True",
+        "[Combat22] SEPARATIST angle=45 reflected=True",
+        "[Combat22] SEPARATIST angle=46 reflected=False",
+        "[Combat22] SEPARATIST angle=60 reflected=False",
+        "[Combat22] SEPARATIST angle=90 reflected=False",
+        "[Combat22] SEPARATIST angle=135 reflected=False",
+        "[Combat22] SEPARATIST angle=180 reflected=False",
+        "[Combat22] PASS limits"
+      ],
+      "exception_count": 0,
+      "log_sha256": "4778457910085cd051648cbb239ad002fe35b9a9864f962ae8a408c110bef219",
+      "diagnostic_run": 2
+    },
+    {
+      "mode": "field",
+      "exit": 0,
+      "observations": [
+        "[Combat22] isolated profile field",
+        "[Combat22] scene=room_8_sp",
+        "[Combat22] gameplay input ready",
+        "[Combat22] station and eight lamps",
+        "[Combat22] before=42 hit=27",
+        "[Combat22] next frame hp=28",
+        "[Combat22] untimed input control",
+        "[Combat22] heal hp=100 used=1",
+        "[Combat22] paused heal stays full",
+        "[Combat22] new input survives old feedback",
+        "[Combat22] resume hp=100",
+        "[Combat22] heal hp=100 used=2",
+        "[Combat22] off-station control hp=100",
+        "[Combat22] PASS field"
+      ],
+      "exception_count": 0,
+      "log_sha256": "44c610da978fc7bd415cf0fbf8cedf2e0da78af8f780d2a3e60d6a7e895f4ec8",
+      "diagnostic_run": 2
+    },
+    {
+      "mode": "other",
+      "exit": 0,
+      "observations": [
+        "[Combat22] isolated profile other",
+        "[Combat22] scene=room_8_sp",
+        "[Combat22] gameplay input ready",
+        "[Combat22] station and eight lamps",
+        "[Combat22] station channel=0",
+        "[Combat22] enter hp=24 sound=EnergyChargeLoopV2 playing=True",
+        "[Combat22] droid entered",
+        "[Combat22] droid left",
+        "[Combat22] continue hp=39 sound=EnergyChargeLoopV2 playing=True",
+        "[Combat22] later hp=34 sound=EnergyChargeLoopV2 playing=True",
+        "[Combat22] transfer=9.55 net health change=-5",
+        "[Combat22] PASS other"
+      ],
+      "exception_count": 0,
+      "log_sha256": "2d79e642dbac5fd514e1012a3eb61cb0511d90622b193bcb36f80149d69644db",
+      "diagnostic_run": 2
+    },
+    {
+      "mode": "options",
+      "exit": 0,
+      "observations": [
+        "[Combat22] isolated profile options",
+        "[Combat22] scene=room_8_sp",
+        "[Combat22] gameplay input ready",
+        "[Combat22] station and eight lamps",
+        "[Combat22] station channel=0",
+        "[Combat22] enter hp=26 sound=EnergyChargeLoopV2 playing=True",
+        "[Combat22] paused",
+        "[Combat22] continue hp=29 sound=EnergyChargeLoopV2 playing=True",
+        "[Combat22] later hp=41 sound=EnergyChargeLoopV2 playing=True",
+        "[Combat22] transfer=12.73 net health change=12",
+        "[Combat22] PASS options"
+      ],
+      "exception_count": 0,
+      "log_sha256": "60e084bcc601bee33be431c1b2adebca8777e94ab41405f4594aa9bcb38dae8f",
+      "diagnostic_run": 2
+    },
+    {
+      "mode": "station",
+      "exit": 0,
+      "observations": [
+        "[Combat22] isolated profile station",
+        "[Combat22] scene=room_8_sp",
+        "[Combat22] gameplay input ready",
+        "[Combat22] station and eight lamps",
+        "[Combat22] station channel=0",
+        "[Combat22] enter hp=37 sound=EnergyChargeLoopV2 playing=True",
+        "[Combat22] paused",
+        "[Combat22] continue hp=41 sound=EnergyChargeLoopV2 playing=True",
+        "[Combat22] later hp=52 sound=EnergyChargeLoopV2 playing=True",
+        "[Combat22] transfer=11.65 net health change=11",
+        "[Combat22] PASS station"
+      ],
+      "exception_count": 0,
+      "log_sha256": "e4a7aa9d8aeb24b0a3a2c37964342bdb0d647a95782ea57c3d71066faa04c6dd",
+      "diagnostic_run": 2
+    }
+  ],
+  "notes": [
+    "Asajj mission 2 uses direct hits, a pit callback and a separate real pit volume. Anakin mission 1 uses direct trigger calls for isolated ticks and physical player and droid overlap for station controls.",
+    "First probe assumed net HP must always rise after an NPC exit. It fell 30 to 28 while sound and charging were still active. The corrected assertion measures station transfer under possible damage. Other checks and player content did not change."
+  ],
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "a45c3505ab1d92c3d895ab61febf1efb9b6e5caa1cf0f33b15065318d3878159",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "rejected_assertion": {
+    "mode": "other",
+    "exit": 3,
+    "observations": [
+      "[Combat22] isolated profile other",
+      "[Combat22] scene=room_8_sp",
+      "[Combat22] gameplay input ready",
+      "[Combat22] station and eight lamps",
+      "[Combat22] station channel=0",
+      "[Combat22] enter hp=23 sound=EnergyChargeLoopV2 playing=True",
+      "[Combat22] droid entered",
+      "[Combat22] droid left",
+      "[Combat22] continue hp=30 sound=EnergyChargeLoopV2 playing=True",
+      "[Combat22] later hp=28 sound=EnergyChargeLoopV2 playing=True"
+    ],
+    "exception_count": 1,
+    "log_sha256": "b1d200c3a5bd7f2c227c673f6a3a2187d1308699b5e8d3d6cc0c6aec1a74546f",
+    "diagnostic_run": 1
+  }
+}

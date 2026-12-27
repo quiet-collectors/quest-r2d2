@@ -1,0 +1,337 @@
+    // Injected into a disposable SceneMasterFG. Calls game entry points rather
+    // than simulating keyboard travel or comparing rendered frames.
+    private static void Combat22Check(bool ok, string detail)
+    {
+        if (!ok) throw new Exception("[Combat22] " + detail);
+        Debug.Log("[Combat22] " + detail);
+    }
+
+    private IEnumerator Combat22Probe()
+    {
+        Application.logMessageReceived += (m, trace, kind) => {
+            if (kind == LogType.Exception) Application.Quit(3);
+        };
+        string expected = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        string mode = Environment.GetEnvironmentVariable("QUEST_TEST_MODE");
+        Combat22Check(!string.IsNullOrEmpty(expected) && expected.StartsWith("QuestTest")
+            && Application.productName == expected
+            && new System.IO.DirectoryInfo(Application.persistentDataPath).Name == expected,
+            "isolated profile " + mode);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        bool loaded = false;
+        var backend = GameObject.Find("BackEnd").GetComponent<BackEnd>();
+        backend.Load((state, message) => loaded = state == CommResult.DONE_OK);
+        while (!loaded) yield return null;
+        yield return new WaitForSecondsRealtime(4f);
+
+        Application.targetFrameRate = 30;
+        bool mission2 = mode.StartsWith("enemy-");
+        PlayerSession.selectedCharacter = mission2 ? 2 : 1;
+        var route = mission2 ? Levels.RoomsSep[1] : Levels.RoomsRep[0];
+        int rooms = 0;
+        OnRoomLoaded += delegate { rooms++; };
+        ShowLoadLevelPreloader(mission2 ? 1 : 0);
+        for (int i = 0; i < route.Length; i++)
+        {
+            while (rooms < i + 1) yield return null;
+            string room = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            Combat22Check(room == route[i].name && _player && gameCamera.enabled, "scene=" + room);
+            if (GuiTutorial.instance && GuiTutorial.instance.visible)
+                GuiTutorial.instance.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+            if (mission2) yield return new WaitForSecondsRealtime(2.5f);
+            if (i + 1 < route.Length) SwitchToNextRoom();
+        }
+        var ps = PlayerStateMaster.instance;
+        float unlockDeadline = Time.realtimeSinceStartup + 15f;
+        while (ps.inputLocked && Time.realtimeSinceStartup < unlockDeadline)
+        {
+            if (GuiTutorial.instance && GuiTutorial.instance.visible && GuiTutorial.instance.continueButton.MouseEnabled)
+                GuiTutorial.instance.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+            yield return null;
+        }
+        Combat22Check(!ps.inputLocked, "gameplay input ready");
+        yield return new WaitForSecondsRealtime(0.4f);
+        if (mission2) yield return Combat22Objective(mode);
+        else
+        {
+            var ch = UnityEngine.Object.FindFirstObjectByType<EnergyCharger>();
+            var col = _player.GetComponent<CharacterController>();
+            Combat22Check(ch && col && ch.energyChargerProg.lights.Length == 8, "station and eight lamps");
+            if (mode == "field") yield return Combat22Field(ps, ch, col);
+            else if (mode == "limits") yield return Combat22Limits(ps, ch, col);
+            else yield return Combat22Station(ps, ch, col, mode);
+        }
+        Debug.Log("[Combat22] PASS " + mode);
+        Application.Quit();
+    }
+
+    private IEnumerator Combat22Objective(string mode)
+    {
+        var objective = UnityEngine.Object.FindFirstObjectByType<ObjDestroyAllEnemies>();
+        Team targets = objective.sideToCheckDeathOfNPC;
+        var units = CharacterManager.GetCharacterList(targets);
+        Combat22Check(targets == Team.REPUBLIC && units.Length == 19 && !objective.IsObjectiveDone(),
+            "Asajj mission 2 before=" + units.Length);
+        var first = units[0].GetComponent<BattleDroid>();
+        Combat22Check(first.GetEnergy() == 100, "first trooper hp=" + first.GetEnergy());
+        if (mode.StartsWith("enemy-bers"))
+        {
+            Combat22Check(CheatMaster.instance.CheckCheat("BERSERKER"), "BERSERKER enabled");
+            first.Hit(_player, mode == "enemy-bers1" ? 1f : 35f);
+        }
+        else if (mode.StartsWith("enemy-pit"))
+        {
+            var pit = UnityEngine.Object.FindFirstObjectByType<PitTrigger>();
+            var motor = first.GetComponent<CharacterController>();
+            if (mode == "enemy-pit")
+                pit.OnTriggerEnter(motor);
+            else
+            {
+                var trigger = pit.GetComponent<Collider>();
+                Combat22Check(trigger.isTrigger && motor.enabled, "physics enabled");
+                first.transform.position = trigger.bounds.center - motor.center;
+                Physics.SyncTransforms();
+                motor.Move(.05f * Vector3.down);
+                yield return new WaitForFixedUpdate();
+                yield return new WaitForFixedUpdate();
+                yield return null;
+            }
+        }
+        else
+        {
+            first.Hit(_player, 1f);
+            Combat22Check(!first.IsDead() && first.GetEnergy() == 99, "nonlethal control");
+            first.Hit(_player, 10000f);
+        }
+        Combat22Check(first.IsDead() && !CharacterManager.AreAllDeath(targets)
+            && ScoreManager.GetTotalEnemiesKilledCount() == 1, "one dead, hp=" + first.GetEnergy());
+        first.GetStateMaster().Die();
+        first.Hit(_player, 1f);
+        Combat22Check(ScoreManager.GetTotalEnemiesKilledCount() == 1, "repeat death counted once");
+        for (int i = 1; i < units.Length; i++) units[i].GetComponent<BattleDroid>().Hit(_player, 10000f);
+        foreach (float delay in new[] { 1.5f, 5f, 5f })
+        {
+            yield return new WaitForSecondsRealtime(delay);
+            int active = 0;
+            foreach (var go in units)
+                if (go && go.activeInHierarchy) active++;
+            int kills = ScoreManager.GetTotalEnemiesKilledCount();
+            Combat22Check(kills == 19 && CharacterManager.AreAllDeath(targets) && objective.IsObjectiveDone()
+                && (delay < 5f || active == 0), $"kills={kills} active={active} objective={objective.IsObjectiveDone()}");
+        }
+    }
+
+    private static T Combat22Read<T>(object obj, string field)
+    {
+        var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        return (T)obj.GetType().GetField(field, flags).GetValue(obj);
+    }
+
+    private static void Combat22Click(GuiObject button)
+    {
+        button.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+    }
+
+    private static IEnumerator Combat22Station(PlayerStateMaster ps, EnergyCharger ch, CharacterController col, string mode)
+    {
+        var box = ch.GetComponent<Collider>();
+        var npc = UnityEngine.Object.FindFirstObjectByType<BattleDroid>().GetComponent<CharacterController>();
+        var menu = GuiPauseManager.instance;
+        IEnumerator MoveInto(CharacterController actor, Vector3 target)
+        {
+            actor.transform.position = target - actor.center;
+            Physics.SyncTransforms();
+            actor.Move(Vector3.down * .01f);
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+            yield return null;
+        }
+        ps.lifeEnergy = 20;
+        yield return MoveInto(col, box.bounds.center - Vector3.right * .16f);
+        int id = Combat22Read<int>(ch, "_soundChannelIdx");
+        Combat22Check(id >= 0, "station channel=" + id);
+        var source = SoundManager.GetChannelById(id);
+        void Verify(string step)
+        {
+            Combat22Check(box.bounds.Intersects(col.bounds) && Combat22Read<bool>(ch, "_insideCharger")
+                && source.clip && source.clip.name == "EnergyChargeLoopV2" && source.isPlaying,
+                $"{step} hp={ps.lifeEnergy} sound={source.clip?.name} playing={source.isPlaying}");
+        }
+        Verify("enter");
+        if (mode == "other")
+        {
+            var pos = npc.transform.position + npc.center;
+            yield return MoveInto(npc, box.bounds.center + Vector3.right * .22f);
+            Combat22Check(box.bounds.Intersects(npc.bounds), "droid entered");
+            yield return MoveInto(npc, pos);
+            Combat22Check(!box.bounds.Intersects(npc.bounds), "droid left");
+        }
+        else
+        {
+            Options.OnPause = true;
+            yield return null;
+            Combat22Check(!source.isPlaying, "paused");
+            if (mode == "options")
+            {
+                Combat22Click(menu.optionsButton);
+                yield return null;
+                Combat22Click(menu.optionsBackButton);
+                yield return null;
+            }
+            Options.OnPause = false;
+            yield return null;
+        }
+        Verify("continue");
+        int before = ps.lifeEnergy;
+        float left = Combat22Read<float>(ch, "_eneryLeft");
+        yield return new WaitForSecondsRealtime(.35f);
+        Verify("later");
+        // The departing droid can shoot, so net health need not rise in that case.
+        float consumed = left - Combat22Read<float>(ch, "_eneryLeft");
+        Combat22Check(consumed >= 1f && (mode == "other" || ps.lifeEnergy > before),
+            $"transfer={consumed:F2} net health change={ps.lifeEnergy - before}");
+    }
+
+    private static IEnumerator Combat22Field(PlayerStateMaster ps, EnergyCharger ch, CharacterController col)
+    {
+        var menu = GuiPauseManager.instance;
+        ps.lifeEnergy = 40;
+        ch.SendMessage("OnTriggerEnter", col);
+        yield return null;
+        yield return null;
+        ps.hitted = false;
+        int before = ps.lifeEnergy;
+        ps.Hit(ps.gameObject, 15f);
+        Combat22Check(ps.lifeEnergy == before - 15, $"before={before} hit={ps.lifeEnergy}");
+        yield return null;
+        Combat22Check(ps.lifeEnergy < before, "next frame hp=" + ps.lifeEnergy);
+        Options.OnPause = true;
+        yield return null;
+        Combat22Click(menu.cheatsButton);
+        yield return null;
+        menu.cheatInputField.text = "BIG";
+        yield return new WaitForSecondsRealtime(1.8f);
+        Combat22Check(menu.cheatsPanel.visible && menu.cheatInputField.text == "BIG", "untimed input control");
+        void Heal(int expected)
+        {
+            menu.cheatInputField.text = "REHEAL";
+            Combat22Click(menu.cheatsInputButton);
+            int used = Combat22Read<int>(ps, "_reHealCounter");
+            Combat22Check(ps.lifeEnergy == 100 && used == expected, $"heal hp={ps.lifeEnergy} used={used}");
+        }
+        Heal(1);
+        yield return null;
+        Combat22Check(ps.lifeEnergy == 100, "paused heal stays full");
+        yield return new WaitForSecondsRealtime(.25f);
+        Combat22Click(menu.optionsButton);
+        yield return new WaitForSecondsRealtime(.21f);
+        Combat22Click(menu.optionsBackButton);
+        yield return new WaitForSecondsRealtime(.2f);
+        Combat22Click(menu.cheatsButton);
+        yield return new WaitForSecondsRealtime(.21f);
+        menu.cheatInputField.text = "BIG";
+        yield return new WaitForSecondsRealtime(1f);
+        Combat22Check(menu.cheatsPanel.visible && menu.cheatInputField.Editable
+            && menu.cheatInputField.text == "BIG", "new input survives old feedback");
+        Options.OnPause = false;
+        yield return null;
+        Combat22Check(ps.lifeEnergy == 100 && !Combat22Read<bool>(ch, "_insideCharger"), "resume hp=100");
+        ch.SendMessage("OnTriggerExit", col);
+        yield return null;
+        ps.lifeEnergy = 40;
+        Options.OnPause = true;
+        yield return null;
+        Combat22Click(menu.cheatsButton);
+        yield return null;
+        Heal(2);
+        yield return null;
+        Combat22Check(ps.lifeEnergy == 100, "off-station control hp=100");
+        Options.OnPause = false;
+    }
+
+    private static IEnumerator Combat22Limits(PlayerStateMaster ps, EnergyCharger ch, CharacterController col)
+    {
+        // Inject elapsed time through Unity, invoking just the station tick
+        // so that the final unit and full-health boundary remain deterministic.
+        ch.enabled = false;
+        const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance
+            | System.Reflection.BindingFlags.NonPublic;
+        var energy = typeof(EnergyCharger).GetField("_eneryLeft", flags);
+        var tick = typeof(EnergyCharger).GetMethod("Update", flags);
+        void Enter(int hp, float left)
+        {
+            energy.SetValue(ch, left);
+            ps.lifeEnergy = hp;
+            ch.SendMessage("OnTriggerEnter", col);
+        }
+        void Tick() => tick.Invoke(ch, null);
+        void Verify(int hp, bool active, string label)
+        {
+            bool inside = Combat22Read<bool>(ch, "_insideCharger");
+            Combat22Check(ps.lifeEnergy == hp && inside == active,
+                $"{label} hp={ps.lifeEnergy} left={energy.GetValue(ch)} active={inside}");
+        }
+        foreach (float dt in new[] { 1f / 60f, .20f, .25f })
+        {
+            Time.captureDeltaTime = dt;
+            yield return null;
+            yield return null;
+            Enter(30, 1f);
+            Tick();
+            bool partial = dt < .1f;
+            Verify(partial ? 30 : 31, partial, $"dt={Time.deltaTime:F4}");
+            float left = (float)energy.GetValue(ch);
+            Combat22Check(partial ? left > .4f && left < .5f : left == 0f, "bounded last tick");
+            if (partial)
+            {
+                ch.SendMessage("OnTriggerExit", col);
+                Verify(30, false, "player leaves");
+                ch.SendMessage("OnTriggerEnter", col);
+                Tick();
+                Verify(31, false, "fractional re-entry");
+            }
+        }
+        Enter(99, 100f);
+        Tick();
+        Verify(100, false, "one missing");
+        Combat22Check((float)energy.GetValue(ch) == 99f, "full health retained unused reserve");
+        Enter(1, 99f);
+        ps.lifeEnergy = 0;
+        Tick();
+        Verify(0, false, "lethal hit");
+        ps.lifeEnergy = 100;
+        Time.captureDeltaTime = 0;
+        ch.energyChargerProg.SetChargerLevel(-7f, 100f);
+        ch.energyChargerProg.SetChargerLevel(110f, 100f);
+        ch.energyChargerProg.SetChargerLevel(0f, 0f);
+        Combat22Angles();
+    }
+
+    private static void Combat22Angles()
+    {
+        BulletManager.CreateBullets();
+        int index = 0;
+        Transform owner = new GameObject("Combat22 shooter").transform;
+        foreach (Team hero in new[] { Team.REPUBLIC, Team.SEPARATIST })
+        {
+            Team enemy = hero == Team.REPUBLIC ? Team.SEPARATIST : Team.REPUBLIC;
+            var facing = Quaternion.Euler(0, hero == Team.REPUBLIC ? 0f : 117f, 0) * Vector3.forward;
+            foreach (int angle in new[] { -90, -46, -45, -30, 0, 30, 45, 46, 60, 90, 135, 180 })
+            {
+                // Distinct positions prevent earlier shots from joining the next check.
+                var center = Vector3.up * (3f * ++index);
+                var origin = Quaternion.Euler(0, angle, 0) * facing;
+                owner.position = center + origin * .4f + Vector3.up * .2f;
+                BulletManager.Shoot(enemy, owner, center, 1f, owner);
+                bool hit = BulletManager.HitBullets(hero, center, facing, 45f, .75f, 1f, out var found);
+                bool expected = Mathf.Abs(angle) <= 45;
+                Combat22Check(hit == expected && found == (expected ? owner : null),
+                    $"{hero} angle={angle} reflected={hit}");
+                if (BulletManager.HitBullets(hero, center, facing, 45f, .75f, 1f, out _))
+                    throw new Exception("[Combat22] duplicate return");
+            }
+        }
+    }

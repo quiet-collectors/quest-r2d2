@@ -1,0 +1,87 @@
+    // Test driver compiled only into the isolated executable's game assembly.
+    // SceneMasterFG, the objective, exit, win UI and BackEnd keep their normal methods.
+    private IEnumerator RecordProbe()
+    {
+        Application.logMessageReceived += (m,st,t)=>{if (t==LogType.Exception) Application.Quit(3);};
+        string mode = System.Environment.GetEnvironmentVariable("QUEST_TEST_MODE");
+        string expected = System.Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        if (Application.productName != expected || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != expected)
+            throw new Exception("Test profile isolation failed");
+        Debug.Log("[CampaignTest] isolatedProduct=" + Application.productName + " mode=" + mode);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash)
+            yield return null;
+        Debug.Log("[CampaignTest] splash loaded, advance to lobby");
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        var backend = GameObject.Find("BackEnd").GetComponent<BackEnd>();
+        bool loaded = false;
+        backend.Load((state, message) => { loaded = state == CommResult.DONE_OK; Debug.Log("[CampaignTest] backendLoad=" + state); });
+        while (!loaded) yield return null;
+        // Let the lobby's own creation and menu tween callbacks finish.
+        yield return new WaitForSecondsRealtime(4f);
+        PlayerSession.selectedCharacter = 1;
+        void MapLog(string msg)=>Debug.Log("[Check] "+msg);
+        var chars=GuiCharSelManager.instance;
+        var tip=GuiTooltip.instance;
+        var label=tip.GetComponentInChildren<GuiLabel>(true);
+        foreach(int wins in new[]{14,15,14})
+        {
+            for(int hero=0;hero<4;hero++)
+            {
+                var campaign=PlayerSession.characterPrg[hero];
+                for(int m=0;m<15;m++) campaign.levelProgress[m].won=m<wins;
+                campaign.levelProgress[0].levelScore=1200+hero;
+            }
+            chars.SendMessage("reset",SendMessageOptions.RequireReceiver);
+            yield return null;
+            int tested=0;
+            foreach(var bar in new[]{chars.obiwanProgress,chars.anakinProgress,chars.asajjProgress,chars.dookuProgress})
+            {
+                int hero=bar.characterNum;
+                bool complete=wins==15;
+                if(hero!=tested++ || bar.BluePrint.visible!=complete) throw new Exception("Wrong hero or icon");
+                bar.SendMessage("MouseOver", SendMessageOptions.RequireReceiver);
+                string prompt=label.text;
+                if(!tip.visible || (complete && !prompt.Contains("MISSION RECORD"))) throw new Exception("Hover failed: "+prompt);
+                bar.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+                string record=Characters.GetFirstName(hero)+" "+Characters.GetLastName(hero)
+                    +"\nMISSIONS 15/15\nGOLD 0/15\nSCORE "+(1200+hero);
+                if(label.text!=(complete?record:prompt) || !tip.visible)
+                    throw new Exception("Unexpected record: "+label.text);
+                MapLog($"hero={hero} wins={wins} icon={bar.BluePrint.visible} tooltip={label.text.Replace('\n',' ')}");
+                bar.SendMessage("MouseOut", SendMessageOptions.RequireReceiver);
+                if(tip.visible) throw new Exception("Tooltip stuck");
+            }
+        }
+        GuiCharSelManager.instance.SendMessage("selectCharacter", 1, SendMessageOptions.RequireReceiver);
+        yield return new WaitForSecondsRealtime(2.5f);
+        GuiMainMenuManager.instance.goToSection(5);
+        var grid = GuiLevelGridManager.instance;
+        var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+        var hotspots = typeof(GuiLevelGridManager).GetField("hotspotsEnabled", flags);
+        float until=Time.realtimeSinceStartup+12f;
+        while (Time.realtimeSinceStartup<until&&(!(bool)hotspots.GetValue(grid) || !grid.GridLevels[0].hotspot.activeInHierarchy)) yield return null;
+        var third = grid.GridLevels[0];
+        MapLog($"renderer={SystemInfo.graphicsDeviceType} level={third.levelID} status={third.levelStatus} enabled={hotspots.GetValue(grid)}");
+                var pickerType = typeof(Picker3D);
+        var picker = (Picker3D)pickerType.GetField("_instance", System.Reflection.BindingFlags.NonPublic |
+            System.Reflection.BindingFlags.Static).GetValue(null);
+        pickerType.GetField("_dragOutEvent", flags).SetValue(picker, null);
+        pickerType.GetField("_lastEvent", flags).SetValue(picker, new GuiEvent(MouseInteraction.MouseUp, third.hotspot, Vector3.zero));
+        pickerType.GetField("_newEvent", flags).SetValue(picker, true);
+        grid.SendMessage("Update", SendMessageOptions.RequireReceiver);
+        pickerType.GetField("_newEvent", flags).SetValue(picker, false);
+
+        int count=0;for(int i=0;i<7;i++){
+          var chan=SoundManager.GetChannelById(i); if(chan.clip && chan.clip.name=="GUI_Galaxy_MisionSelect")count++;
+        }
+        MapLog($"selected={GuiLevelSelected.selectedMission} voices={count} cameraNull={Camera.current==null}");
+        if (count!=1 || GuiLevelSelected.selectedMission!=1) throw new Exception("Missing map selection sound");
+        yield return new WaitForSecondsRealtime(2f);
+        var card=GuiLevelSelected.instance;
+        MapLog($"card={card.MissionTitle.text} enabled={card.StartButton.MouseEnabled}");
+        if(!card.StartButton.MouseEnabled) throw new Exception("Mission card not ready");
+        MapLog("done");
+        Application.Quit();
+    }

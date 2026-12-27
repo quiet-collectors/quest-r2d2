@@ -1,4 +1,8 @@
-# Status — 2026-12-27
+# Status — 2026-12-28
+
+## Windows ver. 0.22
+
+[Release ver. 0.22](https://github.com/quiet-collectors/quest-r2d2/releases/tag/ver.0.22) addresses all 14 findings from the ver. 0.21 Windows audit. See [the changes, design decisions and automated checks](WINDOWS_022.md). The web reward links were missing in the archived launcher. The Windows completion icon now shows an offline record. Flashpoint is unchanged. [Installer hashes](../evidence/2026-12-28/windows-022/downloads.json)
 
 ## Windows ver. 0.21
 
