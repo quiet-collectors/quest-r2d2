@@ -1,0 +1,159 @@
+    // Diagnostic copy only. The original scripts own all damage, spawns and cleanup.
+    [Serializable]
+    private class Breakage
+    {
+        public string room, type, prop, mesh, effect;
+        public int mission, layer, moving, bricks;
+        public bool sourceHidden, gemAtRock, survived;
+        public float fadeAlpha = -1;
+        [NonSerialized] public Component source;
+        [NonSerialized] public GameObject clone;
+        [NonSerialized] public Transform[] pieces;
+        [NonSerialized] public Vector3[] initial;
+        [NonSerialized] public bool[] moved;
+    }
+
+    private IEnumerator InspectBreakables(string room, int mission, int layer)
+    {
+        var props = UnityEngine.Object.FindObjectsByType<BreakableObject>(FindObjectsSortMode.None);
+        var linked = new System.Collections.Generic.HashSet<BreakableObject>();
+        foreach (var objective in UnityEngine.Object.FindObjectsByType<ObjDestroy>(FindObjectsSortMode.None))
+            foreach (var item in objective.alsoDestroyThis) linked.Add(item);
+        var rows = new System.Collections.Generic.List<Breakage>();
+        foreach (var prop in props)
+        {
+            // ball_fxs is a non-colliding objective visor, never a hit target.
+            if (!linked.Contains(prop) && !prop.GetComponent<Collider>()) continue;
+            if (!linked.Contains(prop)) prop.HitObject(prop.initialLifeEnery);
+            rows.Add(new Breakage { source = prop, type = linked.Contains(prop) ? "linked" : "direct" });
+        }
+        bool objectiveAudio = UnityEngine.Object.FindFirstObjectByType<ObjDestroy>() != null;
+        foreach (var hub in UnityEngine.Object.FindObjectsByType<ObjDestroyMultiple>(FindObjectsSortMode.None))
+        {
+            objectiveAudio = true;
+            hub.HitObject(hub.initialLifeEnery);
+            // The actual parts list excludes static trim such as obj_4_feet.
+            foreach (var part in hub.parts)
+                rows.Add(new Breakage { source = part.GetComponent<ObjDestroyBreakablePart>(), type = "part" });
+        }
+        float deadline = Time.realtimeSinceStartup + 1.1f;
+        // Linked antennas are broken from ObjDestroy.NotifyPanelDestroy on the next Update.
+        yield return null;
+        foreach (var row in rows)
+        {
+            var mesh = row.source.GetComponent<MeshFilter>();
+            row.room = room;
+            row.mission = mission;
+            row.layer = layer;
+            row.prop = row.source.name;
+            row.mesh = mesh && mesh.sharedMesh ? mesh.sharedMesh.name : "";
+            var field = row.source.GetType().GetField("_fallingPieces",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            row.clone = (GameObject)field.GetValue(row.source);
+            if (!row.clone)
+                throw new Exception("No spawned debris on " + row.room + "/" + row.prop);
+            row.effect = row.clone.name;
+            var pieces = new System.Collections.Generic.List<Transform>();
+            foreach (var mr in row.clone.GetComponentsInChildren<MeshRenderer>())
+                if (mr.name.StartsWith("Brick", StringComparison.Ordinal)) pieces.Add(mr.transform);
+            row.bricks = pieces.Count;
+            row.pieces = pieces.ToArray();
+            row.initial = Array.ConvertAll(row.pieces, p => p.localPosition);
+            row.moved = new bool[row.bricks];
+        }
+        for (int frame = 2; frame <= 113; frame++)
+        {
+            yield return null;
+            foreach (var row in rows)
+            {
+                if (frame <= 20)
+                {
+                    for (int j = 0; j < row.bricks; j++)
+                    {
+                        if (row.moved[j] || Vector3.Distance(row.pieces[j].localPosition, row.initial[j]) <= .05f) continue;
+                        row.moved[j] = true;
+                        row.moving++;
+                    }
+                }
+                if (frame == 7)
+                {
+                    var r = row.source.GetComponent<Renderer>();
+                    row.sourceHidden = !row.source.gameObject.activeInHierarchy || !r || !r.enabled;
+                    if (row.prop == "rock")
+                    {
+                        foreach (var gem in UnityEngine.Object.FindObjectsByType<DiamondBounce>(FindObjectsSortMode.None))
+                            if (Vector3.Distance(gem.transform.position, row.clone.transform.position) < 1f)
+                                row.gemAtRock = true;
+                    }
+                }
+                if (frame == 75 && row.clone && row.bricks > 0)
+                {
+                    var mat = row.pieces[0].GetComponent<Renderer>().sharedMaterial;
+                    if (mat && mat.HasProperty("_Color")) row.fadeAlpha = mat.color.a;
+                }
+            }
+        }
+        foreach (var row in rows)
+        {
+            row.survived = row.clone != null;
+            Debug.Log("[Breakage] " + JsonUtility.ToJson(row));
+        }
+        Debug.Log("[BreakageRoom] " + room + " " + mission + " " + layer + " " + rows.Count);
+        // Objective music callbacks use wall time and must finish before unloading this room.
+        if (objectiveAudio)
+            while (Time.realtimeSinceStartup < deadline) yield return null;
+    }
+
+    private IEnumerator BreakablesProbe()
+    {
+        string product = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        if (Application.productName != product || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != product)
+            throw new Exception("Test profile isolation failed");
+        int hero = int.Parse(Environment.GetEnvironmentVariable("QUEST_TEST_HERO"));
+        Application.logMessageReceived += (message, trace, kind) =>
+        {
+            if (kind == LogType.Exception) Application.Quit(4);
+        };
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        bool loaded = false;
+        GameObject.Find("BackEnd").GetComponent<BackEnd>().Load((state, message) => loaded = state == CommResult.DONE_OK);
+        while (!loaded) yield return null;
+        yield return new WaitForSecondsRealtime(4f);
+        PlayerSession.selectedCharacter = hero;
+        var routes = hero == 1 ? Levels.RoomsRep : Levels.RoomsSep;
+        int visits = 0;
+        OnRoomLoaded += delegate { visits++; };
+        ShowLoadLevelPreloader(0);
+        while (visits == 0) yield return null;
+        Time.captureFramerate = 30;
+        for (int level = 0; level < routes.Length; level++)
+        for (int step = 0; step < routes[level].Length; step++)
+        {
+            var room = routes[level][step];
+            if (level != 0 || step != 0)
+            {
+                // Jump directly between room entries, keeping the actual room and side activation.
+                int previous = visits;
+                OnRoomUnloaded?.Invoke();
+                uninitCurrentRoom();
+                _currentLevel = level;
+                _currentRoomIdx = step;
+                _loadingScene = room.name;
+                _doingLevel = true;
+                _callInstScene = true;
+                while (visits == previous) yield return null;
+            }
+            yield return null;
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != room.name)
+                throw new Exception("Wrong scene for " + room.name);
+            if (GuiTutorial.instance && GuiTutorial.instance.visible)
+                GuiTutorial.instance.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+            yield return new WaitForSeconds(.35f);
+            yield return InspectBreakables(room.name, level + 1, room.layer);
+        }
+        Debug.Log("[BreakageTest] PASS");
+        Application.Quit();
+    }

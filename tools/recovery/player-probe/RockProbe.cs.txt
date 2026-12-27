@@ -1,0 +1,113 @@
+    // Private mission-5 camera. All photographed geometry remains in the actual room.
+    private void RockFrame(Vector3 target, string path)
+    {
+        var sensor = new GameObject("Debris observation").AddComponent<Camera>();
+        var previous = RenderTexture.active;
+        var output = RenderTexture.GetTemporary(640, 400, 24);
+        var pixels = new Texture2D(640, 400, TextureFormat.RGB24, false);
+        try
+        {
+            sensor.enabled = false;
+            sensor.CopyFrom(gameCamera);
+            sensor.enabled = false;
+            sensor.orthographic = true;
+            sensor.orthographicSize = 1.35f;
+            sensor.aspect = 1.6f;
+            sensor.nearClipPlane = .03f;
+            sensor.transform.position = target + new Vector3(1.6f, 3.2f, -3.3f);
+            sensor.transform.LookAt(target);
+            sensor.targetTexture = output;
+            sensor.Render();
+            RenderTexture.active = output;
+            pixels.ReadPixels(new Rect(0, 0, 640, 400), 0, 0);
+            pixels.Apply();
+            System.IO.File.WriteAllBytes(path, pixels.EncodeToPNG());
+        }
+        finally
+        {
+            sensor.targetTexture = null;
+            RenderTexture.active = previous;
+            RenderTexture.ReleaseTemporary(output);
+            Destroy(sensor.gameObject);
+            Destroy(pixels);
+        }
+    }
+
+    private IEnumerator RockProbe()
+    {
+        string product = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        if (Application.productName != product || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != product)
+            throw new Exception("Test profile isolation failed");
+        string root = Environment.GetEnvironmentVariable("QUEST_TEST_RESULTS");
+        Application.logMessageReceived += (message, trace, kind) =>
+        {
+            if (kind == LogType.Exception) Application.Quit(4);
+        };
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        bool loaded = false;
+        GameObject.Find("BackEnd").GetComponent<BackEnd>().Load((state, message) => loaded = state == CommResult.DONE_OK);
+        while (!loaded) yield return null;
+        yield return new WaitForSecondsRealtime(4f);
+        PlayerSession.selectedCharacter = 1;
+        ShowLoadLevelPreloader(4);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "room_12_pl" || !_player) yield return null;
+        yield return null;
+        if (GuiTutorial.instance && GuiTutorial.instance.visible)
+            GuiTutorial.instance.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        while (_player.GetComponent<PlayerStateMaster>().inputLocked) yield return null;
+        Time.captureFramerate = 30;
+        var target = Array.Find(UnityEngine.Object.FindObjectsByType<BreakableObject>(FindObjectsSortMode.None),
+            item => item.name == "rock");
+        if (!target || target.initialLifeEnery != 50) throw new Exception("Expected 50-health rock");
+        Vector3 center = target.GetComponent<Renderer>().bounds.center;
+        RockFrame(center, System.IO.Path.Combine(root, "intact.png"));
+        var field = typeof(BreakableObject).GetField("_fallingPieces",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        for (int hit = 0; hit < 4; hit++)
+        {
+            target.HitObject(10f);
+            for (int frame = 0; frame < 12; frame++) yield return null;
+            if (!target.gameObject.activeInHierarchy || (GameObject)field.GetValue(target))
+                throw new Exception("Premature destruction");
+        }
+        target.HitObject(10f);
+        var pieces = (GameObject)field.GetValue(target);
+        if (!pieces) throw new Exception("No explosion after hit five");
+        var brick = pieces.transform.Find("Brick01");
+        for (int i = 1; i <= 120; i++)
+        {
+            yield return null;
+            if (i == 12)
+            {
+                if (target.gameObject.activeInHierarchy) throw new Exception("Expected inactive rock owner");
+                RockFrame(center, System.IO.Path.Combine(root, "moving.png"));
+                Options.OnPause = true;
+                // The frame which toggles pause still has a non-zero animation step.
+                yield return null;
+                Vector3 p = brick.localPosition;
+                float when = Time.time;
+                yield return new WaitForSecondsRealtime(3.4f);
+                Debug.Log("[Rock] frozen time=" + (Time.time - when) + " distance=" +
+                    (brick ? (brick.localPosition-p).magnitude : -1f));
+                if (!brick || !Options.OnPause || (brick.localPosition-p).magnitude > .001f || Time.time - when > .001f)
+                    throw new Exception("Lifetime advanced while paused");
+                Options.OnPause = false;
+                Debug.Log("[Rock] hit5 ownerHidden pausePassed");
+            }
+            if (i == 75)
+            {
+                float alpha = brick.GetComponent<Renderer>().sharedMaterial.color.a;
+                Debug.Log("[Rock] alpha=" + alpha.ToString("F3", System.Globalization.CultureInfo.InvariantCulture));
+                RockFrame(center, System.IO.Path.Combine(root, "fading.png"));
+            }
+        }
+        int gems = 0;
+        foreach (var gem in UnityEngine.Object.FindObjectsByType<DiamondBounce>(FindObjectsSortMode.None))
+            if (Vector3.Distance(gem.transform.position, center) < 1.3f) gems++;
+        RockFrame(center, System.IO.Path.Combine(root, "after.png"));
+        Debug.Log("[Rock] survivors=" + (pieces ? 1 : 0) + " gems=" + gems);
+        Application.Quit();
+    }

@@ -24,8 +24,69 @@ def normalize_source(name, source):
     if name == "Cell":
         source = source.replace("ref Vector3 reference = ref pos;\n\t\treference = new Vector3(x, y, z);",
                                 "pos = new Vector3(x, y, z);")
+    if name == "BreakableObject":
+        begin = source.index("\t\t\tif (!(_fallingPieces != null))")
+        end = source.index("\t\tbase.gameObject.SetActiveRecursively", begin)
+        source = source[:begin] + "\t\t\treturn;\n\t\t}\n" + source[end:]
+        insertion = source.index("\t\t_accumTime = 0f;", source.index("\tpublic void Destroy()"))
+        source = source[:insertion] + "\t\t_fallingPieces.AddComponent<DebrisLifetime>();\n" + source[insertion:]
+        insertion = source.index("\tprivate void Awake()")
+        source = source[:insertion] + """
+	// Rocks hide themselves after 0.15 s and objective antennas switch off immediately.
+	// Their detached bricks must keep the original scaled-time fade even then.
+	private sealed class DebrisLifetime : MonoBehaviour
+	{
+		private float expires;
+		private Renderer[] pieces;
+
+		private void Awake()
+		{
+			expires = Time.time + 3f;
+			Object.Destroy(gameObject, 3f);
+			pieces = GetComponentsInChildren<Renderer>();
+		}
+
+		private void Update()
+		{
+			float remaining = expires - Time.time;
+			if (remaining >= 1f) return;
+			foreach (Renderer piece in pieces)
+			{
+				if (!piece || !piece.name.StartsWith("Brick")) continue;
+				Material material = piece.material;
+				if (!material.HasProperty("_Color")) continue;
+				Color color = material.color;
+				color.a = Mathf.Clamp01(remaining);
+				material.color = color;
+			}
+		}
+	}
+
+""".lstrip("\n") + source[insertion:]
     if name == "GuiObject":
         source = source.replace("public Vector2 pivot = pivot;", "public Vector2 pivot;")
+    if name == "Combo":
+        source = source.replace("\tprivate ComboStats _cs;", """	private Transform spinRoot;
+	private Quaternion spinRestRotation;
+	private Vector3 spinRestPosition;
+
+	private ComboStats _cs;""")
+        pos = source.index("\t\tGetSabers();", source.index("public override void Start()"))
+        source = source[:pos] + """		spinRoot = _actionMatcher.avatarAnimation.transform.Find("SK");
+		if (spinRoot)
+		{
+			spinRestRotation = spinRoot.localRotation;
+			spinRestPosition = spinRoot.localPosition;
+		}
+""" + source[pos:]
+        pos = source.index("\t\t_actionMatcher.matchCaps.Clear();", source.index("public override void Sleep()"))
+        source = source[:pos] + """		// Only the spinning finisher keys SK itself. An interruption leaves
+		// its last pose on the rig because dash and run animate SK/root.
+		if (spinRoot && _actionMatcher.currentAnimName == "combo03_3a")
+		{
+			spinRoot.SetLocalPositionAndRotation(spinRestPosition, spinRestRotation);
+		}
+""" + source[pos:]
     if name == "GuiTexture":
         start = source.index("\tprotected virtual void Awake()")
         end = source.index("\tpublic override void GuiDraw()", start)

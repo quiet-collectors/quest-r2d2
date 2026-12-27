@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class Combo : BaseState
 {
+	private Transform spinRoot;
+	private Quaternion spinRestRotation;
+	private Vector3 spinRestPosition;
+
 	private ComboStats _cs;
 
 	private LegoCharacterProps _lcp;
@@ -102,6 +106,12 @@ public class Combo : BaseState
 
 	public override void Start()
 	{
+		spinRoot = _actionMatcher.avatarAnimation.transform.Find("SK");
+		if (spinRoot)
+		{
+			spinRestRotation = spinRoot.localRotation;
+			spinRestPosition = spinRoot.localPosition;
+		}
 		GetSabers();
 		ActiveTrail(_attacking);
 		_lcp = player.GetComponent(typeof(LegoCharacterProps)) as LegoCharacterProps;
@@ -255,6 +265,12 @@ public class Combo : BaseState
 	public override void Sleep()
 	{
 		base.Sleep();
+		// Only the spinning finisher keys SK itself. An interruption leaves
+		// its last pose on the rig because dash and run animate SK/root.
+		if (spinRoot && _actionMatcher.currentAnimName == "combo03_3a")
+		{
+			spinRoot.SetLocalPositionAndRotation(spinRestPosition, spinRestRotation);
+		}
 		_actionMatcher.matchCaps.Clear();
 		_attacking = false;
 		ActiveTrail(_attacking);

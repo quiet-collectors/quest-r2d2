@@ -1,0 +1,160 @@
+    // Only the diagnostic copy substitutes these controls for Unity's legacy input reads.
+    static string facingKey;
+    static float facingX, facingZ;
+    static bool facingAttack;
+    public static bool FacingKeyDown(string key) => key == facingKey;
+    public static float FacingAxis(string axis)
+    {
+        if (axis == "Horizontal") return facingX;
+        if (axis == "Vertical") return facingZ;
+        return axis == "Attack" && facingAttack ? 1f : 0f;
+    }
+
+    private IEnumerator CaptureFacing(string name)
+    {
+        yield return new WaitForEndOfFrame();
+        var image = new Texture2D(Screen.width, Screen.height, TextureFormat.RGB24, false);
+        image.ReadPixels(new Rect(0, 0, Screen.width, Screen.height), 0, 0);
+        image.Apply();
+        System.IO.File.WriteAllBytes(System.IO.Path.Combine(Environment.GetEnvironmentVariable("QUEST_TEST_RESULTS"),
+            name + ".png"), image.EncodeToPNG());
+        Destroy(image);
+    }
+
+    private IEnumerator FacingProbe()
+    {
+        var product = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        if (Application.productName != product || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != product)
+            throw new Exception("Profile isolation failed");
+        int hero = int.Parse(Environment.GetEnvironmentVariable("QUEST_FACING_HERO"));
+        bool capture = Environment.GetEnvironmentVariable("QUEST_FACING_WINDOW") == "1";
+        bool contact = Environment.GetEnvironmentVariable("QUEST_FACING_CONTACT") == "1";
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        bool loaded = false;
+        GameObject.Find("BackEnd").GetComponent<BackEnd>().Load((state, message) => loaded = state == CommResult.DONE_OK);
+        while (!loaded) yield return null;
+        yield return new WaitForSecondsRealtime(4f);
+        PlayerSession.selectedCharacter = hero;
+        ShowLoadLevelPreloader(0);
+        while (!_player || !_player.activeInHierarchy || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == lobby)
+            yield return null;
+        yield return new WaitForSecondsRealtime(1f);
+        if (GuiTutorial.instance && GuiTutorial.instance.visible)
+            GuiTutorial.instance.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        var ps = _player.GetComponent<PlayerStateMaster>();
+        var cc = _player.GetComponent<CharacterController>();
+        var am = _player.GetComponent<ActionMatcher>();
+        var rig = am.avatarAnimation.transform.Find("SK");
+        var stats = _player.GetComponent<ComboStats>();
+        while (ps.inputLocked || ps.currentState.Name != 0) yield return null;
+        Time.captureDeltaTime = .01f;
+        var start = _player.transform.position;
+        var rest = rig.localRotation;
+        var origin = rig.localPosition;
+        Debug.Log("[Facing] " + _player.name + " start=" + start + " rig=" + rig.localEulerAngles + " pos=" + origin);
+        var trace = new System.Text.StringBuilder("case,frame,state,clip,clipTime,angle,offset,controllerDot,rigDot,x,z,damage,halo\n");
+        var ray = _player.GetComponentInChildren<LightSaberRay>();
+        var halo = _player.GetComponentInChildren<DashCollide>(true);
+        BattleDroid target = null;
+        int health = 0, contacts = 0;
+        if (contact)
+        {
+            DashCollide.DashOnCollide += collider =>
+            {
+                if (target && collider.gameObject == target.gameObject) contacts++;
+            };
+        }
+        foreach (string test in Environment.GetEnvironmentVariable("QUEST_FACING_CASES").Split(','))
+        {
+            string key = test.StartsWith("left") ? "left" : test.StartsWith("up") ? "up" : test.StartsWith("down") ? "down" : "right";
+            bool dash = !test.StartsWith("full");
+            var dir = key == "left" ? Vector3.left : key == "up" ? Vector3.forward : key == "down" ? Vector3.back : Vector3.right;
+            stats.firstComboOdds = test.EndsWith("A") ? 99.99f : 0f;
+            stats.secondComboOdds = test.EndsWith("B") ? 99.99f : 0f;
+            stats.thirdComboOdds = test.EndsWith("C") ? 99.99f : 0f;
+            // Put each trial at the same point in the original room. Never set a bone or animation state.
+            cc.enabled = false;
+            _player.transform.position = start;
+            cc.enabled = true;
+            yield return new WaitForSeconds(.5f);
+            int attack = 0, pulse = -1, third = -1, run = -1;
+            string last = "";
+            bool sawDash = false;
+            Debug.Log("[Facing] " + test + " start " + am.currentAnimName);
+            for (int i = 0; i < 650; i++)
+            {
+                string clip = am.currentAnimName;
+                var anim = am.avatarAnimation[clip];
+                float t = anim.time;
+                if (contact && test == "rightC" && clip == "dashStart" && !target)
+                {
+                    foreach (var enemy in CharacterManager.GetEnemyList(ps.team))
+                    {
+                        target = enemy.GetComponentInChildren<BattleDroid>();
+                        if (target && !target.IsDead()) break;
+                    }
+                    if (!target) throw new Exception("No active droid");
+                    health = target.GetEnergy();
+                    // Move only the target. Let the real dash trigger, colliders and AI process the hit.
+                    target.transform.position = _player.transform.position + dir * 1.5f;
+                    Physics.SyncTransforms();
+                }
+                if (clip != last)
+                {
+                    Debug.Log("[Facing] " + test + " " + i + " " + clip + " angle=" + Quaternion.Angle(rest,rig.localRotation) + " pos=" + rig.localPosition);
+                    last = clip;
+                }
+                var v = cc.velocity;
+                v.y = 0;
+                trace.AppendFormat(System.Globalization.CultureInfo.InvariantCulture,
+                    "{0},{1},{2},{3},{4:F4},{5:F3},{6:F6},{7:F4},{8:F4},{9:F4},{10:F4},{11},{12}\n",
+                    test, i, ps.currentState.Name, clip, t, Quaternion.Angle(rest,rig.localRotation),
+                    Vector3.Distance(origin,rig.localPosition), Vector3.Dot(v.normalized,_player.transform.forward),
+                    Vector3.Dot(v.normalized,rig.forward), _player.transform.position.x, _player.transform.position.z,
+                    ray ? ray.currentDamage : -1f, halo && halo.isActiveAndEnabled ? 1 : 0);
+                if (i == 0 || (attack < 3 && clip.Contains("_" + attack + "a") && t > anim.length - .19f))
+                {
+                    attack++;
+                    pulse = i;
+                }
+                if (clip.Contains("_3a") && third < 0) third = i;
+                int dt = third < 0 ? -1 : i - third;
+                facingKey = null;
+                if (dash && dt >= 0)
+                {
+                    if (dt == 1 || dt == 9) facingKey = key;
+                    if (dt == 18) { facingKey = "x"; pulse = i; }
+                }
+                facingAttack = pulse >= 0 && i - pulse < 4;
+                if (ps.currentState.Name == 10) sawDash = true;
+                if (run < 0 && third >= 0 && (!dash || sawDash) && ps.currentState.Name == 0) run = i;
+                bool stepping = facingKey == key || (dt >= 9 && dt < 19 && dash);
+                var direction = stepping ? dir : run >= 0 ? (i - run < 40 ? -dir : dir) : Vector3.zero;
+                facingX = direction.x;
+                facingZ = direction.z;
+                if (capture && test == "rightC")
+                {
+                    if (dt == 17) StartCoroutine(CaptureFacing("spin"));
+                    if (dt == 32) StartCoroutine(CaptureFacing("dash"));
+                    if (run >= 0 && i - run == 77) StartCoroutine(CaptureFacing("run"));
+                }
+                if (run >= 0 && i - run > 85) break;
+                yield return null;
+            }
+            facingX = facingZ = 0;
+            facingKey = null;
+            facingAttack = false;
+            System.IO.File.WriteAllText(System.IO.Path.Combine(Environment.GetEnvironmentVariable("QUEST_TEST_RESULTS"), "frames.csv"),trace.ToString());
+            if (run < 0) { Debug.Log("[Facing] failed " + test); Application.Quit(2); yield break; }
+        }
+        if (contact)
+        {
+            Debug.Log("[Facing] droid contacts=" + contacts + " energy=" + health + " -> " + target.GetEnergy());
+            if (contacts == 0 || target.GetEnergy() >= health) { Application.Quit(3); yield break; }
+        }
+        Debug.Log("[Facing] complete");
+        Application.Quit();
+    }

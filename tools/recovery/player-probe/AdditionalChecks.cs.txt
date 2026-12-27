@@ -1,0 +1,138 @@
+    // Test driver in a separate product. Only transport is simulated. The real
+    // droid AI owns the combat list, the real player and sound manager own playback.
+    private IEnumerator OptionalProbe()
+    {
+        string expected = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        if (Application.productName != expected || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != expected)
+            throw new Exception("Test profile isolation failed");
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        bool loaded = false;
+        GameObject.Find("BackEnd").GetComponent<BackEnd>().Load((state, message) => loaded = state == CommResult.DONE_OK);
+        while (!loaded) yield return null;
+        yield return new WaitForSecondsRealtime(4f);
+        PlayerSession.selectedCharacter = 1;
+        ShowLoadLevelPreloader(0);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "room_8_sp" || !_player) yield return null;
+        yield return null;
+        if (GuiTutorial.instance && GuiTutorial.instance.visible)
+            GuiTutorial.instance.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        var ps = _player.GetComponent<PlayerStateMaster>();
+        while (ps.inputLocked) yield return null;
+        var soundList = UnityEngine.Object.FindFirstObjectByType<SoundList>();
+        var prop = soundList.GetSoundProp(SndId.SND_MUSIC_COMBAT_V3LM);
+        var clip = prop.audioClip;
+        var music = (AudioSource)typeof(SoundManager).GetField("_music",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).GetValue(null);
+        Debug.Log("[CombatAudio] clip=" + clip.name + " samples=" + clip.samples + " hz=" + clip.frequency +
+            " channels=" + clip.channels + " state=" + clip.loadState + " volume=" + prop.volume + " loop=" + prop.loop +
+            " spatialBlend=" + music.spatialBlend + " mixerHz=" + AudioSettings.outputSampleRate);
+        Vector3 spawn = _player.transform.position;
+        var enemyList = CharacterManager.GetEnemyList(ps.team);
+        Debug.Log("[CombatAudio] spawn=" + spawn + " registeredEnemies=" + enemyList.Length +
+            " initialActive=" + CombatHandler.instance.activeEnemies.Count + " dsp=" + AudioSettings.dspTime);
+        DroidStateMaster target = null;
+        float nearest = float.MaxValue;
+        foreach (var npc in enemyList)
+        {
+            var sm = npc.GetComponentInChildren<DroidStateMaster>();
+            float distance = Vector3.Distance(npc.transform.position, spawn);
+            if (sm && distance < nearest) { target = sm; nearest = distance; }
+        }
+        if (!target) { Debug.Log("[CombatAudio] FAIL no registered enemy droid"); Application.Quit(2); yield break; }
+        Debug.Log("[CombatAudio] target=" + target.parentGO.name + " position=" + target.parentGO.transform.position +
+            " state=" + target.GetState() + " spawnDistance=" + nearest);
+        var stat = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic;
+        string mode = Environment.GetEnvironmentVariable("QUEST_TEST_MODE");
+        yield return new WaitForSecondsRealtime(1.1f);
+        var bg = (AudioSource)typeof(SoundManager).GetField("_background", stat).GetValue(null);
+        var queue = (ArrayList)typeof(SoundManager).GetField("_asFades", stat).GetValue(null);
+        var cue = typeof(SoundManager).GetField("_currentMusicSndProp", stat);
+        void Snap(string tag)
+        {
+            var s = (SoundProp)cue.GetValue(null);
+            Debug.Log("[Optional] " + tag + " time=" + Time.realtimeSinceStartup + " active=" + CombatHandler.instance.activeEnemies.Count
+                + " pending=" + queue.Count + " pause=" + Options.OnPause + " master=" + SoundManager.MasterVolume
+                + " bg=" + (bg.clip ? bg.clip.name : "-") + " bgPlaying=" + bg.isPlaying + " bgVol=" + bg.volume
+                + " bgSample=" + bg.timeSamples + " cue=" + (s == null ? "-" : s.id.ToString())
+                + " track=" + (music.clip ? music.clip.name : "-") + " trackPlaying=" + music.isPlaying + " trackVol=" + music.volume
+                + " sample=" + music.timeSamples + " claimsCombat=" + SoundManager.IsPlayingMusic(SndId.SND_MUSIC_COMBAT_V3LM));
+        }
+        Snap("room");
+        if (mode == "volume")
+        {
+            Options.OnPause = true;
+            var menu = GuiPauseManager.instance;
+            menu.optionsButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+            yield return null;
+            menu.masterSlider.currentValue = menu.masterSlider.minimumValue;
+            yield return null;
+            yield return null;
+            Snap("sliderMin");
+            Debug.Log("[Optional] Options visible=" + menu.optionsPanel.visible + " min=" + menu.masterSlider.minimumValue);
+            menu.optionsBackButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+            menu.resumeButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+            yield return new WaitForSecondsRealtime(.42f);
+            Snap("resumed");
+            yield return new WaitForSecondsRealtime(.23f);
+            Snap("later");
+            SoundManager.PlayBackground(SndId.SND_SHIP_INTERIOR_LOOP);
+            yield return new WaitForSecondsRealtime(.25f);
+            Snap("explicitBackgroundReplay");
+        }
+        else if (mode == "score")
+        {
+            var timer = typeof(ScoreManager).GetField("secondsPass", stat);
+            foreach (var x in new float[]{60f,60.25f,1199.95f,1200f,1201f,1205.25f})
+            {
+                timer.SetValue(null, x);
+                Debug.Log("[Optional] simulatedSeconds=" + x + " timer=" + ScoreManager.GetTimer() + " timeScore=" + ScoreManager.GetTimeScore());
+            }
+            var profile = System.IO.Path.Combine(Application.persistentDataPath, "campaign.xml");
+            var level = PlayerSession.characterPrg[1].levelProgress[0];
+            var objective = UnityEngine.Object.FindFirstObjectByType<ObjDestroyMultiple>();
+            for (int i = 0; i < objective.parts.Length && !objective.IsObjectiveDone(); i++)
+            {
+                var part = objective.parts[i].GetComponent<ObjDestroyBreakablePart>();
+                if (part != null) part.HitObject((float)objective.initialLifeEnery / objective.parts.Length + 1);
+                yield return new WaitForSecondsRealtime(.4f);
+            }
+            Debug.Log("[Optional] completedObjective=" + objective.IsObjectiveDone());
+            var exit = UnityEngine.Object.FindFirstObjectByType<TeleportToNextRoom>();
+            timer.SetValue(null,1205.25f);
+            exit.SendMessage("OnTriggerEnter", _player.GetComponent<CharacterController>(), SendMessageOptions.RequireReceiver);
+            while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != missionComplete) yield return null;
+            while (!GuiResultsWinManager.instance || !System.IO.File.Exists(profile)) yield return null;
+            var result = GuiResultsWinManager.instance;
+            Debug.Log("[Optional] win=" + level.won + " resultTime=" + result.TimeScore.count.text + " timePoints=" + result.TimeScore.score.text
+                + " crystalPoints=" + result.CrystalScore.score.text + " lifePoints=" + result.LifeScore.score.text + " total=" + result.TotalScoreLabel.text
+                + " stored=" + level.levelScore + " secondsAtResult=" + timer.GetValue(null));
+        }
+        else
+        {
+            var t = target.parentGO.transform;
+            _player.transform.position = t.position + t.forward * 1.6f;
+            Physics.SyncTransforms();
+            var until = Time.realtimeSinceStartup + 6f;
+            while (CombatHandler.instance.activeEnemies.Count == 0 && Time.realtimeSinceStartup < until) yield return null;
+            if (CombatHandler.instance.activeEnemies.Count == 0) throw new Exception("No AI engagement");
+            yield return new WaitForSecondsRealtime(.3f);
+            Snap("contactPlus300ms");
+            if (mode == "pause")
+            {
+                Options.OnPause=true;
+                Snap("pause");
+                yield return new WaitForSecondsRealtime(.4f);
+                Options.OnPause=false;
+            }
+            else yield return new WaitForSecondsRealtime(.4f);
+            yield return new WaitForSecondsRealtime(1.15f);
+            Snap("contactPlus1850ms");
+            yield return new WaitForSecondsRealtime(.5f);
+            Snap("contactPlus2350ms");
+        }
+        Debug.Log("[Optional] DONE");
+        Application.Quit();
+    }

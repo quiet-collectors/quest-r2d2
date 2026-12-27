@@ -36,6 +36,36 @@ public class BreakableObject : MonoBehaviour, IBreakable
 
 	private bool _hitted;
 
+	// Rocks hide themselves after 0.15 s and objective antennas switch off immediately.
+	// Their detached bricks must keep the original scaled-time fade even then.
+	private sealed class DebrisLifetime : MonoBehaviour
+	{
+		private float expires;
+		private Renderer[] pieces;
+
+		private void Awake()
+		{
+			expires = Time.time + 3f;
+			Object.Destroy(gameObject, 3f);
+			pieces = GetComponentsInChildren<Renderer>();
+		}
+
+		private void Update()
+		{
+			float remaining = expires - Time.time;
+			if (remaining >= 1f) return;
+			foreach (Renderer piece in pieces)
+			{
+				if (!piece || !piece.name.StartsWith("Brick")) continue;
+				Material material = piece.material;
+				if (!material.HasProperty("_Color")) continue;
+				Color color = material.color;
+				color.a = Mathf.Clamp01(remaining);
+				material.color = color;
+			}
+		}
+	}
+
 	private void Awake()
 	{
 		Transform parent = base.transform;
@@ -170,27 +200,7 @@ public class BreakableObject : MonoBehaviour, IBreakable
 			{
 				_smokePS.StopEmit();
 			}
-			if (!(_fallingPieces != null))
-			{
-				return;
-			}
-			Component[] componentsInChildren3 = _fallingPieces.GetComponentsInChildren(typeof(Renderer));
-			for (int l = 0; l < componentsInChildren3.Length; l++)
-			{
-				Renderer renderer3 = componentsInChildren3[l] as Renderer;
-				if (renderer3.gameObject.name.StartsWith("Brick") && renderer3.material.HasProperty("_Color"))
-				{
-					Color color2 = renderer3.material.color;
-					Material material2 = renderer3.material;
-					Color color3 = new Color(color2.r, color2.g, color2.b, Mathf.Lerp(0f, 1f, 3f - _accumTime));
-					material2.color = color3;
-				}
-			}
 			return;
-		}
-		if (_fallingPieces != null)
-		{
-			Object.Destroy(_fallingPieces);
 		}
 		base.gameObject.SetActiveRecursively(state: false);
 		if (additionalObjsToHideAtEnd == null)
@@ -337,6 +347,7 @@ public class BreakableObject : MonoBehaviour, IBreakable
 			Vector3 euler2 = new Vector3(0f, 360f * PseudoRandom.GetNextSingle(), 0f);
 			_fallingPieces = (GameObject)Object.Instantiate(original2, position2, Quaternion.Euler(euler2));
 		}
+		_fallingPieces.AddComponent<DebrisLifetime>();
 		_accumTime = 0f;
 	}
 }
