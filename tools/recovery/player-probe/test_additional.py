@@ -12,7 +12,10 @@ from test_campaign import prepare_player
 def main(args):
     root = args.scratch
     root.mkdir(exist_ok=False)
-    for mode in ("control", "pause", "volume", "score"):
+    modes = ("control", "pause", "volume")
+    if not args.audio_only:
+        modes += ("score",)
+    for mode in modes:
         args.scratch = root / mode
         folder, game, product, report = prepare_player(args, "AdditionalChecks.cs.txt", "OptionalProbe")
         log = folder / "game.log"
@@ -33,4 +36,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("project", "editor", "player", "scratch"):
         parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--audio-only", action="store_true", help="Run the audio controls without the timer experiment.")
     main(parser.parse_args())

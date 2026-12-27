@@ -52,7 +52,8 @@ def package(build, product, kit, archive, report, label, link, previous=None):
         raise ValueError(f'Distribution differs from the clean build and kit: {expected.keys() ^ actual.keys()}')
     managed = actual['QuestForR2D2_Data/Managed/Assembly-CSharp.dll'].read_bytes()
     if any(probe in managed for probe in (b'QuestSceneProbe', b'QuestInputTrace', b'SplashProbe',
-                                          b'FacingProbe', b'BreakablesProbe', b'OptionalProbe', b'RockProbe')):
+                                          b'FacingProbe', b'BreakablesProbe', b'OptionalProbe', b'RockProbe',
+                                          b'AudioPauseProbe', b'CombatAudioProbe')):
         raise ValueError('A diagnostic probe is present in the player assembly')
     archive.parent.mkdir(parents=True, exist_ok=True)
     fd, temp_name = tempfile.mkstemp(prefix=archive.name + '.', suffix='.tmp', dir=archive.parent)

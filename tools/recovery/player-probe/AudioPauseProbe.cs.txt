@@ -1,0 +1,174 @@
+    // Attached to SceneMasterFG only in the private test copy.
+    private IEnumerator AudioPauseProbe()
+    {
+        string expected = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
+        if (Application.productName != expected || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != expected)
+            throw new Exception("Test profile isolation failed");
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
+        LoadLobby();
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;
+        yield return null;
+        bool loaded = false;
+        GameObject.Find("BackEnd").GetComponent<BackEnd>().Load((state, message) => loaded = state == CommResult.DONE_OK);
+        while (!loaded) yield return null;
+        yield return new WaitForSecondsRealtime(4f);
+        PlayerSession.selectedCharacter = 1;
+        ShowLoadLevelPreloader(0);
+        while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "room_8_sp" || !_player) yield return null;
+        yield return null;
+        if (GuiTutorial.instance && GuiTutorial.instance.visible)
+            GuiTutorial.instance.continueButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        var ps = _player.GetComponent<PlayerStateMaster>();
+        while (ps.inputLocked) yield return null;
+        yield return new WaitForSecondsRealtime(1.1f);
+
+        var flags = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic;
+        object Read(string field) => typeof(SoundManager).GetField(field, flags).GetValue(null);
+        var music = (AudioSource)Read("_music");
+        var bg = (AudioSource)Read("_background");
+        var menu = GuiPauseManager.instance;
+        var samples = new float[1024];
+        float Peak(AudioSource source)
+        {
+            if (source) source.GetOutputData(samples, 0);
+            else AudioListener.GetOutputData(samples, 0);
+            float peak = 0;
+            foreach (float s in samples) peak = Mathf.Max(peak, Mathf.Abs(s));
+            return peak;
+        }
+        void Snap(string label, float musicPeak = 0, float listenerPeak = 0)
+        {
+            int pending = ((ArrayList)Read("_asFades")).Count;
+            int enemies = CombatHandler.instance.activeEnemies.Count;
+            bool combat = SoundManager.IsPlayingMusic(SndId.SND_MUSIC_COMBAT_V3LM);
+            Debug.Log(FormattableString.Invariant($"[AudioPause] {label} time={Time.realtimeSinceStartup} enemies={enemies} pending={pending} paused={Options.OnPause} master={SoundManager.MasterVolume} bg={bg.clip.name} bgVolume={bg.volume} bgSample={bg.timeSamples} bgLength={bg.clip.samples} bgHz={bg.clip.frequency} bgPlaying={bg.isPlaying} music={music.clip.name} musicVolume={music.volume} musicSample={music.timeSamples} musicPlaying={music.isPlaying} combat={combat} musicPeak={musicPeak} listenerPeak={listenerPeak}"));
+        }
+        void Click(GuiObject button) => button.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
+        IEnumerator SetMaster(float value)
+        {
+            Click(menu.optionsButton);
+            yield return null;
+            if (!menu.optionsPanel.visible) throw new Exception("Options did not open");
+            menu.masterSlider.currentValue = value;
+            yield return null;
+            yield return null;
+            Click(menu.optionsBackButton);
+        }
+        // The first loop comes from room startup. The planet loop uses its normal
+        // playback API in the same room. Do not restart either between slider positions.
+        foreach (string loop in new[] { "ship", "planet" })
+        {
+            if (loop == "planet")
+            {
+                SoundManager.PlayBackground(SndId.SND_PLANET_INTERIOR_LOOP);
+                yield return new WaitForSecondsRealtime(.85f);
+            }
+            for (int i = 0; i < 3; i++)
+            {
+                string step = loop + i;
+                Options.OnPause = true;
+                yield return SetMaster(i * .5f);
+                Snap(step + "Paused");
+                Click(menu.resumeButton);
+                yield return new WaitForSecondsRealtime(.35f);
+                Snap(step + "Resumed", Peak(music), Peak(null));
+            }
+        }
+        SoundManager.PlayBackground(SndId.SND_SHIP_INTERIOR_LOOP);
+
+        // An objective fade also has a callback, tied to the current room.
+        if (Environment.GetEnvironmentVariable("QUEST_OBJECTIVE_FADE") == "1")
+        {
+            var objective = UnityEngine.Object.FindFirstObjectByType<ObjDestroyMultiple>();
+            objective.HitObject(objective.initialLifeEnery);
+            if (!objective.IsObjectiveDone()) throw new Exception("No objective fade");
+        }
+        else
+        {
+            // Move the player into range. Only the NPC AI and game code trigger combat.
+            DroidStateMaster target = null;
+            float nearest = float.MaxValue;
+            foreach (var npc in CharacterManager.GetEnemyList(ps.team))
+            {
+                var sm = npc.GetComponentInChildren<DroidStateMaster>();
+                float d = Vector3.Distance(npc.transform.position, _player.transform.position);
+                if (sm && d < nearest) { target = sm; nearest = d; }
+            }
+            if (!target) { Debug.Log("[AudioPause] NO_DROID"); Application.Quit(2); yield break; }
+            var t = target.parentGO.transform;
+            _player.transform.position = t.position + t.forward * 1.6f;
+            Physics.SyncTransforms();
+            float deadline = Time.realtimeSinceStartup + 6f;
+            while (CombatHandler.instance.activeEnemies.Count == 0 && Time.realtimeSinceStartup < deadline) yield return null;
+        }
+        yield return new WaitForSecondsRealtime(.3f);
+        Snap("contact");
+        Options.OnPause = true;
+        yield return new WaitForSecondsRealtime(.15f);
+        Snap("held");
+        yield return new WaitForSecondsRealtime(1.12f);
+        Snap("stillHeld");
+        string destination = Environment.GetEnvironmentVariable("QUEST_EXIT_PAUSED");
+        if (!string.IsNullOrEmpty(destination))
+        {
+            bool restart = destination == "restart";
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            Click(restart ? menu.restartButton : menu.goToMMButton);
+            yield return null;
+            if (!(restart ? menu.confirmPanel : menu.confirmGoToMMPanel).visible)
+                throw new Exception("Missing confirmation menu");
+            Click(restart ? menu.confirmYesButton : menu.confirmGoToMMYesButton);
+            while (UnityEngine.SceneManagement.SceneManager.GetActiveScene() == scene) yield return null;
+            if (restart)
+            {
+                // A fresh profile shows the tutorial again. Its Continue handler
+                // starts the exploration theme via PlayerStateMaster.ReadyToPlay.
+                yield return null;
+                while (!_player || !bg.isPlaying) yield return null;
+                if (GuiTutorial.instance && GuiTutorial.instance.visible)
+                {
+                    Click(GuiTutorial.instance.continueButton);
+                    Debug.Log("[AudioPause] restartTutorial continued=True");
+                }
+                while (_player.GetComponent<PlayerStateMaster>().inputLocked) yield return null;
+            }
+            yield return new WaitForSecondsRealtime(4f);
+            string room = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if (room != (restart ? "room_8_sp" : lobby)) throw new Exception("Unexpected destination");
+            Debug.Log(FormattableString.Invariant($"[AudioPause] exit scene={room} paused={Options.OnPause} music={music.clip.name} musicPlaying={music.isPlaying} musicVolume={music.volume} bgPlaying={bg.isPlaying} bgVolume={bg.volume} pending={((ArrayList)Read("_asFades")).Count}"));
+            Debug.Log("[AudioPause] DONE");
+            Application.Quit();
+            yield break;
+        }
+        bool mute = Environment.GetEnvironmentVariable("QUEST_MUTE_FADE") == "1";
+        if (mute) yield return SetMaster(0f);
+        Click(menu.resumeButton);
+        yield return new WaitForSecondsRealtime(.15f);
+        Snap("fading");
+        yield return new WaitForSecondsRealtime(1f);
+        Snap("switched");
+        if (mute)
+        {
+            Options.OnPause = true;
+            yield return SetMaster(1f);
+            Click(menu.resumeButton);
+        }
+        float sourcePeak = 0, listenerPeak = 0;
+        for (int i = 0; i < 14; i++)
+        {
+            yield return new WaitForSecondsRealtime(.06f);
+            sourcePeak = Mathf.Max(sourcePeak, Peak(music));
+            listenerPeak = Mathf.Max(listenerPeak, Peak(null));
+        }
+        Snap("playing", sourcePeak, listenerPeak);
+        Options.OnPause = true;
+        yield return new WaitForSecondsRealtime(.12f);
+        Snap("midSong");
+        yield return new WaitForSecondsRealtime(.42f);
+        Snap("stillMidSong");
+        Options.OnPause = false;
+        yield return new WaitForSecondsRealtime(.35f);
+        Snap("continued", Peak(music), Peak(null));
+        Debug.Log("[AudioPause] DONE");
+        Application.Quit();
+    }

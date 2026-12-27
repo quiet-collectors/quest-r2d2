@@ -275,6 +275,7 @@ public class GuiPauseManager : MonoBehaviour
 				PlayerStateMaster playerStateMaster = gameObject.GetComponent(typeof(PlayerStateMaster)) as PlayerStateMaster;
 				playerStateMaster.PreventStillDying();
 			}
+			SoundManager.AbandonRoomAudio();
 			SceneMasterFG.SwitchToFirstRoom();
 			Options.OnPause = false;
 			break;
@@ -404,6 +405,7 @@ public class GuiPauseManager : MonoBehaviour
 			SoundManager.PlaySound(gameCamera.transform.position, SndId.SND_GUI_MOUSE_CLICK);
 			BroadcastMessage("comeFromColor", confirmGoToMMYesButton.name, SendMessageOptions.DontRequireReceiver);
 			hidePause();
+			SoundManager.AbandonRoomAudio();
 			Options.OnPause = false;
 			SceneMasterFG.ReturnToLobby();
 			break;

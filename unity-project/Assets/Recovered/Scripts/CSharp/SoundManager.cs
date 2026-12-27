@@ -34,6 +34,51 @@ public class SoundManager : MonoBehaviour
 
 	private static SoundProp _currentMusicSndProp = null;
 
+	private static bool _paused;
+
+	private static float _musicLevel = 1f;
+
+	private static float _backgroundLevel = 1f;
+
+	private static SoundProp _pendingMusic;
+
+	private static void ApplyMusicVolume()
+	{
+		if (_music)
+		{
+			float gain = _currentMusicSndProp == null ? 1f : _currentMusicSndProp.volume / 100f;
+			_music.volume = _musicLevel * MusicVolume * MasterVolume * gain;
+		}
+	}
+
+	private static void ApplyBackgroundVolume()
+	{
+		if (_background)
+		{
+			float gain = _currentBackgroundSndProp == null ? 1f : _currentBackgroundSndProp.volume / 100f;
+			_background.volume = _backgroundLevel * BackgroundVolume * MasterVolume * gain;
+		}
+	}
+
+	// Preserve the fade position while muted, even when the master is zero.
+	private static void SetFadeLevel(FadeAudioSource fade, float level)
+	{
+		if (fade.audioSrc == _music)
+		{
+			_musicLevel = level;
+			ApplyMusicVolume();
+		}
+		else if (fade.audioSrc == _background)
+		{
+			_backgroundLevel = level;
+			ApplyBackgroundVolume();
+		}
+		else
+		{
+			fade.audioSrc.volume = level;
+		}
+	}
+
 	public static float MasterVolume
 	{
 		get
@@ -43,6 +88,8 @@ public class SoundManager : MonoBehaviour
 		set
 		{
 			ConfigParams.masterVolume = value;
+			ApplyMusicVolume();
+			ApplyBackgroundVolume();
 		}
 	}
 
@@ -55,7 +102,7 @@ public class SoundManager : MonoBehaviour
 		set
 		{
 			ConfigParams.backgroundVolume = value;
-			_background.volume = value * MasterVolume * ((_currentBackgroundSndProp == null) ? 1f : ((float)_currentBackgroundSndProp.volume / 100f));
+			ApplyBackgroundVolume();
 		}
 	}
 
@@ -68,7 +115,7 @@ public class SoundManager : MonoBehaviour
 		set
 		{
 			ConfigParams.musicVolume = value;
-			_music.volume = value * MasterVolume * ((_currentMusicSndProp == null) ? 1f : ((float)_currentMusicSndProp.volume / 100f));
+			ApplyMusicVolume();
 		}
 	}
 
@@ -106,12 +153,12 @@ public class SoundManager : MonoBehaviour
 			_fx[i] = base.gameObject.AddComponent(typeof(AudioSource)) as AudioSource;
 			_fx[i].playOnAwake = false;
 		}
+		_paused = false;
+		_musicLevel = _backgroundLevel = 1f;
 		MasterVolume = 1f;
 		BackgroundVolume = 1f;
 		MusicVolume = 1f;
 		FxVolume = 1f;
-		_music.volume = ConfigParams.musicVolume * MasterVolume;
-		_background.volume = ConfigParams.backgroundVolume * MasterVolume;
 		_fadingAllSounds = false;
 	}
 
@@ -136,20 +183,16 @@ public class SoundManager : MonoBehaviour
 			_music.transform.position = Camera.current.transform.position;
 			_background.transform.position = Camera.current.transform.position;
 		}
+		if (_paused) return;
 		foreach (FadeAudioSource asFade in _asFades)
 		{
 			asFade.accumTime = Time.realtimeSinceStartup - asFade.initialTime;
-			float num = asFade.targetVolume - asFade.initialVolume;
-			float num2 = num * (asFade.accumTime / asFade.fadeInSecs);
-			asFade.audioSrc.volume = asFade.initialVolume + num2;
-			if (asFade.accumTime >= asFade.fadeInSecs)
+			float progress = asFade.fadeInSecs > 0f ? asFade.accumTime / asFade.fadeInSecs : 1f;
+			SetFadeLevel(asFade, Mathf.Lerp(asFade.initialVolume, asFade.targetVolume, progress));
+			if (progress >= 1f)
 			{
-				asFade.audioSrc.volume = asFade.targetVolume;
-				if (asFade.fnCb != null)
-				{
-					asFade.fnCb();
-				}
 				_asFades.Remove(asFade);
+				asFade.fnCb?.Invoke();
 				return;
 			}
 		}
@@ -162,36 +205,25 @@ public class SoundManager : MonoBehaviour
 
 	public static void PauseAll(bool pauseThem)
 	{
+		if (_paused == pauseThem) return;
+		_paused = pauseThem;
 		if (pauseThem)
 		{
 			_background.Pause();
 			_music.Pause();
-			for (int i = 0; i < 7; i++)
-			{
-				_fx[i].Pause();
-			}
-			foreach (FadeAudioSource asFade in _asFades)
-			{
-				asFade.audioSrc.volume = asFade.targetVolume;
-			}
-			_asFades.Clear();
+			foreach (AudioSource fx in _fx) fx.Pause();
 			return;
 		}
-		if (_background.time > 0f)
+
+		// Only time outside the pause menu counts toward a pending handoff.
+		float now = Time.realtimeSinceStartup;
+		foreach (FadeAudioSource fade in _asFades)
 		{
-			_background.Play();
+			fade.initialTime = now - fade.accumTime;
 		}
-		if (_music.time > 0f)
-		{
-			_music.Play();
-		}
-		for (int j = 0; j < 7; j++)
-		{
-			if (_fx[j].time > 0f)
-			{
-				_fx[j].Play();
-			}
-		}
+		_background.UnPause();
+		_music.UnPause();
+		foreach (AudioSource fx in _fx) fx.UnPause();
 	}
 
 	public static void PlayBackground(SndId sndId)
@@ -206,7 +238,8 @@ public class SoundManager : MonoBehaviour
 			}
 			_background.clip = soundProp.audioClip;
 			_background.loop = soundProp.loop;
-			_background.volume = BackgroundVolume * MasterVolume * ((float)soundProp.volume / 100f);
+			_backgroundLevel = 1f;
+			ApplyBackgroundVolume();
 			_background.Play();
 		}
 	}
@@ -230,15 +263,36 @@ public class SoundManager : MonoBehaviour
 		SoundProp soundProp = _soundList.GetSoundProp(sndId);
 		if (soundProp != null)
 		{
-			_currentMusicSndProp = soundProp;
 			if (fadeOutCurrent && _music.isPlaying)
 			{
-				FadeOutMusic(1f, playMusicAfterFadeOut);
+				if (_pendingMusic == soundProp) return;
+				FadeOutMusic(1f, StartPendingMusic);
+				_pendingMusic = soundProp;
 			}
 			else
 			{
-				playMusicAfterFadeOut();
+				CancelPendingMusic();
+				StartMusic(soundProp);
 			}
+		}
+	}
+
+	private static void StartPendingMusic()
+	{
+		SoundProp next = _pendingMusic;
+		_pendingMusic = null;
+		if (next != null) StartMusic(next);
+	}
+
+	// A newer cue supersedes the queued track. Keep unrelated scene callbacks.
+	private static void CancelPendingMusic()
+	{
+		if (_pendingMusic == null) return;
+		_pendingMusic = null;
+		for (int i = _asFades.Count - 1; i >= 0; i--)
+		{
+			FadeAudioSource fade = (FadeAudioSource)_asFades[i];
+			if (fade.fnCb == StartPendingMusic) _asFades.RemoveAt(i);
 		}
 	}
 
@@ -252,29 +306,33 @@ public class SoundManager : MonoBehaviour
 		return _music.isPlaying;
 	}
 
-	private static void playMusicAfterFadeOut()
+	private static void StartMusic(SoundProp soundProp)
 	{
+		_currentMusicSndProp = soundProp;
 		if (Camera.current != null)
 		{
 			_music.transform.position = Camera.current.transform.position;
 		}
 		_music.clip = _currentMusicSndProp.audioClip;
 		_music.loop = _currentMusicSndProp.loop;
-		_music.volume = MusicVolume * MasterVolume * ((float)_currentMusicSndProp.volume / 100f);
+		_musicLevel = 1f;
+		ApplyMusicVolume();
 		_music.Play();
 	}
 
 	public static void StopMusic()
 	{
+		CancelPendingMusic();
 		_music.Stop();
 	}
 
 	public static void FadeOutMusic(float inSecs, SoundManagerCallback cbfn)
 	{
+		CancelPendingMusic();
 		FadeAudioSource fadeAudioSource = new FadeAudioSource();
 		fadeAudioSource.initialTime = Time.realtimeSinceStartup;
 		fadeAudioSource.accumTime = 0f;
-		fadeAudioSource.initialVolume = _music.volume;
+		fadeAudioSource.initialVolume = _musicLevel;
 		fadeAudioSource.targetVolume = 0f;
 		fadeAudioSource.audioSrc = _music;
 		fadeAudioSource.fadeInSecs = inSecs;
@@ -287,6 +345,7 @@ public class SoundManager : MonoBehaviour
 		SoundProp soundProp = _soundList.GetSoundProp(sndId);
 		if (soundProp != null)
 		{
+			CancelPendingMusic();
 			_currentMusicSndProp = soundProp;
 			if (Camera.current != null)
 			{
@@ -294,13 +353,14 @@ public class SoundManager : MonoBehaviour
 			}
 			_music.clip = soundProp.audioClip;
 			_music.loop = soundProp.loop;
-			_music.volume = 0f;
+			_musicLevel = 0f;
+			ApplyMusicVolume();
 			_music.Play();
 			FadeAudioSource fadeAudioSource = new FadeAudioSource();
 			fadeAudioSource.initialTime = Time.realtimeSinceStartup;
 			fadeAudioSource.accumTime = 0f;
 			fadeAudioSource.initialVolume = 0f;
-			fadeAudioSource.targetVolume = MusicVolume * MasterVolume * ((float)soundProp.volume / 100f);
+			fadeAudioSource.targetVolume = 1f;
 			fadeAudioSource.audioSrc = _music;
 			fadeAudioSource.fadeInSecs = inSecs;
 			if (cbfn != null)
@@ -320,7 +380,7 @@ public class SoundManager : MonoBehaviour
 		FadeAudioSource fadeAudioSource = new FadeAudioSource();
 		fadeAudioSource.initialTime = Time.realtimeSinceStartup;
 		fadeAudioSource.accumTime = 0f;
-		fadeAudioSource.initialVolume = _background.volume;
+		fadeAudioSource.initialVolume = _backgroundLevel;
 		fadeAudioSource.targetVolume = 0f;
 		fadeAudioSource.audioSrc = _background;
 		fadeAudioSource.fadeInSecs = inSecs;
@@ -465,8 +525,20 @@ public class SoundManager : MonoBehaviour
 		}
 	}
 
+	// Restart and lobby unload the room. A pending objective callback can
+	// reference a destroyed component and silence the next room's music.
+	public static void AbandonRoomAudio()
+	{
+		StopMusic();
+		StopBackground();
+		_asFades.Clear();
+		_fadeOutAllSoundsCallback = null;
+		_fadingAllSounds = false;
+	}
+
 	public static void StopAll()
 	{
+		CancelPendingMusic();
 		if ((bool)_background)
 		{
 			_background.Stop();
@@ -486,9 +558,10 @@ public class SoundManager : MonoBehaviour
 
 	public static void FadeOutAll(float inSecs, SoundManagerCallback cbfn)
 	{
+		CancelPendingMusic();
 		foreach (FadeAudioSource asFade in _asFades)
 		{
-			asFade.audioSrc.volume = asFade.targetVolume;
+			SetFadeLevel(asFade, asFade.targetVolume);
 		}
 		_asFades.Clear();
 		FadeOutMusic(inSecs, null);

@@ -135,6 +135,183 @@ def normalize_source(name, source):
 	}
 
 """ + before)
+        # A master slider change must reach an already playing background. Keep
+        # normalized fade levels separate from authored gain and menu sliders.
+        insert = source.index("\tpublic static float MasterVolume")
+        source = source[:insert] + """	private static bool _paused;
+
+	private static float _musicLevel = 1f;
+
+	private static float _backgroundLevel = 1f;
+
+	private static SoundProp _pendingMusic;
+
+	private static void ApplyMusicVolume()
+	{
+		if (_music)
+		{
+			float gain = _currentMusicSndProp == null ? 1f : _currentMusicSndProp.volume / 100f;
+			_music.volume = _musicLevel * MusicVolume * MasterVolume * gain;
+		}
+	}
+
+	private static void ApplyBackgroundVolume()
+	{
+		if (_background)
+		{
+			float gain = _currentBackgroundSndProp == null ? 1f : _currentBackgroundSndProp.volume / 100f;
+			_background.volume = _backgroundLevel * BackgroundVolume * MasterVolume * gain;
+		}
+	}
+
+	// Preserve the fade position while muted, even when the master is zero.
+	private static void SetFadeLevel(FadeAudioSource fade, float level)
+	{
+		if (fade.audioSrc == _music)
+		{
+			_musicLevel = level;
+			ApplyMusicVolume();
+		}
+		else if (fade.audioSrc == _background)
+		{
+			_backgroundLevel = level;
+			ApplyBackgroundVolume();
+		}
+		else
+		{
+			fade.audioSrc.volume = level;
+		}
+	}
+
+""" + source[insert:]
+        source = source.replace("ConfigParams.masterVolume = value;", """ConfigParams.masterVolume = value;
+			ApplyMusicVolume();
+			ApplyBackgroundVolume();""")
+        for channel in ("music", "background"):
+            source = re.sub(rf'_{channel}\.volume = value \* MasterVolume .*?;',
+                            f"Apply{channel.title()}Volume();", source)
+            source = source.replace(f"fadeAudioSource.initialVolume = _{channel}.volume;",
+                                    f"fadeAudioSource.initialVolume = _{channel}Level;")
+        begin = source.index("\t\tMasterVolume = 1f;")
+        end = source.index("\t\t_fadingAllSounds = false;", begin)
+        source = source[:begin] + """		_paused = false;
+		_musicLevel = _backgroundLevel = 1f;
+		MasterVolume = 1f;
+		BackgroundVolume = 1f;
+		MusicVolume = 1f;
+		FxVolume = 1f;
+""" + source[end:]
+        begin = source.index("\t\tforeach (FadeAudioSource asFade", source.index("private void Update()"))
+        end = source.index("\t\tif (_fadingAllSounds", begin)
+        source = source[:begin] + """		if (_paused) return;
+		foreach (FadeAudioSource asFade in _asFades)
+		{
+			asFade.accumTime = Time.realtimeSinceStartup - asFade.initialTime;
+			float progress = asFade.fadeInSecs > 0f ? asFade.accumTime / asFade.fadeInSecs : 1f;
+			SetFadeLevel(asFade, Mathf.Lerp(asFade.initialVolume, asFade.targetVolume, progress));
+			if (progress >= 1f)
+			{
+				_asFades.Remove(asFade);
+				asFade.fnCb?.Invoke();
+				return;
+			}
+		}
+""" + source[end:]
+        begin = source.index("\t\tif (pauseThem)")
+        end = source.index("\tpublic static void PlayBackground", begin)
+        source = source[:begin] + """		if (_paused == pauseThem) return;
+		_paused = pauseThem;
+		if (pauseThem)
+		{
+			_background.Pause();
+			_music.Pause();
+			foreach (AudioSource fx in _fx) fx.Pause();
+			return;
+		}
+
+		// Only time outside the pause menu counts toward a pending handoff.
+		float now = Time.realtimeSinceStartup;
+		foreach (FadeAudioSource fade in _asFades)
+		{
+			fade.initialTime = now - fade.accumTime;
+		}
+		_background.UnPause();
+		_music.UnPause();
+		foreach (AudioSource fx in _fx) fx.UnPause();
+	}
+
+""" + source[end:]
+        source = source.replace("_background.volume = BackgroundVolume * MasterVolume * ((float)soundProp.volume / 100f);",
+                                "_backgroundLevel = 1f;\n\t\t\tApplyBackgroundVolume();")
+        begin = source.index("\t\t\t_currentMusicSndProp = soundProp;", source.index("public static void PlayMusic("))
+        end = source.index("\tpublic static bool IsPlayingMusic(", begin)
+        source = source[:begin] + """			if (fadeOutCurrent && _music.isPlaying)
+			{
+				if (_pendingMusic == soundProp) return;
+				FadeOutMusic(1f, StartPendingMusic);
+				_pendingMusic = soundProp;
+			}
+			else
+			{
+				CancelPendingMusic();
+				StartMusic(soundProp);
+			}
+		}
+	}
+
+	private static void StartPendingMusic()
+	{
+		SoundProp next = _pendingMusic;
+		_pendingMusic = null;
+		if (next != null) StartMusic(next);
+	}
+
+	// A newer cue supersedes the queued track. Keep unrelated scene callbacks.
+	private static void CancelPendingMusic()
+	{
+		if (_pendingMusic == null) return;
+		_pendingMusic = null;
+		for (int i = _asFades.Count - 1; i >= 0; i--)
+		{
+			FadeAudioSource fade = (FadeAudioSource)_asFades[i];
+			if (fade.fnCb == StartPendingMusic) _asFades.RemoveAt(i);
+		}
+	}
+
+""" + source[end:]
+        source = source.replace("private static void playMusicAfterFadeOut()\n\t{",
+                                "private static void StartMusic(SoundProp soundProp)\n\t{\n\t\t_currentMusicSndProp = soundProp;")
+        source = source.replace("_music.volume = MusicVolume * MasterVolume * ((float)_currentMusicSndProp.volume / 100f);",
+                                "_musicLevel = 1f;\n\t\tApplyMusicVolume();")
+        source = source.replace("_music.volume = 0f;", "_musicLevel = 0f;\n\t\t\tApplyMusicVolume();")
+        source = source.replace("fadeAudioSource.targetVolume = MusicVolume * MasterVolume * ((float)soundProp.volume / 100f);",
+                                "fadeAudioSource.targetVolume = 1f;")
+        source = source.replace("\t\t\t_currentMusicSndProp = soundProp;",
+                                "\t\t\tCancelPendingMusic();\n\t\t\t_currentMusicSndProp = soundProp;")
+        for method in ("StopMusic", "StopAll", "FadeOutMusic", "FadeOutAll"):
+            pos = source.index("\n\t{\n", source.index(f"public static void {method}(")) + 4
+            source = source[:pos] + "\t\tCancelPendingMusic();\n" + source[pos:]
+        source = source.replace("asFade.audioSrc.volume = asFade.targetVolume;",
+                                "SetFadeLevel(asFade, asFade.targetVolume);")
+        pos = source.index("\tpublic static void StopAll()")
+        source = source[:pos] + """	// Restart and lobby unload the room. A pending objective callback can
+	// reference a destroyed component and silence the next room's music.
+	public static void AbandonRoomAudio()
+	{
+		StopMusic();
+		StopBackground();
+		_asFades.Clear();
+		_fadeOutAllSoundsCallback = null;
+		_fadingAllSounds = false;
+	}
+
+""" + source[pos:]
+    if name == "GuiPauseManager":
+        # Leaving the encounter from pause abandons its soundtrack. Do this
+        # before the resume callback can reawaken the old room's sources.
+        for marker in ("SceneMasterFG.SwitchToFirstRoom();", "Options.OnPause = false;\n\t\t\tSceneMasterFG.ReturnToLobby();"):
+            pos = source.index("\t\t\t" + marker)
+            source = source[:pos] + "\t\t\tSoundManager.AbandonRoomAudio();\n" + source[pos:]
     if name == "Picker3D":
         # A complete click can occur in one frame. The picker exposes one event
         # per frame and all three menu consumers select on the release.
