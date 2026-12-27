@@ -1,0 +1,32 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "95dbee45d372155e75c2e44043328db5b00fe38e19b8083b2b652bd7eedbe335",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "c2d12d13979e38b7209831a547df5977cccad4d9707b1fbb17d807012b7684f4",
+  "profile_product": "QuestTest1af35729d4",
+  "executions": [
+    {
+      "exit": 0,
+      "observations": [
+        "MISSIONS=0 / 15 timeUnitsHidden=True",
+        "ROUND_TIME=MISSIONS WON WITH THIS CHARACTER",
+        "LS_GLOBAL_SCORE=LOCAL LIGHT SIDE SCORE",
+        "DS_GLOBAL_SCORE=LOCAL DARK SIDE SCORE",
+        "LS_GLOBAL_PERC=LIGHT SIDE SHARE OF LOCAL POINTS",
+        "DS_GLOBAL_PERC=DARK SIDE SHARE OF LOCAL POINTS",
+        "HELP=SELECT AN UNLOCKED SHIP OR PLANET TO OPEN THE MISSION BRIEFING.  MISSIONS SHOWS HOW MANY LEVELS YOU HAVE WON WITH THIS CHARACTER.  THE BLUE AND RED SCORES ADD UP YOUR BEST RESULTS ON COMPLETED MISSIONS FOR EACH SIDE. THE PERCENTAGES SHOW EACH SIDE'S SHARE OF THE LOCAL TOTAL.",
+        "MISSIONS=2 / 15 timeUnitsHidden=True",
+        "MISSIONS=15 / 15 timeUnitsHidden=True",
+        "PASS"
+      ],
+      "png_sha256": {
+        "map-0.png": "223b83e34896dda93db78706536210777a05e34dc8d062fe1b723e65521a91e8",
+        "map-help.png": "1bc7a877bdb0964f2b7fd4dd3b7543a06b866207aa5d5113e0a48333698689c8",
+        "map-2.png": "e79352723297c0e9a8321a1f1636900a7214700a8b09cba1d7f64e2edd412dea",
+        "map-15.png": "d403932a264c1e66bc19eed1534a4c618497893f41bd8bbf8c991dc1da87a60b"
+      },
+      "log_sha256": "9ac5cc937cf2027a4df08b68b8822d4302cf9fc1780e79e9a7c55ac0ca1f3cc8"
+    }
+  ],
+  "scope": "D3D11, fresh profile, menu and hover handlers. First map reads actual initial state. Later counters use synthetic SetLevelWon and forceRefreshGrid. PNGs for visual review."
+}

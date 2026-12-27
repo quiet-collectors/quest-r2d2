@@ -1,0 +1,134 @@
+{
+  "status": "PASS",
+  "scope": "Windows x64 desktop CLR, synthetic files and fresh processes. Lock conflicts use exclusive file handles. No Unity player or real profile.",
+  "campaign_store_sha256": "695f9d45251d6f2ec55f74c34128c9083d38a6a54bb8c164b85ef52ff8f60508",
+  "fixture_sha256": "a465c6d28d91fb39828d6656cdbc85ec9860e559361978164825d85092d84458",
+  "legacy_xml_unchanged": true,
+  "cases": [
+    {
+      "case": "fresh",
+      "result": "empty",
+      "exit": 0
+    },
+    {
+      "case": "only-primary",
+      "result": "primary 1944",
+      "exit": 0
+    },
+    {
+      "case": "two-generations",
+      "result": "primary 5450",
+      "exit": 0
+    },
+    {
+      "case": "conflict-after-import",
+      "result": "primary 5450",
+      "exit": 0
+    },
+    {
+      "case": "damaged-source",
+      "result": "backup 1944",
+      "exit": 0
+    },
+    {
+      "case": "missing-source-primary",
+      "result": "backup 1944",
+      "exit": 0
+    },
+    {
+      "case": "damaged-backup",
+      "result": "primary 5450",
+      "exit": 0
+    },
+    {
+      "case": "source-readonly",
+      "result": "primary 1944",
+      "exit": 0
+    },
+    {
+      "case": "dest-readonly",
+      "result": "blocked UnauthorizedAccessException",
+      "exit": 19
+    },
+    {
+      "case": "dest-readonly-backup",
+      "result": "blocked UnauthorizedAccessException",
+      "exit": 19
+    },
+    {
+      "case": "invalid-source",
+      "result": "blocked InvalidDataException",
+      "exit": 19
+    },
+    {
+      "case": "future-source",
+      "result": "blocked NotSupportedException",
+      "exit": 19
+    },
+    {
+      "case": "portable-wins",
+      "result": "primary 1944",
+      "exit": 0
+    },
+    {
+      "case": "portable-backup-wins",
+      "result": "backup 1944",
+      "exit": 0
+    },
+    {
+      "case": "portable-recovery",
+      "result": "backup 1944",
+      "exit": 0
+    },
+    {
+      "case": "bad-portable",
+      "result": "blocked InvalidDataException",
+      "exit": 19
+    },
+    {
+      "case": "future-portable",
+      "result": "blocked NotSupportedException",
+      "exit": 19
+    },
+    {
+      "case": "session-busy",
+      "result": "blocked IOException",
+      "exit": 19
+    },
+    {
+      "case": "write-in-progress",
+      "result": "blocked IOException",
+      "exit": 19
+    },
+    {
+      "case": "legacy-busy",
+      "result": "blocked IOException",
+      "exit": 19
+    },
+    {
+      "case": "legacy-released",
+      "result": "primary 1944",
+      "exit": 0
+    },
+    {
+      "case": "independent",
+      "result": "primary 1944",
+      "exit": 0
+    },
+    {
+      "case": "obstruction",
+      "result": "blocked IOException",
+      "exit": 19
+    },
+    {
+      "case": "advance",
+      "result": "primary 5450",
+      "exit": 0
+    },
+    {
+      "case": "reload",
+      "result": "primary 7800",
+      "exit": 0
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Status — 2026-12-27
 
+## Windows ver. 0.20
+
+[Release ver. 0.20](https://github.com/quiet-collectors/quest-r2d2/releases/tag/ver.0.20) moves Windows campaign storage to `Saves` next to the executable. On first use without a portable campaign it copies valid files from LocalLow and preserves the originals. [Transfer checks](WINDOWS_020.md) cover old saves, a conflicting destination profile, independent installations, corruption and a new victory after a restart. The [Russian transfer guide](../output/pdf/Quest-R2D2-Portable-Saves-RU.pdf) covers both upgrade paths. [Downloaded installer tests](../evidence/2026-12-27/windows-020/downloaded-setup.json) include repeat installation with existing saves. The Flashpoint installer is unchanged.
+
 ## Windows ver. 0.19
 
 [Release ver. 0.19](https://github.com/quiet-collectors/quest-r2d2/releases/tag/ver.0.19) addresses items 1–6 and 8 in the [follow-up audit](#follow-up-audit-of-the-released-windows-game). See [results and reproduction commands](WINDOWS_019.md). Two simultaneous launches can no longer load the same campaign in this version. Strong droids keep their configured health, ally losses give no enemy credit, and a pause discards pending combo input. P resumes play after code entry closes. REHEAL reports its limit. The map counts missions won by the selected hero. The rank in item 7 and the separate ×3 label are untouched.

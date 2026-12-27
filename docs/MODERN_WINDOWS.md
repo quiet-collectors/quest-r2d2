@@ -2,6 +2,10 @@
 
 The original Flashpoint game passed the Stage 1 acceptance run. The standalone port targets the Unity 6000.3.30f1 Windows x64 editor and the built-in render pipeline on Direct3D 11. Use the Flashpoint game for side-by-side comparison at character selection, the lobby table, mission briefing, first mission, victory screen and return to the lobby.
 
+## Windows ver. 0.20
+
+The Windows game reads and writes `Saves` beside the executable. See [upgrade and transfer checks](WINDOWS_020.md). Keep the session guard generated through `port_windows19.py`, the offline backend template and the persistence store synchronized with the import.
+
 ## Windows ver. 0.19
 
 [Windows checks](WINDOWS_019.md) cover the campaign session lock, droid health and kill credit, pause input, REHEAL and the offline map. Regenerate with `port_scripts.py`, which uses `port_windows19.py` and `port_pause19.py`. The [save guide (Russian PDF)](../output/pdf/Quest-R2D2-Saves-RU.pdf) covers local backup and transfer.
@@ -52,7 +56,7 @@ The command uses a new directory under `work` for each output and retains its ba
 
 The earlier ver. 0.11 source ZIP underwent a fresh Unity 6000.3.30f1 build after importing all 16,505 assets. The 27 packed scenes and executable matched ver. 0.11 byte-for-byte. The ver. 0.14 source ZIP has 33,773 CRC- and SHA-verified files, and all 44 files changed since that earlier archive match the actual ver. 0.14 build inputs. [ver. 0.11 clean build](../evidence/2026-12-11/clean-source-zip/verified.json) · [ver. 0.14 source parity](../evidence/2026-12-11/player14/source-build-parity.json)
 
-The [ver. 0.19 source ZIP](../evidence/2026-12-27/windows-019/source-archive.json) has 33,773 CRC- and SHA-verified members. The nine changed scripts match the [imported build project](../evidence/2026-12-27/windows-019/source-build-parity.json).
+The [ver. 0.20 source ZIP](../evidence/2026-12-27/windows-020/source-archive.json) has 33,773 CRC- and SHA-verified members. The three changed scripts match the [imported build project](../evidence/2026-12-27/windows-020/source-build-parity.json).
 
 Extract the archive into a writable directory. Its project root is the `QuestForR2D2` folder containing `Assets`, `Packages` and `ProjectSettings`. From the Git checkout, the same wrapper accepts an extracted project:
 
@@ -76,4 +80,4 @@ The preceding ver. 0.10 GUI run on Intel Iris Xe reached Asajj's mission 2 loss 
 3. Exit the player completely, preserve `Player.log` and a copy of `campaign.xml`, then relaunch offline. Check that the win, score, collectibles, bought upgrades and mission unlocks match. Preserve the second log before another launch rotates it.
 4. Repeat for an opposing-side character. Check that the two characters retain their respective progress. Save the build log, player version and artifact digest with these observations.
 
-The Windows folder for the build's product settings is normally `%USERPROFILE%\AppData\LocalLow\Quest R2D2 Restoration\The Quest for R2-D2\`. The build and player checks above are separate from the reference game acceptance.
+The current campaign is in `Saves` beside the executable. The legacy path under LocalLow still holds Unity logs and may contain older campaign files. [Portable transfer guide](WINDOWS_020.md)

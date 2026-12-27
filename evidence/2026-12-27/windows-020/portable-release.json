@@ -1,0 +1,31 @@
+{
+  "original_game_assembly_sha256": "95dbee45d372155e75c2e44043328db5b00fe38e19b8083b2b652bd7eedbe335",
+  "executions": [
+    {
+      "case": "unavailable-folder",
+      "initialized": false,
+      "blocked": true,
+      "log_sha256": "d87d694d10e6153e120223ac3bfa74cd66a6ede9a85b53975fad05cdec89f57b"
+    },
+    {
+      "case": "legacy-backup",
+      "initialized": true,
+      "blocked": false,
+      "log_sha256": "7c438e2053a7a05d8a9f999f9d808956baf9522859d85549e6208993c9242b97"
+    },
+    {
+      "case": "portable-recovery",
+      "initialized": true,
+      "blocked": false,
+      "log_sha256": "c002f3143f11e4f52895fca1aa460293faef3197cfef547883574ea45b962277"
+    },
+    {
+      "case": "broken-portable-valid-legacy",
+      "initialized": false,
+      "blocked": true,
+      "log_sha256": "625f49feb5953cdad9842620bdb690cb209b307565d09f375b0104af3e84e5ab"
+    }
+  ],
+  "status": "PASS",
+  "scope": "Release DLL, private company/product, synthetic XML. Successful processes stopped after startup marker. Blocked copies exit with code 19."
+}

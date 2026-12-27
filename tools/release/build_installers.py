@@ -14,7 +14,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 WIN_ZIP = ROOT / "releases/windows/QuestForR2D2-Windows-x64.zip"
-WIN_MANIFEST = ROOT / "evidence/2026-12-27/windows-019/distribution.json"
+WIN_MANIFEST = ROOT / "evidence/2026-12-27/windows-020/distribution.json"
 GAME = "d66ca361-8381-2257-70e7-1157e1ef6bd2-1711285296243.zip"
 PYTHON_SHA = "f6cca216a359be84797cabb54149ce5e062afb16cc7567eb7fc51cacb2d86b65"
 GAME_SHA = "a1e36ee241918a9fd69095d0dedfc250e2d06377ef00cb21973372e79146e0d6"
@@ -62,10 +62,14 @@ def build(edition, payload, output, staging):
         require(payload, manifest["archive_sha256"])
         version = re.fullmatch(r"ver\. (0\.[1-9][0-9]*)", manifest["build"])
         if not version:
-            raise ValueError("Expected a Windows release label such as ver. 0.19")
+            raise ValueError("Expected a Windows release label such as ver. 0.20")
         title += f" ({manifest['build']})"
         file_version = version[1] + ".0.0"
     with ZipFile(payload) as archive:
+        if edition == "Windows" and any(
+                name.replace("\\", "/").casefold().startswith("questforr2d2/saves/")
+                for name in archive.namelist()):
+            raise ValueError("A Windows installer must never contain a player's Saves folder")
         if archive.testzip() is not None:
             raise ValueError("Corrupt payload")
     destination = output / f"QuestForR2D2-{edition}-Setup.exe"

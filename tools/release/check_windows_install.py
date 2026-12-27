@@ -24,8 +24,9 @@ def check(setup, scratch):
     target = scratch / "Игра"
     target.mkdir()
     first = install(target, 0, title + " is ready.")
-    repeat = install(target, 0, title + " is already installed.")
     product = target / "QuestForR2D2"
+    if not (product / "Saves").is_dir() or any((product / "Saves").iterdir()):
+        raise ValueError("Fresh install must have an empty Saves folder")
     files = {p.relative_to(product).as_posix(): p for p in product.rglob("*") if p.is_file()}
     if files.keys() != manifest["files"].keys():
         raise ValueError("Unexpected installed file set")
@@ -33,16 +34,34 @@ def check(setup, scratch):
         entry = manifest["files"][key]
         if digest(path) != entry["sha256"] or path.stat().st_size != entry["size"]:
             raise ValueError(key)
-    other = scratch / "other"
-    sentinel = other / "QuestForR2D2/QuestForR2D2.exe"
-    sentinel.parent.mkdir(parents=True)
-    sentinel.write_bytes(b"preserve me")
-    install(other, 1, "a different copy")
-    if sentinel.read_bytes() != b"preserve me":
-        raise ValueError("Unexpected modification of other installation")
+    # Keep the first fixture clean for isolated game probes. Place synthetic
+    # progress and unrelated files in a second installation, then exercise both paths.
+    portable = scratch / "portable"
+    portable.mkdir()
+    install(portable, 0, title + " is ready.")
+    existing = portable / "QuestForR2D2"
+    for name in ("Saves/campaign.xml", "Saves/campaign.xml.bak", "Saves/notes.txt", "player.txt"):
+        with (existing / name).open("xb") as stream:
+            stream.write(("preserve " + name).encode("ascii"))
+
+    def snapshot():
+        return {p.relative_to(existing).as_posix(): (digest(p), p.stat().st_ino, p.stat().st_mtime_ns)
+                for p in existing.rglob("*") if p.is_file()}
+
+    before = snapshot()
+    repeat = install(portable, 0, title + " is already installed.")
+    if before != snapshot():
+        raise ValueError("Repeat installation modified game files, saves or user files")
+    (existing / "QuestForR2D2.exe").write_bytes(b"different test build")
+    other = snapshot()
+    install(portable, 1, "a different copy")
+    if other != snapshot():
+        raise ValueError("Different installation or user files modified")
     return dict(title=title, file=setup.name, bytes=setup.stat().st_size, setup_sha256=digest(setup),
                 embedded_zip_sha256=manifest["archive_sha256"], verified_files=len(files),
-                ready=first, repeat=repeat, other_copy_preserved=True, unicode_path=True)
+                ready=first, repeat=repeat, other_copy_preserved=True, unicode_path=True,
+                fresh_saves_empty=True, repeat_saves_preserved=True, other_copy_saves_preserved=True,
+                untracked_files_preserved=True)
 
 
 if __name__ == "__main__":

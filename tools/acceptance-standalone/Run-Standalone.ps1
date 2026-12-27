@@ -16,14 +16,18 @@ if ($exe.Extension -ne '.exe' -or
 $running = Get-Process -Name $exe.BaseName -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe.FullName }
 if ($running) { throw 'Close this Windows player before starting the two-session test.' }
 
-$profile = [IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'AppData\LocalLow\Quest R2D2 Restoration\The Quest for R2-D2'))
+$saves = Join-Path $exe.DirectoryName 'Saves'
+$legacy = [IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'AppData\LocalLow\Quest R2D2 Restoration\The Quest for R2-D2'))
 $results = [IO.Path]::GetFullPath($ResultsRoot).TrimEnd('\')
-if ($results -eq $profile -or $results.StartsWith($profile + '\', [StringComparison]::OrdinalIgnoreCase)) {
-    throw 'Choose a results directory outside the live campaign folder.'
+foreach ($protectedFolder in $saves, $legacy) {
+    if ($results -eq $protectedFolder -or $results.StartsWith($protectedFolder + '\', [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'Choose a results directory outside both Saves and the old LocalLow campaign folder.'
+    }
 }
 $folder = Join-Path $results ((Get-Date -Format 'yyyyMMdd-HHmmss-fff') + '-' + [Guid]::NewGuid().ToString('N').Substring(0,8))
 [void][IO.Directory]::CreateDirectory($folder)
 $identity = [ordered]@{ executable = $exe.Name; executableSha256 = (Get-FileHash -LiteralPath $exe.FullName).Hash
+    campaignDirectory = 'Saves'
     gameAssemblySha256 = (Get-FileHash -LiteralPath (Join-Path $data 'Managed\Assembly-CSharp.dll')).Hash
     unityPlayerSha256 = (Get-FileHash -LiteralPath (Join-Path $exe.DirectoryName 'UnityPlayer.dll')).Hash }
 Save-Json $identity (Join-Path $folder 'build.json')
@@ -45,6 +49,7 @@ function Write-NetworkSample([string] $File) {
 }
 
 Write-Host "Results: $folder"
+Write-Host "Campaign: $saves"
 Write-Host 'Run 1: complete a mission, return to the lobby, start another mission, then exit the game.'
 Write-Host 'Run 2: check the saved win, score and map, then try the opposite side and exit.'
 $sessions = @()
@@ -53,7 +58,7 @@ foreach ($number in 1,2) {
     [void][IO.Directory]::CreateDirectory($run)
     $log = Join-Path $run 'Player.log'
     $network = Join-Path $run 'network.jsonl'
-    $before = Copy-CampaignSnapshot $profile (Join-Path $run 'before')
+    $before = Copy-CampaignSnapshot $saves (Join-Path $run 'before')
     Write-Host "Starting run $number of 2."
     Write-NetworkSample $network
     $start = [DateTime]::UtcNow.ToString('o')
@@ -62,7 +67,7 @@ foreach ($number in 1,2) {
     while (-not $process.WaitForExit(30000)) { Write-NetworkSample $network }
     $exitCode = $process.ExitCode
     Write-NetworkSample $network
-    $after = Copy-CampaignSnapshot $profile (Join-Path $run 'after')
+    $after = Copy-CampaignSnapshot $saves (Join-Path $run 'after')
     $sessions += [ordered]@{ run = $number; processId = $process.Id; exitCode = $exitCode; startUtc = $start
         endUtc = [DateTime]::UtcNow.ToString('o'); logCreated = [IO.File]::Exists($log)
         profileBefore = $before.files['campaign.xml'].sha256; profileAfter = $after.files['campaign.xml'].sha256 }

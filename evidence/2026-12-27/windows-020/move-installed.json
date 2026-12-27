@@ -1,0 +1,53 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "95dbee45d372155e75c2e44043328db5b00fe38e19b8083b2b652bd7eedbe335",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "f57274d009c53deb08f54cecfe27721475c4f3217deed035cf0a01292b65a846",
+  "profile_product": "QuestTest3ada72c5eb",
+  "executions": [
+    {
+      "mode": "upgrade",
+      "observations": [
+        "[CampaignUpdate] Anakin mission=1 won=True score=12324",
+        "[CampaignUpdate] Anakin mission=2 won=True score=12878",
+        "[CampaignUpdate] availability m3=AVAILABLE m4=AVAILABLE",
+        "[CampaignUpdate] ship MouseUp level=3 section=8",
+        "[CampaignUpdate] mission card title=MISSION 3 startEnabled=True",
+        "[CampaignUpdate] room=room_19_pl player=Anakin missionIndex=2 spawn=EntitySpawnPointRepublic spawnScene=room_19_pl start=(-0.73, 0.58, -7.08) tutorialVisible=False inputLocked=False",
+        "[CampaignUpdate] gameplaySeconds=3.001572 frames=420 jumpHeight=1.289061 final=(-0.73, 0.58, -7.08) inputLocked=False",
+        "[CampaignUpdate] PASS"
+      ],
+      "exit": 0,
+      "exception_first_frames": {},
+      "log_sha256": "6e931ab22304a64b1d505dcd6e4ed328c2ec8b4620a09a6eec9d59f3dc3f8fde"
+    },
+    {
+      "mode": "relocated",
+      "observations": [
+        "[CampaignUpdate] Anakin mission=1 won=True score=12324",
+        "[CampaignUpdate] Anakin mission=2 won=True score=12878",
+        "[CampaignUpdate] availability m3=AVAILABLE m4=AVAILABLE",
+        "[CampaignUpdate] ship MouseUp level=3 section=8",
+        "[CampaignUpdate] mission card title=MISSION 3 startEnabled=True",
+        "[CampaignUpdate] room=room_19_pl player=Anakin missionIndex=2 spawn=EntitySpawnPointRepublic spawnScene=room_19_pl start=(-0.73, 0.58, -7.08) tutorialVisible=False inputLocked=False",
+        "[CampaignUpdate] gameplaySeconds=3.017372 frames=624 jumpHeight=1.289061 final=(-0.73, 0.58, -7.08) inputLocked=False",
+        "[CampaignUpdate] PASS"
+      ],
+      "exit": 0,
+      "exception_first_frames": {},
+      "log_sha256": "6ad60c1bec159d82e656aae3cfbcd49e9c16ac9d89cda4ca89850a0fda39134f"
+    }
+  ],
+  "input_snapshot_sha256": "b024d600138f56326f6cf57d002cfd3acb6ee71e5df301004558320f4017f3cb",
+  "input_snapshot_unchanged": true,
+  "backup_sha256": "a465c6d28d91fb39828d6656cdbc85ec9860e559361978164825d85092d84458",
+  "expected_scores": [
+    12324,
+    12878
+  ],
+  "primary_and_backup_identical": true,
+  "distinct_working_directory": true,
+  "transferred_with_game": true,
+  "conflicting_legacy_unchanged": true,
+  "scope": "Two isolated Unity products under one Windows login, simulated second PC."
+}

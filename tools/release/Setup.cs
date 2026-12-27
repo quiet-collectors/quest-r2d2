@@ -75,23 +75,26 @@ internal static class Installer
             {
                 if (!Flashpoint && Directory.Exists(Path.Combine(target, "QuestForR2D2")))
                 {
+                    // Compare only packaged files. Never replace or merge a user's Saves.
                     foreach (var entry in archive.Entries)
                     {
                         string path = Path.Combine(target, entry.FullName);
                         if (!File.Exists(path) || new FileInfo(path).Length != entry.Length ||
                             !SameContents(entry, path, hash))
-                            throw new IOException("This folder contains a different copy. Choose another folder to keep both versions. Your campaign is stored separately.");
+                            throw new IOException("This folder contains a different copy. Choose a new parent folder. Keep your old game and its Saves folder until you verify your progress.");
                     }
-                    return SetupData.Title + " is already installed. All game files match.";
+                    return SetupData.Title + " is already installed. All game files match. Setup left your saves untouched.";
                 }
                 Directory.CreateDirectory(stage);
                 try
                 {
                     archive.ExtractToDirectory(stage);
                     if (Flashpoint) return ApplyFlashpoint(stage, target, rollback);
+                    string stagedGame = Path.Combine(stage, "QuestForR2D2");
+                    Directory.CreateDirectory(Path.Combine(stagedGame, "Saves"));
                     // The destination is published only after extracting the entire game.
-                    Directory.Move(Path.Combine(stage, "QuestForR2D2"), Path.Combine(target, "QuestForR2D2"));
-                    return SetupData.Title + " is ready. Open QuestForR2D2.exe in the game folder to play.";
+                    Directory.Move(stagedGame, Path.Combine(target, "QuestForR2D2"));
+                    return SetupData.Title + " is ready. Copy any existing portable Saves folder next to QuestForR2D2.exe before playing. If Saves has no campaign, the game imports your old LocalLow save.";
                 }
                 finally
                 {
@@ -172,9 +175,9 @@ internal sealed class SetupForm : Form
         var help = new Label {
             Text = fp
                 ? "Close Flashpoint and all games. Choose the Flashpoint Infinity 14.0.3 folder containing Data, FPSoftware and Launcher."
-                : "Choose where to create the QuestForR2D2 folder. This Windows build is still in development. It saves your campaign in your Windows profile."
+                : "Choose a writable folder for QuestForR2D2 (225 MB free). For upgrades, close the game and choose a new parent folder. This build is still in development."
         };
-        help.SetBounds(23, 64, 530, 54);
+        help.SetBounds(23, 64, 530, fp ? 54 : 58);
         folder.SetBounds(25, 122, 423, 28);
         folder.AccessibleName = fp ? "Flashpoint folder" : "Parent folder for the game";
         folder.Text = fp ? "" : Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
@@ -185,7 +188,7 @@ internal sealed class SetupForm : Form
         status.ForeColor = Color.FromArgb(68, 80, 95);
         status.Text = fp
             ? "Setup checks the game and runtime, then updates this game's Play button. Use Restore later to undo the change."
-            : "Requires about 225 MB of free space. Keep the game files together.";
+            : "Before first launch, copy any portable Saves folder next to QuestForR2D2.exe. If Saves has no campaign, the game imports your old LocalLow save automatically.";
         undo.SetBounds(25, 243, 110, 35);
         undo.Visible = fp;
         undo.Text = "Restore";

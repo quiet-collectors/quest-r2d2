@@ -1,0 +1,13 @@
+{
+  "source_commit": "7a07d165d5694c347ee6619380c287f53f0688c4",
+  "source_archive_sha256": "8d98b4a1ffc9909c2dd8ff8cc8bed7aa58cb16e7f672412b781aabae1476cc73",
+  "comparison": "Verified all three modified files against the imported build project and both generated files against the script generator.",
+  "matching_import_sha256": {
+    "Assets/Quest/Persistence/CampaignProfileStore.cs": "695f9d45251d6f2ec55f74c34128c9083d38a6a54bb8c164b85ef52ff8f60508",
+    "Assets/Recovered/Scripts/CSharp/LegoBackEnd.cs": "e315c56a61097fc34eb4ac31af1289013737d6717a6935d4c763afe4fa5c9b2a",
+    "Assets/Recovered/Scripts/CSharp/SceneMasterFG.cs": "60037043789c629e2ebadc4d2a1bf45c78591d8db65f1c8bc94ad16724d84d74"
+  },
+  "regenerated_files_matching": 932,
+  "unchanged_rank_source_sha256": "a8456ae68e543ac1ccb271a8b656c02df6178f9fa2f1392753a90206888cf0cc",
+  "different": []
+}
