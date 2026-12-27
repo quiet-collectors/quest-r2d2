@@ -42,6 +42,8 @@ def package(build, product, kit, archive, report, label, link, previous=None):
     if report.exists():
         raise FileExistsError(report)
     expected = files(build)
+    if any(path.split('/', 1)[0].casefold() == 'saves' for path in expected):
+        raise ValueError('Refusing to package a player with private Saves files')
     if not REQUIRED.issubset(expected):
         raise ValueError('Selected directory is missing Windows player files')
     if set(files(kit)) != set(KIT):

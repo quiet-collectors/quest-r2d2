@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
-import uuid
+from test_campaign import copy_test_player
 
 
 METHOD = """
@@ -39,19 +39,7 @@ def main(args):
         raise ValueError("Expected an original room name")
     scratch.mkdir(parents=True, exist_ok=False)
     game = scratch / "player"
-    shutil.copytree(args.player.resolve().parent, game)
-    if args.matrix:
-        # Isolate application preferences and LocalLow even if a future component
-        # queries the profile during scene deserialization.
-        data_dir = game / (args.player.stem + "_Data")
-        product = ("Matrix" + uuid.uuid4().hex)[:len("The Quest for R2-D2")].encode()
-        for path in (data_dir / "app.info", data_dir / "globalgamemanagers"):
-            content = path.read_bytes()
-            for old, new in ((b"The Quest for R2-D2", product), (b"Quest R2D2 Restoration", b"Quest R2D2 Integration")):
-                if len(old) != len(new) or content.count(old) != 1:
-                    raise ValueError("Unexpected diagnostic product identity")
-                content = content.replace(old, new)
-            path.write_bytes(content)
+    copy_test_player(args.player, game)
     assembly = "Assembly-CSharp.dll"
     response, = (project / "Library/Bee/artifacts").glob("*P.dag/Assembly-CSharp.rsp")
     text = response.read_text(encoding="utf-8-sig")

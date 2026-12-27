@@ -28,6 +28,80 @@ namespace QuestR2D2.Persistence
         public string ProfilePath { get { return Path.Combine(directory, "campaign.xml"); } }
         public string BackupPath { get { return ProfilePath + ".bak"; } }
 
+        // The caller keeps this handle until process exit. Two installations
+        // have independent campaigns, even under the same Windows account.
+        public static FileStream OpenSession(string directory, string legacyDirectory)
+        {
+            var local = new CampaignProfileStore(directory);
+            Directory.CreateDirectory(local.directory);
+            var handle = new FileStream(Path.Combine(local.directory, "campaign.session.lock"),
+                FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+            try
+            {
+                // An existing lock file alone does not prove we can create saves.
+                string probe = Path.Combine(local.directory, Guid.NewGuid().ToString("N") + ".tmp");
+                using (var test = new FileStream(probe, FileMode.CreateNew, FileAccess.Write,
+                    FileShare.None, 4096, FileOptions.DeleteOnClose)) { test.WriteByte(0); }
+                bool backup;
+                // A corrupt portable campaign must never be silently replaced
+                // with an unrelated campaign from the destination PC.
+                if (local.Load(out backup) == null && !string.IsNullOrEmpty(legacyDirectory))
+                    local.ImportLegacy(new CampaignProfileStore(legacyDirectory));
+                foreach (string path in new[] { local.ProfilePath, local.BackupPath })
+                    if (File.Exists(path) && (File.GetAttributes(path) & FileAttributes.ReadOnly) != 0)
+                        throw new UnauthorizedAccessException("Read-only campaign file.");
+                return handle;
+            }
+            catch
+            {
+                handle.Dispose();
+                throw;
+            }
+        }
+
+        static FileStream ReadLockIfPresent(string path)
+        {
+            try { return File.OpenRead(path); }
+            catch (FileNotFoundException) { return null; }
+            catch (DirectoryNotFoundException) { return null; }
+        }
+
+        void ImportLegacy(CampaignProfileStore legacy)
+        {
+            // Respect older players without creating or modifying any files
+            // under LocalLow. Preserve the exact bytes, including XML encoding.
+            using (ReadLockIfPresent(Path.Combine(legacy.directory, "campaign.session.lock")))
+            using (ReadLockIfPresent(legacy.ProfilePath + ".lock"))
+            {
+                InvalidDataException primaryError, backupError;
+                byte[] primary, backup;
+                ReadProfile(legacy.ProfilePath, out primaryError, out primary);
+                ReadProfile(legacy.BackupPath, out backupError, out backup);
+                if (primary == null && backup == null && (primaryError != null || backupError != null))
+                    throw new InvalidDataException("No readable previous campaign.", primaryError ?? backupError);
+
+                // Commit the newest generation first. An interrupted migration
+                // must never promote an older backup over a good primary.
+                if (primary != null) ImportFile(ProfilePath, primary);
+                if (backup != null) ImportFile(BackupPath, backup);
+            }
+        }
+
+        void ImportFile(string destination, byte[] data)
+        {
+            string temporary = Path.Combine(directory, "import-" + Guid.NewGuid().ToString("N") + ".tmp");
+            try
+            {
+                using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    stream.Write(data, 0, data.Length);
+                    stream.Flush(true);
+                }
+                File.Move(temporary, destination);
+            }
+            finally { if (File.Exists(temporary)) File.Delete(temporary); }
+        }
+
         public string Load(out bool usedBackup)
         {
             usedBackup = false;
@@ -81,16 +155,32 @@ namespace QuestR2D2.Persistence
 
         static string ReadProfile(string path, out InvalidDataException damaged)
         {
+            byte[] ignored;
+            return ReadProfile(path, out damaged, out ignored);
+        }
+
+        static string ReadProfile(string path, out InvalidDataException damaged, out byte[] validated)
+        {
+            validated = null;
             damaged = null;
             try
             {
                 using (var stream = File.OpenRead(path))
                 {
                     if (stream.Length > MaxCharacters * 4L) throw new InvalidDataException("Campaign file is too large.");
-                    using (var reader = new StreamReader(stream, Encoding.UTF8, true))
+                    var data = new byte[(int)stream.Length];
+                    int offset = 0;
+                    while (offset < data.Length)
+                    {
+                        int count = stream.Read(data, offset, data.Length - offset);
+                        if (count == 0) throw new EndOfStreamException();
+                        offset += count;
+                    }
+                    using (var reader = new StreamReader(new MemoryStream(data), Encoding.UTF8, true))
                     {
                         XElement root = Parse(reader.ReadToEnd());
                         root.SetAttributeValue("schemaVersion", null);
+                        validated = data;
                         return root.ToString(SaveOptions.DisableFormatting);
                     }
                 }

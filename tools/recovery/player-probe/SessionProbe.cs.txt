@@ -1,4 +1,4 @@
-    // The production guard runs in Awake. Reaching Start in either duplicate is a failure.
+    // The production guard runs in Awake. Reaching Start in a duplicate is a failure.
     private IEnumerator SessionProbe()
     {
         string expected = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
@@ -13,9 +13,6 @@
             Application.Quit(5);
             yield break;
         }
-        string save = System.IO.Path.Combine(folder.FullName, "campaign.xml");
-        if (mode == "owner")
-            System.IO.File.Copy(Environment.GetEnvironmentVariable("QUEST_TEST_SEED"), save, false);
 
         // Verify the seeded mission through the game's ordinary campaign loader.
         while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
@@ -34,7 +31,7 @@
         }
 
         string signal = System.IO.Path.Combine(scratch, mode);
-        System.IO.File.WriteAllText(signal + ".tmp", folder.FullName);
+        System.IO.File.WriteAllText(signal + ".tmp", LegoBackEnd.CampaignDirectory);
         System.IO.File.Move(signal + ".tmp", signal + ".ready");
         float deadline = Time.realtimeSinceStartup + 180f;
         while (!System.IO.File.Exists(signal + ".stop"))

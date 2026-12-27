@@ -19,7 +19,18 @@ public class LegoBackEnd
     public static void SetURI(string unused) { }
     public static void Update() { if (pending.Count > 0) pending.Dequeue()(); }
     public static void Cancel() { pending.Clear(); }
-    static CampaignProfileStore Store { get { return new CampaignProfileStore(Application.persistentDataPath); } }
+    internal static string CampaignDirectory
+    {
+        get
+        {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            return Path.Combine(Path.GetDirectoryName(Application.dataPath), "Saves");
+#else
+            return Application.persistentDataPath;
+#endif
+        }
+    }
+    static CampaignProfileStore Store { get { return new CampaignProfileStore(CampaignDirectory); } }
 
     static void Dispatch(LegoBackEndCallbackStr callback, Func<string> operation)
     {

@@ -3,9 +3,8 @@
         string expected = Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
         if (Application.productName != expected || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != expected)
             throw new Exception("Test profile isolation failed");
-        string profile = System.IO.Path.Combine(Application.persistentDataPath, "campaign.xml");
-        System.IO.Directory.CreateDirectory(Application.persistentDataPath);
-        System.IO.File.Copy(Environment.GetEnvironmentVariable("QUEST_TEST_SEED"), profile, false);
+        if (!System.IO.File.Exists(System.IO.Path.Combine(LegoBackEnd.CampaignDirectory, "campaign.xml")))
+            throw new Exception("Missing portable campaign after startup");
         while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != splash) yield return null;
         LoadLobby();
         while (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != lobby) yield return null;

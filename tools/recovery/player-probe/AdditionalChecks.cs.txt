@@ -90,7 +90,7 @@
                 timer.SetValue(null, x);
                 Debug.Log("[Optional] simulatedSeconds=" + x + " timer=" + ScoreManager.GetTimer() + " timeScore=" + ScoreManager.GetTimeScore());
             }
-            var profile = System.IO.Path.Combine(Application.persistentDataPath, "campaign.xml");
+            var profile = System.IO.Path.Combine(LegoBackEnd.CampaignDirectory, "campaign.xml");
             var level = PlayerSession.characterPrg[1].levelProgress[0];
             var objective = UnityEngine.Object.FindFirstObjectByType<ObjDestroyMultiple>();
             for (int i = 0; i < objective.parts.Length && !objective.IsObjectiveDone(); i++)

@@ -16,6 +16,7 @@ def port_windows19(name, source):
 	// stays in place. Windows releases the handle even on abnormal exit.
 	private static System.IO.FileStream campaignSession;
 	private bool campaignBlocked;
+	private string campaignFailure;
 
 	private bool TryOpenCampaign()
 	{
@@ -24,15 +25,16 @@ def port_windows19(name, source):
 		{
 			try
 			{
-				string folder = Application.persistentDataPath;
-				System.IO.Directory.CreateDirectory(folder);
-				campaignSession = new System.IO.FileStream(
-					System.IO.Path.Combine(folder, "campaign.session.lock"),
-					System.IO.FileMode.OpenOrCreate, System.IO.FileAccess.ReadWrite, System.IO.FileShare.None);
+				campaignSession = QuestR2D2.Persistence.CampaignProfileStore.OpenSession(
+					LegoBackEnd.CampaignDirectory, Application.persistentDataPath);
 				Debug.Log("[CampaignSession] acquired");
 			}
-			catch (Exception error) when (error is System.IO.IOException || error is UnauthorizedAccessException)
+			catch (Exception error) when (error is System.IO.IOException || error is UnauthorizedAccessException
+				|| error is System.IO.InvalidDataException || error is NotSupportedException)
 			{
+				campaignFailure = error is System.IO.InvalidDataException || error is NotSupportedException
+					? "Cannot read this campaign. Check Saves and your previous LocalLow files."
+					: "Close any other copy and check that the game can write to Saves.";
 				Debug.LogWarning("[CampaignSession] blocked (" + error.GetType().Name + ")");
 				return false;
 			}
@@ -62,8 +64,8 @@ def port_windows19(name, source):
 		{
 			float x = Screen.width * 0.5f;
 			float y = Screen.height * 0.5f;
-			GUI.Box(new Rect(x - 195, y - 54, 390, 108),
-				"This campaign is already open or unavailable.\nClose the other copy of the game or check folder access.");
+			GUI.Box(new Rect(x - 235, y - 54, 470, 108),
+				"Campaign unavailable\n" + campaignFailure);
 			if (GUI.Button(new Rect(x - 55, y + 6, 110, 32), "Quit")) Application.Quit(19);
 			return;
 		}

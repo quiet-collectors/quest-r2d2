@@ -5,7 +5,7 @@
         string mode = System.Environment.GetEnvironmentVariable("QUEST_TEST_MODE");
         string expected = System.Environment.GetEnvironmentVariable("QUEST_TEST_PRODUCT");
         string scratch = System.Environment.GetEnvironmentVariable("QUEST_TEST_RESULTS");
-        string profile = System.IO.Path.Combine(Application.persistentDataPath, "campaign.xml");
+        string profile = System.IO.Path.Combine(LegoBackEnd.CampaignDirectory, "campaign.xml");
         if (Application.productName != expected || new System.IO.DirectoryInfo(Application.persistentDataPath).Name != expected)
             throw new Exception("Test profile isolation failed");
         Debug.Log("[CampaignTest] isolatedProduct=" + Application.productName + " mode=" + mode);

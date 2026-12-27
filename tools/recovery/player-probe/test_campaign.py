@@ -11,22 +11,46 @@ import uuid
 import xml.etree.ElementTree as ET
 
 
+def legacy_directory(product):
+    if not re.fullmatch(r'QuestTest[0-9a-f]{10}', product):
+        raise ValueError('Expected an isolated test product')
+    return Path.home() / 'AppData/LocalLow/Quest R2D2 Integration' / product
+
+
+def isolate_identity(data, previous=None):
+    product = ('QuestTest' + uuid.uuid4().hex)[:len('The Quest for R2-D2')]
+    if legacy_directory(product).exists():
+        raise RuntimeError('Diagnostic product already in use')
+    # Unity uses these cooked settings for its LocalLow directory, registry namespace
+    # and crash reporter identity. Replace only this new player's equal-length strings.
+    replacements = [((previous or 'The Quest for R2-D2').encode(), product.encode())]
+    if previous is None:
+        replacements.append((b'Quest R2D2 Restoration', b'Quest R2D2 Integration'))
+    for path in (data / 'app.info', data / 'globalgamemanagers'):
+        content = path.read_bytes()
+        for old, new in replacements:
+            if len(new) != len(old) or content.count(old) != 1:
+                raise ValueError(f'Unexpected product metadata in {path}')
+            content = content.replace(old, new)
+        if content.count(b'Quest R2D2 Integration') != 1:
+            raise ValueError('Company name isolation failed')
+        path.write_bytes(content)
+    return product
+
+
+def copy_test_player(player, game):
+    # Never inherit a portable campaign from the supplied installation.
+    shutil.copytree(player.resolve().parent, game,
+                    ignore=lambda root, names: [n for n in names if n.casefold() == 'saves'])
+    return isolate_identity(game / (player.stem + '_Data'))
+
+
 def prepare_player(args, probe_file, entry_point, sources=()):
     scratch, project = args.scratch.resolve(), args.project.resolve()
     scratch.mkdir(parents=True, exist_ok=False)
     game = scratch / 'player'
-    shutil.copytree(args.player.resolve().parent, game)
+    product = copy_test_player(args.player, game)
     data = game / (args.player.stem + '_Data')
-    product = ('QuestTest' + uuid.uuid4().hex)[:len('The Quest for R2-D2')]
-    # Unity uses these cooked settings for its LocalLow directory, registry namespace
-    # and crash reporter identity. Replace only this new player's equal-length strings.
-    for path in (data / 'app.info', data / 'globalgamemanagers'):
-        content = path.read_bytes()
-        for old, new in ((b'The Quest for R2-D2', product.encode()),
-                         (b'Quest R2D2 Restoration', b'Quest R2D2 Integration')):
-            assert len(new) == len(old) and content.count(old) == 1, (old, new, path)
-            content = content.replace(old, new)
-        path.write_bytes(content)
     assembly = 'Assembly-CSharp.dll'
     response, = (project / 'Library/Bee/artifacts').glob('*P.dag/Assembly-CSharp.rsp')
     text = response.read_text(encoding='utf-8-sig')
@@ -112,7 +136,11 @@ def main(args):
         receipt['executions'].append({'mode': mode, 'exit': result.returncode, 'observations': lines,
                                       'exception_first_frames': sorted({e.splitlines()[1].split(' [0x')[0].strip() for e in exceptions})})
     a = (scratch / 'after-win.xml').read_bytes()
-    assert a == (scratch / 'after-reload.xml').read_bytes()
+    if a != (scratch / 'after-reload.xml').read_bytes() or a != (game / 'Saves/campaign.xml').read_bytes():
+        raise RuntimeError('Portable save differs from the win or cold reload')
+    if any(legacy_directory(product).glob('campaign.xml*')):
+        raise RuntimeError('A fresh win unexpectedly wrote a legacy profile')
+    receipt.update(save_location='Saves/campaign.xml', legacy_profile_written=False)
     mission = ET.fromstring(a).find("charPrg[@id='1']/lvl[@id='0']")
     assert mission is not None and mission.get('won') == '1' and int(mission.get('scr')) > 0
     receipt.update(identical_profile_bytes=True, profile_sha256=hashlib.sha256(a).hexdigest(),
