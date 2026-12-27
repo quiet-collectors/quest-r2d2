@@ -84,7 +84,7 @@ public class ScoreManager
 
 	public static int GetTimeScore()
 	{
-		return (int)GetSecondsLeft() * 1;
+		return System.Math.Max(0, (int)GetSecondsLeft());
 	}
 
 	public static int GetTotalItemsCount()

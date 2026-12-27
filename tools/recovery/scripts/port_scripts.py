@@ -111,6 +111,11 @@ def normalize_source(name, source):
     if name == "AnimSizeFromTo":
         start = source.index("\t\toriginalWidth = obj.width;")
         source = source[:start] + "\t\tif (obj is GuiTexture image) image.EnsureInitialSize();\n" + source[start:]
+    if name == "ScoreManager":
+        original = "return (int)GetSecondsLeft() * 1;"
+        if source.count(original) != 1:
+            raise ValueError("Unexpected time bonus formula")
+        source = source.replace(original, "return System.Math.Max(0, (int)GetSecondsLeft());")
     if name == "PlayerStateMaster":
         begin = source.index("\t\tfloat num = CombatHandler.instance.activeEnemies.Count;")
         end = source.index("\n\tpublic void Update()", begin)

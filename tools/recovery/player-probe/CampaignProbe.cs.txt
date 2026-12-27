@@ -56,6 +56,18 @@
         if (!objective || objective.gameObject.name != "objective_2_destroy") throw new Exception("Authored mission target missing.");
         Debug.Log("[CampaignTest] real room=" + objective.gameObject.scene.name + " player=" + _player.name + " objective=" + objective.name +
             " authoredParts=" + objective.parts.Length + " hp=" + objective.initialLifeEnery);
+        bool overtime = System.Environment.GetEnvironmentVariable("QUEST_TEST_OVERTIME") == "1";
+        if (overtime)
+        {
+            // Advance only the isolated copy's elapsed time. Let the mission clock
+            // keep running through the real objective, exit and score submission.
+            var timer = typeof(ScoreManager).GetField("secondsPass",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            timer.SetValue(null, 1205.25f);
+            ScoreManager.AddSmallCrystal();
+            ScoreManager.AddLargeCrystal();
+            Debug.Log("[CampaignTest] simulatedSeconds=1205.25 addedSmall=1 addedLarge=1");
+        }
         // Simulate damage at the breakable panels' public game entry point.
         // Travel, aiming, attacks by enemies and manual sword input are not simulated.
         for (int i = 0; i < objective.parts.Length && !objective.IsObjectiveDone(); i++)
@@ -90,6 +102,14 @@
                 results.TotalScoreLabel.text != level.levelScore.ToString())
                 throw new Exception("Expected the enabled Next control and the saved score on the results screen.");
             Debug.Log("[CampaignTest] results Next visible=true enabled=true total=" + results.TotalScoreLabel.text);
+            if (overtime)
+            {
+                // Collect even a negative bonus so the runner can check the saved
+                // score after a second process loads the same profile.
+                Debug.Log("[CampaignTest] overtime timer=" + results.TimeScore.count.text + " bonus=" + results.TimeScore.score.text
+                    + " lives=" + results.LifeScore.score.text + " crystals=" + results.CrystalScore.score.text
+                    + " total=" + results.TotalScoreLabel.text);
+            }
             results.NextButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
             yield return new WaitForSecondsRealtime(3f);
             if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == missionComplete && results &&
