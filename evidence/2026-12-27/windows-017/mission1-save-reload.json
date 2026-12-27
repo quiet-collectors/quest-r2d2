@@ -1,0 +1,53 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "b9b73a0fb0c6bbee88d35ad7e5962fd63181a306b6405499a7c43149ee7ae213",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "3e9a7bedd17c93b1e6e88a701817a5c3bdebba56d0f23c1d7aaa2499423bca45",
+  "profile_product": "QuestTestdf249566ac",
+  "executions": [
+    {
+      "mode": "win",
+      "exit": 0,
+      "observations": [
+        "[CampaignTest] isolatedProduct=QuestTestdf249566ac mode=win",
+        "[CampaignTest] splash loaded, advance to lobby",
+        "[CampaignTest] backendLoad=DONE_OK",
+        "[CampaignTest] read won=False score=0 m1=AVAILABLE m2=AVAILABLE m3=LOCKED",
+        "[CampaignTest] dispatched authored Tutorial Continue button MouseUp",
+        "[CampaignTest] gameplay inputLocked=False timeScale=1",
+        "[CampaignTest] real room=room_8_sp player=Anakin objective=objective_2_destroy authoredParts=5 hp=250",
+        "[CampaignTest] real objectiveComplete=True",
+        "[CampaignTest] simulated player entrance into Teleport missionComplete=True",
+        "[CampaignTest] real win screen=GUIResults score=1944 won=True filePresent=True",
+        "[CampaignTest] results Next visible=true enabled=true total=1944",
+        "[CampaignTest] Next returned to scene=Lobby section=GRID",
+        "[CampaignTest] PASS win"
+      ],
+      "exception_first_frames": []
+    },
+    {
+      "mode": "reload",
+      "exit": 0,
+      "observations": [
+        "[CampaignTest] isolatedProduct=QuestTestdf249566ac mode=reload",
+        "[CampaignTest] splash loaded, advance to lobby",
+        "[CampaignTest] backendLoad=DONE_OK",
+        "[CampaignTest] read won=True score=1944 m1=AVAILABLE m2=AVAILABLE m3=LOCKED",
+        "[CampaignTest] PASS reload"
+      ],
+      "exception_first_frames": []
+    }
+  ],
+  "verify_next": true,
+  "render_shadows": false,
+  "identical_profile_bytes": true,
+  "profile_sha256": "a465c6d28d91fb39828d6656cdbc85ec9860e559361978164825d85092d84458",
+  "anakin_mission_1": {
+    "id": "0",
+    "won": "1",
+    "scr": "1944",
+    "bt": "0",
+    "ic": "0",
+    "ek": "0"
+  }
+}

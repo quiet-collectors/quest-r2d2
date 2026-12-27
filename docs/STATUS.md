@@ -1,12 +1,20 @@
 # Status — 2026-12-27
 
+## Windows ver. 0.17
+
+[Release ver. 0.17](https://github.com/quiet-collectors/quest-r2d2/releases/tag/ver.0.17) preserves pending music across pause. The Master slider now updates both ambient loops without restarting them. The [audio checks](AUDIO_PAUSE.md) cover mute during the transition, pause in the middle of a track and leaving the room during both combat and objective fades. The [scoring script](../evidence/2026-12-27/windows-017/source-build-parity.json) is byte-identical to ver. 0.16.
+
+The standalone tests covered [both intro paths](../evidence/2026-12-27/windows-017/intro.json), [four heroes](../evidence/2026-12-27/windows-017/facing.json), [dash damage](../evidence/2026-12-27/windows-017/dash.json) and [1,408 breakages](../evidence/2026-12-27/windows-017/breakables.json). [Mission 1](../evidence/2026-12-27/windows-017/mission1-save-reload.json) returned to the map and reloaded 1,944 points. A [private profile](../evidence/2026-12-27/windows-017/profile-update.json) retained both wins and started mission 3. These automated tests do not cover an entire manual campaign.
+
+[Both GitHub downloads](../evidence/2026-12-27/windows-017/downloads.json) matched their local hashes. [Downloaded Windows Setup](../evidence/2026-12-27/windows-017/downloaded-setup.json) verified all 218 files in an isolated folder. Flashpoint Setup is unchanged.
+
 ## Windows ver. 0.16
 
 [Release ver. 0.16](https://github.com/quiet-collectors/quest-r2d2/releases/tag/ver.0.16) fixes the backwards run after a dash interrupts the spinning finisher. The residual angle fell from 162.424° to zero. The dash still hit a droid and depleted its energy. Bricks now fade on the detached effect even when its owner disappears. Each of three post-change sweeps found zero persistent effects among 1,408, down from 14. [Side-by-side frames, scope and reproduction](COMBAT_AND_DEBRIS.md)
 
 In private player copies, [mission 1](../evidence/2026-12-27/windows/mission1-save-reload.json) returned to the map and reloaded 1,944 points, an [existing campaign](../evidence/2026-12-27/windows/profile-update.json) entered mission 3, and [both intro paths](../evidence/2026-12-27/windows/intro.json) reached the lobby. [Both downloads](../evidence/2026-12-27/windows/downloads.json) matched. The [downloaded Windows installer](../evidence/2026-12-27/windows/downloaded-setup.json) verified all 218 files. Flashpoint is unchanged.
 
-The [Russian report](../output/pdf/Quest-R2D2-Additional-Findings-RU.pdf) records a pending combat cue lost across pause, a running ambient loop at zero master volume and negative time points after the displayed timer reaches zero. The intended scoring rule is unclear. No fixes were made for these observations. Full manual campaign coverage and comparison of the two gameplay issues in Flashpoint remain open.
+The [Russian report](../output/pdf/Quest-R2D2-Additional-Findings-RU.pdf) records a pending combat cue lost across pause, a running ambient loop at zero master volume and negative time points after the displayed timer reaches zero. The intended scoring rule is unclear. The audio observations were subsequently fixed in ver. 0.17. The scoring rule remains unchanged. Full manual campaign coverage and comparison of the two gameplay issues in Flashpoint remain open.
 
 ## Windows ver. 0.15
 

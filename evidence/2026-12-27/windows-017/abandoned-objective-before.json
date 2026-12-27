@@ -1,0 +1,14 @@
+{
+  "stage": "First ver. 0.17 candidate, superseded before publication",
+  "case": "Pause during an objective fade, choose restart, confirm and continue the new tutorial.",
+  "source_assembly_sha256": "5e713165a7d926ef7a26bbdde7550b33dafee5bdb33ac5c7f67cd152431168d7",
+  "log_sha256": "c1625a9110d692fa14442b1359672eec57f83349849350ee65827c186a7e73e5",
+  "events": [
+    "[AudioPause] stillHeld time=16.06442 enemies=0 pending=1 paused=True master=1 bg=ShipInteriorLoop bgVolume=0.2 bgSample=13171 bgLength=805568 bgHz=44100 bgPlaying=False music=MusicExplorationBrightSideV3 musicVolume=0.4895492 musicSample=280358 musicPlaying=False combat=False musicPeak=0 listenerPeak=0",
+    "[AudioPause] restartTutorial continued=True",
+    "NullReferenceException: Object reference not set to an instance of an object.",
+    "at ObjDestroyMultiple.OnAllSoundsStopped ()",
+    "at SoundManager.Update ()",
+    "[AudioPause] exit scene=room_8_sp paused=False music=MusicExplorationBrightSideV3 musicPlaying=True musicVolume=0 bgPlaying=True bgVolume=0.2 pending=0"
+  ]
+}

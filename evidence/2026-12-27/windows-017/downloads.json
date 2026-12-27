@@ -1,0 +1,24 @@
+{
+  "release": "ver.0.17",
+  "github_release_id": 499157049,
+  "date": "2026-12-27",
+  "method": "Downloaded both complete draft assets from GitHub and compared SHA-256 with the tested installers and GitHub digests.",
+  "assets": [
+    {
+      "name": "QuestForR2D2-Windows-Setup.exe",
+      "id": 950199754,
+      "size": 84744192,
+      "local_sha256": "a70a343fa96adae2a47d112ffe515475b16f0756b5fc550c6f24b2b20954c285",
+      "github_digest": "sha256:a70a343fa96adae2a47d112ffe515475b16f0756b5fc550c6f24b2b20954c285",
+      "readback_sha256": "a70a343fa96adae2a47d112ffe515475b16f0756b5fc550c6f24b2b20954c285"
+    },
+    {
+      "name": "QuestForR2D2-Flashpoint-Setup.exe",
+      "id": 950203837,
+      "size": 23626752,
+      "local_sha256": "72ab9f2d89f3d0f71b0beaef7739d2302fc7287b2413efed19ef37e7e6117af2",
+      "github_digest": "sha256:72ab9f2d89f3d0f71b0beaef7739d2302fc7287b2413efed19ef37e7e6117af2",
+      "readback_sha256": "72ab9f2d89f3d0f71b0beaef7739d2302fc7287b2413efed19ef37e7e6117af2"
+    }
+  ]
+}

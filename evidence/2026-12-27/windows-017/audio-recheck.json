@@ -1,0 +1,59 @@
+{
+  "control": {
+    "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+    "original_game_assembly_sha256": "b9b73a0fb0c6bbee88d35ad7e5962fd63181a306b6405499a7c43149ee7ae213",
+    "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+    "diagnostic_assembly_sha256": "87f248875de3a8a9daf72d4b99a4537b3bbcb24bf13042f58b81a103a5585910",
+    "profile_product": "QuestTeste36be81311",
+    "executions": [],
+    "mode": "control",
+    "exit": 0,
+    "observations": [
+      "[Optional] room time=15.91029 active=0 pending=0 pause=False master=1 bg=ShipInteriorLoop bgPlaying=True bgVol=0.2 bgSample=142060 cue=SND_MUSIC_EXPLORATION_BRIGHT_SIDE_V2 track=MusicExplorationBrightSideV3 trackPlaying=True trackVol=0.7 sample=140179 claimsCombat=False",
+      "[Optional] contactPlus300ms time=16.2888 active=1 pending=1 pause=False master=1 bg=ShipInteriorLoop bgPlaying=True bgVol=0.2 bgSample=158995 cue=SND_MUSIC_EXPLORATION_BRIGHT_SIDE_V2 track=MusicExplorationBrightSideV3 trackPlaying=True trackVol=0.5014768 sample=157113 claimsCombat=False",
+      "[Optional] contactPlus1850ms time=17.84706 active=1 pending=0 pause=False master=1 bg=ShipInteriorLoop bgPlaying=True bgVol=0.2 bgSample=227673 cue=SND_MUSIC_COMBAT_V3LM track=MusicCombatV3LM trackPlaying=True trackVol=0.7 sample=37631 claimsCombat=True",
+      "[Optional] contactPlus2350ms time=18.3475 active=1 pending=0 pause=False master=1 bg=ShipInteriorLoop bgPlaying=True bgVol=0.2 bgSample=249311 cue=SND_MUSIC_COMBAT_V3LM track=MusicCombatV3LM trackPlaying=True trackVol=0.7 sample=59270 claimsCombat=True",
+      "[Optional] DONE"
+    ],
+    "log_sha256": "83cb90566b8a3d9f766ea728d142901fb2caefec39bdd2503e45214e0ef70616"
+  },
+  "pause": {
+    "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+    "original_game_assembly_sha256": "b9b73a0fb0c6bbee88d35ad7e5962fd63181a306b6405499a7c43149ee7ae213",
+    "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+    "diagnostic_assembly_sha256": "41edacabd0e899de41a1d107047c78e1a6998a27f713475fad13343aa066362c",
+    "profile_product": "QuestTest5529b07b71",
+    "executions": [],
+    "mode": "pause",
+    "exit": 0,
+    "observations": [
+      "[Optional] room time=15.08314 active=0 pending=0 pause=False master=1 bg=ShipInteriorLoop bgPlaying=True bgVol=0.2 bgSample=137356 cue=SND_MUSIC_EXPLORATION_BRIGHT_SIDE_V2 track=MusicExplorationBrightSideV3 trackPlaying=True trackVol=0.7 sample=136415 claimsCombat=False",
+      "[Optional] contactPlus300ms time=15.43457 active=1 pending=1 pause=False master=1 bg=ShipInteriorLoop bgPlaying=True bgVol=0.2 bgSample=153350 cue=SND_MUSIC_EXPLORATION_BRIGHT_SIDE_V2 track=MusicExplorationBrightSideV3 trackPlaying=True trackVol=0.493056 sample=151468 claimsCombat=False",
+      "[Optional] pause time=15.43819 active=1 pending=1 pause=True master=1 bg=ShipInteriorLoop bgPlaying=False bgVol=0.2 bgSample=153350 cue=SND_MUSIC_EXPLORATION_BRIGHT_SIDE_V2 track=MusicExplorationBrightSideV3 trackPlaying=False trackVol=0.493056 sample=151468 claimsCombat=False",
+      "[Optional] contactPlus1850ms time=16.99555 active=1 pending=0 pause=False master=1 bg=ShipInteriorLoop bgPlaying=True bgVol=0.2 bgSample=204153 cue=SND_MUSIC_COMBAT_V3LM track=MusicCombatV3LM trackPlaying=True trackVol=0.7 sample=18815 claimsCombat=True",
+      "[Optional] contactPlus2350ms time=17.49798 active=1 pending=0 pause=False master=1 bg=ShipInteriorLoop bgPlaying=True bgVol=0.2 bgSample=227673 cue=SND_MUSIC_COMBAT_V3LM track=MusicCombatV3LM trackPlaying=True trackVol=0.7 sample=42335 claimsCombat=True",
+      "[Optional] DONE"
+    ],
+    "log_sha256": "08a439cd04fec2e494818e5a7ba7da6d75800a00c8c42ead338af950614290e1"
+  },
+  "volume": {
+    "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+    "original_game_assembly_sha256": "b9b73a0fb0c6bbee88d35ad7e5962fd63181a306b6405499a7c43149ee7ae213",
+    "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+    "diagnostic_assembly_sha256": "46e57b5d9ee508b9d5f276135c5289df3295f5c1d3cc0c6fbd0bd54c3e49d331",
+    "profile_product": "QuestTesta4a35d40c1",
+    "executions": [],
+    "mode": "volume",
+    "exit": 0,
+    "observations": [
+      "[Optional] room time=13.18599 active=0 pending=0 pause=False master=1 bg=ShipInteriorLoop bgPlaying=True bgVol=0.2 bgSample=139238 cue=SND_MUSIC_EXPLORATION_BRIGHT_SIDE_V2 track=MusicExplorationBrightSideV3 trackPlaying=True trackVol=0.7 sample=137356 claimsCombat=False",
+      "[Optional] sliderMin time=13.21145 active=0 pending=0 pause=True master=0 bg=ShipInteriorLoop bgPlaying=False bgVol=0 bgSample=139238 cue=SND_MUSIC_EXPLORATION_BRIGHT_SIDE_V2 track=MusicExplorationBrightSideV3 trackPlaying=False trackVol=0 sample=137356 claimsCombat=False",
+      "[Optional] Options visible=True min=0",
+      "[Optional] resumed time=13.63601 active=0 pending=0 pause=False master=0 bg=ShipInteriorLoop bgPlaying=True bgVol=0 bgSample=158054 cue=SND_MUSIC_EXPLORATION_BRIGHT_SIDE_V2 track=MusicExplorationBrightSideV3 trackPlaying=True trackVol=0 sample=156172 claimsCombat=False",
+      "[Optional] later time=13.86833 active=0 pending=0 pause=False master=0 bg=ShipInteriorLoop bgPlaying=True bgVol=0 bgSample=167462 cue=SND_MUSIC_EXPLORATION_BRIGHT_SIDE_V2 track=MusicExplorationBrightSideV3 trackPlaying=True trackVol=0 sample=165580 claimsCombat=False",
+      "[Optional] explicitBackgroundReplay time=14.12251 active=0 pending=0 pause=False master=0 bg=ShipInteriorLoop bgPlaying=True bgVol=0 bgSample=11289 cue=SND_MUSIC_EXPLORATION_BRIGHT_SIDE_V2 track=MusicExplorationBrightSideV3 trackPlaying=True trackVol=0 sample=176870 claimsCombat=False",
+      "[Optional] DONE"
+    ],
+    "log_sha256": "97f4fd29f286128628de3f250b631c7492ea191b3bdfb78b79aecb721daff4c8"
+  }
+}
