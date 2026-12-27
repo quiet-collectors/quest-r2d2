@@ -1,0 +1,65 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "b9b73a0fb0c6bbee88d35ad7e5962fd63181a306b6405499a7c43149ee7ae213",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "ea070cba11bc87c16e376811c22bfc9947a7cf515222d94401bde42bc4712ce2",
+  "profile_product": "QuestTest0df5e2060a",
+  "executions": [
+    {
+      "mode": "win",
+      "exit": 0,
+      "observations": [
+        "[CampaignTest] isolatedProduct=QuestTest0df5e2060a mode=win",
+        "[CampaignTest] splash loaded, advance to lobby",
+        "[CampaignTest] backendLoad=DONE_OK",
+        "[CampaignTest] read won=False score=0 m1=AVAILABLE m2=AVAILABLE m3=LOCKED",
+        "[CampaignTest] dispatched authored Tutorial Continue button MouseUp",
+        "[CampaignTest] gameplay inputLocked=False timeScale=1",
+        "[CampaignTest] real room=room_8_sp player=Anakin objective=objective_2_destroy authoredParts=5 hp=250",
+        "[CampaignTest] simulatedSeconds=1205.25 addedSmall=1 addedLarge=1",
+        "[CampaignTest] real objectiveComplete=True",
+        "[CampaignTest] simulated player entrance into Teleport missionComplete=True",
+        "[CampaignTest] real win screen=GUIResults score=847 won=True filePresent=True",
+        "[CampaignTest] results Next visible=true enabled=true total=847",
+        "[CampaignTest] overtime timer=00:00 bonus=-8 lives=750 crystals=105 total=847",
+        "[CampaignTest] Next returned to scene=Lobby section=GRID",
+        "[CampaignTest] PASS win"
+      ],
+      "exception_first_frames": []
+    },
+    {
+      "mode": "reload",
+      "exit": 0,
+      "observations": [
+        "[CampaignTest] isolatedProduct=QuestTest0df5e2060a mode=reload",
+        "[CampaignTest] splash loaded, advance to lobby",
+        "[CampaignTest] backendLoad=DONE_OK",
+        "[CampaignTest] read won=True score=847 m1=AVAILABLE m2=AVAILABLE m3=LOCKED",
+        "[CampaignTest] PASS reload"
+      ],
+      "exception_first_frames": []
+    }
+  ],
+  "verify_next": true,
+  "render_shadows": false,
+  "identical_profile_bytes": true,
+  "profile_sha256": "415b8738093df150aad0bb3c4a59068aee81b8efe3d89f8be7436dd8dbfa2d5a",
+  "anakin_mission_1": {
+    "id": "0",
+    "won": "1",
+    "scr": "847",
+    "bt": "0",
+    "ic": "2",
+    "ek": "0"
+  },
+  "overtime": {
+    "timer": "00:00",
+    "bonus": -8,
+    "life_points": 750,
+    "crystal_points": 105,
+    "total": 847,
+    "saved": 847,
+    "reloaded": 847,
+    "passed": false
+  }
+}

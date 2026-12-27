@@ -1,0 +1,66 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "7b73e0aede81a94a88314eefbbf4b2ee81c7d94ca443d70e99c3db5748c564d6",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "264803134c787983845fdac5d41653d19b09e95d77041c16240fd40c83a19293",
+  "profile_product": "QuestTest5eb5956091",
+  "executions": [
+    {
+      "mode": "normal",
+      "events": [
+        "[Intro] Direct3D11 960x600",
+        "[Intro] reached Lobby"
+      ],
+      "frames": 783,
+      "early_frames": 546,
+      "hidden_early_frames": 546,
+      "initial_size": [
+        0.0,
+        0.0
+      ],
+      "tween_seconds": [
+        4.7283,
+        5.4783
+      ],
+      "maximum_width": 1002.0,
+      "final_size": [
+        730.0,
+        433.0
+      ],
+      "frames_sha256": "9130d1a194b7ee4a05b7b50bba8b65f14cc7e1fc0f60b06ebf80817d353968d8",
+      "log_sha256": "2d9427e3f052d92e7aaca643d172d9da7a37278f31077d9e324e4e0c487fed95",
+      "images": {
+        "before.png": "be344273ae503c3d3f5ed4fcbce1604e9c34384b27172754833dbac10f608452",
+        "during.png": "ded3c012cc1a03d07eda3722cd1b90b9086aeba91b50bd34c8009007b592e6c5",
+        "early.png": "1535d4b3206c737971b3f8b49581e0adac8843a0e4979438876eba73616906b7",
+        "end.png": "76a8d06263fec11a2b404eadff137702d3dc50c2cb1a419e6f910fb58a5ee3e1"
+      }
+    },
+    {
+      "mode": "skip",
+      "events": [
+        "[Intro] Direct3D11 960x600",
+        "[Intro] reached Lobby"
+      ],
+      "frames": 197,
+      "early_frames": 100,
+      "hidden_early_frames": 100,
+      "initial_size": [
+        0.0,
+        0.0
+      ],
+      "tween_seconds": null,
+      "maximum_width": 730.0,
+      "final_size": [
+        730.0,
+        433.0
+      ],
+      "frames_sha256": "048ecd144fce11e2efa1311a97f4376891bb92e4a7004c9474723c2bfbf9dad3",
+      "log_sha256": "db9817597ecfb779fd5ecc56eb943c32f98f0c1e1b103d0f13c078ac0f7c5f42",
+      "images": {
+        "early.png": "1535d4b3206c737971b3f8b49581e0adac8843a0e4979438876eba73616906b7",
+        "end.png": "225c3c7a3baf81df5250a0557e1c99f7a67542606b1da75a086023c825344c00"
+      }
+    }
+  ]
+}

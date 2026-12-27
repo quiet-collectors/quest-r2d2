@@ -1,0 +1,605 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "7b73e0aede81a94a88314eefbbf4b2ee81c7d94ca443d70e99c3db5748c564d6",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "6ba4cebb9eeefbec6f30387911fbb19b6cf127082f4a4780ffd8e68b2fdd9581",
+  "profile_product": "QuestTest50c9060d0d",
+  "executions": [
+    {
+      "hero": 1,
+      "trials": {
+        "fullA": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo01_1a",
+            "combo01_2a",
+            "combo01_3a",
+            "combo01_3b"
+          ],
+          "dash_collider_active": false
+        },
+        "fullB": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo02_1a",
+            "combo02_2a",
+            "combo02_3a",
+            "combo02_3b"
+          ],
+          "dash_collider_active": false
+        },
+        "fullC": {
+          "spin_peak_degrees": 166.354,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "combo03_3b"
+          ],
+          "dash_collider_active": false
+        },
+        "rightC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "leftC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 52,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "upC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9708,
+          "aligned_samples": 58,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "downC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "rightA": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo01_1a",
+            "combo01_2a",
+            "combo01_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "rightB": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo02_1a",
+            "combo02_2a",
+            "combo02_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        }
+      },
+      "args": [
+        "-batchmode",
+        "-nographics"
+      ],
+      "frames_sha256": "91c02701f2a295297bf64d5271462eb9605aaed5d535637d2da4992fac4ad4eb",
+      "log_sha256": "24745d74df09c309cb3a1a8d3f2aa5c9fd26e26e59954818639d319e8d488b6b"
+    },
+    {
+      "hero": 2,
+      "trials": {
+        "fullA": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 71,
+          "checked_clips": [
+            "combo01_1a",
+            "combo01_2a",
+            "combo01_3a",
+            "combo01_3b"
+          ],
+          "dash_collider_active": false
+        },
+        "fullB": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo02_1a",
+            "combo02_2a",
+            "combo02_3a",
+            "combo02_3b"
+          ],
+          "dash_collider_active": false
+        },
+        "fullC": {
+          "spin_peak_degrees": 166.354,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "combo03_3b"
+          ],
+          "dash_collider_active": false
+        },
+        "rightC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9747,
+          "aligned_samples": 53,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "leftC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "upC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9741,
+          "aligned_samples": 55,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "downC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "rightA": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9751,
+          "aligned_samples": 54,
+          "checked_clips": [
+            "combo01_1a",
+            "combo01_2a",
+            "combo01_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "rightB": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.976,
+          "aligned_samples": 55,
+          "checked_clips": [
+            "combo02_1a",
+            "combo02_2a",
+            "combo02_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        }
+      },
+      "args": [
+        "-batchmode",
+        "-nographics"
+      ],
+      "frames_sha256": "aa71ab9f9e7665a0eedc28e0b9a5e4f503e15f4b3a0a8ba6be59b3c9fa01c77a",
+      "log_sha256": "3b7beaf23d930b486e521921e139c0de22a66086dd35d5531e0ecfba4982d858"
+    },
+    {
+      "hero": 0,
+      "trials": {
+        "fullA": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo01_1a",
+            "combo01_2a",
+            "combo01_3a",
+            "combo01_3b"
+          ],
+          "dash_collider_active": false
+        },
+        "fullB": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo02_1a",
+            "combo02_2a",
+            "combo02_3a",
+            "combo02_3b"
+          ],
+          "dash_collider_active": false
+        },
+        "fullC": {
+          "spin_peak_degrees": 166.354,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "combo03_3b"
+          ],
+          "dash_collider_active": false
+        },
+        "rightC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "leftC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 52,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "upC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9708,
+          "aligned_samples": 58,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "downC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "rightA": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo01_1a",
+            "combo01_2a",
+            "combo01_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "rightB": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo02_1a",
+            "combo02_2a",
+            "combo02_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        }
+      },
+      "args": [
+        "-batchmode",
+        "-nographics"
+      ],
+      "frames_sha256": "100523fc1dbf93a0abf61eb527da7b30d6a276be6218ebeed2956c014029745c",
+      "log_sha256": "e659d13200f252d476c76cec3d3144d0c25208b1f5a47585514ff1db5cb38ad0"
+    },
+    {
+      "hero": 3,
+      "trials": {
+        "fullA": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 71,
+          "checked_clips": [
+            "combo01_1a",
+            "combo01_2a",
+            "combo01_3a",
+            "combo01_3b"
+          ],
+          "dash_collider_active": false
+        },
+        "fullB": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo02_1a",
+            "combo02_2a",
+            "combo02_3a",
+            "combo02_3b"
+          ],
+          "dash_collider_active": false
+        },
+        "fullC": {
+          "spin_peak_degrees": 166.354,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "combo03_3b"
+          ],
+          "dash_collider_active": false
+        },
+        "rightC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9747,
+          "aligned_samples": 53,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "leftC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "upC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9741,
+          "aligned_samples": 55,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "downC": {
+          "spin_peak_degrees": 130.727,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9794,
+          "aligned_samples": 59,
+          "checked_clips": [
+            "combo03_1a",
+            "combo03_2a",
+            "combo03_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "rightA": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.9751,
+          "aligned_samples": 54,
+          "checked_clips": [
+            "combo01_1a",
+            "combo01_2a",
+            "combo01_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        },
+        "rightB": {
+          "spin_peak_degrees": 0.0,
+          "residual_degrees": 0.0,
+          "residual_offset": 0.0,
+          "minimum_rig_dot_on_aligned_run": 0.976,
+          "aligned_samples": 55,
+          "checked_clips": [
+            "combo02_1a",
+            "combo02_2a",
+            "combo02_3a",
+            "dashStart",
+            "dashAttack",
+            "dashEnd"
+          ],
+          "dash_collider_active": true
+        }
+      },
+      "args": [
+        "-batchmode",
+        "-nographics"
+      ],
+      "frames_sha256": "59af30aeba67b364b724591f743cc31df45267b587e8210e9b008362609a899d",
+      "log_sha256": "6b027a3b184b2574605da558e52a9e4f8c801b17862c6e40bba0f0b73131833b"
+    }
+  ]
+}

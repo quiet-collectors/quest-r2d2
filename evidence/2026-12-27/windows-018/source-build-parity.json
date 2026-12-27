@@ -1,0 +1,11 @@
+{
+  "source_commit": "bd64aca6fbe12ac9bcf35714c24fa395088a4bfe",
+  "source_archive_sha256": "47858ec283ab829c253943e721f3453006e721a993a6073e05c73e365e6ac9a3",
+  "comparison": "Verified the only modified project file against the imported player build and regenerated scripts.",
+  "matching_import_sha256": {
+    "Assets/Recovered/Scripts/CSharp/ScoreManager.cs": "4d62e9a217d2ba6b95d6439a0c595a3bacb1dec99544636b863e90703a9d87eb"
+  },
+  "regenerated_files_matching": 932,
+  "previous_score_manager_sha256": "451a2d625a64e6aa390bdbbe234212a2a385a2079ffb35385f0bba95f8f2ffe7",
+  "different": []
+}
