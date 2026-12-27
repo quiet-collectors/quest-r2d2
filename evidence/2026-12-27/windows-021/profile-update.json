@@ -1,0 +1,57 @@
+{
+  "original_exe_sha256": "281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1",
+  "original_game_assembly_sha256": "97e0c0246aa939ff203253462a8c5955b4908a1ae50ca1c3b4db9395f7d1cd5c",
+  "original_globalgamemanagers_sha256": "549a40bbde31d7d97fb7570818b55d71a5c5ce0adca30f6f03e2f683a6804bf3",
+  "diagnostic_assembly_sha256": "6ceae7dd09c5579b6d6bd355a68d204f4fcdf49115122bb393cdd5694efc2482",
+  "profile_product": "QuestTest7bd61f1e72",
+  "executions": [
+    {
+      "mode": "upgrade",
+      "observations": [
+        "[CampaignUpdate] rank=GIFTED APPRENTICE warriorIcon=True",
+        "[CampaignUpdate] Anakin mission=1 won=True score=12324",
+        "[CampaignUpdate] Anakin mission=2 won=True score=12878",
+        "[CampaignUpdate] availability m3=AVAILABLE m4=AVAILABLE",
+        "[CampaignUpdate] ship MouseUp level=3 section=8",
+        "[CampaignUpdate] mission card title=MISSION 3 startEnabled=True",
+        "[CampaignUpdate] room=room_19_pl player=Anakin missionIndex=2 spawn=EntitySpawnPointRepublic spawnScene=room_19_pl start=(-0.73, 0.58, -7.08) tutorialVisible=False inputLocked=False",
+        "[CampaignUpdate] gameplaySeconds=3.008322 frames=334 jumpHeight=1.289061 final=(-0.73, 0.58, -7.08) inputLocked=False",
+        "[CampaignUpdate] PASS"
+      ],
+      "exit": 0,
+      "exception_first_frames": {},
+      "log_sha256": "3fd54795882222014b2ecc1462153c03de62182f6d2b7ee8c64e7f48140dcffc",
+      "frame_sha256": "bc4c0c3fb2cfcc3d1bf51c679113595caf77d0c2d4dcec22ff27260294e4bc58"
+    },
+    {
+      "mode": "relocated",
+      "observations": [
+        "[CampaignUpdate] rank=GIFTED APPRENTICE warriorIcon=True",
+        "[CampaignUpdate] Anakin mission=1 won=True score=12324",
+        "[CampaignUpdate] Anakin mission=2 won=True score=12878",
+        "[CampaignUpdate] availability m3=AVAILABLE m4=AVAILABLE",
+        "[CampaignUpdate] ship MouseUp level=3 section=8",
+        "[CampaignUpdate] mission card title=MISSION 3 startEnabled=True",
+        "[CampaignUpdate] room=room_19_pl player=Anakin missionIndex=2 spawn=EntitySpawnPointRepublic spawnScene=room_19_pl start=(-0.73, 0.60, -7.08) tutorialVisible=False inputLocked=False",
+        "[CampaignUpdate] gameplaySeconds=3.008293 frames=341 jumpHeight=1.269741 final=(-0.73, 0.58, -7.08) inputLocked=False",
+        "[CampaignUpdate] PASS"
+      ],
+      "exit": 0,
+      "exception_first_frames": {},
+      "log_sha256": "f4d440b672065cafa6b2f3472ce45dfbcdbef67761e79ad84504b03e27c96359",
+      "frame_sha256": "4148fe2005ea12dd917c190e3d459ffa0fe79a7a32a95ced6b678b416e8f8013"
+    }
+  ],
+  "input_snapshot_sha256": "b024d600138f56326f6cf57d002cfd3acb6ee71e5df301004558320f4017f3cb",
+  "input_snapshot_unchanged": true,
+  "backup_sha256": "a465c6d28d91fb39828d6656cdbc85ec9860e559361978164825d85092d84458",
+  "expected_scores": [
+    12324,
+    12878
+  ],
+  "primary_and_backup_identical": true,
+  "distinct_working_directory": true,
+  "transferred_with_game": true,
+  "conflicting_legacy_unchanged": true,
+  "scope": "Two isolated Unity products under one Windows login, simulated second PC."
+}

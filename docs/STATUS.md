@@ -1,5 +1,9 @@
 # Status — 2026-12-27
 
+## Windows ver. 0.21
+
+[Release ver. 0.21](https://github.com/quiet-collectors/quest-r2d2/releases/tag/ver.0.21) addresses the remaining rank issue from the [follow-up audit](#follow-up-audit-of-the-released-windows-game). Winning mission 1 gives APPRENTICE. Existing wins count without a replay. The [rank checks](APPRENTICE.md) compare the original and both Windows releases, exercise a win and cold reload, and check an earlier campaign before and after transfer. [Download verification](../evidence/2026-12-27/windows-021/downloads.json) covers the new Windows setup and unchanged Flashpoint setup.
+
 ## Windows ver. 0.20
 
 [Release ver. 0.20](https://github.com/quiet-collectors/quest-r2d2/releases/tag/ver.0.20) moves Windows campaign storage to `Saves` next to the executable. On first use without a portable campaign it copies valid files from LocalLow and preserves the originals. [Transfer checks](WINDOWS_020.md) cover old saves, a conflicting destination profile, independent installations, corruption and a new victory after a restart. The [Russian transfer guide](../output/pdf/Quest-R2D2-Portable-Saves-RU.pdf) covers both upgrade paths. [Downloaded installer tests](../evidence/2026-12-27/windows-020/downloaded-setup.json) include repeat installation with existing saves. The Flashpoint installer is unchanged.

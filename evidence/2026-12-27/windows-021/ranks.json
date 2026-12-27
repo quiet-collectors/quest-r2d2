@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "scope": "Desktop CLR. All 15-bit win sets per hero, four heroes per DLL. Reachability from LevelUnLockRules with debug unlocks off. No save or scene access.",
+  "game_archive_sha256": "a1e36ee241918a9fd69095d0dedfc250e2d06377ef00cb21973372e79146e0d6",
+  "config_sha256": "747c66e2f6033ffbd995428148a63fd64197d02bfe8bc39fa231bbc1312ae418",
+  "labels": {
+    "INITIATE": "INITIATE",
+    "WARRIOR": "APPRENTICE",
+    "GUARDIAN": "KNIGHT",
+    "SENTINEL": "COMMANDER",
+    "KNIGHT": "GENERAL",
+    "CHAMPION": "MASTER",
+    "MASTER": "GRAND MASTER"
+  },
+  "original": {
+    "assembly_sha256": "65dd546e2f7b6c50818484b9e285c184a7223824dc5023949402a142c8ea196d",
+    "states": 131072,
+    "all_ranks": {
+      "INITIATE": 4096,
+      "KNIGHT": 4096,
+      "COMMANDER": 8192,
+      "GENERAL": 16384,
+      "MASTER": 32768,
+      "GRAND MASTER": 65536
+    },
+    "reachable": 92,
+    "reachable_ranks": {
+      "INITIATE": 20,
+      "KNIGHT": 12,
+      "COMMANDER": 12,
+      "GENERAL": 12,
+      "MASTER": 24,
+      "GRAND MASTER": 12
+    },
+    "wins_to_rank": {
+      "[]": "INITIATE",
+      "[1]": "INITIATE",
+      "[2]": "INITIATE",
+      "[1, 2]": "INITIATE",
+      "[1, 2, 3]": "KNIGHT",
+      "[1, 2, 4]": "INITIATE",
+      "[1, 2, 3, 4, 5]": "COMMANDER",
+      "[1, 2, 3, 4, 5, 6, 7]": "GENERAL",
+      "[1, 2, 3, 4, 5, 6, 7, 8, 9]": "MASTER",
+      "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]": "GRAND MASTER",
+      "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]": "GRAND MASTER"
+    }
+  },
+  "previous": {
+    "assembly_sha256": "95dbee45d372155e75c2e44043328db5b00fe38e19b8083b2b652bd7eedbe335",
+    "states": 131072,
+    "all_ranks": {
+      "INITIATE": 4096,
+      "KNIGHT": 4096,
+      "COMMANDER": 8192,
+      "GENERAL": 16384,
+      "MASTER": 32768,
+      "GRAND MASTER": 65536
+    },
+    "reachable": 92,
+    "reachable_ranks": {
+      "INITIATE": 20,
+      "KNIGHT": 12,
+      "COMMANDER": 12,
+      "GENERAL": 12,
+      "MASTER": 24,
+      "GRAND MASTER": 12
+    },
+    "wins_to_rank": {
+      "[]": "INITIATE",
+      "[1]": "INITIATE",
+      "[2]": "INITIATE",
+      "[1, 2]": "INITIATE",
+      "[1, 2, 3]": "KNIGHT",
+      "[1, 2, 4]": "INITIATE",
+      "[1, 2, 3, 4, 5]": "COMMANDER",
+      "[1, 2, 3, 4, 5, 6, 7]": "GENERAL",
+      "[1, 2, 3, 4, 5, 6, 7, 8, 9]": "MASTER",
+      "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]": "GRAND MASTER",
+      "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]": "GRAND MASTER"
+    }
+  },
+  "current": {
+    "assembly_sha256": "97e0c0246aa939ff203253462a8c5955b4908a1ae50ca1c3b4db9395f7d1cd5c",
+    "states": 131072,
+    "all_ranks": {
+      "INITIATE": 2048,
+      "APPRENTICE": 2048,
+      "KNIGHT": 4096,
+      "COMMANDER": 8192,
+      "GENERAL": 16384,
+      "MASTER": 32768,
+      "GRAND MASTER": 65536
+    },
+    "reachable": 92,
+    "reachable_ranks": {
+      "INITIATE": 8,
+      "APPRENTICE": 12,
+      "KNIGHT": 12,
+      "COMMANDER": 12,
+      "GENERAL": 12,
+      "MASTER": 24,
+      "GRAND MASTER": 12
+    },
+    "wins_to_rank": {
+      "[]": "INITIATE",
+      "[1]": "APPRENTICE",
+      "[2]": "INITIATE",
+      "[1, 2]": "APPRENTICE",
+      "[1, 2, 3]": "KNIGHT",
+      "[1, 2, 4]": "APPRENTICE",
+      "[1, 2, 3, 4, 5]": "COMMANDER",
+      "[1, 2, 3, 4, 5, 6, 7]": "GENERAL",
+      "[1, 2, 3, 4, 5, 6, 7, 8, 9]": "MASTER",
+      "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]": "GRAND MASTER",
+      "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]": "GRAND MASTER"
+    }
+  }
+}
