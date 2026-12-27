@@ -112,12 +112,14 @@ def check_overtime(receipt):
 
 def main(args):
     scratch, game, product, receipt = prepare_player(args, 'CampaignProbe.cs.txt', 'CampaignProbe')
-    verify_next = args.verify_next or args.overtime
+    verify_rank = getattr(args, 'verify_rank', False)
+    verify_next = args.verify_next or args.overtime or verify_rank
     receipt['verify_next'] = verify_next
     receipt['render_shadows'] = args.render_shadows
     for mode in ('win', 'reload'):
         env = dict(os.environ, QUEST_TEST_MODE=mode, QUEST_TEST_PRODUCT=product, QUEST_TEST_RESULTS=str(scratch),
                    QUEST_TEST_NEXT='1' if verify_next else '0',
+                   QUEST_TEST_RANK='1' if verify_rank else '0',
                    QUEST_TEST_OVERTIME='1' if args.overtime else '0',
                    QUEST_TEST_SHADOWS='1' if args.render_shadows else '0')
         log = scratch / (mode + '.log')
@@ -145,9 +147,20 @@ def main(args):
     assert mission is not None and mission.get('won') == '1' and int(mission.get('scr')) > 0
     receipt.update(identical_profile_bytes=True, profile_sha256=hashlib.sha256(a).hexdigest(),
                    anakin_mission_1=mission.attrib)
+    if verify_rank:
+        win, reload = receipt['executions']
+        checks = {
+            'fresh_initiate': '[CampaignTest] rank win=INITIATE' in win['observations'],
+            'results_promotion': ('[CampaignTest] promotion flag4=True visible=True name=APPRENTICE warriorIcon=True'
+                                  in win['observations']),
+            'cold_apprentice': '[CampaignTest] rank reload=APPRENTICE' in reload['observations'],
+        }
+        receipt['rank'] = checks
     if args.overtime:
         receipt['overtime'] = check_overtime(receipt)
     (scratch / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
+    if verify_rank and not all(checks.values()):
+        raise RuntimeError(f'Unexpected mission 1 rank or promotion panel: {checks}')
     if args.overtime and not receipt['overtime']['passed']:
         raise RuntimeError(f"Overtime score mismatch: {receipt['overtime']}")
 
@@ -157,6 +170,7 @@ if __name__ == '__main__':
     for name in ('project', 'editor', 'player', 'scratch'):
         p.add_argument('--' + name, type=Path, required=True)
     p.add_argument('--verify-next', action='store_true', help='Exercise the original results animations, Next and lobby return.')
+    p.add_argument('--verify-rank', action='store_true', help='Check INITIATE, the APPRENTICE unlock and icon, Next and cold reload.')
     p.add_argument('--overtime', action='store_true', help='Simulate a mission over 20 minutes and check the results, Next and reloaded score.')
     p.add_argument('--render-shadows', action='store_true', help='Capture the real room camera on D3D11 with and without the player shadow.')
     main(p.parse_args())

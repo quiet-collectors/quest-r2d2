@@ -415,7 +415,7 @@ public class CharacterProgress
 		{
 			return Strings.Get(StringConsts.GUARDIAN);
 		}
-		if (WonLevel(5))
+		if (WonLevel(1))
 		{
 			return Strings.Get(StringConsts.WARRIOR);
 		}

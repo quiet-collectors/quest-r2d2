@@ -22,7 +22,12 @@ def play(args, scratch, game, product, scores, mode):
     log = scratch / (mode + '.log')
     env = dict(os.environ, QUEST_TEST_PRODUCT=product, QUEST_TEST_SCORE1=str(scores[0]),
                QUEST_TEST_SCORE2=str(scores[1]))
-    proc = subprocess.run([str(game / args.player.name), '-batchmode', '-nographics', '-logFile', str(log)],
+    display = ['-batchmode', '-nographics']
+    if args.verify_rank:
+        frame = scratch / (mode + '.png')
+        env['QUEST_TEST_APPRENTICE_FRAME'] = str(frame)
+        display = ['-force-d3d11', '-screen-fullscreen', '0', '-screen-width', '960', '-screen-height', '600']
+    proc = subprocess.run([str(game / args.player.name), *display, '-logFile', str(log)],
                           cwd=scratch, env=env, timeout=150, creationflags=subprocess.CREATE_NO_WINDOW)
     body = log.read_text(encoding='utf-8', errors='replace')
     lines = [line for line in body.splitlines() if line.startswith('[CampaignUpdate]')]
@@ -32,8 +37,13 @@ def play(args, scratch, game, product, scores, mode):
         raise RuntimeError(f'Inspect {log}')
     if (scratch / 'Saves').exists():
         raise RuntimeError('Save folder was created relative to the current directory')
-    return dict(mode=mode, observations=lines, exit=proc.returncode, exception_first_frames={},
-                log_sha256=hashlib.sha256(log.read_bytes()).hexdigest())
+    row = dict(mode=mode, observations=lines, exit=proc.returncode, exception_first_frames={},
+               log_sha256=hashlib.sha256(log.read_bytes()).hexdigest())
+    if args.verify_rank:
+        if not any(' APPRENTICE warriorIcon=True' in line for line in lines):
+            raise RuntimeError('Missing Apprentice label or icon')
+        row['frame_sha256'] = hashlib.sha256(frame.read_bytes()).hexdigest()
+    return row
 
 
 def main(args):
@@ -86,6 +96,8 @@ def main(args):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--verify-rank', action='store_true',
+                        help='Check the rendered Anakin rank on a snapshot with only missions 1 and 2 won.')
     for key in ('project', 'editor', 'player', 'scratch', 'snapshot'):
         parser.add_argument('--' + key, type=Path, required=True)
     main(parser.parse_args())

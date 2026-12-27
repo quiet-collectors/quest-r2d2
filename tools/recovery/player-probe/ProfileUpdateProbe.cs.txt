@@ -13,6 +13,27 @@
         GameObject.Find("BackEnd").GetComponent<BackEnd>().Load((state, message) => loaded = state == CommResult.DONE_OK);
         while (!loaded) yield return null;
         yield return new WaitForSecondsRealtime(4f);
+        string rankFrame = Environment.GetEnvironmentVariable("QUEST_TEST_APPRENTICE_FRAME");
+        if (!string.IsNullOrEmpty(rankFrame))
+        {
+            var menu = GuiCharSelManager.instance;
+            var hero = PlayerSession.characterPrg[1];
+            var icon = menu.anakinRankIcon;
+            bool assigned = icon.Warrior != null && icon.Icon.texture == icon.Warrior;
+            Debug.Log("[CampaignUpdate] rank=" + menu.anakinRank.text + " warriorIcon=" + assigned);
+            if (hero.GetRankName() != "APPRENTICE" || !assigned ||
+                menu.anakinRank.text != hero.GetRankPrefix() + " APPRENTICE")
+            {
+                Application.Quit(5);
+                yield break;
+            }
+            yield return new WaitForEndOfFrame();
+            var screenshot = new Texture2D(Screen.width, Screen.height, TextureFormat.RGB24, false);
+            screenshot.ReadPixels(new Rect(0, 0, Screen.width, Screen.height), 0, 0);
+            screenshot.Apply();
+            System.IO.File.WriteAllBytes(rankFrame, screenshot.EncodeToPNG());
+            Destroy(screenshot);
+        }
         GuiCharSelManager.instance.SendMessage("selectCharacter", 1, SendMessageOptions.RequireReceiver);
         var progress = PlayerSession.characterPrg[1].levelProgress;
         for (int i = 0; i < 2; i++)

@@ -23,6 +23,9 @@
         yield return new WaitForSecondsRealtime(4f);
         PlayerSession.selectedCharacter = 1;
         var level = PlayerSession.characterPrg[1].levelProgress[0];
+        bool verifyRank = System.Environment.GetEnvironmentVariable("QUEST_TEST_RANK") == "1";
+        if (verifyRank)
+            Debug.Log("[CampaignTest] rank " + mode + "=" + PlayerSession.characterPrg[1].GetRankName());
         Debug.Log("[CampaignTest] read won=" + level.won + " score=" + level.levelScore + " m1=" + LevelUnLockRules.GetLevelStatus(1)
             + " m2=" + LevelUnLockRules.GetLevelStatus(2) + " m3=" + LevelUnLockRules.GetLevelStatus(3));
         if (mode == "reload")
@@ -115,6 +118,17 @@
             if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == missionComplete && results &&
                 results.UpgradesPanelAnim.GetComponent<GuiObject>().visible && results.NextButton.MouseEnabled)
             {
+                if (verifyRank)
+                {
+                    // GetUnlockArray consumes the flags. Inspect the result panel's copy instead.
+                    int[] flags = (int[])typeof(GuiResultsWinManager).GetField("currentUnlocks",
+                        System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(results);
+                    var panel = results.rankUnlock;
+                    var icon = panel.RankIcon;
+                    bool warrior = icon && icon.Warrior && icon.Icon && icon.Icon.texture == icon.Warrior;
+                    Debug.Log("[CampaignTest] promotion flag4=" + (flags != null && System.Array.IndexOf(flags, 4) >= 0)
+                        + " visible=" + panel.visible + " name=" + panel.RankName.text + " warriorIcon=" + warrior);
+                }
                 results.NextButton.SendMessage("MouseUp", SendMessageOptions.RequireReceiver);
                 Debug.Log("[CampaignTest] dispatched Next on results follow-up panel");
             }

@@ -113,6 +113,13 @@ def normalize_source(name, source):
     if name == "AnimSizeFromTo":
         start = source.index("\t\toriginalWidth = obj.width;")
         source = source[:start] + "\t\tif (obj is GuiTexture image) image.EnsureInitialSize();\n" + source[start:]
+    if name == "CharacterProgress":
+        # WARRIOR is displayed as APPRENTICE. Only its duplicate mission 5
+        # condition changes. All higher ranks keep their original priority.
+        old = "if (WonLevel(5))\n\t\t{\n\t\t\treturn Strings.Get(StringConsts.WARRIOR);"
+        if source.count(old) != 1:
+            raise ValueError("Unexpected APPRENTICE rank condition")
+        source = source.replace(old, old.replace("WonLevel(5)", "WonLevel(1)"))
     if name == "ScoreManager":
         original = "return (int)GetSecondsLeft() * 1;"
         if source.count(original) != 1:
